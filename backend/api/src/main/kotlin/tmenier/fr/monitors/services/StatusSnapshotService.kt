@@ -15,6 +15,7 @@ import java.util.UUID
 class StatusSnapshotService(
     private val probeRepository: ProbeRepository,
     private val maintenanceOccurrenceRepository: MaintenanceOccurrenceRepository,
+    private val probeUptimeService: ProbeUptimeService,
 ) {
     fun snapshot(
         now: Instant,
@@ -33,7 +34,7 @@ class StatusSnapshotService(
             )
 
         val metrics =
-            probeRepository.getProbesStatusMetrics(probeIds).mapValues { (probeId, probeMetrics) ->
+            probeUptimeService.metrics(probeIds, now).mapValues { (probeId, probeMetrics) ->
                 probeMetrics.copy(
                     maintenance = maintenance[probeId],
                     maintenanceSeconds = plannedDowntime[probeId] ?: 0L,

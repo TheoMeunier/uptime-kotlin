@@ -123,13 +123,6 @@ data class UpdateLastRunDto(
 )
 
 @RegisterForReflection
-data class ProbeOnOffDto(
-    val id: UUID,
-    val enabled: Boolean,
-    val status: ProbeMonitorLogStatus,
-)
-
-@RegisterForReflection
 data class ProbeUptimeDTO(
     val h24: Double,
     val d7: Double,

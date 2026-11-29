@@ -8,6 +8,7 @@ import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import java.net.URI
+import java.net.http.HttpTimeoutException
 import java.net.http.WebSocket
 import java.net.http.WebSocketHandshakeException
 import java.time.Duration
@@ -113,7 +114,7 @@ class ProbeProtocolWebSocketUpgrade(
                 "server answered HTTP ${error.response.statusCode()} instead of 101 Switching Protocols"
             }
 
-            is TimeoutException -> {
+            is TimeoutException, is HttpTimeoutException -> {
                 "timed out after ${timeout.toSeconds()}s"
             }
 
