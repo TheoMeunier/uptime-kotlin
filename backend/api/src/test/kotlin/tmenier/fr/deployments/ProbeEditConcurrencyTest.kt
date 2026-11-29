@@ -15,6 +15,7 @@ import tmenier.fr.databases.dtos.StoreProbeDto
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.ProbeRepository
+import tmenier.fr.monitors.services.ProbeLifecycleService
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -28,6 +29,9 @@ class ProbeEditConcurrencyTest {
 
     @Inject
     lateinit var probeRepository: ProbeRepository
+
+    @Inject
+    lateinit var probeLifecycleService: ProbeLifecycleService
 
     @Inject
     lateinit var em: EntityManager
@@ -67,7 +71,7 @@ class ProbeEditConcurrencyTest {
             val edit =
                 pool.submit {
                     QuarkusTransaction.requiringNew().run {
-                        probeRepository.update(rename, emptyList())
+                        probeLifecycleService.edit(rename, emptyList())
                     }
                 }
             awaitSessionBlockedOnLock()

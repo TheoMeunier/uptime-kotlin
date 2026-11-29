@@ -14,6 +14,7 @@ import tmenier.fr.databases.repositories.ProbeRepository
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPushRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPushRequest.Companion.PUSH_EVALUATION_INTERVAL_SECONDS
+import tmenier.fr.monitors.services.ProbeLifecycleService
 import tmenier.fr.monitors.services.ResolveMonitorContentService
 import java.util.UUID
 
@@ -23,6 +24,7 @@ class StoreProbeAction(
     private val getProbeContentService: ResolveMonitorContentService,
     private val notificationRepository: NotificationRepository,
     private val probePushStateRepository: ProbePushStateRepository,
+    private val probeLifecycleService: ProbeLifecycleService,
 ) {
     @Transactional
     fun execute(
@@ -59,7 +61,7 @@ class StoreProbeAction(
             )
 
         if (isUpdate) {
-            if (!probeRepository.update(dto, payload.notifications)) throw NotFoundException(null)
+            if (!probeLifecycleService.edit(dto, payload.notifications)) throw NotFoundException(null)
         } else {
             probeRepository.save(dto, payload.notifications)
         }

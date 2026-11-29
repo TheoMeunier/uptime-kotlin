@@ -54,7 +54,6 @@ class IncidentLifecycleTest {
     @AfterEach
     fun cleanUp() = probes.forEach(fixtures::delete)
 
-    /** Same transaction boundary as OnOffMonitorProbeResource, which is @Transactional: the repository locks the probe row. */
     private fun switch(
         probe: UUID,
         enabled: Boolean,
