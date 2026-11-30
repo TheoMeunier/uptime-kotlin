@@ -113,7 +113,9 @@ export default function ProbeMonitorChartBar({
 									message={check.message}
 									date={formatBarDate(check.run_at.toString())}
 									time={formatBarTime(check.run_at.toString())}
-									responseTime={check.status === 'SUCCESS' ? check.response_time : undefined}
+									responseTime={
+										check.status === 'SUCCESS' || check.status === 'DEGRADED' ? check.response_time : undefined
+									}
 									tone={tokens.fg}
 								/>
 							</HoverCardContent>

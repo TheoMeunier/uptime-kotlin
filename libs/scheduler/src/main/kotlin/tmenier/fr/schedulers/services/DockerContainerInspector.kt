@@ -54,16 +54,21 @@ class DockerEngineContainerInspector(
         require(containerName.isNotEmpty()) { "Container name is required" }
         val path = "/containers/${URLEncoder.encode(containerName, StandardCharsets.UTF_8)}/json"
 
-        val response =
-            when (val host = DockerHost.parse(content.dockerHost)) {
-                is DockerHost.Unix -> unixGet(host.socket, path, timeout)
-                is DockerHost.Http -> httpGet(host.baseUri, path, timeout)
-            }
+        val response = DockerEngineTransport.get(content.dockerHost, path, timeout)
 
         return when (response.status) {
-            200 -> parseState(objectMapper.readTree(response.body), containerName)
-            404 -> throw IllegalStateException("container \"$containerName\" not found on ${content.dockerHost.trim()}")
-            else -> throw IllegalStateException("Docker Engine answered HTTP ${response.status}: ${errorMessage(response.body)}")
+            200 -> {
+                parseState(objectMapper.readTree(response.body), containerName)
+            }
+
+            404 -> {
+                throw IllegalStateException("container \"$containerName\" not found on ${content.dockerHost.trim()}")
+            }
+
+            else -> {
+                val message = DockerEngineTransport.errorMessage(objectMapper, response.body)
+                throw IllegalStateException("Docker Engine answered HTTP ${response.status}: $message")
+            }
         }
     }
 
@@ -92,8 +97,28 @@ class DockerEngineContainerInspector(
             error = state.path("Error").asText("").ifBlank { null },
         )
     }
+}
 
-    private fun errorMessage(body: ByteArray): String =
+object DockerEngineTransport {
+    private const val BUFFER_SIZE = 8_192
+    private const val MAX_RESPONSE_BYTES = 4 * 1024 * 1024
+    private const val MAX_ERROR_LENGTH = 300
+    private val IO_EXECUTOR = Executors.newVirtualThreadPerTaskExecutor()
+
+    fun get(
+        dockerHost: String,
+        path: String,
+        timeout: Duration,
+    ): RawHttpResponse =
+        when (val host = DockerHost.parse(dockerHost)) {
+            is DockerHost.Unix -> unixGet(host.socket, path, timeout)
+            is DockerHost.Http -> httpGet(host.baseUri, path, timeout)
+        }
+
+    fun errorMessage(
+        objectMapper: ObjectMapper,
+        body: ByteArray,
+    ): String =
         runCatching { objectMapper.readTree(body).path("message").asText("") }
             .getOrNull()
             ?.ifBlank { null }
@@ -162,13 +187,6 @@ class DockerEngineContainerInspector(
             check(output.size() <= MAX_RESPONSE_BYTES) { "Docker Engine response too large" }
         }
         return output.toByteArray()
-    }
-
-    private companion object {
-        const val BUFFER_SIZE = 8_192
-        const val MAX_RESPONSE_BYTES = 4 * 1024 * 1024
-        const val MAX_ERROR_LENGTH = 300
-        val IO_EXECUTOR = Executors.newVirtualThreadPerTaskExecutor()
     }
 }
 

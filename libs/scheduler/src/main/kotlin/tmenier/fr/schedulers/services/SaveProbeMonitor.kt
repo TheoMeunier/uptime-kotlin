@@ -106,7 +106,7 @@ class SaveProbeMonitor(
                     checkTaskId = checkTaskId,
                 )
 
-            NotificationEvent.REMINDER, NotificationEvent.NONE -> Unit
+            NotificationEvent.DEGRADED, NotificationEvent.REMINDER, NotificationEvent.NONE -> Unit
         }
 
         return true

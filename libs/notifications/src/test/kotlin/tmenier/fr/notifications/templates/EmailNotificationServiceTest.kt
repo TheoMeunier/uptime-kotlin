@@ -76,6 +76,23 @@ class EmailNotificationServiceTest {
     }
 
     @Test
+    fun `a degraded service is announced as degraded`() {
+        val email = service.failureEmail(probe(), result(ProbeMonitorLogStatus.DEGRADED, "Service web is degraded: 2/3 replicas running"))
+
+        assertEquals("🟡 api is degraded", email.subject)
+        assertTrue(email.html.contains("#D97706"))
+        assertTrue(email.text.contains("only works partially"), email.text)
+    }
+
+    @Test
+    fun `recovering from down to degraded says so`() {
+        val email = service.successEmail(probe(), result(ProbeMonitorLogStatus.DEGRADED, "2/3 replicas running"), Duration.ofMinutes(4))
+
+        assertEquals("🟡 api is back, but degraded (down for 4m)", email.subject)
+        assertTrue(email.html.contains("#D97706"))
+    }
+
+    @Test
     fun `reminder e-mail shows its index`() {
         val email = service.reminderEmail(probe(), result(ProbeMonitorLogStatus.FAILURE, "Timeout"), 3)
 

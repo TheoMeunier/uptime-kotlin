@@ -8,6 +8,7 @@ import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDnsRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolHttpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolKafkaRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
@@ -168,6 +169,13 @@ class ResolveMonitorContentService(
                 ProbeContent.DockerContainer(
                     containerName = request.containerName.trim().removePrefix("/"),
                     dockerHost = request.dockerHost.trim().removeSuffix("/"),
+                )
+
+            is ValidProbeProtocolDockerServiceRequest ->
+                ProbeContent.DockerService(
+                    serviceName = request.serviceName.trim(),
+                    dockerHost = request.dockerHost.trim().removeSuffix("/"),
+                    minAvailablePercent = request.minAvailablePercent,
                 )
 
             is ValidProbeProtocolSmtpRequest ->

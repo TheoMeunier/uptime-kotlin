@@ -28,7 +28,7 @@ class SlackNotificationService(
             buildSlackMessage(
                 "Service ${probe.name} - ${result.status}${OutageWindow.suffix(downtime)}",
                 result.message,
-                "#00FF00",
+                if (result.status == ProbeMonitorLogStatus.DEGRADED) "#FFA500" else "#00FF00",
                 result.runAt,
                 result.status,
             )
@@ -45,6 +45,22 @@ class SlackNotificationService(
                 "Service ${probe.name} - ${result.status}",
                 result.message,
                 "#FF0000",
+                result.runAt,
+                result.status,
+            )
+        sendSlackNotification(content, jsonPayload)
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Slack,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val jsonPayload =
+            buildSlackMessage(
+                "Service ${probe.name} - ${result.status}",
+                result.message,
+                "#FFA500",
                 result.runAt,
                 result.status,
             )
@@ -99,6 +115,7 @@ class SlackNotificationService(
             when (status) {
                 ProbeMonitorLogStatus.SUCCESS -> ":white_check_mark:"
                 ProbeMonitorLogStatus.FAILURE -> ":x:"
+                ProbeMonitorLogStatus.DEGRADED -> ":warning:"
                 else -> ":information_source:"
             }
 

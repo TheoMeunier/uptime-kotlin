@@ -11,9 +11,28 @@ class NotificationEventResolver {
         newStatus: ProbeMonitorLogStatus,
     ): NotificationEvent =
         when {
-            previousStatus == newStatus -> NotificationEvent.NONE
-            previousStatus != ProbeMonitorLogStatus.FAILURE && newStatus == ProbeMonitorLogStatus.FAILURE -> NotificationEvent.FAILURE
-            previousStatus == ProbeMonitorLogStatus.FAILURE && newStatus == ProbeMonitorLogStatus.SUCCESS -> NotificationEvent.RECOVERY
-            else -> NotificationEvent.NONE
+            previousStatus == newStatus -> {
+                NotificationEvent.NONE
+            }
+
+            newStatus == ProbeMonitorLogStatus.FAILURE -> {
+                NotificationEvent.FAILURE
+            }
+
+            previousStatus == ProbeMonitorLogStatus.FAILURE && newStatus.isAvailable -> {
+                NotificationEvent.RECOVERY
+            }
+
+            previousStatus == ProbeMonitorLogStatus.DEGRADED && newStatus == ProbeMonitorLogStatus.SUCCESS -> {
+                NotificationEvent.RECOVERY
+            }
+
+            previousStatus != ProbeMonitorLogStatus.DEGRADED && newStatus == ProbeMonitorLogStatus.DEGRADED -> {
+                NotificationEvent.DEGRADED
+            }
+
+            else -> {
+                NotificationEvent.NONE
+            }
         }
 }

@@ -24,6 +24,7 @@ enum class ProbeProtocol(
     WEBSOCKET("WEBSOCKET UPGRADE", ProbeContent.WebSocketUpgrade::class.java),
     DOCKER("DOCKER CONTAINER", ProbeContent.DockerContainer::class.java),
     PUSH("PUSH", ProbeContent.Push::class.java),
+    DOCKER_SERVICE("DOCKER SERVICE", ProbeContent.DockerService::class.java),
     ;
 
     companion object {

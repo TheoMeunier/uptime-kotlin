@@ -54,6 +54,7 @@ const en = {
 	status: {
 		healthy: 'Healthy',
 		degraded: 'Degraded',
+		retrying: 'Retrying',
 		unhealthy: 'Unhealthy',
 		paused: 'Paused',
 	},
@@ -225,6 +226,8 @@ const en = {
 				checks_other: 'over {{count}} checks',
 				failures_one: '{{count}} failed check',
 				failures_other: '{{count}} failed checks',
+				degraded_checks_one: '{{count}} degraded check',
+				degraded_checks_other: '{{count}} degraded checks',
 				maintenance_one: '{{count}} check during maintenance',
 				maintenance_other: '{{count}} checks during maintenance',
 				ago_hours_one: '{{count}} hour ago',
@@ -418,6 +421,8 @@ const en = {
 			websocket_ignore_certificate_errors: 'Ignore TLS / SSL errors for wss:// URLs',
 			docker_container_name: 'Container name or ID',
 			docker_host: 'Docker host',
+			docker_service_name: 'Service name or ID',
+			docker_min_available_percent: 'Minimum available replicas (%)',
 			http_code_allowed: 'Accepted Status Codes',
 			dns_record: 'DNS record',
 			ping_ip: 'Hostname / IP address',
@@ -496,6 +501,7 @@ const en = {
 			description: 'Recent monitor activity',
 			filter_all: 'All',
 			filter_success: 'Success',
+			filter_degraded: 'Degraded',
 			filter_errors: 'Errors',
 			no_message: 'No message',
 			empty_filter: 'No logs for this filter',
@@ -514,6 +520,10 @@ const en = {
 			websocket_subprotocol: 'Sent in Sec-WebSocket-Protocol. The server must accept it, otherwise the monitor fails.',
 			docker_host:
 				'unix:///var/run/docker.sock for the local engine, or tcp://host:2375 (e.g. a read-only docker-socket-proxy). The worker needs access to it.',
+			docker_service_host:
+				'Must point to a Swarm manager node: unix:///var/run/docker.sock on a manager, or tcp://host:2375 (e.g. docker-socket-proxy with SERVICES=1 and TASKS=1).',
+			docker_min_available_percent:
+				'Share of desired replicas that must be running for the service to count as available. 100 = every replica (the monitor is up or down). Below 100, a partially running service is shown as degraded: in orange, notified, but still counted as available in the uptime.',
 			dns_port: 'DNS server port. Defaults to 53. You can change the port at any time.',
 			smtp_security:
 				"'SMTPS' tests implicit SMTP/TLS; 'Ignore TLS' connects in plain text; 'STARTTLS' connects, sends STARTTLS and verifies the server certificate. None of these checks sends an email.",

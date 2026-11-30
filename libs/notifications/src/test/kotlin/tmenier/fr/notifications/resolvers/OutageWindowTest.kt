@@ -26,6 +26,7 @@ class OutageWindowTest {
     @Test
     fun `a success closes the outage and a pause leaves it untouched`() {
         assertNull(OutageWindow.startAfter(t0, ProbeMonitorLogStatus.SUCCESS, later))
+        assertNull(OutageWindow.startAfter(t0, ProbeMonitorLogStatus.DEGRADED, later))
         assertEquals(t0, OutageWindow.startAfter(t0, ProbeMonitorLogStatus.PAUSE, later))
         assertNull(OutageWindow.startAfter(null, ProbeMonitorLogStatus.PAUSE, later))
     }

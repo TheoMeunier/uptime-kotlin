@@ -147,6 +147,13 @@ const dockerProbeSchema = baseStoreProbeSchema.extend({
 	docker_host: z.string().regex(/^\s*(?:unix:\/\/\/\S+|(?:tcp|https?):\/\/[^\s/?#]+\/?)\s*$/),
 });
 
+const dockerServiceProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('DOCKER SERVICE'),
+	service_name: z.string().regex(/^\s*[a-zA-Z0-9][a-zA-Z0-9_.-]*\s*$/),
+	docker_host: z.string().regex(/^\s*(?:unix:\/\/\/\S+|(?:tcp|https?):\/\/[^\s/?#]+\/?)\s*$/),
+	min_available_percent: z.number().int().min(1).max(100),
+});
+
 const smtpProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('SMTP'),
 	hostname: z.string().min(1),
@@ -194,6 +201,7 @@ export const storeProbeSchema = z
 		mongoDbProbeSchema,
 		oracleProbeSchema,
 		dockerProbeSchema,
+		dockerServiceProbeSchema,
 		smtpProbeSchema,
 		kafkaProbeSchema,
 		rabbitMqProbeSchema,

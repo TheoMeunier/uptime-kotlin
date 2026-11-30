@@ -24,6 +24,7 @@ class ProbeProtocolOrdinalTest {
                 "WEBSOCKET",
                 "DOCKER",
                 "PUSH",
+                "DOCKER_SERVICE",
             ),
             ProbeProtocol.entries.map { it.name },
         )

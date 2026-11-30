@@ -28,7 +28,8 @@ class NtfyNotificationService(
         downtime: Duration?,
     ) {
         val title = "Service ${probe.name} is ${result.status}${OutageWindow.suffix(downtime)}"
-        send(content, buildPayload(content.topic, title, result, PRIORITY_DEFAULT, "white_check_mark"))
+        val tag = if (result.status == ProbeMonitorLogStatus.DEGRADED) "warning" else "white_check_mark"
+        send(content, buildPayload(content.topic, title, result, PRIORITY_DEFAULT, tag))
     }
 
     override fun sendFailure(
@@ -38,6 +39,15 @@ class NtfyNotificationService(
     ) {
         val title = "Service ${probe.name} is ${result.status}"
         send(content, buildPayload(content.topic, title, result, PRIORITY_HIGH, "rotating_light"))
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Ntfy,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val title = "Service ${probe.name} is ${result.status}"
+        send(content, buildPayload(content.topic, title, result, PRIORITY_DEFAULT, "warning"))
     }
 
     override fun sendReminder(

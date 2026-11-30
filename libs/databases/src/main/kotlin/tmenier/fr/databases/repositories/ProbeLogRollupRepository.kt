@@ -53,7 +53,7 @@ class ProbeLogRollupRepository(
                 """
                 INSERT INTO probe_logs_hourly (probe_id, bucket_start,
                                                checks_total, checks_success, checks_warning, checks_failure,
-                                               checks_maintenance,
+                                               checks_maintenance, checks_degraded,
                                                response_time_sum, response_time_count, response_time_min,
                                                response_time_max, last_success_at, computed_at)
                 SELECT l.probe_id,
@@ -63,11 +63,12 @@ class ProbeLogRollupRepository(
                        COUNT(*) FILTER (WHERE NOT l.under_maintenance AND l.status = :warning),
                        COUNT(*) FILTER (WHERE NOT l.under_maintenance AND l.status = :failure),
                        COUNT(*) FILTER (WHERE l.under_maintenance),
-                       COALESCE(SUM(l.response_time) FILTER (WHERE l.status IN (:success, :warning)), 0),
-                       COUNT(*) FILTER (WHERE l.status IN (:success, :warning)),
-                       MIN(l.response_time) FILTER (WHERE l.status IN (:success, :warning)),
-                       MAX(l.response_time) FILTER (WHERE l.status IN (:success, :warning)),
-                       MAX(l.run_at) FILTER (WHERE NOT l.under_maintenance AND l.status = :success),
+                       COUNT(*) FILTER (WHERE NOT l.under_maintenance AND l.status = :degraded),
+                       COALESCE(SUM(l.response_time) FILTER (WHERE l.status IN (:success, :warning, :degraded)), 0),
+                       COUNT(*) FILTER (WHERE l.status IN (:success, :warning, :degraded)),
+                       MIN(l.response_time) FILTER (WHERE l.status IN (:success, :warning, :degraded)),
+                       MAX(l.response_time) FILTER (WHERE l.status IN (:success, :warning, :degraded)),
+                       MAX(l.run_at) FILTER (WHERE NOT l.under_maintenance AND l.status IN (:success, :degraded)),
                        NOW()
                 FROM probes_monitors_logs l
                 WHERE l.run_at >= CAST(:from AS timestamptz)
@@ -79,6 +80,7 @@ class ProbeLogRollupRepository(
                         checks_warning      = EXCLUDED.checks_warning,
                         checks_failure      = EXCLUDED.checks_failure,
                         checks_maintenance  = EXCLUDED.checks_maintenance,
+                        checks_degraded     = EXCLUDED.checks_degraded,
                         response_time_sum   = EXCLUDED.response_time_sum,
                         response_time_count = EXCLUDED.response_time_count,
                         response_time_min   = EXCLUDED.response_time_min,
@@ -109,7 +111,7 @@ class ProbeLogRollupRepository(
                     FROM (
                         SELECT h.probe_id,
                                h.checks_total    AS total,
-                               h.checks_success  AS successes,
+                               h.checks_success + h.checks_degraded AS successes,
                                h.last_success_at AS last_success_at
                         FROM probe_logs_hourly h
                         WHERE h.probe_id IN (:probeIds)
@@ -118,8 +120,8 @@ class ProbeLogRollupRepository(
                         UNION ALL
                         SELECT l.probe_id,
                                CASE WHEN NOT l.under_maintenance THEN 1 ELSE 0 END,
-                               CASE WHEN NOT l.under_maintenance AND l.status = :success THEN 1 ELSE 0 END,
-                               CASE WHEN NOT l.under_maintenance AND l.status = :success THEN l.run_at END
+                               CASE WHEN NOT l.under_maintenance AND l.status IN (:success, :degraded) THEN 1 ELSE 0 END,
+                               CASE WHEN NOT l.under_maintenance AND l.status IN (:success, :degraded) THEN l.run_at END
                         FROM probes_monitors_logs l
                         WHERE l.probe_id IN (:probeIds)
                           AND l.run_at >= CAST(:from AS timestamptz)
@@ -131,6 +133,7 @@ class ProbeLogRollupRepository(
                 ).setParameter("probeIds", probeIds)
                 .withSplit(split)
                 .setParameter("success", ProbeMonitorLogStatus.SUCCESS.ordinal)
+                .setParameter("degraded", ProbeMonitorLogStatus.DEGRADED.ordinal)
                 .resultList as List<Array<Any?>>
 
         return rows.associate { row ->
@@ -161,7 +164,8 @@ class ProbeLogRollupRepository(
                 .createNativeQuery(
                     """
                     SELECT s.probe_id, s.bucket,
-                           SUM(s.total), SUM(s.successes), SUM(s.failures), SUM(s.warnings), SUM(s.maintenance)
+                           SUM(s.total), SUM(s.successes), SUM(s.failures), SUM(s.warnings), SUM(s.maintenance),
+                           SUM(s.degraded)
                     FROM (
                         SELECT h.probe_id,
                                date_bin(make_interval(secs => :bucketSeconds), h.bucket_start AT TIME ZONE :zone,
@@ -170,7 +174,8 @@ class ProbeLogRollupRepository(
                                h.checks_success     AS successes,
                                h.checks_failure     AS failures,
                                h.checks_warning     AS warnings,
-                               h.checks_maintenance AS maintenance
+                               h.checks_maintenance AS maintenance,
+                               h.checks_degraded    AS degraded
                         FROM probe_logs_hourly h
                         WHERE h.probe_id IN (:probeIds)
                           AND h.bucket_start >= CAST(:rollupStart AS timestamptz)
@@ -183,7 +188,8 @@ class ProbeLogRollupRepository(
                                CASE WHEN NOT l.under_maintenance AND l.status = :success THEN 1 ELSE 0 END,
                                CASE WHEN NOT l.under_maintenance AND l.status = :failure THEN 1 ELSE 0 END,
                                CASE WHEN NOT l.under_maintenance AND l.status = :warning THEN 1 ELSE 0 END,
-                               CASE WHEN l.under_maintenance THEN 1 ELSE 0 END
+                               CASE WHEN l.under_maintenance THEN 1 ELSE 0 END,
+                               CASE WHEN NOT l.under_maintenance AND l.status = :degraded THEN 1 ELSE 0 END
                         FROM probes_monitors_logs l
                         WHERE l.probe_id IN (:probeIds)
                           AND l.run_at >= CAST(:from AS timestamptz)
@@ -213,6 +219,7 @@ class ProbeLogRollupRepository(
                 failures = (row[4] as Number).toLong(),
                 warnings = (row[5] as Number).toLong(),
                 maintenance = (row[6] as Number).toLong(),
+                degraded = (row[7] as Number).toLong(),
             )
         }
     }
@@ -227,6 +234,7 @@ class ProbeLogRollupRepository(
         setParameter("success", ProbeMonitorLogStatus.SUCCESS.ordinal)
             .setParameter("warning", ProbeMonitorLogStatus.WARNING.ordinal)
             .setParameter("failure", ProbeMonitorLogStatus.FAILURE.ordinal)
+            .setParameter("degraded", ProbeMonitorLogStatus.DEGRADED.ordinal)
 
     private fun toInstant(value: Any): Instant =
         when (value) {

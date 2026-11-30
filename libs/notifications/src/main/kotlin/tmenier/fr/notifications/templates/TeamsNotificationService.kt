@@ -28,7 +28,7 @@ class TeamsNotificationService(
             buildTeamsMessage(
                 "Service ${probe.name} - ${result.status}${OutageWindow.suffix(downtime)}",
                 result.message,
-                "00FF00",
+                if (result.status == ProbeMonitorLogStatus.DEGRADED) "FFA500" else "00FF00",
                 result.runAt,
                 result.status,
             )
@@ -45,6 +45,22 @@ class TeamsNotificationService(
                 "Service ${probe.name} - ${result.status}",
                 result.message,
                 "FF0000",
+                result.runAt,
+                result.status,
+            )
+        sendTeamsNotification(content, jsonPayload)
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Teams,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val jsonPayload =
+            buildTeamsMessage(
+                "Service ${probe.name} - ${result.status}",
+                result.message,
+                "FFA500",
                 result.runAt,
                 result.status,
             )

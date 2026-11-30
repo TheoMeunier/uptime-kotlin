@@ -4,6 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.encryption.EncryptionService
+import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
@@ -27,6 +28,10 @@ class PagerDutyNotificationService(
         result: ProbeResult,
         downtime: Duration?,
     ) {
+        if (result.status == ProbeMonitorLogStatus.DEGRADED) {
+            sendDegraded(content, probe, result)
+            return
+        }
         send(content, buildResolve(content, dedupKey(probe)))
     }
 
@@ -37,6 +42,15 @@ class PagerDutyNotificationService(
     ) {
         val summary = "Service ${probe.name} is ${result.status}"
         send(content, buildTrigger(content, dedupKey(probe), summary, probe, result, severityOf(content)))
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.PagerDuty,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val summary = "Service ${probe.name} is ${result.status}"
+        send(content, buildTrigger(content, dedupKey(probe), summary, probe, result, SEVERITY_WARNING))
     }
 
     override fun sendReminder(
@@ -141,6 +155,7 @@ class PagerDutyNotificationService(
     companion object {
         const val SEVERITY_CRITICAL = "critical"
         const val SEVERITY_INFO = "info"
+        const val SEVERITY_WARNING = "warning"
         val SEVERITIES = setOf("critical", "error", "warning", "info")
 
         private const val CLIENT = "Uptime Kotlin"

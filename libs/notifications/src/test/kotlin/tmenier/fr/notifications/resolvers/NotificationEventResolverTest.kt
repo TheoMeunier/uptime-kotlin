@@ -25,4 +25,21 @@ class NotificationEventResolverTest {
             assertEquals(event, resolver.resolve(transition.first, transition.second))
         }
     }
+
+    @Test
+    fun `degraded transitions notify without opening incidents`() {
+        val expected =
+            mapOf(
+                (ProbeMonitorLogStatus.SUCCESS to ProbeMonitorLogStatus.DEGRADED) to NotificationEvent.DEGRADED,
+                (ProbeMonitorLogStatus.DEGRADED to ProbeMonitorLogStatus.DEGRADED) to NotificationEvent.NONE,
+                (ProbeMonitorLogStatus.DEGRADED to ProbeMonitorLogStatus.WARNING) to NotificationEvent.NONE,
+                (ProbeMonitorLogStatus.DEGRADED to ProbeMonitorLogStatus.SUCCESS) to NotificationEvent.RECOVERY,
+                (ProbeMonitorLogStatus.DEGRADED to ProbeMonitorLogStatus.FAILURE) to NotificationEvent.FAILURE,
+                (ProbeMonitorLogStatus.FAILURE to ProbeMonitorLogStatus.DEGRADED) to NotificationEvent.RECOVERY,
+            )
+
+        expected.forEach { (transition, event) ->
+            assertEquals(event, resolver.resolve(transition.first, transition.second), "$transition")
+        }
+    }
 }

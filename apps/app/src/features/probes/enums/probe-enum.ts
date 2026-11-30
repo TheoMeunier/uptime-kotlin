@@ -14,6 +14,7 @@ enum ProbeProtocol {
 	KAFKA = 'KAFKA PRODUCER',
 	RABBITMQ = 'RABBITMQ',
 	DOCKER = 'DOCKER CONTAINER',
+	DOCKER_SERVICE = 'DOCKER SERVICE',
 	PUSH = 'PUSH',
 }
 
@@ -33,6 +34,7 @@ export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 	[ProbeProtocol.KAFKA]: 'Kafka producer',
 	[ProbeProtocol.RABBITMQ]: 'RabbitMQ',
 	[ProbeProtocol.DOCKER]: 'Docker container',
+	[ProbeProtocol.DOCKER_SERVICE]: 'Docker Swarm service',
 	[ProbeProtocol.PUSH]: 'Push (heartbeat)',
 };
 
@@ -58,7 +60,7 @@ export const PROTOCOL_GROUPS: { labelKey: string; protocols: ProbeProtocol[] }[]
 	},
 	{
 		labelKey: 'monitors.protocol_group.containers',
-		protocols: [ProbeProtocol.DOCKER],
+		protocols: [ProbeProtocol.DOCKER, ProbeProtocol.DOCKER_SERVICE],
 	},
 	{
 		labelKey: 'monitors.protocol_group.jobs',

@@ -54,6 +54,15 @@ class EmailNotificationService(
         logger.info("Failure notification sent to ${content.to} for probe ${probe.name}")
     }
 
+    override fun sendDegraded(
+        content: NotificationContent.Mail,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        send(content, failureEmail(probe, result))
+        logger.info("Degraded notification sent to ${content.to} for probe ${probe.name}")
+    }
+
     override fun sendReminder(
         content: NotificationContent.Mail,
         probe: ProbeDTO,
@@ -75,7 +84,7 @@ class EmailNotificationService(
         probe: ProbeDTO,
         result: ProbeResult,
     ): EmailBody {
-        val degraded = result.status == ProbeMonitorLogStatus.WARNING
+        val degraded = result.status == ProbeMonitorLogStatus.DEGRADED || result.status == ProbeMonitorLogStatus.WARNING
         val state = if (degraded) "degraded" else "down"
         return EmailTemplate.render(
             EmailTemplate.Content(
@@ -83,7 +92,12 @@ class EmailNotificationService(
                 badge = if (degraded) "Degraded" else "Down",
                 subject = "${if (degraded) "🟡" else "🔴"} ${probe.name} is $state",
                 headline = "${probe.name} is $state",
-                intro = "Uptime Kotlin detected a problem on this monitor at ${dates.format(result.runAt)}.",
+                intro =
+                    if (degraded) {
+                        "Uptime Kotlin detected that this monitor only works partially at ${dates.format(result.runAt)}."
+                    } else {
+                        "Uptime Kotlin detected a problem on this monitor at ${dates.format(result.runAt)}."
+                    },
                 rows =
                     probeRows(probe) +
                         listOfNotNull(
@@ -129,15 +143,20 @@ class EmailNotificationService(
         downtime: Duration?,
     ): EmailBody {
         val down = downtime?.toHumanReadable()
+        val degraded = result.status == ProbeMonitorLogStatus.DEGRADED
+        val state = if (degraded) "back, but degraded" else "back up"
         return EmailTemplate.render(
             EmailTemplate.Content(
-                tone = Tone.UP,
-                badge = "Up",
-                subject = "✅ ${probe.name} is back up" + (down?.let { " (down for $it)" } ?: ""),
-                headline = "${probe.name} is back up",
+                tone = if (degraded) Tone.DEGRADED else Tone.UP,
+                badge = if (degraded) "Degraded" else "Up",
+                subject = "${if (degraded) "🟡" else "✅"} ${probe.name} is $state" + (down?.let { " (down for $it)" } ?: ""),
+                headline = "${probe.name} is $state",
                 intro =
-                    down?.let { "The monitor recovered after $it of downtime." }
-                        ?: "The monitor is responding normally again.",
+                    when {
+                        degraded -> "The monitor answers again but only partially: ${result.message}"
+                        down != null -> "The monitor recovered after $down of downtime."
+                        else -> "The monitor is responding normally again."
+                    },
                 rows =
                     probeRows(probe) +
                         listOfNotNull(

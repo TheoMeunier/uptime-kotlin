@@ -33,7 +33,7 @@ class TelegramNotificationService(
         downtime: Duration?,
     ) {
         val title = "Service ${probe.name} is ${result.status}${OutageWindow.suffix(downtime)}"
-        send(content, buildMessage("✅", title, result.message, result.status, result.runAt))
+        send(content, buildMessage(if (result.status == ProbeMonitorLogStatus.DEGRADED) "🟡" else "✅", title, result.message, result.status, result.runAt))
     }
 
     override fun sendFailure(
@@ -43,6 +43,15 @@ class TelegramNotificationService(
     ) {
         val title = "Service ${probe.name} is ${result.status}"
         send(content, buildMessage("🔴", title, result.message, result.status, result.runAt))
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Telegram,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val title = "Service ${probe.name} is ${result.status}"
+        send(content, buildMessage("🟡", title, result.message, result.status, result.runAt))
     }
 
     override fun sendReminder(

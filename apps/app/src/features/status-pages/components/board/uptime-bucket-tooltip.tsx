@@ -27,6 +27,12 @@ export default function UptimeBucketTooltip({ bucket, daily }: { bucket: UptimeB
 				</p>
 			)}
 
+			{bucket.degraded > 0 && (
+				<p className="text-status-degraded-fg text-xs">
+					{t('pages.status_page.uptime.degraded_checks', { count: bucket.degraded })}
+				</p>
+			)}
+
 			{bucket.maintenance > 0 && (
 				<p className="text-status-maintenance-fg text-xs">
 					{t('pages.status_page.uptime.maintenance', { count: bucket.maintenance })}

@@ -39,6 +39,7 @@ class NotificationDispatcher(
         when (event) {
             NotificationEvent.FAILURE -> typedHandler.sendFailure(notification.content, probe, result)
             NotificationEvent.RECOVERY -> typedHandler.sendSuccess(notification.content, probe, result, downtime)
+            NotificationEvent.DEGRADED -> typedHandler.sendDegraded(notification.content, probe, result)
             NotificationEvent.REMINDER -> typedHandler.sendReminder(notification.content, probe, result, reminderIndex)
             NotificationEvent.NONE -> Unit
         }

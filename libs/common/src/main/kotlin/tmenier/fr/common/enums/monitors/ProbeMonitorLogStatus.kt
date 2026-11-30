@@ -5,4 +5,8 @@ enum class ProbeMonitorLogStatus {
     WARNING,
     PAUSE,
     FAILURE,
+    DEGRADED,
+    ;
+
+    val isAvailable: Boolean get() = this == SUCCESS || this == DEGRADED
 }

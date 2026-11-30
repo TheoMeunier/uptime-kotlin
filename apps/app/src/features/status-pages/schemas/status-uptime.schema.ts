@@ -9,6 +9,7 @@ export const UptimeBucketSchema = z.object({
 	failures: z.number(),
 	warnings: z.number(),
 	maintenance: z.number(),
+	degraded: z.number().default(0),
 });
 
 export type UptimeBucket = z.infer<typeof UptimeBucketSchema>;

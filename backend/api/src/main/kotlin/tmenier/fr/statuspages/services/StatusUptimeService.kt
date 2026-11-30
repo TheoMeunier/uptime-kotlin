@@ -73,13 +73,14 @@ class StatusUptimeService(
                         failures = row?.failures ?: 0,
                         warnings = row?.warnings ?: 0,
                         maintenance = row?.maintenance ?: 0,
+                        degraded = row?.degraded ?: 0,
                     )
                 }
 
             val total = buckets.sumOf { it.total }
             ProbeUptimeBarDto(
                 probeId = probeId,
-                uptimePercent = if (total == 0L) null else buckets.sumOf { it.successes } * 100.0 / total,
+                uptimePercent = if (total == 0L) null else buckets.sumOf { it.successes + it.degraded } * 100.0 / total,
                 buckets = buckets,
             )
         }

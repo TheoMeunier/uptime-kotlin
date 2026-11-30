@@ -59,6 +59,7 @@ const de: typeof en = {
 	status: {
 		healthy: 'In Betrieb',
 		degraded: 'Beeinträchtigt',
+		retrying: 'Erneuter Versuch',
 		unhealthy: 'Ausgefallen',
 		paused: 'Pausiert',
 	},
@@ -235,6 +236,8 @@ const de: typeof en = {
 				checks_other: 'bei {{count}} Prüfungen',
 				failures_one: '{{count}} fehlgeschlagene Prüfung',
 				failures_other: '{{count}} fehlgeschlagene Prüfungen',
+				degraded_checks_one: '{{count}} beeinträchtigte Prüfung',
+				degraded_checks_other: '{{count}} beeinträchtigte Prüfungen',
 				maintenance_one: '{{count}} Prüfung während einer Wartung',
 				maintenance_other: '{{count}} Prüfungen während einer Wartung',
 				ago_hours_one: 'Vor {{count}} Stunde',
@@ -432,6 +435,8 @@ const de: typeof en = {
 			websocket_ignore_certificate_errors: 'TLS-/SSL-Fehler bei wss://-URLs ignorieren',
 			docker_container_name: 'Container-Name oder -ID',
 			docker_host: 'Docker-Host',
+			docker_service_name: 'Service-Name oder -ID',
+			docker_min_available_percent: 'Minimal verfügbare Replikas (%)',
 			http_code_allowed: 'Akzeptierte Statuscodes',
 			dns_record: 'DNS-Eintrag',
 			ping_ip: 'Hostname / IP-Adresse',
@@ -510,6 +515,7 @@ const de: typeof en = {
 			description: 'Jüngste Aktivität des Monitors',
 			filter_all: 'Alle',
 			filter_success: 'Erfolge',
+			filter_degraded: 'Beeinträchtigt',
 			filter_errors: 'Fehler',
 			no_message: 'Keine Meldung',
 			empty_filter: 'Keine Protokolle für diesen Filter',
@@ -529,6 +535,10 @@ const de: typeof en = {
 				'Wird in Sec-WebSocket-Protocol gesendet. Der Server muss es akzeptieren, sonst schlägt der Monitor fehl.',
 			docker_host:
 				'unix:///var/run/docker.sock für die lokale Engine oder tcp://host:2375 (z. B. ein schreibgeschützter docker-socket-proxy). Der Worker braucht Zugriff darauf.',
+			docker_service_host:
+				'Muss auf einen Swarm-Manager-Knoten zeigen: unix:///var/run/docker.sock auf einem Manager oder tcp://host:2375 (z. B. docker-socket-proxy mit SERVICES=1 und TASKS=1).',
+			docker_min_available_percent:
+				'Anteil der gewünschten Replikas, die laufen müssen, damit der Service als verfügbar gilt. 100 = alle Replikas (der Monitor ist UP oder DOWN). Darunter wird ein teilweise laufender Service als beeinträchtigt angezeigt: orange, mit Benachrichtigung, aber in der Verfügbarkeit weiter als verfügbar gezählt.',
 			dns_port: 'Port des DNS-Servers. Standard ist 53. Jederzeit änderbar.',
 			smtp_security:
 				'„SMTPS“ prüft implizites SMTP/TLS; „TLS ignorieren“ verbindet im Klartext; „STARTTLS“ verbindet, sendet STARTTLS und prüft das Serverzertifikat. Keine dieser Prüfungen versendet eine E-Mail.',

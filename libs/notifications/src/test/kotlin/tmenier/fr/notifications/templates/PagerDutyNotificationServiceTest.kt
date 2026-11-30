@@ -102,6 +102,27 @@ class PagerDutyNotificationServiceTest {
     }
 
     @Test
+    fun `a degraded service triggers a warning alert on the same key`() {
+        val degraded = failure.copy(status = ProbeMonitorLogStatus.DEGRADED, message = "2/3 replicas running")
+        service.sendDegraded(NotificationContent.PagerDuty("k"), probe(), degraded)
+
+        val body = bodies.single()
+        assertEquals("trigger", body["event_action"].asText())
+        assertEquals("warning", body["payload"]["severity"].asText())
+        assertEquals("uptime-kotlin:probe:$probeId", body["dedup_key"].asText())
+    }
+
+    @Test
+    fun `recovering from down to degraded keeps the alert open as a warning`() {
+        val degraded = failure.copy(status = ProbeMonitorLogStatus.DEGRADED, message = "2/3 replicas running")
+        service.sendSuccess(NotificationContent.PagerDuty("k"), probe(), degraded, Duration.ofMinutes(5))
+
+        val body = bodies.single()
+        assertEquals("trigger", body["event_action"].asText())
+        assertEquals("warning", body["payload"]["severity"].asText())
+    }
+
+    @Test
     fun `uses the configured severity and ignores an unknown one`() {
         service.sendFailure(NotificationContent.PagerDuty("k", "warning"), probe(), failure)
         service.sendFailure(NotificationContent.PagerDuty("k", "bogus"), probe(), failure)

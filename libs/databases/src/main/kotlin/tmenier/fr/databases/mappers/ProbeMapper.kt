@@ -62,6 +62,7 @@ object ProbeContentMapper {
             is ProbeContent.Ping,
             is ProbeContent.WebSocketUpgrade,
             is ProbeContent.DockerContainer,
+            is ProbeContent.DockerService,
             is ProbeContent.Smtp,
             is ProbeContent.Kafka,
             is ProbeContent.Push,
@@ -93,6 +94,7 @@ object ProbeContentMapper {
             is ProbeContent.Ping,
             is ProbeContent.WebSocketUpgrade,
             is ProbeContent.DockerContainer,
+            is ProbeContent.DockerService,
             is ProbeContent.Smtp,
             is ProbeContent.Kafka,
             is ProbeContent.Push,
@@ -104,6 +106,7 @@ object ProbeContentMapper {
             is ProbeContent.Http -> content.url
             is ProbeContent.WebSocketUpgrade -> content.url
             is ProbeContent.DockerContainer -> "${content.containerName} (${content.dockerHost})"
+            is ProbeContent.DockerService -> "${content.serviceName} (${content.dockerHost})"
             is ProbeContent.Dns -> content.hostname
             is ProbeContent.Tcp -> "${content.url}:${content.tcpPort}"
             is ProbeContent.Ping -> content.ip
