@@ -17,6 +17,7 @@ import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetAddress
 import java.net.URI
@@ -95,7 +96,7 @@ class ProbeProtocolDns : ProbeProtocolAbstract<ProbeContent.Dns>() {
             ProbeResult(
                 status = getStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "DNS lookup failed: ${e.message}",
+                message = "DNS lookup failed: ${e.describe()}",
                 runAt = start,
             )
         }

@@ -7,6 +7,7 @@ import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import tmenier.fr.schedulers.services.TlsCertificateInspector
@@ -81,7 +82,7 @@ class ProbeProtocolHttp(
             ProbeResult(
                 status = getStatus(false, isLastAttempt, probe),
                 responseTime = getResponseTime(startedAt),
-                message = "HTTP check failed: ${e.message}",
+                message = "HTTP check failed: ${e.describe()}",
                 runAt = startedAt,
                 tlsExpiresAt = tls.expiresAt,
                 tlsCheckedAt = tls.checkedAt,

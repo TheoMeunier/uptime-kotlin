@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import java.net.URI
@@ -119,7 +120,7 @@ class ProbeProtocolWebSocketUpgrade(
             }
 
             else -> {
-                error.message?.takeIf { it.isNotBlank() } ?: error.javaClass.simpleName
+                error.describe()
             }
         }
 

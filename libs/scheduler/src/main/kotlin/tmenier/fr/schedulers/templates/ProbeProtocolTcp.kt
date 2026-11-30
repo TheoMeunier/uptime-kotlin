@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -38,7 +39,7 @@ class ProbeProtocolTcp : ProbeProtocolAbstract<ProbeContent.Tcp>() {
             ProbeResult(
                 status = getStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "TCP connection failed: ${e.message}",
+                message = "TCP connection failed: ${e.describe()}",
                 runAt = start,
             )
         }
