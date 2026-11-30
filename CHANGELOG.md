@@ -6,6 +6,37 @@ All notable changes to Uptime Kotlin are documented in this file. The same notes
 The project follows [Semantic Versioning](https://semver.org/). Security fixes are listed under a **Security** heading
 (see [SECURITY.md](SECURITY.md)).
 
+## [v1.6.5](https://github.com/TheoMeunier/uptime-kotlin/releases/tag/v1.6.5) - 2026-11-29
+
+### New Features
+
+* Added **two-factor authentication** (TOTP): users can turn it on from their profile with Bitwarden or any authenticator app, and get recovery codes they can regenerate. Admins can turn it off for a user, and `RESET_ADMIN_PASSWORD` now also turns it off for the locked-out admin. The name shown in the authenticator app is set with `TWO_FACTOR_ISSUER` (`Uptime Kotlin` by default) by [@TheoMeunier](https://github.com/TheoMeunier) in [#271](https://github.com/TheoMeunier/uptime-kotlin/pull/271)
+* A **status page can now be served on its own custom domain**: set the domain in the status page editor and only the public status routes are served on it. Private pages can't have a custom domain. With Caddy, on-demand TLS can check the allowed domains through `/api/status-domains/allowed` (see `docs/custom-domains.md`) by [@TheoMeunier](https://github.com/TheoMeunier) in [#270](https://github.com/TheoMeunier/uptime-kotlin/pull/270)
+* Added **reverse proxy support** for custom domains: behind a proxy that rewrites the `Host` header, set `QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING=true` and list the proxy addresses in `QUARKUS_HTTP_PROXY_TRUSTED_PROXIES` (IPs or CIDR, `127.0.0.1,::1` by default). Forwarded headers from any other address are ignored by [@TheoMeunier](https://github.com/TheoMeunier) in [#273](https://github.com/TheoMeunier/uptime-kotlin/pull/273)
+
+### Improvements
+
+* **Testing an existing notification** now reuses its saved secrets, so you no longer have to type the mail password again to send a test, and the mail password is kept when the channel is updated by [@TheoMeunier](https://github.com/TheoMeunier) in [#269](https://github.com/TheoMeunier/uptime-kotlin/pull/269)
+* Admins can now see the **webhook URLs** of notification channels in the settings by [@TheoMeunier](https://github.com/TheoMeunier) in [#272](https://github.com/TheoMeunier/uptime-kotlin/pull/272)
+
+### Bug Fixes
+
+* Fixed the **SMTP username** of email channels, which had to be an email address: any username is now accepted (e.g. `apikey`) by [@TheoMeunier](https://github.com/TheoMeunier) in [#275](https://github.com/TheoMeunier/uptime-kotlin/pull/275)
+* Fixed updating an unknown monitor, which now returns a clear 404 by [@TheoMeunier](https://github.com/TheoMeunier) in [#278](https://github.com/TheoMeunier/uptime-kotlin/pull/278)
+
+### Documentation
+
+* The backup screen now says that webhook URLs, and the headers, request bodies and credentials of HTTP monitors, stay in plain text in the file by [@TheoMeunier](https://github.com/TheoMeunier) in [#276](https://github.com/TheoMeunier/uptime-kotlin/pull/276)
+* Added the v1.6.3 and v1.6.4 entries to `CHANGELOG.md` by [@TheoMeunier](https://github.com/TheoMeunier) in [#277](https://github.com/TheoMeunier/uptime-kotlin/pull/277)
+
+### Maintenance
+
+* Refactored how monitor types are registered: each protocol now declares its own content and scheduler by [@TheoMeunier](https://github.com/TheoMeunier) in [#279](https://github.com/TheoMeunier/uptime-kotlin/pull/279)
+* Moved monitor edits and state changes into a dedicated lifecycle service by [@TheoMeunier](https://github.com/TheoMeunier) in [#282](https://github.com/TheoMeunier/uptime-kotlin/pull/282)
+* Added a GitHub Actions workflow that deploys a **preview environment** for a pull request labeled `preview`, comments its link, and removes it when the label is removed or the pull request is closed by [@TheoMeunier](https://github.com/TheoMeunier) in [#280](https://github.com/TheoMeunier/uptime-kotlin/pull/280)
+
+**Full Changelog**: [v1.6.4...v1.6.5](https://github.com/TheoMeunier/uptime-kotlin/compare/v1.6.4...v1.6.5)
+
 ## [v1.6.4](https://github.com/TheoMeunier/uptime-kotlin/releases/tag/v1.6.4) - 2026-11-21
 
 ### New Features
