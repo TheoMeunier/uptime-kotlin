@@ -348,6 +348,7 @@ const de: typeof en = {
 			messaging: 'Messaging und E-Mail',
 			containers: 'Container',
 			jobs: 'Jobs & Crons',
+			industrial: 'Industrie',
 		},
 
 		push: {
@@ -437,6 +438,13 @@ const de: typeof en = {
 			docker_host: 'Docker-Host',
 			docker_service_name: 'Service-Name oder -ID',
 			docker_min_available_percent: 'Minimal verfügbare Replikas (%)',
+			modbus_host: 'Hostname / IP-Adresse',
+			modbus_port: 'Port',
+			modbus_unit_id: 'Unit-ID',
+			modbus_register_type: 'Datentyp',
+			modbus_address: 'Startadresse',
+			modbus_count: 'Anzahl',
+			modbus_expected_value: 'Erwarteter Wert (optional)',
 			http_code_allowed: 'Akzeptierte Statuscodes',
 			dns_record: 'DNS-Eintrag',
 			ping_ip: 'Hostname / IP-Adresse',
@@ -539,6 +547,11 @@ const de: typeof en = {
 				'Muss auf einen Swarm-Manager-Knoten zeigen: unix:///var/run/docker.sock auf einem Manager oder tcp://host:2375 (z. B. docker-socket-proxy mit SERVICES=1 und TASKS=1).',
 			docker_min_available_percent:
 				'Anteil der gewünschten Replikas, die laufen müssen, damit der Service als verfügbar gilt. 100 = alle Replikas (der Monitor ist UP oder DOWN). Darunter wird ein teilweise laufender Service als beeinträchtigt angezeigt: orange, mit Benachrichtigung, aber in der Verfügbarkeit weiter als verfügbar gezählt.',
+			modbus_unit_id:
+				'Modbus-Slave- / Unit-ID, 0 bis 255. Meist 1, oder 0/255 für ein direkt per TCP erreichtes Gerät. Hinter einem Gateway wählt sie das serielle Gerät aus.',
+			modbus_address: 'Protokolladresse ab 0: Register „40001“ aus der Dokumentation ist Adresse 0, „40108“ ist 107.',
+			modbus_expected_value:
+				'Leer lassen, um nur zu prüfen, ob das Gerät antwortet. Sonst ein Wert pro gelesenem Element, durch Kommas getrennt: 0–65535 für Register, 0/1 für Coils und digitale Eingänge. Der Monitor liest nur und schreibt nie auf das Gerät.',
 			dns_port: 'Port des DNS-Servers. Standard ist 53. Jederzeit änderbar.',
 			smtp_security:
 				'„SMTPS“ prüft implizites SMTP/TLS; „TLS ignorieren“ verbindet im Klartext; „STARTTLS“ verbindet, sendet STARTTLS und prüft das Serverzertifikat. Keine dieser Prüfungen versendet eine E-Mail.',
@@ -556,6 +569,10 @@ const de: typeof en = {
 		},
 		option: {
 			smtp_ignore_tls: 'TLS ignorieren',
+			modbus_holding_register: 'Holding-Register (FC 03)',
+			modbus_input_register: 'Input-Register (FC 04)',
+			modbus_coil: 'Coils (FC 01)',
+			modbus_discrete_input: 'Digitale Eingänge (FC 02)',
 			no_authentication: 'Keine Authentifizierung',
 			basic_authentication: 'Basic-Authentifizierung',
 			bearer_token: 'Bearer-Token',

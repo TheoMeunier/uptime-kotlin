@@ -15,6 +15,7 @@ enum ProbeProtocol {
 	RABBITMQ = 'RABBITMQ',
 	DOCKER = 'DOCKER CONTAINER',
 	DOCKER_SERVICE = 'DOCKER SERVICE',
+	MODBUS_TCP = 'MODBUS TCP',
 	PUSH = 'PUSH',
 }
 
@@ -35,6 +36,7 @@ export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 	[ProbeProtocol.RABBITMQ]: 'RabbitMQ',
 	[ProbeProtocol.DOCKER]: 'Docker container',
 	[ProbeProtocol.DOCKER_SERVICE]: 'Docker Swarm service',
+	[ProbeProtocol.MODBUS_TCP]: 'Modbus TCP',
 	[ProbeProtocol.PUSH]: 'Push (heartbeat)',
 };
 
@@ -61,6 +63,10 @@ export const PROTOCOL_GROUPS: { labelKey: string; protocols: ProbeProtocol[] }[]
 	{
 		labelKey: 'monitors.protocol_group.containers',
 		protocols: [ProbeProtocol.DOCKER, ProbeProtocol.DOCKER_SERVICE],
+	},
+	{
+		labelKey: 'monitors.protocol_group.industrial',
+		protocols: [ProbeProtocol.MODBUS_TCP],
 	},
 	{
 		labelKey: 'monitors.protocol_group.jobs',

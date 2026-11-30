@@ -177,6 +177,21 @@ const rabbitMqProbeSchema = baseStoreProbeSchema.extend({
 	password: z.string().min(1),
 });
 
+const modbusTcpProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('MODBUS TCP'),
+	host: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
+	port: z.number().int().min(1).max(65535),
+	unit_id: z.number().int().min(0).max(255),
+	register_type: z.enum(['HOLDING_REGISTER', 'INPUT_REGISTER', 'COIL', 'DISCRETE_INPUT']),
+	address: z.number().int().min(0).max(65535),
+	count: z.number().int().min(1).max(125),
+	expected_value: z
+		.string()
+		.trim()
+		.regex(/^$|^(?:\d+|true|false)(?:\s*,\s*(?:\d+|true|false))*$/i)
+		.nullish(),
+});
+
 export const PUSH_FIXED_SCHEDULE = { interval: 60, timeout: 5, retry: 1, interval_retry: 60 } as const;
 export const PUSH_DEFAULTS = { period_seconds: 86_400, grace_seconds: 3_600 } as const;
 
@@ -205,6 +220,7 @@ export const storeProbeSchema = z
 		smtpProbeSchema,
 		kafkaProbeSchema,
 		rabbitMqProbeSchema,
+		modbusTcpProbeSchema,
 		pushProbeSchema,
 	])
 	.refine((probe) => probe.timeout < probe.interval, {

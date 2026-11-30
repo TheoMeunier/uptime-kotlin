@@ -25,6 +25,7 @@ class ProbeProtocolOrdinalTest {
                 "DOCKER",
                 "PUSH",
                 "DOCKER_SERVICE",
+                "MODBUS_TCP",
             ),
             ProbeProtocol.entries.map { it.name },
         )

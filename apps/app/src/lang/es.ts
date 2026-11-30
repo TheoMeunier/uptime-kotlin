@@ -342,6 +342,7 @@ const es: typeof en = {
 			messaging: 'Mensajería y correo',
 			containers: 'Contenedores',
 			jobs: 'Jobs y crons',
+			industrial: 'Industrial',
 		},
 
 		push: {
@@ -430,6 +431,13 @@ const es: typeof en = {
 			docker_host: 'Host de Docker',
 			docker_service_name: 'Nombre o ID del servicio',
 			docker_min_available_percent: 'Réplicas disponibles mínimas (%)',
+			modbus_host: 'Nombre de host / dirección IP',
+			modbus_port: 'Puerto',
+			modbus_unit_id: 'Unit ID',
+			modbus_register_type: 'Tipo de datos',
+			modbus_address: 'Dirección inicial',
+			modbus_count: 'Cantidad',
+			modbus_expected_value: 'Valor esperado (opcional)',
 			http_code_allowed: 'Códigos de estado aceptados',
 			dns_record: 'Registro DNS',
 			ping_ip: 'Nombre de host / dirección IP',
@@ -531,6 +539,12 @@ const es: typeof en = {
 				'Debe apuntar a un nodo manager del Swarm: unix:///var/run/docker.sock en un manager, o tcp://host:2375 (por ejemplo docker-socket-proxy con SERVICES=1 y TASKS=1).',
 			docker_min_available_percent:
 				'Proporción de réplicas deseadas que deben estar en ejecución para considerar el servicio disponible. 100 = todas las réplicas (el monitor está UP o DOWN). Por debajo de 100, un servicio parcialmente en ejecución pasa a degradado: en naranja y notificado, pero se sigue contando como disponible en el uptime.',
+			modbus_unit_id:
+				'Identificador de esclavo / unit ID Modbus, de 0 a 255. Normalmente 1, o 0/255 para un equipo accesible directamente por TCP. Detrás de una pasarela, selecciona el equipo serie.',
+			modbus_address:
+				'Dirección de protocolo, empezando en 0: el registro «40001» de la documentación es la dirección 0, «40108» es 107.',
+			modbus_expected_value:
+				'Déjelo vacío para comprobar solo que el equipo responde. Si no, un valor por elemento leído, separados por comas: 0–65535 para registros, 0/1 para bobinas y entradas discretas. El monitor solo lee y nunca escribe en el equipo.',
 			dns_port: 'Puerto del servidor DNS. 53 de forma predeterminada. Puede cambiarlo en cualquier momento.',
 			smtp_security:
 				'«SMTPS» prueba SMTP/TLS implícito; «Ignorar TLS» conecta en texto plano; «STARTTLS» conecta, envía STARTTLS y verifica el certificado del servidor. Ninguna de estas comprobaciones envía un correo.',
@@ -549,6 +563,10 @@ const es: typeof en = {
 		},
 		option: {
 			smtp_ignore_tls: 'Ignorar TLS',
+			modbus_holding_register: 'Registros de retención (FC 03)',
+			modbus_input_register: 'Registros de entrada (FC 04)',
+			modbus_coil: 'Bobinas / coils (FC 01)',
+			modbus_discrete_input: 'Entradas discretas (FC 02)',
 			no_authentication: 'Sin autenticación',
 			basic_authentication: 'Autenticación Basic',
 			bearer_token: 'Token Bearer',

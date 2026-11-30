@@ -17,9 +17,11 @@ import org.hibernate.validator.constraints.IpAddress
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
+import tmenier.fr.common.enums.monitors.ModbusRegisterType
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
+import tmenier.fr.common.utils.ModbusExpectedValue
 import tmenier.fr.common.validations.HostnameOrIp
 import tmenier.fr.common.validations.UrlOrIp
 import tmenier.fr.databases.dtos.LogRetention
@@ -48,6 +50,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolKafkaRequest::class, name = "KAFKA PRODUCER"),
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
     JsonSubTypes.Type(value = ValidProbeProtocolPushRequest::class, name = "PUSH"),
+    JsonSubTypes.Type(value = ValidProbeProtocolModbusTcpRequest::class, name = "MODBUS TCP"),
 )
 @RegisterForReflection
 sealed class BaseStoreProbeRequest {
@@ -355,6 +358,45 @@ data class ValidProbeProtocolRabbitMqRequest(
     )
     val password: String = "",
 ) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolModbusTcpRequest(
+    @field:NotBlank(message = "Modbus host is required")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
+    val host: String = "",
+    @field:Min(value = 1, message = "Modbus port must be at least 1")
+    @field:Max(value = 65535, message = "Modbus port must be at most 65535")
+    val port: Int = ProbeContent.ModbusTcp.DEFAULT_PORT,
+    @field:Min(value = 0, message = "Modbus unit ID must be between 0 and 255")
+    @field:Max(value = 255, message = "Modbus unit ID must be between 0 and 255")
+    val unitId: Int = ProbeContent.ModbusTcp.DEFAULT_UNIT_ID,
+    @field:NotNull(message = "Modbus register type is required")
+    val registerType: ModbusRegisterType = ModbusRegisterType.HOLDING_REGISTER,
+    @field:Min(value = 0, message = "Modbus address must be between 0 and 65535")
+    @field:Max(value = 65535, message = "Modbus address must be between 0 and 65535")
+    val address: Int = 0,
+    @field:Min(value = 1, message = "Modbus quantity must be at least 1")
+    @field:Max(value = 125, message = "Modbus quantity must be at most 125")
+    val count: Int = 1,
+    @field:Size(max = 1024, message = "Expected value must be at most 1024 characters")
+    val expectedValue: String? = null,
+) : BaseStoreProbeRequest() {
+    @AssertTrue(message = "Modbus address + quantity must not exceed 65536")
+    @JsonIgnore
+    fun isRangeValid(): Boolean = address + count <= MODBUS_ADDRESS_SPACE
+
+    @AssertTrue(
+        message =
+            "Expected value must list one value per register read, separated by commas " +
+                "(0-65535 for registers, 0/1 for coils and discrete inputs)",
+    )
+    @JsonIgnore
+    fun isExpectedValueValid(): Boolean = runCatching { ModbusExpectedValue.parse(expectedValue, registerType, count) }.isSuccess
+
+    private companion object {
+        const val MODBUS_ADDRESS_SPACE = 65_536
+    }
+}
 
 @RegisterForReflection
 data class ValidProbeProtocolPushRequest(

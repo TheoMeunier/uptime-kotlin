@@ -65,6 +65,7 @@ object ProbeContentMapper {
             is ProbeContent.DockerService,
             is ProbeContent.Smtp,
             is ProbeContent.Kafka,
+            is ProbeContent.ModbusTcp,
             is ProbeContent.Push,
             -> content
         }
@@ -97,6 +98,7 @@ object ProbeContentMapper {
             is ProbeContent.DockerService,
             is ProbeContent.Smtp,
             is ProbeContent.Kafka,
+            is ProbeContent.ModbusTcp,
             is ProbeContent.Push,
             -> content
         }
@@ -120,6 +122,7 @@ object ProbeContentMapper {
             is ProbeContent.Push -> "Push heartbeat"
             is ProbeContent.Kafka -> content.brokers
             is ProbeContent.RabbitMq -> content.managementNodes
+            is ProbeContent.ModbusTcp -> "${content.host}:${content.port}"
         }
 }
 
