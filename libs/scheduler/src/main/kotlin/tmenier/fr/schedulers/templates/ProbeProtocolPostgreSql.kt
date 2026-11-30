@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.PostgreSqlHealthCheck
 
@@ -32,7 +33,7 @@ class ProbeProtocolPostgreSql(
             ProbeResult(
                 status = failureStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "PostgreSQL connection failed: ${error.message}",
+                message = "PostgreSQL connection failed: ${error.describe()}",
                 runAt = start,
             )
         }

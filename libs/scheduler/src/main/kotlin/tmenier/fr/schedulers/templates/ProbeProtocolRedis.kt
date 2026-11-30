@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.RedisHealthCheck
 
@@ -32,7 +33,7 @@ class ProbeProtocolRedis(
             ProbeResult(
                 status = failureStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "Redis command failed: ${error.message}",
+                message = "Redis command failed: ${error.describe()}",
                 runAt = start,
             )
         }

@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.io.BufferedReader
@@ -87,7 +88,7 @@ class ProbeProtocolPing : ProbeProtocolAbstract<ProbeContent.Ping>() {
             ProbeResult(
                 status = if (isLastAttempt) ProbeMonitorLogStatus.FAILURE else ProbeMonitorLogStatus.WARNING,
                 responseTime = getResponseTime(start),
-                message = "Ping failed: ${e.message}",
+                message = "Ping failed: ${e.describe()}",
                 runAt = start,
             )
         }
@@ -111,7 +112,7 @@ class ProbeProtocolPing : ProbeProtocolAbstract<ProbeContent.Ping>() {
                 try {
                     processBuilder.start()
                 } catch (e: IOException) {
-                    throw PingUnavailableException("ping command is not available on the worker (${e.message})", e)
+                    throw PingUnavailableException("ping command is not available on the worker (${e.describe()})", e)
                 }
 
             val output =
