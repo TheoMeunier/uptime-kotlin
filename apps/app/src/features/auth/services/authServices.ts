@@ -3,6 +3,17 @@
 import { auth } from '@/features/auth/enums/auth-enum.ts';
 import jwtDecode from '@/lib/jwt-decode.ts';
 import { createApiError } from '@/api/api-error.ts';
+import { loginPathFromHere } from '@/features/auth/lib/redirect.ts';
+
+const REFRESH_LOCK = 'uptime-auth-refresh';
+
+export type LoginResult = { mfaRequired: false } | { mfaRequired: true; challengeToken: string };
+
+type SessionPayload = {
+	token: string;
+	refresh_token: string;
+	session_id?: string;
+};
 
 interface User {
 	username: string;
@@ -23,11 +34,22 @@ const authService = {
 		return localStorage.getItem(auth.SESSION_ID);
 	},
 
+	mustChangePassword(): boolean {
+		const token = this.getAccessToken();
+		if (!token) return false;
+
+		try {
+			return jwtDecode.parseJwt(token).pwd_change === true;
+		} catch {
+			return false;
+		}
+	},
+
 	getUser(): User {
 		const user = localStorage.getItem('user');
 
 		if (!user) {
-			window.location.href = '/login';
+			window.location.href = loginPathFromHere();
 			throw new Error('User not found. Please login again.');
 		}
 
@@ -47,10 +69,6 @@ const authService = {
 		localStorage.setItem('user', JSON.stringify({ username, email }));
 	},
 
-	/**
-	 * Drops the local credentials only. Used on paths where the refresh token is already known to be
-	 * rejected by the server, so there is nothing left to revoke.
-	 */
 	clearSession() {
 		localStorage.removeItem(auth.TOKEN);
 		localStorage.removeItem(auth.REFRESH_TOKEN);
@@ -58,11 +76,6 @@ const authService = {
 		localStorage.removeItem('user');
 	},
 
-	/**
-	 * Revokes the refresh token server side before clearing the local credentials, so the session
-	 * cannot be resumed from a copy of the token. The local state is cleared even when the call
-	 * fails: the user asked to be logged out of this browser either way.
-	 */
 	async logout(): Promise<void> {
 		const refresh = this.getRefreshToken();
 
@@ -84,10 +97,26 @@ const authService = {
 	async tryRefreshToken(): Promise<boolean> {
 		const refresh = this.getRefreshToken();
 		if (!refresh) {
-			window.location.href = '/login';
+			window.location.href = loginPathFromHere();
 			return false;
 		}
 
+		if (!navigator.locks) {
+			return this.refreshWith(refresh);
+		}
+
+		return navigator.locks.request(REFRESH_LOCK, () => {
+			const current = this.getRefreshToken();
+
+			if (current && current !== refresh) {
+				return true;
+			}
+
+			return this.refreshWith(refresh);
+		});
+	},
+
+	async refreshWith(refresh: string): Promise<boolean> {
 		try {
 			const res = await fetch(`/api/auth/refresh`, {
 				method: 'POST',
@@ -98,23 +127,27 @@ const authService = {
 			if (!res.ok) {
 				const error = await createApiError(res, 'Unable to refresh your session.');
 				this.clearSession();
-				window.location.href = '/login';
+				window.location.href = loginPathFromHere();
 				throw error;
 			}
 
-			const data = await res.json();
-			this.saveUser(jwtDecode.parseJwt(data.token).email, jwtDecode.parseJwt(data.token).name);
-			this.saveTokens(data.token, data.refresh_token, data.session_id);
+			this.openSession(await res.json());
 
 			return true;
 		} catch {
 			this.clearSession();
-			window.location.href = '/login';
+			window.location.href = loginPathFromHere();
 			return false;
 		}
 	},
 
-	async login(username: string, password: string): Promise<void> {
+	openSession(data: SessionPayload) {
+		const claims = jwtDecode.parseJwt(data.token);
+		this.saveUser(claims.email, claims.name);
+		this.saveTokens(data.token, data.refresh_token, data.session_id);
+	},
+
+	async login(username: string, password: string): Promise<LoginResult> {
 		const res = await fetch(`/api/auth/login`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
@@ -126,8 +159,32 @@ const authService = {
 		}
 
 		const data = await res.json();
-		this.saveUser(jwtDecode.parseJwt(data.token).email, jwtDecode.parseJwt(data.token).name);
-		this.saveTokens(data.token, data.refresh_token, data.session_id);
+
+		if (data.mfa_required === true && typeof data.challenge_token === 'string') {
+			return { mfaRequired: true, challengeToken: data.challenge_token };
+		}
+
+		this.openSession(data);
+		return { mfaRequired: false };
+	},
+
+	async loginWithCode(challengeToken: string, code: string): Promise<void> {
+		const res = await fetch(`/api/auth/login/totp`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ challenge_token: challengeToken, code }),
+		});
+
+		if (!res.ok) {
+			throw await createApiError(res, 'Unable to verify the code.');
+		}
+
+		this.openSession(await res.json());
+	},
+
+	async renewSession(): Promise<boolean> {
+		const refresh = this.getRefreshToken();
+		return refresh ? this.refreshWith(refresh) : false;
 	},
 };
 export default authService;

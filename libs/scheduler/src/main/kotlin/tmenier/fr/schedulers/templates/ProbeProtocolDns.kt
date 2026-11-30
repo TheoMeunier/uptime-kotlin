@@ -17,6 +17,7 @@ import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetAddress
 import java.net.URI
@@ -40,6 +41,8 @@ class ProbeProtocolDns : ProbeProtocolAbstract<ProbeContent.Dns>() {
                         address: InetAddress,
                         port: Int,
                     ): StandardDnsQueryResult? = super.query(message, dnsServerAddress, content.dnsPort)
+                }.apply {
+                    setTimeout(timeoutOf(probe).toMillis().toInt())
                 }
 
             val recordType =
@@ -87,14 +90,14 @@ class ProbeProtocolDns : ProbeProtocolAbstract<ProbeContent.Dns>() {
                 status = ProbeMonitorLogStatus.SUCCESS,
                 responseTime = getResponseTime(start),
                 message = "DNS lookup successful: $description in ${getResponseTime(start)} ms",
-                runAt = getRunAt(start),
+                runAt = start,
             )
         } catch (e: Exception) {
             ProbeResult(
                 status = getStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "DNS lookup failed: ${e.message}",
-                runAt = getRunAt(start),
+                message = "DNS lookup failed: ${e.describe()}",
+                runAt = start,
             )
         }
     }
@@ -145,7 +148,7 @@ class ProbeProtocolDns : ProbeProtocolAbstract<ProbeContent.Dns>() {
             }
         }
 
-    override fun getProtocolType() = ProbeProtocol.DNS.name
+    override val protocol = ProbeProtocol.DNS
 
     private fun getStatus(
         isLastAttempt: Boolean,

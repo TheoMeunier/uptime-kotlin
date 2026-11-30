@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -25,26 +26,26 @@ class ProbeProtocolTcp : ProbeProtocolAbstract<ProbeContent.Tcp>() {
                         content.url,
                         content.tcpPort,
                     ),
-                    probe.timeout,
+                    timeoutOf(probe).toMillis().toInt(),
                 )
                 return ProbeResult(
                     status = ProbeMonitorLogStatus.SUCCESS,
                     responseTime = getResponseTime(start),
                     message = "TCP connection successful in ${getResponseTime(start)}ms",
-                    runAt = getRunAt(start),
+                    runAt = start,
                 )
             }
         } catch (e: Exception) {
             ProbeResult(
                 status = getStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "TCP connection failed: ${e.message}",
-                runAt = getRunAt(start),
+                message = "TCP connection failed: ${e.describe()}",
+                runAt = start,
             )
         }
     }
 
-    override fun getProtocolType() = ProbeProtocol.TCP.name
+    override val protocol = ProbeProtocol.TCP
 
     private fun getStatus(
         isLastAttempt: Boolean,

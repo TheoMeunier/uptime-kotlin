@@ -4,23 +4,20 @@ import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
+import tmenier.fr.notifications.JsonText
+import tmenier.fr.notifications.NotificationDateFormatter
+import tmenier.fr.notifications.NotificationHttpClient
 import tmenier.fr.notifications.resolvers.OutageWindow
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
 import java.time.Duration
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.time.Instant
 
 @ApplicationScoped
-class TeamsNotificationService : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Teams> {
-    private val client = HttpClient.newHttpClient()
-    private val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")
-
+class TeamsNotificationService(
+    private val http: NotificationHttpClient,
+    private val dates: NotificationDateFormatter,
+) : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Teams> {
     override fun sendSuccess(
         content: NotificationContent.Teams,
         probe: ProbeDTO,
@@ -78,7 +75,7 @@ class TeamsNotificationService : tmenier.fr.notifications.TypedNotificationInter
                 "Test notification",
                 "Test notification",
                 "0078D4",
-                LocalDateTime.now(),
+                Instant.now(),
                 ProbeMonitorLogStatus.SUCCESS,
             ),
         )
@@ -90,12 +87,12 @@ class TeamsNotificationService : tmenier.fr.notifications.TypedNotificationInter
         title: String,
         message: String,
         themeColor: String,
-        runAt: LocalDateTime,
+        runAt: Instant,
         status: ProbeMonitorLogStatus,
     ): String {
-        val escapedTitle = escapeJson(title)
-        val escapedMessage = escapeJson(message)
-        val formattedDate = runAt.format(dateFormatter)
+        val escapedTitle = JsonText.escape(title)
+        val escapedMessage = JsonText.escape(message)
+        val formattedDate = dates.format(runAt)
 
         return """
             {
@@ -125,35 +122,5 @@ class TeamsNotificationService : tmenier.fr.notifications.TypedNotificationInter
     private fun sendTeamsNotification(
         content: NotificationContent.Teams,
         jsonPayload: String,
-    ) {
-        try {
-            val request =
-                HttpRequest
-                    .newBuilder()
-                    .uri(URI.create(content.webhookUrl))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
-                    .build()
-
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
-
-            logger.info { "Teams API response: ${response.statusCode()}" }
-
-            if (response.statusCode() !in setOf(200, 204)) {
-                throw IllegalStateException("Teams returned HTTP ${response.statusCode()}: ${response.body()}")
-            }
-            logger.info { "Teams notification sent successfully" }
-        } catch (e: Exception) {
-            logger.error(e) { "Exception while sending Teams notification: ${e.message}" }
-            throw e
-        }
-    }
-
-    private fun escapeJson(text: String): String =
-        text
-            .replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-            .replace("\n", "\\n")
-            .replace("\r", "\\r")
-            .replace("\t", "\\t")
+    ) = http.deliver("Teams", http.postJson(content.webhookUrl, jsonPayload))
 }

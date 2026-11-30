@@ -1,26 +1,24 @@
 package tmenier.fr.monitors.actions
 
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeOnOffDto
-import tmenier.fr.databases.repositories.ProbeRepository
+import jakarta.transaction.Transactional
+import tmenier.fr.common.exceptions.common.NotFoundException
+import tmenier.fr.databases.repositories.ProbePushStateRepository
+import tmenier.fr.monitors.services.ProbeLifecycleService
 import java.util.UUID
 
 @ApplicationScoped
 class OnOffProbeMonitorAction(
-    val probeRepository: ProbeRepository,
+    private val probeLifecycleService: ProbeLifecycleService,
+    private val probePushStateRepository: ProbePushStateRepository,
 ) {
+    @Transactional
     fun execute(
         probeId: UUID,
         enabled: Boolean,
     ) {
-        val dto =
-            ProbeOnOffDto(
-                id = probeId,
-                enabled = enabled,
-                status = if (enabled) ProbeMonitorLogStatus.SUCCESS else ProbeMonitorLogStatus.PAUSE,
-            )
+        if (!probeLifecycleService.switch(probeId, enabled)) throw NotFoundException(null)
 
-        probeRepository.onOff(dto)
+        if (enabled) probePushStateRepository.rearm(probeId)
     }
 }

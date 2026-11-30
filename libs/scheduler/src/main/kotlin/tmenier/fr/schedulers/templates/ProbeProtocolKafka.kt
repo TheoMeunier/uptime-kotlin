@@ -5,6 +5,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.KafkaHealthCheck
 
@@ -20,25 +21,25 @@ class ProbeProtocolKafka(
         val start = now()
 
         return try {
-            healthCheck.check(content, CONNECTION_TIMEOUT_SECONDS)
+            healthCheck.check(content, timeoutSeconds(probe))
             val responseTime = getResponseTime(start)
             ProbeResult(
                 status = ProbeMonitorLogStatus.SUCCESS,
                 responseTime = responseTime,
                 message = "Kafka message produced successfully in ${responseTime}ms",
-                runAt = getRunAt(start),
+                runAt = start,
             )
         } catch (error: Exception) {
             ProbeResult(
                 status = failureStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "Kafka producer failed: ${error.message}",
-                runAt = getRunAt(start),
+                message = "Kafka producer failed: ${error.describe()}",
+                runAt = start,
             )
         }
     }
 
-    override fun getProtocolType() = ProbeProtocol.KAFKA.name
+    override val protocol = ProbeProtocol.KAFKA
 
     private fun failureStatus(
         isLastAttempt: Boolean,
@@ -49,8 +50,4 @@ class ProbeProtocolKafka(
         } else {
             ProbeMonitorLogStatus.WARNING
         }
-
-    private companion object {
-        const val CONNECTION_TIMEOUT_SECONDS = 5
-    }
 }

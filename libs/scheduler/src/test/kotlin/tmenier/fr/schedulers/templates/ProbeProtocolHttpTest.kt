@@ -13,11 +13,15 @@ import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
+import tmenier.fr.schedulers.services.DefaultProbeHttpClientFactory
+import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import tmenier.fr.schedulers.services.SslCertificateService
 import tmenier.fr.schedulers.services.TlsCertificateInspector
 import java.net.InetSocketAddress
+import java.net.http.HttpClient
 import java.nio.charset.StandardCharsets
-import java.time.LocalDateTime
+import java.time.Duration
+import java.time.Instant
 import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
@@ -217,6 +221,29 @@ class ProbeProtocolHttpTest {
     }
 
     @Test
+    fun `honours the probe timeout against a slow server`() {
+        server =
+            HttpServer.create(InetSocketAddress(0), 0).apply {
+                createContext("/very-slow") { exchange ->
+                    Thread.sleep(3_000)
+                    exchange.sendResponseHeaders(200, -1)
+                    exchange.close()
+                }
+                start()
+            }
+        val factory = RecordingHttpClientFactory()
+        val content = defaultContent().copy(url = url("/very-slow"))
+
+        val startedAt = System.nanoTime()
+        val result = executor(factory).execute(probe(content, timeout = 1), content, true)
+        val elapsedMs = Duration.ofNanos(System.nanoTime() - startedAt).toMillis()
+
+        assertEquals(ProbeMonitorLogStatus.FAILURE, result.status)
+        assertTrue(elapsedMs < 2_500, "expected the 1 s timeout to fire, took ${elapsedMs}ms")
+        assertEquals(listOf(Duration.ofSeconds(1)), factory.connectTimeouts)
+    }
+
+    @Test
     fun `stops a scenario after the first failing step`() {
         val secondStepCalls = AtomicInteger()
         server =
@@ -305,11 +332,112 @@ class ProbeProtocolHttpTest {
         assertNull(result.tlsCheckedAt)
     }
 
-    private fun executor(): ProbeProtocolHttp {
+    @Test
+    fun `reuses one client across the steps of a check and closes it afterwards`() {
+        server = okServer("/one", "/two")
+        val content =
+            defaultContent().copy(
+                steps =
+                    listOf(
+                        ProbeContent.HttpStep(name = "One", url = url("/one")),
+                        ProbeContent.HttpStep(name = "Two", url = url("/two")),
+                    ),
+            )
+        val factory = RecordingHttpClientFactory()
+
+        val result = executor(factory).execute(probe(content), content, true)
+
+        assertEquals(ProbeMonitorLogStatus.SUCCESS, result.status)
+        assertEquals(1, factory.clients.size)
+        assertTrue(factory.clients.all(HttpClient::isTerminated))
+    }
+
+    @Test
+    fun `closes the client when a step fails`() {
+        server =
+            HttpServer.create(InetSocketAddress(0), 0).apply {
+                createContext("/failure") { exchange ->
+                    exchange.sendResponseHeaders(500, -1)
+                    exchange.close()
+                }
+                start()
+            }
+        val content = defaultContent().copy(url = url("/failure"))
+        val factory = RecordingHttpClientFactory()
+
+        val result = executor(factory).execute(probe(content), content, true)
+
+        assertEquals(ProbeMonitorLogStatus.FAILURE, result.status)
+        assertEquals(1, factory.clients.size)
+        assertTrue(factory.clients.all(HttpClient::isTerminated))
+    }
+
+    @Test
+    fun `closes the client when the target is unreachable`() {
+        val content = defaultContent().copy(url = "http://localhost:1/unreachable")
+        val factory = RecordingHttpClientFactory()
+
+        val result = executor(factory).execute(probe(content), content, true)
+
+        assertEquals(ProbeMonitorLogStatus.FAILURE, result.status)
+        assertEquals(1, factory.clients.size)
+        assertTrue(factory.clients.all(HttpClient::isTerminated))
+    }
+
+    @Test
+    fun `uses one client per redirect policy and closes both`() {
+        server = okServer("/follow", "/no-follow")
+        val content =
+            defaultContent().copy(
+                steps =
+                    listOf(
+                        ProbeContent.HttpStep(name = "Follow", url = url("/follow"), followRedirects = true),
+                        ProbeContent.HttpStep(name = "No follow", url = url("/no-follow"), followRedirects = false),
+                    ),
+            )
+        val factory = RecordingHttpClientFactory()
+
+        val result = executor(factory).execute(probe(content), content, true)
+
+        assertEquals(ProbeMonitorLogStatus.SUCCESS, result.status)
+        assertEquals(listOf(true, false), factory.redirectPolicies)
+        assertTrue(factory.clients.all(HttpClient::isTerminated))
+    }
+
+    private fun okServer(vararg paths: String) =
+        HttpServer.create(InetSocketAddress(0), 0).apply {
+            paths.forEach { path ->
+                createContext(path) { exchange ->
+                    exchange.sendResponseHeaders(200, -1)
+                    exchange.close()
+                }
+            }
+            start()
+        }
+
+    /** Delegates to the production factory and keeps every client it hands out. */
+    private class RecordingHttpClientFactory : ProbeHttpClientFactory {
+        private val delegate = DefaultProbeHttpClientFactory(SslCertificateService())
+        val clients = mutableListOf<HttpClient>()
+        val redirectPolicies = mutableListOf<Boolean>()
+        val connectTimeouts = mutableListOf<Duration>()
+
+        override fun create(
+            followRedirects: Boolean,
+            ignoreCertificateErrors: Boolean,
+            connectTimeout: Duration,
+        ): HttpClient {
+            redirectPolicies += followRedirects
+            connectTimeouts += connectTimeout
+            return delegate.create(followRedirects, ignoreCertificateErrors, connectTimeout).also(clients::add)
+        }
+    }
+
+    private fun executor(httpClientFactory: ProbeHttpClientFactory = RecordingHttpClientFactory()): ProbeProtocolHttp {
         val sslCertificateService = SslCertificateService()
 
         return ProbeProtocolHttp(
-            sslCertificateService = sslCertificateService,
+            httpClientFactory = httpClientFactory,
             tlsCertificateInspector = TlsCertificateInspector(sslCertificateService),
             objectMapper = jacksonObjectMapper(),
         )
@@ -323,23 +451,25 @@ class ProbeProtocolHttpTest {
             httpCodeAllowed = listOf(HttpCodeEnum.OK),
         )
 
-    private fun probe(content: ProbeContent.Http) =
-        ProbeDTO(
-            id = UUID.randomUUID(),
-            name = "HTTP test",
-            interval = 60,
-            timeout = 5,
-            retry = 1,
-            intervalRetry = 1,
-            enabled = true,
-            protocol = ProbeProtocol.HTTP,
-            description = null,
-            lastRun = null,
-            status = ProbeMonitorLogStatus.SUCCESS,
-            content = content,
-            createdAt = LocalDateTime.now(),
-            updatedAt = LocalDateTime.now(),
-        )
+    private fun probe(
+        content: ProbeContent.Http,
+        timeout: Int = 5,
+    ) = ProbeDTO(
+        id = UUID.randomUUID(),
+        name = "HTTP test",
+        interval = 60,
+        timeout = timeout,
+        retry = 1,
+        intervalRetry = 1,
+        enabled = true,
+        protocol = ProbeProtocol.HTTP,
+        description = null,
+        lastRun = null,
+        status = ProbeMonitorLogStatus.SUCCESS,
+        content = content,
+        createdAt = Instant.now(),
+        updatedAt = Instant.now(),
+    )
 
     private fun url(path: String) = "http://localhost:${server?.address?.port ?: 0}$path"
 }

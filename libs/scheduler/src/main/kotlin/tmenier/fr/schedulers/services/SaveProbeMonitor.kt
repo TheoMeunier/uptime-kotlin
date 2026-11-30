@@ -3,16 +3,19 @@ package tmenier.fr.schedulers.services
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.utils.MonitoringClock
+import tmenier.fr.common.enums.incidents.IncidentClosedReason
+import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
+import tmenier.fr.common.enums.notifications.NotificationEvent
 import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.StoreProbeMonitorLogDto
 import tmenier.fr.databases.mappers.ProbeMapper
+import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.MaintenanceOccurrenceRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbeRepository
 import tmenier.fr.notifications.resolvers.OutageWindow
 import tmenier.fr.notifications.services.NotificationService
-import java.time.LocalDateTime
+import java.time.Instant
 import java.util.UUID
 
 @ApplicationScoped
@@ -21,30 +24,30 @@ class SaveProbeMonitor(
     private val probeMonitorRepository: ProbeMonitorRepository,
     private val maintenanceOccurrenceRepository: MaintenanceOccurrenceRepository,
     private val notificationService: NotificationService,
+    private val incidentRepository: IncidentRepository,
 ) {
     @Transactional
     fun saveProbeMonitorLog(
         probeId: UUID,
-        runAt: LocalDateTime,
+        runAt: Instant,
         result: ProbeResult,
         checkTaskId: UUID = UUID.randomUUID(),
     ): Boolean {
         if (probeMonitorRepository.existsByCheckTaskId(checkTaskId)) return false
 
-        val probe = probeRepository.findByIdForUpdate(probeId)
+        val probe = probeRepository.findByIdForUpdate(probeId) ?: return false
         if (!probe.enabled) return false
 
-        val at = MonitoringClock.toInstant(runAt)
         val underMaintenance =
             maintenanceOccurrenceRepository.isProbeUnderMaintenance(
                 probeId = probe.id,
-                at = at,
+                at = runAt,
             )
 
         val alertedStatus = probe.alertedStatus
         val outageStart = probe.failingSince
         probe.status = result.status
-        probe.failingSince = OutageWindow.startAfter(outageStart, result.status, at)
+        probe.failingSince = OutageWindow.startAfter(outageStart, result.status, runAt)
         probe.lastRun = runAt
 
         result.tlsCheckedAt?.let { probe.tlsCheckedAt = it }
@@ -70,13 +73,41 @@ class SaveProbeMonitor(
             return true
         }
 
-        notificationService.announce(
-            probe = probe,
-            checkTaskId = checkTaskId,
-            result = result,
-            at = at,
-            outageStart = outageStart,
-        )
+        val acknowledged =
+            result.status == ProbeMonitorLogStatus.FAILURE &&
+                alertedStatus == ProbeMonitorLogStatus.FAILURE &&
+                incidentRepository.findOpen(probe.id)?.acknowledgedAt != null
+
+        val event =
+            notificationService.announce(
+                probe = probe,
+                checkTaskId = checkTaskId,
+                result = result,
+                at = runAt,
+                outageStart = outageStart,
+                acknowledged = acknowledged,
+            )
+
+        when (event) {
+            NotificationEvent.FAILURE ->
+                incidentRepository.open(
+                    probe = probe,
+                    startedAt = probe.failingSince ?: runAt,
+                    confirmedAt = runAt,
+                    message = result.message,
+                    checkTaskId = checkTaskId,
+                )
+
+            NotificationEvent.RECOVERY ->
+                incidentRepository.close(
+                    probeId = probe.id,
+                    at = runAt,
+                    reason = IncidentClosedReason.RECOVERY,
+                    checkTaskId = checkTaskId,
+                )
+
+            NotificationEvent.REMINDER, NotificationEvent.NONE -> Unit
+        }
 
         return true
     }

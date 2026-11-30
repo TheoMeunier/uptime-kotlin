@@ -6,6 +6,7 @@ import {
 	MaintenanceOccurrenceSchema,
 	ProbeMaintenanceSchema,
 } from '@/features/maintenances/schemas/maintenance.schema.ts';
+import { IncidentSpanSchema } from '@/features/incidents/schemas/incident.schema.ts';
 
 const ProbeListSidebarSchema = z.array(
 	z.object({
@@ -13,6 +14,7 @@ const ProbeListSidebarSchema = z.array(
 		name: z.string().min(3).max(255),
 		status: z.enum(ProbeStatusEnum),
 		description: z.string().nullable(),
+		log_retention_days: z.number().nullable().optional(),
 	})
 );
 
@@ -28,6 +30,7 @@ export const ProbeResponseSchema = z.object({
 	retry: z.number(),
 	interval_retry: z.number(),
 	alert_repeat_seconds: z.number().optional().default(0),
+	log_retention_days: z.number().nullable().optional().default(null),
 	enabled: z.boolean(),
 	protocol: z.enum(ProbeProtocol),
 	description: z.string().nullable(),
@@ -47,6 +50,19 @@ export const ProbeUptimeSchema = z.object({
 	d30: z.number(),
 });
 
+export const ProbePushSchema = z.object({
+	token: z.string().nullable(),
+	armed_at: z.string(),
+	last_push_at: z.string().nullable(),
+	last_push_signal: z.enum(['UP', 'DOWN']).nullable(),
+	last_push_message: z.string().nullable(),
+	push_count: z.number(),
+});
+
+export type ProbePush = z.infer<typeof ProbePushSchema>;
+
+export const RegeneratePushTokenResponseSchema = z.object({ token: z.string() });
+
 export const ProbeShowSchema = z.object({
 	probe: ProbeResponseSchema,
 	monitors: ProbeMonitorsSchema,
@@ -54,6 +70,8 @@ export const ProbeShowSchema = z.object({
 	maintenance: ProbeMaintenanceSchema.nullable().optional(),
 	next_maintenance: ProbeMaintenanceSchema.nullable().optional(),
 	maintenance_periods: z.array(MaintenanceOccurrenceSchema).optional().default([]),
+	incident_periods: z.array(IncidentSpanSchema).optional().default([]),
+	push: ProbePushSchema.nullable().optional(),
 });
 
 export type ProbeShow = z.infer<typeof ProbeShowSchema>;

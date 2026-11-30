@@ -1,0 +1,480 @@
+{
+  "user_name": "Demo",
+  "notification": {
+    "name": "Demo webhook (nothing is sent)",
+    "notification_type": "WEBHOOK",
+    "is_default": true,
+    "url": "https://hooks.uptime-demo.invalid/alerts",
+    "method": "POST"
+  },
+  "probes": [
+    {
+      "name": "Google",
+      "description": "Google search home page.",
+      "protocol": "HTTP",
+      "url": "https://www.google.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 60,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "Wikipedia",
+      "description": "Wikipedia portal, with a latency threshold at 1.5 s.",
+      "protocol": "HTTP",
+      "url": "https://www.wikipedia.org",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30,
+      "max_latency_ms": 1500
+    },
+    {
+      "name": "Apple",
+      "description": "apple.com home page.",
+      "protocol": "HTTP",
+      "url": "https://www.apple.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "Microsoft",
+      "description": "microsoft.com, redirects followed.",
+      "protocol": "HTTP",
+      "url": "https://www.microsoft.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "GitHub",
+      "description": "github.com home page.",
+      "protocol": "HTTP",
+      "url": "https://github.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 60,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "GitHub API",
+      "description": "Root of the GitHub REST API (JSON).",
+      "protocol": "HTTP",
+      "url": "https://api.github.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "npm registry",
+      "description": "Public npm registry (JSON).",
+      "protocol": "HTTP",
+      "url": "https://registry.npmjs.org",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "Docker Hub",
+      "description": "Docker Hub web site.",
+      "protocol": "HTTP",
+      "url": "https://hub.docker.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 300,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "GitHub (missing page)",
+      "description": "A GitHub URL that answers 404: stays down on purpose.",
+      "protocol": "HTTP",
+      "url": "https://github.com/uptime-kotlin-demo/this-page-does-not-exist",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": false,
+      "ignore_certificate_errors": false,
+      "interval": 300,
+      "interval_retry": 30,
+      "retry": 1,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30,
+      "alert_repeat_seconds": 3600
+    },
+    {
+      "name": "Payments API (flaky)",
+      "description": "httpbin.org answers 503 about one time in five, to show incidents and downtime.",
+      "protocol": "HTTP",
+      "url": "https://httpbin.org/status/200,200,200,200,503",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": false,
+      "ignore_certificate_errors": false,
+      "interval": 60,
+      "interval_retry": 30,
+      "retry": 1,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "Expired certificate",
+      "description": "badssl.com test host serving an expired TLS certificate.",
+      "protocol": "HTTP",
+      "url": "https://expired.badssl.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 300,
+      "interval_retry": 30,
+      "retry": 1,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30
+    },
+    {
+      "name": "Cloudflare DNS (TCP 443)",
+      "description": "Opens a TCP connection to 1.1.1.1 on port 443.",
+      "protocol": "TCP",
+      "interval": 60,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 5,
+      "enabled": true,
+      "log_retention_days": 30,
+      "url": "1.1.1.1",
+      "tcp_port": 443
+    },
+    {
+      "name": "Google DNS resolution",
+      "description": "Resolves the A record of google.com through 8.8.8.8.",
+      "protocol": "DNS",
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 5,
+      "enabled": true,
+      "log_retention_days": 30,
+      "hostname": "google.com",
+      "dns_server": "8.8.8.8",
+      "dns_port": 53,
+      "record_type": "A"
+    },
+    {
+      "name": "Google Public DNS (ping)",
+      "description": "Three ICMP echo requests to 8.8.8.8.",
+      "protocol": "PING",
+      "interval": 60,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 5,
+      "enabled": true,
+      "log_retention_days": 30,
+      "ip": "8.8.8.8",
+      "ping_heartbeat_interval": 1,
+      "ping_max_packet": 3,
+      "ping_size": 56,
+      "ping_delay": 50,
+      "ping_numeric_output": true
+    },
+    {
+      "name": "Gmail SMTP",
+      "description": "SMTP handshake with smtp.gmail.com on port 587 (STARTTLS).",
+      "protocol": "SMTP",
+      "interval": 300,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": true,
+      "log_retention_days": 30,
+      "hostname": "smtp.gmail.com",
+      "port": 587,
+      "security": "STARTTLS"
+    },
+    {
+      "name": "Twitter / X (paused)",
+      "description": "A paused probe: kept, but not checked.",
+      "protocol": "HTTP",
+      "url": "https://x.com",
+      "method": "GET",
+      "http_code_allowed": [
+        "200-299"
+      ],
+      "notification_certificate": true,
+      "ignore_certificate_errors": false,
+      "interval": 120,
+      "interval_retry": 30,
+      "retry": 2,
+      "timeout": 10,
+      "enabled": false,
+      "log_retention_days": 30
+    }
+  ],
+  "status_pages": [
+    {
+      "slug": "demo",
+      "title": "Demo status page",
+      "description": "Well-known public services, grouped by kind.",
+      "default_layout": "GRID",
+      "groups": [
+        {
+          "name": "Websites",
+          "probes": [
+            "Google",
+            "Wikipedia",
+            "Apple",
+            "Microsoft"
+          ]
+        },
+        {
+          "name": "Developer services",
+          "probes": [
+            "GitHub",
+            "GitHub API",
+            "npm registry",
+            "Docker Hub",
+            "Payments API (flaky)"
+          ]
+        },
+        {
+          "name": "Network",
+          "probes": [
+            "Cloudflare DNS (TCP 443)",
+            "Google DNS resolution",
+            "Google Public DNS (ping)",
+            "Gmail SMTP"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "developers",
+      "title": "Developer services",
+      "description": "A second page, in list layout.",
+      "default_layout": "LIST",
+      "groups": [
+        {
+          "name": null,
+          "probes": [
+            "GitHub",
+            "GitHub API",
+            "npm registry",
+            "Docker Hub"
+          ]
+        }
+      ]
+    }
+  ],
+  "maintenances": [
+    {
+      "title": "Weekly payments maintenance",
+      "description": "Recurring window: alerts are muted while it runs.",
+      "starts_in_hours": 48,
+      "duration_seconds": 3600,
+      "recurrence": "WEEKLY",
+      "timezone": "Europe/Paris",
+      "active": true,
+      "is_public": true,
+      "probes": [
+        "Payments API (flaky)"
+      ]
+    },
+    {
+      "title": "Docker Hub migration",
+      "description": "One-off window announced on the status page.",
+      "starts_in_hours": 6,
+      "duration_seconds": 1800,
+      "recurrence": "ONCE",
+      "timezone": "Europe/Paris",
+      "active": true,
+      "is_public": true,
+      "probes": [
+        "Docker Hub"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "probe": "Payments API (flaky)",
+      "started_hours_ago": 5,
+      "duration_seconds": 180,
+      "message": "HTTP 503 Service Unavailable"
+    },
+    {
+      "probe": "Payments API (flaky)",
+      "started_hours_ago": 27,
+      "duration_seconds": 420,
+      "message": "Read timed out after 10000 ms"
+    },
+    {
+      "probe": "Payments API (flaky)",
+      "started_hours_ago": 74,
+      "duration_seconds": 95,
+      "message": "HTTP 502 Bad Gateway"
+    },
+    {
+      "probe": "Payments API (flaky)",
+      "started_hours_ago": 150,
+      "duration_seconds": 1260,
+      "message": "HTTP 503 Service Unavailable",
+      "acknowledged_after_seconds": 240,
+      "note": "Payment provider incident, confirmed on their status page. Nothing to do on our side."
+    },
+    {
+      "probe": "Payments API (flaky)",
+      "started_hours_ago": 410,
+      "duration_seconds": 300,
+      "message": "Connection reset by peer"
+    },
+    {
+      "probe": "GitHub API",
+      "started_hours_ago": 50,
+      "duration_seconds": 540,
+      "message": "HTTP 503 Service Unavailable"
+    },
+    {
+      "probe": "GitHub API",
+      "started_hours_ago": 330,
+      "duration_seconds": 2700,
+      "message": "HTTP 500 Internal Server Error",
+      "acknowledged_after_seconds": 300,
+      "note": "GitHub outage (githubstatus.com). Deploys paused until it recovered."
+    },
+    {
+      "probe": "npm registry",
+      "started_hours_ago": 98,
+      "duration_seconds": 240,
+      "message": "Read timed out after 10000 ms"
+    },
+    {
+      "probe": "Docker Hub",
+      "started_hours_ago": 200,
+      "duration_seconds": 5400,
+      "message": "HTTP 502 Bad Gateway",
+      "acknowledged_after_seconds": 600,
+      "note": "Docker Hub degraded. CI switched to the registry mirror in the meantime."
+    },
+    {
+      "probe": "Docker Hub",
+      "started_hours_ago": 610,
+      "duration_seconds": 900,
+      "message": "HTTP 429 Too Many Requests"
+    },
+    {
+      "probe": "Cloudflare DNS (TCP 443)",
+      "started_hours_ago": 260,
+      "duration_seconds": 120,
+      "message": "Connection refused"
+    },
+    {
+      "probe": "Gmail SMTP",
+      "started_hours_ago": 520,
+      "duration_seconds": 660,
+      "message": "SMTP 421 Service not available, closing transmission channel"
+    }
+  ],
+  "announcements": [
+    {
+      "title": "You are viewing a demo instance",
+      "body": "This instance is read-only. Monitors, incidents and announcements are sample data.",
+      "severity": "INFO",
+      "starts_hours_ago": 1,
+      "show_on_global": true,
+      "status_pages": ["demo"]
+    },
+    {
+      "title": "Slow responses from the payments API",
+      "body": "Requests to the payments API took up to 10 seconds. The upstream provider fixed a saturated load balancer.",
+      "severity": "DEGRADED",
+      "starts_hours_ago": 76,
+      "ends_hours_ago": 74,
+      "show_on_global": true,
+      "status_pages": ["demo"]
+    },
+    {
+      "title": "Scheduled maintenance of the mail relay",
+      "body": "Outgoing e-mail was queued for about 20 minutes while the relay was upgraded. No message was lost.",
+      "severity": "MAINTENANCE",
+      "starts_hours_ago": 340,
+      "ends_hours_ago": 339,
+      "show_on_global": false,
+      "status_pages": ["demo"]
+    }
+  ]
+}

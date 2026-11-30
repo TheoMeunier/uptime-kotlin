@@ -4,23 +4,20 @@ import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
+import tmenier.fr.notifications.JsonText
+import tmenier.fr.notifications.NotificationDateFormatter
+import tmenier.fr.notifications.NotificationHttpClient
 import tmenier.fr.notifications.resolvers.OutageWindow
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
 import java.time.Duration
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.time.Instant
 
 @ApplicationScoped
-class SlackNotificationService : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Slack> {
-    private val client = HttpClient.newHttpClient()
-    private val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")
-
+class SlackNotificationService(
+    private val http: NotificationHttpClient,
+    private val dates: NotificationDateFormatter,
+) : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Slack> {
     override fun sendSuccess(
         content: NotificationContent.Slack,
         probe: ProbeDTO,
@@ -78,7 +75,7 @@ class SlackNotificationService : tmenier.fr.notifications.TypedNotificationInter
                 "Test notification",
                 "Test notification",
                 "#0078D4",
-                LocalDateTime.now(),
+                Instant.now(),
                 ProbeMonitorLogStatus.SUCCESS,
             ),
         )
@@ -86,18 +83,18 @@ class SlackNotificationService : tmenier.fr.notifications.TypedNotificationInter
 
     override fun getNotificationType() = NotificationChannelsEnum.SLACK.name
 
-    private fun buildSlackMessage(
+    internal fun buildSlackMessage(
         title: String,
         message: String,
         color: String,
-        runAt: LocalDateTime,
+        runAt: Instant,
         status: ProbeMonitorLogStatus,
     ): String {
-        val escapedTitle = escapeJson(title)
-        val escapedMessage = escapeJson(message)
-        val formattedDate = runAt.format(dateFormatter)
+        val escapedTitle = JsonText.escape(title)
+        val escapedMessage = JsonText.escape(message)
+        val formattedDate = dates.format(runAt)
+        val previewText = JsonText.escape(if (message.isBlank()) title else "$title: $message")
 
-        // Déterminer l'emoji selon le statut
         val emoji =
             when (status) {
                 ProbeMonitorLogStatus.SUCCESS -> ":white_check_mark:"
@@ -107,9 +104,11 @@ class SlackNotificationService : tmenier.fr.notifications.TypedNotificationInter
 
         return """
             {
+                "text": "$previewText",
                 "attachments": [
                     {
                         "color": "$color",
+                        "fallback": "$previewText",
                         "blocks": [
                             {
                                 "type": "header",
@@ -149,35 +148,5 @@ class SlackNotificationService : tmenier.fr.notifications.TypedNotificationInter
     private fun sendSlackNotification(
         content: NotificationContent.Slack,
         jsonPayload: String,
-    ) {
-        try {
-            val request =
-                HttpRequest
-                    .newBuilder()
-                    .uri(URI.create(content.webhookUrl))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
-                    .build()
-
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
-
-            logger.info { "Slack API response: ${response.statusCode()}" }
-
-            if (response.statusCode() != 200) {
-                throw IllegalStateException("Slack returned HTTP ${response.statusCode()}: ${response.body()}")
-            }
-            logger.info { "Slack notification sent successfully" }
-        } catch (e: Exception) {
-            logger.error(e) { "Exception while sending Slack notification: ${e.message}" }
-            throw e
-        }
-    }
-
-    private fun escapeJson(text: String): String =
-        text
-            .replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-            .replace("\n", "\\n")
-            .replace("\r", "\\r")
-            .replace("\t", "\\t")
+    ) = http.deliver("Slack", http.postJson(content.webhookUrl, jsonPayload))
 }

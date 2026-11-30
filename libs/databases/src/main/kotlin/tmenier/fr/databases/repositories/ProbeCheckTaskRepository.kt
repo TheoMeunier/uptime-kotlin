@@ -16,55 +16,41 @@ import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.mappers.ProbeCheckTaskMapper
 import java.time.Duration
 import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
 import java.util.UUID
 import kotlin.math.max
 
 @ApplicationScoped
 class ProbeCheckTaskRepository(
     private val em: EntityManager,
+    private val advisoryLockRepository: AdvisoryLockRepository,
 ) : PanacheRepositoryBase<ProbeCheckTaskEntity, UUID> {
     @Transactional
     fun ensureScheduledProbeChecks(
         defaultRegion: String,
-        now: LocalDateTime = LocalDateTime.now(),
+        now: Instant = Instant.now(),
         limit: Int = 50,
     ): Int {
+        if (!advisoryLockRepository.tryLock(AdvisoryLockRepository.PROBE_SCHEDULER)) return 0
+
         val probes = lockProbesWithoutActiveTask(limit)
         var enqueued = 0
 
         probes.forEach { probe ->
             val scheduledAt = nextUnprocessedSchedule(probe, now)
-            advanceAbsoluteSchedule(probe, scheduledAt, now)
-
             val configuredRegion = probe.regionsOrder.firstOrNull()?.asText()
-            storeEntity(
-                StoreProbeCheckTaskDto(
+            val inserted =
+                insertFirstAttemptIfNoActiveJob(
                     probeId = probe.id,
                     region = configuredRegion ?: defaultRegion,
-                    attemptNumber = 1,
-                    scheduleAt = scheduledAt,
-                    availableAt = scheduledAt.atZone(ZoneId.systemDefault()).toInstant(),
-                ),
-            )
-            enqueued++
+                    scheduledAt = scheduledAt,
+                )
+            if (inserted) {
+                advanceAbsoluteSchedule(probe, scheduledAt, now)
+                enqueued++
+            }
         }
 
         return enqueued
-    }
-
-    @Transactional
-    fun claimDueStandaloneProbes(
-        now: LocalDateTime = LocalDateTime.now(),
-        limit: Int = 50,
-    ): List<UUID> {
-        val probes = lockDueProbes(now, limit)
-        probes.forEach { probe ->
-            val scheduledAt = probe.nextCheckAt ?: now
-            advanceAbsoluteSchedule(probe, scheduledAt, now)
-        }
-        return probes.map { it.id }
     }
 
     @Transactional
@@ -90,7 +76,15 @@ class ProbeCheckTaskRepository(
                 WHERE id IN (
                     SELECT id
                     FROM probe_check_jobs
-                    WHERE region = :region
+                    WHERE (
+                          region = :region
+                          OR NOT EXISTS (
+                              SELECT 1
+                              FROM worker_heartbeats h
+                              WHERE h.region = probe_check_jobs.region
+                                AND h.last_seen_at > now() - make_interval(secs => :activeWindowSeconds)
+                          )
+                      )
                       AND available_at <= now()
                       AND delivery_attempts < max_delivery_attempts
                       AND (
@@ -110,6 +104,7 @@ class ProbeCheckTaskRepository(
                 ).setParameter("workerId", workerId)
                 .setParameter("leaseSeconds", leaseDuration.seconds)
                 .setParameter("region", region)
+                .setParameter("activeWindowSeconds", WorkerHeartbeatRepository.ACTIVE_WINDOW.seconds)
                 .setParameter("limit", limit)
                 .resultList as List<UUID>
 
@@ -135,13 +130,13 @@ class ProbeCheckTaskRepository(
         workerId: String,
         message: String,
         now: Instant = Instant.now(),
-    ) {
-        val task = findByIdForUpdate(taskId) ?: return
-        if (task.status != QueueJobStatus.LEASED || task.claimedBy != workerId) return
+    ): QueueJobStatus? {
+        val task = findByIdForUpdate(taskId) ?: return null
+        if (task.status != QueueJobStatus.LEASED || task.claimedBy != workerId) return null
         val probe = em.find(ProbesEntity::class.java, task.probeId)
         if (probe == null || !probe.enabled) {
             deleteTask(task)
-            return
+            return null
         }
 
         val nextAttempt = task.deliveryAttempts + 1
@@ -152,16 +147,18 @@ class ProbeCheckTaskRepository(
 
         if (nextAttempt >= task.maxDeliveryAttempts) {
             task.status = QueueJobStatus.DEAD
-            return
+            return QueueJobStatus.DEAD
         }
 
         val backoffSeconds = 5L * (1L shl nextAttempt.coerceAtMost(6))
         task.status = QueueJobStatus.PENDING
         task.availableAt = now.plusSeconds(backoffSeconds)
+        return QueueJobStatus.PENDING
     }
 
+    /** @return the number of leased tasks moved to DEAD. */
     @Transactional
-    fun deadLetterExpiredLeases() {
+    fun deadLetterExpiredLeases(): Int =
         em
             .createNativeQuery(
                 """
@@ -175,7 +172,6 @@ class ProbeCheckTaskRepository(
               AND delivery_attempts + 1 >= max_delivery_attempts
             """,
             ).executeUpdate()
-    }
 
     @Transactional
     fun renewLeases(
@@ -184,13 +180,42 @@ class ProbeCheckTaskRepository(
         taskIds: Collection<UUID>,
     ) {
         if (taskIds.isEmpty()) return
-        update(
-            "leaseUntil = ?1 where status = ?2 and claimedBy = ?3 and id in ?4",
-            Instant.now().plus(leaseDuration),
-            QueueJobStatus.LEASED,
-            workerId,
-            taskIds,
-        )
+        em
+            .createNativeQuery(
+                """
+            UPDATE probe_check_jobs
+            SET lease_until = now() + make_interval(secs => :leaseSeconds)
+            WHERE status = 'LEASED'
+              AND lease_owner = :workerId
+              AND id IN (:ids)
+            """,
+            ).setParameter("leaseSeconds", leaseDuration.seconds)
+            .setParameter("workerId", workerId)
+            .setParameter("ids", taskIds)
+            .executeUpdate()
+    }
+
+    @Transactional
+    fun releaseLeases(
+        workerId: String,
+        taskIds: Collection<UUID>,
+    ): Int {
+        if (taskIds.isEmpty()) return 0
+        return em
+            .createNativeQuery(
+                """
+            UPDATE probe_check_jobs
+            SET status = 'PENDING',
+                lease_owner = NULL,
+                lease_until = NULL,
+                available_at = now()
+            WHERE status = 'LEASED'
+              AND lease_owner = :workerId
+              AND id IN (:ids)
+            """,
+            ).setParameter("workerId", workerId)
+            .setParameter("ids", taskIds)
+            .executeUpdate()
     }
 
     @Transactional
@@ -224,7 +249,7 @@ class ProbeCheckTaskRepository(
     @Transactional
     fun requestImmediateCheck(
         probeId: UUID,
-        now: LocalDateTime = LocalDateTime.now(),
+        now: Instant = Instant.now(),
     ): ImmediateCheckOutcome {
         val probe =
             em.find(ProbesEntity::class.java, probeId, LockModeType.PESSIMISTIC_WRITE)
@@ -241,7 +266,7 @@ class ProbeCheckTaskRepository(
 
         when (decision) {
             ImmediateCheckDecision.PULL_JOB_FORWARD ->
-                activeJob!!.availableAt = now.atZone(ZoneId.systemDefault()).toInstant()
+                if (!pullPendingJobForward(activeJob!!.id, now)) return ImmediateCheckOutcome.ALREADY_RUNNING
 
             ImmediateCheckDecision.PULL_PROBE_SCHEDULE_FORWARD ->
                 probe.nextCheckAt = now
@@ -253,6 +278,22 @@ class ProbeCheckTaskRepository(
 
         return decision.toOutcome()
     }
+
+    private fun pullPendingJobForward(
+        jobId: UUID,
+        now: Instant,
+    ): Boolean =
+        em
+            .createNativeQuery(
+                """
+            UPDATE probe_check_jobs
+            SET available_at = :now
+            WHERE id = :id
+              AND status = 'PENDING'
+            """,
+            ).setParameter("now", now)
+            .setParameter("id", jobId)
+            .executeUpdate() == 1
 
     private fun storeEntity(dto: StoreProbeCheckTaskDto): ProbeCheckTaskEntity {
         val entity =
@@ -269,29 +310,23 @@ class ProbeCheckTaskRepository(
         return entity
     }
 
-    private fun lockDueProbes(
-        now: LocalDateTime,
-        limit: Int,
-    ): List<ProbesEntity> {
-        @Suppress("UNCHECKED_CAST")
-        val ids =
-            em
-                .createNativeQuery(
-                    """
-                SELECT id
-                FROM probes
-                WHERE enabled = true
-                  AND (next_check_at IS NULL OR next_check_at <= :now)
-                ORDER BY next_check_at ASC NULLS FIRST
-                FOR UPDATE SKIP LOCKED
-                LIMIT :limit
-                """,
-                ).setParameter("now", now)
-                .setParameter("limit", limit)
-                .resultList as List<UUID>
-
-        return ids.map { em.find(ProbesEntity::class.java, it) }
-    }
+    private fun insertFirstAttemptIfNoActiveJob(
+        probeId: UUID,
+        region: String,
+        scheduledAt: Instant,
+    ): Boolean =
+        em
+            .createNativeQuery(
+                """
+            INSERT INTO probe_check_jobs (id, probe_id, region, probe_attempt, status, scheduled_at, available_at)
+            VALUES (:id, :probeId, :region, 1, 'PENDING', :scheduledAt, :scheduledAt)
+            ON CONFLICT (probe_id) WHERE status IN ('PENDING', 'LEASED') DO NOTHING
+            """,
+            ).setParameter("id", UUID.randomUUID())
+            .setParameter("probeId", probeId)
+            .setParameter("region", region)
+            .setParameter("scheduledAt", scheduledAt)
+            .executeUpdate() == 1
 
     private fun lockProbesWithoutActiveTask(limit: Int): List<ProbesEntity> {
         @Suppress("UNCHECKED_CAST")
@@ -320,8 +355,8 @@ class ProbeCheckTaskRepository(
 
     private fun nextUnprocessedSchedule(
         probe: ProbesEntity,
-        fallback: LocalDateTime,
-    ): LocalDateTime {
+        fallback: Instant,
+    ): Instant {
         val intervalSeconds = max(1, probe.interval).toLong()
         val lastRun = probe.lastRun ?: return probe.nextCheckAt ?: fallback
         var scheduledAt = probe.nextCheckAt ?: fallback
@@ -335,8 +370,8 @@ class ProbeCheckTaskRepository(
 
     private fun advanceAbsoluteSchedule(
         probe: ProbesEntity,
-        scheduledAt: LocalDateTime,
-        now: LocalDateTime,
+        scheduledAt: Instant,
+        now: Instant,
     ) {
         val intervalSeconds = max(1, probe.interval).toLong()
         var next = scheduledAt.plusSeconds(intervalSeconds)

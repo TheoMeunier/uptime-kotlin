@@ -33,9 +33,9 @@ export default function EditProbe() {
 
 	return (
 		<>
-			<header className="mb-6">
+			<header className="mb-6 min-w-0">
 				<h1 className="text-2xl font-semibold tracking-tight">{t('monitors.title.update')}</h1>
-				<p className="text-muted-foreground mt-1 text-sm">{data.probe.name}</p>
+				<p className="text-muted-foreground mt-1 text-sm wrap-anywhere">{data.probe.name}</p>
 			</header>
 
 			<FormUpdateProbe data={flattenedData} probeId={params.probeId!} />
@@ -44,15 +44,17 @@ export default function EditProbe() {
 }
 
 function FormUpdateProbe({ data, probeId }: { data: ProbeGetUpdateResponse; probeId: string }) {
-	const { isLoading, onsubmit } = useUpdateMonitor(probeId);
+	const { isLoading, onsubmit, error } = useUpdateMonitor(probeId);
 
 	return (
 		<ProbeForm
 			mode="edit"
+			probeId={probeId}
 			defaultValues={data}
 			cancelLink={`/monitors/${probeId}`}
 			onSubmit={onsubmit}
 			isLoading={isLoading}
+			serverError={error}
 		/>
 	);
 }

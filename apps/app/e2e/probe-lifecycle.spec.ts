@@ -6,7 +6,15 @@ const ADMIN = {
 	password: process.env.E2E_PASSWORD ?? 'e2e-password-123',
 };
 
+const ONBOARDING_KEY = `uptime-kotlin.onboarding.completed.${ADMIN.email}`;
+
+/** Ces parcours ne testent pas la visite guidée : elle est marquée comme vue avant le chargement. */
+async function skipOnboarding(page: Page) {
+	await page.addInitScript((key) => window.localStorage.setItem(key, 'true'), ONBOARDING_KEY);
+}
+
 async function completeSetupIfNeeded(page: Page) {
+	await skipOnboarding(page);
 	await page.goto('/');
 	await page.waitForURL(/\/(setup|login|dashboard)/);
 
@@ -91,4 +99,57 @@ test('duplicate a monitor, adjust the target and create the copy', async ({ page
 	// La source et sa copie : le nom de la source est un préfixe de celui de la copie.
 	await expect(page.getByRole('link', { name: sourceName })).toHaveCount(2);
 	await expect(page.getByRole('link', { name: copyName })).toBeVisible();
+});
+
+test('leaving a monitor form with unsaved changes asks for confirmation', async ({ page }) => {
+	await completeSetupIfNeeded(page);
+	await login(page);
+
+	await page.getByRole('link', { name: 'New monitor' }).click();
+	await page.waitForURL(/\/monitors\/new/);
+
+	// Untouched form: leaving is not blocked.
+	await page.getByRole('link', { name: 'Cancel' }).click();
+	await page.waitForURL(/\/dashboard/);
+
+	await page.getByRole('link', { name: 'New monitor' }).click();
+	await page.waitForURL(/\/monitors\/new/);
+	await page.getByLabel('Monitor name').fill(`E2E unsaved ${Date.now()}`);
+
+	const dialog = page.getByRole('dialog', { name: 'Leave without saving?' });
+
+	await page.getByRole('link', { name: 'Cancel' }).click();
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole('button', { name: 'Keep editing' }).click();
+	await expect(dialog).toBeHidden();
+	await expect(page).toHaveURL(/\/monitors\/new/);
+
+	await page.getByRole('link', { name: 'Cancel' }).click();
+	await dialog.getByRole('button', { name: 'Leave without saving' }).click();
+	await page.waitForURL(/\/dashboard/);
+});
+
+test('the guided tour can be replayed from the profile menu', async ({ page }) => {
+	await completeSetupIfNeeded(page);
+	await login(page);
+
+	await page.getByRole('button', { name: ADMIN.email }).click();
+	await page.getByRole('menuitem', { name: 'User guide' }).click();
+
+	const tour = page.getByRole('dialog', { name: 'Welcome to Uptime Kotlin' });
+	await expect(tour).toBeVisible();
+	await expect(tour.getByText('Step 1 of 10')).toBeVisible();
+
+	await tour.getByRole('button', { name: "Let's go" }).click();
+	await expect(page.getByRole('dialog', { name: 'Create a monitor' })).toBeVisible();
+
+	await page.keyboard.press('ArrowRight');
+	await expect(page.getByRole('dialog', { name: 'Dashboard' })).toBeVisible();
+
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog', { name: 'Dashboard' })).toBeHidden();
+
+	// Passée une fois, la visite ne revient pas d'elle-même au rechargement.
+	await page.reload();
+	await expect(page.getByText(/^Step \d+ of 10$/)).toHaveCount(0);
 });

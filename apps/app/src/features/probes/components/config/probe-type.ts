@@ -14,7 +14,7 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					name: 'url',
 					label: t('form.label.url'),
 					input_type: 'text',
-					placeholder: 'https://',
+					placeholder: 'https:// or http://',
 				},
 				{
 					name: 'method',
@@ -63,8 +63,34 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					label: t('monitors.label.http_code_allowed'),
 					input_type: 'switch_multiple',
 					options: Object.values(HttpStatusCode),
+					default_value: [HttpStatusCode.SUCCESS],
 					searchable: false,
 					closeOnSelect: false,
+				},
+			],
+		},
+		[ProbeProtocol.WEBSOCKET]: {
+			fields: [
+				{
+					name: 'url',
+					label: t('monitors.label.websocket_url'),
+					input_type: 'text',
+					placeholder: 'wss://',
+				},
+			],
+			advanced_fields: [
+				{
+					name: 'subprotocol',
+					label: t('monitors.label.websocket_subprotocol'),
+					input_type: 'text',
+					placeholder: 'graphql-ws',
+					description: t('monitors.description.websocket_subprotocol'),
+				},
+				{
+					name: 'ignore_certificate_errors',
+					label: t('monitors.label.websocket_ignore_certificate_errors'),
+					input_type: 'switch',
+					default_value: false,
 				},
 			],
 		},
@@ -78,7 +104,9 @@ export function buildProbeFieldsConfig(t: TFunction) {
 				{
 					name: 'tcp_port',
 					label: t('monitors.label.tcp_port'),
-					input_type: 'text',
+					input_type: 'number',
+					min: 1,
+					max: 65535,
 				},
 			],
 			advanced_fields: [],
@@ -118,13 +146,15 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			fields: [
 				{
 					name: 'ip',
-					label: t('form.label.url'),
+					label: t('monitors.label.ping_ip'),
 					input_type: 'text',
+					placeholder: 'home.example.com or 192.168.1.1',
 				},
 				{
 					name: 'ping_heartbeat_interval',
 					label: t('monitors.label.ping_heartbeat_interval'),
 					input_type: 'number',
+					default_value: 60,
 				},
 			],
 			advanced_fields: [
@@ -142,7 +172,7 @@ export function buildProbeFieldsConfig(t: TFunction) {
 				},
 				{
 					name: 'ping_delay',
-					label: t('monitors.label.ping_size'),
+					label: t('monitors.label.ping_delay'),
 					input_type: 'number',
 					default_value: 2,
 				},
@@ -184,6 +214,24 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			],
 			advanced_fields: [],
 		},
+		[ProbeProtocol.ORACLE]: {
+			fields: [
+				{
+					name: 'connection_string',
+					label: t('monitors.label.oracle_connection_string'),
+					input_type: 'text',
+					default_value: 'oracle://username:password@host:1521/service_name',
+				},
+				{
+					name: 'query',
+					label: t('monitors.label.oracle_query'),
+					input_type: 'textarea',
+					placeholder: 'SELECT 1 FROM DUAL',
+					default_value: 'SELECT 1 FROM DUAL',
+				},
+			],
+			advanced_fields: [],
+		},
 		[ProbeProtocol.MYSQL]: {
 			fields: [
 				{
@@ -218,6 +266,46 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					default_value: 'PING',
 				},
 			],
+			advanced_fields: [],
+		},
+		[ProbeProtocol.MONGODB]: {
+			fields: [
+				{
+					name: 'connection_string',
+					label: t('monitors.label.mongodb_connection_string'),
+					input_type: 'text',
+					default_value: 'mongodb://username:password@host:27017/database?authSource=admin',
+				},
+				{
+					name: 'command',
+					label: t('monitors.label.mongodb_command'),
+					input_type: 'textarea',
+					placeholder: '{"ping": 1}',
+					default_value: '{"ping": 1}',
+				},
+			],
+			advanced_fields: [],
+		},
+		[ProbeProtocol.DOCKER]: {
+			fields: [
+				{
+					name: 'container_name',
+					label: t('monitors.label.docker_container_name'),
+					input_type: 'text',
+					placeholder: 'my-container',
+				},
+				{
+					name: 'docker_host',
+					label: t('monitors.label.docker_host'),
+					input_type: 'text',
+					default_value: 'unix:///var/run/docker.sock',
+					description: t('monitors.description.docker_host'),
+				},
+			],
+			advanced_fields: [],
+		},
+		[ProbeProtocol.PUSH]: {
+			fields: [],
 			advanced_fields: [],
 		},
 		[ProbeProtocol.SMTP]: {

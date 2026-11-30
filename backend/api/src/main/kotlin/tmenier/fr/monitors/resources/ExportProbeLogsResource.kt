@@ -1,6 +1,6 @@
 package tmenier.fr.monitors.resources
 
-import io.quarkus.security.Authenticated
+import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.NotFoundException
 import jakarta.ws.rs.Path
@@ -8,6 +8,8 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.Response
+import tmenier.fr.common.enums.users.UserRole
+import tmenier.fr.common.utils.CsvCell
 import tmenier.fr.databases.entities.ProbesMonitorsLogEntity
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbeRepository
@@ -19,7 +21,7 @@ class ExportProbeLogsResource(
     private val probeMonitorRepository: ProbeMonitorRepository,
 ) {
     @GET
-    @Authenticated
+    @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
     @Produces("text/csv")
     fun exportProbeLogs(
         @PathParam("probeId") probeId: UUID,
@@ -43,20 +45,12 @@ class ExportProbeLogsResource(
                     log.id.toString(),
                     log.status.name,
                     log.responseTime.toString(),
-                    log.message,
+                    CsvCell.text(log.message),
                     log.runAt.toString(),
                 )
             }
 
         return (listOf(listOf("id", "status", "response_time_ms", "message", "run_at")) + rows)
-            .joinToString("\n") { row -> row.joinToString(",") { escapeCsvValue(it) } }
-    }
-
-    private fun escapeCsvValue(value: String): String {
-        if (value.none { it == '"' || it == ',' || it == '\n' || it == '\r' }) {
-            return value
-        }
-
-        return "\"${value.replace("\"", "\"\"")}\""
+            .joinToString("\n") { row -> row.joinToString(",") }
     }
 }

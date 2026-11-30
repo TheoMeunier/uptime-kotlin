@@ -7,16 +7,21 @@ import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDnsRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolHttpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolKafkaRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPingRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPostgreSqlRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolPushRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRabbitMqRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRedisRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSmtpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSqlServerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolTcpRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolWebSocketUpgradeRequest
 import java.net.URI
 
 @ApplicationScoped
@@ -45,9 +50,16 @@ class ResolveMonitorContentService(
                     steps = request.steps,
                 )
 
+            is ValidProbeProtocolWebSocketUpgradeRequest ->
+                ProbeContent.WebSocketUpgrade(
+                    url = request.url.trim(),
+                    ignoreCertificateErrors = request.ignoreCertificateErrors,
+                    subprotocol = request.subprotocol?.trim()?.takeIf { it.isNotEmpty() },
+                )
+
             is ValidProbeProtocolTcpRequest ->
                 ProbeContent.Tcp(
-                    url = request.url,
+                    url = request.url.trim().replaceFirst(LEGACY_SCHEME, ""),
                     tcpPort = request.tcpPort,
                 )
 
@@ -110,6 +122,20 @@ class ResolveMonitorContentService(
                 )
             }
 
+            is ValidProbeProtocolOracleRequest -> {
+                val connection =
+                    resolveConnection(
+                        incoming = request.connectionString,
+                        existing = (existingProbe?.content as? ProbeContent.Oracle)?.connectionString,
+                        kind = ConnectionKind.ORACLE,
+                    )
+                ProbeContent.Oracle(
+                    connectionString = connection.encrypted,
+                    host = connection.target,
+                    query = request.query,
+                )
+            }
+
             is ValidProbeProtocolRedisRequest -> {
                 val connection =
                     resolveConnection(
@@ -123,6 +149,26 @@ class ResolveMonitorContentService(
                     command = request.command,
                 )
             }
+
+            is ValidProbeProtocolMongoDbRequest -> {
+                val value =
+                    resolveEncryptedValue(
+                        incoming = request.connectionString,
+                        existing = (existingProbe?.content as? ProbeContent.MongoDb)?.connectionString,
+                        requiredMessage = "MongoDB connection string is required on creation",
+                    )
+                ProbeContent.MongoDb(
+                    connectionString = value.encrypted,
+                    host = mongoDbTarget(value.plainText),
+                    command = request.command.trim(),
+                )
+            }
+
+            is ValidProbeProtocolDockerContainerRequest ->
+                ProbeContent.DockerContainer(
+                    containerName = request.containerName.trim().removePrefix("/"),
+                    dockerHost = request.dockerHost.trim().removeSuffix("/"),
+                )
 
             is ValidProbeProtocolSmtpRequest ->
                 ProbeContent.Smtp(
@@ -152,7 +198,11 @@ class ResolveMonitorContentService(
                         ).encrypted,
                 )
 
-            else -> throw IllegalArgumentException("Unsupported protocol")
+            is ValidProbeProtocolPushRequest ->
+                ProbeContent.Push(
+                    periodSeconds = request.periodSeconds,
+                    graceSeconds = request.graceSeconds,
+                )
         }
 
     private fun resolveEncryptedValue(
@@ -164,7 +214,7 @@ class ResolveMonitorContentService(
         val source = supplied ?: existing ?: throw BadRequestException(requiredMessage)
         val plainText = encryptionService.decryptIfEncrypted(source)
         val encrypted =
-            if (supplied == null && encryptionService.isEncrypted(source)) {
+            if (supplied == null && encryptionService.isEncryptedWithCurrentKey(source)) {
                 source
             } else {
                 encryptionService.encrypt(plainText)
@@ -206,6 +256,34 @@ class ResolveMonitorContentService(
         return "$host:$port$path"
     }
 
+    internal fun mongoDbTarget(connectionString: String): String {
+        val srv = connectionString.startsWith("mongodb+srv://")
+        require(srv || connectionString.startsWith("mongodb://")) {
+            "Connection string must start with mongodb:// or mongodb+srv://"
+        }
+        val rest = connectionString.substringAfter("://")
+        val authority = rest.substringBefore('/').substringBefore('?')
+        val hosts = authority.substringAfterLast('@')
+        require(hosts.isNotBlank()) { "MongoDB host is required" }
+
+        val withPorts =
+            if (srv) {
+                hosts
+            } else {
+                hosts.split(',').joinToString(",") { host ->
+                    val hasPort = if (host.startsWith("[")) host.contains("]:") else host.contains(':')
+                    if (hasPort) host else "$host:$MONGODB_DEFAULT_PORT"
+                }
+            }
+        val database =
+            rest
+                .substringAfter(authority, "")
+                .removePrefix("/")
+                .substringBefore('?')
+
+        return if (database.isBlank()) withPorts else "$withPorts/$database"
+    }
+
     private enum class ConnectionKind(
         val displayName: String,
         val defaultPort: Int,
@@ -214,7 +292,13 @@ class ResolveMonitorContentService(
         POSTGRESQL("PostgreSQL", 5432, true),
         SQL_SERVER("SQL Server", 1433, true),
         MYSQL("MySQL/MariaDB", 3306, true),
+        ORACLE("Oracle", 1521, true),
         REDIS("Redis", 6379, false),
+    }
+
+    private companion object {
+        const val MONGODB_DEFAULT_PORT = 27017
+        val LEGACY_SCHEME = Regex("^https?://", RegexOption.IGNORE_CASE)
     }
 
     private data class ResolvedConnection(

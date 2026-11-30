@@ -18,11 +18,11 @@ class StoreNotificationAction(
     fun execute(
         payload: BaseStoreNotificationRequest,
         notificationId: UUID? = null,
-    ) {
+    ): UUID {
         val isUpdate = notificationId != null
         val existingNotification =
             if (isUpdate) {
-                NotificationMapper.toDto(notificationChanelRepository.findById(notificationId))
+                NotificationMapper.toDto(notificationChanelRepository.findById(notificationId), withSecrets = true)
             } else {
                 null
             }
@@ -41,5 +41,7 @@ class StoreNotificationAction(
         } else {
             notificationChanelRepository.save(dto)
         }
+
+        return dto.id
     }
 }

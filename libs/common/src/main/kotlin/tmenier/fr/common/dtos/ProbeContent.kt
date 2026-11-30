@@ -77,6 +77,13 @@ sealed interface ProbeContent {
     ) : ProbeContent
 
     @RegisterForReflection
+    data class WebSocketUpgrade(
+        val url: String,
+        val ignoreCertificateErrors: Boolean = false,
+        val subprotocol: String? = null,
+    ) : ProbeContent
+
+    @RegisterForReflection
     data class Tcp(
         val url: String,
         val tcpPort: Int,
@@ -104,11 +111,43 @@ sealed interface ProbeContent {
     ) : ProbeContent
 
     @RegisterForReflection
+    data class Oracle(
+        val connectionString: String,
+        val host: String,
+        val query: String = DEFAULT_ORACLE_QUERY,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_ORACLE_QUERY = "SELECT 1 FROM DUAL"
+        }
+    }
+
+    @RegisterForReflection
     data class Redis(
         val connectionString: String,
         val host: String,
         val command: String = "PING",
     ) : ProbeContent
+
+    @RegisterForReflection
+    data class MongoDb(
+        val connectionString: String,
+        val host: String,
+        val command: String = DEFAULT_MONGODB_COMMAND,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_MONGODB_COMMAND = "{\"ping\": 1}"
+        }
+    }
+
+    @RegisterForReflection
+    data class DockerContainer(
+        val containerName: String,
+        val dockerHost: String = DEFAULT_DOCKER_HOST,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_DOCKER_HOST = "unix:///var/run/docker.sock"
+        }
+    }
 
     @RegisterForReflection
     data class Smtp(
@@ -131,5 +170,11 @@ sealed interface ProbeContent {
         val managementNodes: String,
         val username: String,
         val password: String,
+    ) : ProbeContent
+
+    @RegisterForReflection
+    data class Push(
+        val periodSeconds: Int,
+        val graceSeconds: Int,
     ) : ProbeContent
 }

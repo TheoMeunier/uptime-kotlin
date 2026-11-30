@@ -5,13 +5,29 @@ import { Input } from '@/components/atoms/input';
 import { Button } from '@/components/atoms/button.tsx';
 import useLoginForm from '@/features/auth/hooks/useLoginForm.ts';
 import { useTranslation } from 'react-i18next';
+import { Suspense } from 'react';
+import { DemoLoginHint } from '@/features/demo/slots.ts';
+import TwoFactorStep from '@/features/two-factor/components/two-factor-step.tsx';
 
 export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
 	const { t } = useTranslation();
-	const { form, isLoading, onsubmit } = useLoginForm();
+	const { form, isLoading, onsubmit, twoFactor } = useLoginForm();
+
+	if (twoFactor.awaitingCode) {
+		return (
+			<div className={cn('flex flex-col gap-6', className)} {...props}>
+				<TwoFactorStep onSubmit={twoFactor.submit} onBack={twoFactor.cancel} isVerifying={twoFactor.isVerifying} />
+			</div>
+		);
+	}
 
 	return (
 		<div className={cn('flex flex-col gap-6', className)} {...props}>
+			{DemoLoginHint && (
+				<Suspense fallback={null}>
+					<DemoLoginHint onCredentials={form.reset} />
+				</Suspense>
+			)}
 			<Card>
 				<CardHeader>
 					<CardTitle className="text-center text-xl">{t('pages.login.title')}</CardTitle>
@@ -26,6 +42,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 									{...form.register('email')}
 									id="email"
 									type="email"
+									autoComplete="username"
 									placeholder={t('form.placeholder.email')}
 									required
 								/>
@@ -38,6 +55,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 									{...form.register('password')}
 									id="password"
 									type="password"
+									autoComplete="current-password"
 									placeholder={t('form.placeholder.password')}
 									required
 								/>
@@ -47,6 +65,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 									{t(isLoading ? 'button.loading' : 'button.login')}
 								</Button>
 							</Field>
+							<p className="text-muted-foreground text-center text-xs">{t('pages.login.forgot')}</p>
 						</FieldGroup>
 					</form>
 				</CardContent>

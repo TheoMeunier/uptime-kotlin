@@ -5,17 +5,19 @@ import { Textarea } from '@/components/atoms/textarea.tsx';
 import FormSwitch from '@/components/molecules/forms/form-switch.tsx';
 import FormMultiSelect from '@/components/molecules/forms/form-select-multiple.tsx';
 import FormSelect from '@/components/molecules/forms/form-select.tsx';
+import { useTranslation } from 'react-i18next';
+import { ExternalLink } from 'lucide-react';
+import FormWebPushSubscription from '@/features/notifications/components/forms/form-web-push-subscription.tsx';
 
 interface FormFieldNotificationProps {
-	key: string;
 	field: FieldConfig;
 	form: any;
 }
 
-export default function FormFieldNotification({ key, field, form }: FormFieldNotificationProps) {
+export default function FormFieldNotification({ field, form }: FormFieldNotificationProps) {
 	if (field.input_type === 'textarea') {
 		return (
-			<Field key={key}>
+			<Field>
 				<FieldLabel className="block text-sm font-medium text-foreground">{field.label}</FieldLabel>
 				<Textarea
 					{...form.register(field.name)}
@@ -23,7 +25,7 @@ export default function FormFieldNotification({ key, field, form }: FormFieldNot
 					defaultValue={field.default_value}
 					rows={5}
 				/>
-				{field.description && <FieldDescription>{field.description}</FieldDescription>}
+				<FieldHelp field={field} />
 				<FieldError>{form.formState.errors[field.name]?.message}</FieldError>
 			</Field>
 		);
@@ -31,7 +33,7 @@ export default function FormFieldNotification({ key, field, form }: FormFieldNot
 
 	if (field.input_type === 'number') {
 		return (
-			<Field key={key}>
+			<Field>
 				<FieldLabel className="block text-sm font-medium text-foreground">{field.label}</FieldLabel>
 
 				<Input
@@ -45,7 +47,7 @@ export default function FormFieldNotification({ key, field, form }: FormFieldNot
 					max={field.max}
 				/>
 
-				{field.description && <FieldDescription>{field.description}</FieldDescription>}
+				<FieldHelp field={field} />
 
 				<FieldError>{form.formState.errors[field.name]?.message}</FieldError>
 			</Field>
@@ -82,27 +84,56 @@ export default function FormFieldNotification({ key, field, form }: FormFieldNot
 		);
 	}
 
+	if (field.input_type === 'web_push') {
+		return <FormWebPushSubscription field={field} form={form} />;
+	}
+
 	if (field.input_type === 'select') {
 		return (
 			<Field>
 				<FieldLabel className="block text-sm font-medium text-foreground">{field.label}</FieldLabel>
 				<FormSelect form={form} name={field.name} options={field.options as string[]} />
-				{field.description && <FieldDescription>{field.description}</FieldDescription>}
+				<FieldHelp field={field} />
 				<FieldError>{form.formState.errors[field.name]?.message}</FieldError>
 			</Field>
 		);
 	}
 	return (
-		<Field key={key}>
+		<Field>
 			<FieldLabel className="block text-sm font-medium text-foreground">{field.label}</FieldLabel>
 			<Input
 				{...form.register(field.name)}
 				type={field.input_type}
 				placeholder={field.placeholder}
 				defaultValue={field.default_value}
+				autoComplete={field.input_type === 'password' ? 'new-password' : undefined}
 			/>
-			{field.description && <FieldDescription>{field.description}</FieldDescription>}
+			<FieldHelp field={field} />
 			<FieldError>{form.formState.errors[field.name]?.message}</FieldError>
 		</Field>
+	);
+}
+
+function FieldHelp({ field }: { field: FieldConfig }) {
+	const { t } = useTranslation();
+	if (!field.description && !field.docs_url) return null;
+
+	return (
+		<FieldDescription>
+			{field.description}
+			{field.description && field.docs_url && ' '}
+			{field.docs_url && (
+				<a
+					href={field.docs_url}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex items-center gap-1 underline underline-offset-4"
+				>
+					{t('form.label.see_documentation')}
+					<ExternalLink className="size-3" aria-hidden />
+					<span className="sr-only">{t('layout.sidebar.new_tab')}</span>
+				</a>
+			)}
+		</FieldDescription>
 	);
 }

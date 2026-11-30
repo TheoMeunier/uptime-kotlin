@@ -3,12 +3,15 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import HttpStatusCode from '@/features/probes/enums/http-status-code.ts';
 import i18n from '@/lang/i18n.ts';
+import { isValidHostnameOrIp } from '@/lib/hostname.ts';
+import { isValidRetentionDays, LOG_RETENTION_KEEP_FOREVER } from '@/features/settings/schemas/log-retention.schema.ts';
 
 const baseStoreProbeSchema = z.object({
 	name: z.string().min(3).max(255),
 	interval: z.number().min(10).max(3600),
+	timeout: z.number().int().min(1).max(120),
 	retry: z.number().min(1).max(10).optional(),
-	interval_retry: z.number().min(0).max(3600).optional(),
+	interval_retry: z.number().min(1).max(3600),
 	enabled: z.boolean().optional(),
 	alert_repeat_seconds: z
 		.number()
@@ -17,6 +20,14 @@ const baseStoreProbeSchema = z.object({
 		.refine((value) => value === 0 || value >= 60, {
 			error: () => i18n.t('validation.alert_repeat_seconds'),
 		})
+		.optional(),
+	log_retention_days: z
+		.number()
+		.int()
+		.refine((value) => value === LOG_RETENTION_KEEP_FOREVER || isValidRetentionDays(value), {
+			error: () => i18n.t('retention.validation'),
+		})
+		.nullable()
 		.optional(),
 	description: z
 		.string()
@@ -59,15 +70,26 @@ const httpProbeSchema = baseStoreProbeSchema.extend({
 	steps: z.array(z.record(z.string(), z.unknown())).optional(),
 });
 
+const webSocketProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('WEBSOCKET UPGRADE'),
+	url: z.string().regex(/^\s*wss?:\/\/[^\s/?#]+\S*\s*$/),
+	ignore_certificate_errors: z.boolean().optional(),
+	subprotocol: z
+		.string()
+		.regex(/^\s*[!#$%&'*+.^_`|~0-9A-Za-z-]*\s*$/)
+		.max(255)
+		.nullish(),
+});
+
 const tcpProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('TCP'),
-	url: z.ipv4(),
-	tcp_port: z.number().min(1).max(65535),
+	url: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
+	tcp_port: z.number().int().min(1).max(65535),
 });
 
 const pingProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('PING'),
-	ip: z.url(),
+	ip: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
 	ping_heartbeat_interval: z.number().min(1).max(60),
 	ping_max_packet: z.number().min(1).max(10),
 	ping_size: z.number().min(32).max(65500),
@@ -95,6 +117,12 @@ const sqlServerProbeSchema = baseStoreProbeSchema.extend({
 	query: z.string().min(1),
 });
 
+const oracleProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('ORACLE'),
+	connection_string: z.string().regex(/^oracle:\/\/\S+$/),
+	query: z.string().min(1),
+});
+
 const mySqlProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('MYSQL / MARIADB'),
 	connection_string: z.string().regex(/^(?:mysql|mariadb):\/\/\S+$/),
@@ -105,6 +133,18 @@ const redisProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('REDIS'),
 	connection_string: z.string().regex(/^rediss?:\/\/\S+$/),
 	command: z.string().min(1),
+});
+
+const mongoDbProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('MONGODB'),
+	connection_string: z.string().regex(/^mongodb(?:\+srv)?:\/\/\S+$/),
+	command: z.string().regex(/^\s*\{[\s\S]*\}\s*$/),
+});
+
+const dockerProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('DOCKER CONTAINER'),
+	container_name: z.string().regex(/^\s*\/?[a-zA-Z0-9][a-zA-Z0-9_.-]*\s*$/),
+	docker_host: z.string().regex(/^\s*(?:unix:\/\/\/\S+|(?:tcp|https?):\/\/[^\s/?#]+\/?)\s*$/),
 });
 
 const smtpProbeSchema = baseStoreProbeSchema.extend({
@@ -130,19 +170,39 @@ const rabbitMqProbeSchema = baseStoreProbeSchema.extend({
 	password: z.string().min(1),
 });
 
-export const storeProbeSchema = z.discriminatedUnion('protocol', [
-	httpProbeSchema,
-	tcpProbeSchema,
-	pingProbeSchema,
-	dnsProbeSchema,
-	postgreSqlProbeSchema,
-	sqlServerProbeSchema,
-	mySqlProbeSchema,
-	redisProbeSchema,
-	smtpProbeSchema,
-	kafkaProbeSchema,
-	rabbitMqProbeSchema,
-]);
+export const PUSH_FIXED_SCHEDULE = { interval: 60, timeout: 5, retry: 1, interval_retry: 60 } as const;
+export const PUSH_DEFAULTS = { period_seconds: 86_400, grace_seconds: 3_600 } as const;
+
+const pushProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('PUSH'),
+	retry: z.number().min(0).max(10).optional(),
+	period_seconds: z.number().int().min(60).max(2_592_000),
+	grace_seconds: z.number().int().min(0).max(604_800),
+});
+
+export const storeProbeSchema = z
+	.discriminatedUnion('protocol', [
+		httpProbeSchema,
+		webSocketProbeSchema,
+		tcpProbeSchema,
+		pingProbeSchema,
+		dnsProbeSchema,
+		postgreSqlProbeSchema,
+		sqlServerProbeSchema,
+		mySqlProbeSchema,
+		redisProbeSchema,
+		mongoDbProbeSchema,
+		oracleProbeSchema,
+		dockerProbeSchema,
+		smtpProbeSchema,
+		kafkaProbeSchema,
+		rabbitMqProbeSchema,
+		pushProbeSchema,
+	])
+	.refine((probe) => probe.timeout < probe.interval, {
+		path: ['timeout'],
+		error: () => i18n.t('validation.timeout_interval'),
+	});
 
 export type StoreProbeSchema = z.infer<typeof storeProbeSchema>;
 

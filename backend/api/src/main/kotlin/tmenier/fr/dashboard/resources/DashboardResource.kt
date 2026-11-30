@@ -1,12 +1,13 @@
 package tmenier.fr.dashboard.resources
 
-import io.quarkus.security.Authenticated
+import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
+import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.repositories.DashboardRepository
 
 @Path("/api/dashboard/stats")
@@ -16,11 +17,10 @@ class DashboardResource(
     private val dashboardRepository: DashboardRepository,
 ) {
     @GET
-    @Authenticated
+    @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
     fun stats(): Response {
         val summary = dashboardRepository.getMonitorsSummary()
         val metricsLastDay = dashboardRepository.get24hResponseMetrics()
-        val downProbes = dashboardRepository.findDownProbesWithDowntime()
         val getLatencySparkline = dashboardRepository.getLatencySparkline()
         val getIncidentBar = dashboardRepository.getIncidentBars()
         val getCheckSparkLine = dashboardRepository.getChecksSparkline()
@@ -30,7 +30,6 @@ class DashboardResource(
             mapOf(
                 "summary" to summary,
                 "metrics_last_days" to metricsLastDay,
-                "down_probes" to downProbes,
                 "latency_spark_line" to getLatencySparkline,
                 "incident_bar" to getIncidentBar,
                 "check_spark_line" to getCheckSparkLine,

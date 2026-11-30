@@ -3,119 +3,117 @@
 <img src="docs/images/logo-ui.png" alt="Logo" width="150" height="150">
 </a>
 
-<h2 align="center">Uptime Kotlin</h3>
-  <p align="center">
-    <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
-    ·
-    <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
-  </p>
+<h2 align="center">Uptime Kotlin</h2>
+
+<p align="center">
+  Self-hosted uptime monitoring with public status pages.<br>
+  One Docker image, <b>~50 MB of RAM</b>, amd64 and ARM64.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/releases">
+    <img src="https://img.shields.io/github/v/release/TheoMeunier/uptime-kotlin" alt="Release">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/TheoMeunier/uptime-kotlin" alt="License">
+  </a>
+  <a href="https://www.bestpractices.dev/projects/16619">
+    <img src="https://www.bestpractices.dev/projects/16619/badge" alt="OpenSSF Best Practices">
+  </a>
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/actions/workflows/back-ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/TheoMeunier/uptime-kotlin/back-ci.yml?branch=main&label=backend" alt="Backend CI">
+  </a>
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/actions/workflows/app-ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/TheoMeunier/uptime-kotlin/app-ci.yml?branch=main&label=frontend" alt="Frontend CI">
+  </a>
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/stargazers">
+    <img src="https://img.shields.io/github/stars/TheoMeunier/uptime-kotlin?style=flat" alt="Stars">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://demo.uptime-kotlin.com"><b>Live demo</b></a>
+  ·
+  <a href="https://demo.uptime-kotlin.com/status/demo">Demo status page</a>
+  ·
+  <a href="#quick-start">Quick start</a>
+  ·
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+  ·
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+</p>
+
+<a href="https://demo.uptime-kotlin.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.gif">
+    <img src="docs/images/demo.gif" alt="Uptime Kotlin demo: dashboard, creating a monitor with its notifications, monitor details, incidents, announcements and a public status page" width="900">
+  </picture>
+</a>
 </div>
 
-## About The Project
+## Try it
 
-A simple, lightweight, and self-hostable uptime monitoring tool, built and optimized for cloud deployment. Ideal for
-monitoring service availability without relying on external solutions.
+The **[live demo](https://demo.uptime-kotlin.com)** is read-only: the login form is filled in for you, you can
+open every page and form,
+and nothing is saved. It monitors well-known public services, with a few failures on purpose (a 404, a flaky API, an
+expired certificate) so you can see incidents and alerts.
+
+Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin.com/status/demo)**.
+
+## Features
+
+- **Many protocols**: HTTP/HTTPS, WebSocket, TCP, DNS, ping, SMTP, PostgreSQL, MySQL/MariaDB, Microsoft SQL Server,
+  Oracle Database, Redis, MongoDB,
+  Kafka, RabbitMQ and Docker containers
+- **Real-time dashboard** with response times, uptime history and log export
+- **Incidents** opened and closed automatically, with the downtime duration, and a CSV export for monthly reports
+- **TLS certificate expiry** tracking
+- **Notifications**: Email, Slack, Discord, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Webhook and native browser
+  notifications (Web Push), with optional reminders while a monitor stays down
+- **Public status pages**, several per instance, in grid or list layout
+- **Maintenance windows**, one-off or recurring, that mute alerts
+- **Lightweight**: a native image that runs in **~50 MB of RAM**, on amd64 and ARM64
+- **Cluster mode**: add workers to spread the checks, with no extra service (the job queue lives in PostgreSQL)
+- **Prometheus metrics** and a ready-made Grafana dashboard to watch the monitor itself
+- **Secure by default**: JWT authentication, optional two-factor authentication (TOTP, works with Bitwarden and
+  authenticator apps), stored secrets encrypted with your own key
+- Interface in **English, French, German and Spanish**
 
 <table>
   <tr>
-    <td><img src="docs/images/dashboard.webp" alt="dashboard" width="300"></td>
-    <td><img src="docs/images/status-page.webp" alt="status page" width="300"></td>
-    <td><img src="docs/images/monitor-page.webp" alt="monitor" width="300"></td>
+    <td><img src="docs/images/status-page.webp" alt="Status page" width="440"></td>
+    <td><img src="docs/images/monitor-page.webp" alt="Monitor details" width="440"></td>
+  </tr>
+  <tr>
+    <td align="center">Public status page</td>
+    <td align="center">Monitor details</td>
   </tr>
 </table>
 
-### Key Features
+## Quick start
 
-- HTTP/HTTPS, TCP, DNS, ping, PostgreSQL, Microsoft SQL Server, MySQL/MariaDB, Redis, SMTP, Kafka and RabbitMQ
-  monitoring
-- Real-time dashboard with historical data
-- Multi-channel notifications (Email, Slack, Discord, Teams, Webhook), with periodic resend while a monitor
-  stays down (per-monitor interval, disabled by default)
-- Public status pages for your users
-- JWT authentication with encrypted data
-- Docker-ready deployment
+One image runs the web interface, the API and the checks. You only need it and PostgreSQL.
 
-### Built With
-
-- [Kotlin](https://kotlinlang.org/)
-- [Quarkus](https://quarkus.io/)
-- [React](https://reactjs.org/)
-- [PostgreSQL](https://www.postgresql.org/)
-- [Docker](https://www.docker.com/)
-
-## Getting Started
-
-1. Create keys for JWT token with `openssl`:
-
-```bash
-mkdir certs/ && cd certs
-
-openssl genrsa -out rsaPrivateKey.pem 2048
-openssl rsa -pubout -in rsaPrivateKey.pem -out publicKey.pem
-openssl pkcs8 -topk8 -nocrypt -inform pem -in rsaPrivateKey.pem -outform pem -out privateKey.pem
-
-chmod 644 privateKey.pem publicKey.pem
-```
-
-2. Create a `compose.yaml` file
-
-Download the Nginx reverse proxy configuration into a `docker/` folder next to your `compose.yaml`:
-
-```bash
-mkdir -p docker && curl -o docker/nginx.conf \
-  https://raw.githubusercontent.com/TheoMeunier/uptime-kotlin/main/docker/nginx.conf
-```
-
-The reverse proxy is not optional: the frontend calls the API with relative URLs (`/api/...`), so both must
-answer on the same origin. Only Nginx publishes a port — the app and the API are reached through it.
+1. Create a `compose.yaml` file:
 
 ```yml
 services:
-  uptime-kotlin-app:
-    image: ghcr.io/theomeunier/uptime-kotlin/app:latest
-    container_name: uptime_kotlin_app
+  uptime-kotlin:
+    image: ghcr.io/theomeunier/uptime-kotlin:latest
+    container_name: uptime_kotlin
     restart: unless-stopped
-    ports:
-      - "80:80"
-    networks:
-      - app_network
-
-  uptime-kotlin-api:
-    image: ghcr.io/theomeunier/uptime-kotlin/api:latest
-    container_name: uptime_kotlin_api
-    restart: unless-stopped
+    mem_limit: 512m
     ports:
       - "8080:8080"
     environment:
       TZ: Europe/Paris
-      QUARKUS_SCHEDULER_STRATEGY: db-lock
       QUARKUS_DATASOURCE_USERNAME: uptime-kotlin
-      QUARKUS_DATASOURCE_PASSWORD: uptime-kotlin
-      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://uptime_database:5432/uptime-kotlin
-      ENCRYPTION_MASTER_KEY: change-me-32-characters-minimum-0
-      MP_JWT_VERIFY_PUBLICKEY_LOCATION: /certs/publicKey.pem
+      QUARKUS_DATASOURCE_PASSWORD: change-me
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/uptime-kotlin
+      ENCRYPTION_MASTER_KEY: GENERATE_WITH_openssl_rand
       MP_JWT_VERIFY_ISSUER: https://issuer.uptime-kotlin.com
-      SMALLRYE_JWT_SIGN_KEY_LOCATION: /certs/privateKey.pem
-    volumes:
-      - ./certs:/certs
     depends_on:
       - postgres
-    networks:
-      - app_network
-
-  nginx:
-    image: nginx:alpine
-    container_name: uptime_kotlin_reverse_proxy
-    restart: unless-stopped
-    ports:
-      - "8888:80"
-    volumes:
-      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
-    depends_on:
-      - uptime-kotlin-api
-      - uptime-kotlin-app
-    networks:
-      - app_network
 
   postgres:
     image: postgres:17.4-alpine
@@ -124,119 +122,127 @@ services:
     environment:
       POSTGRES_DB: uptime-kotlin
       POSTGRES_USER: uptime-kotlin
-      POSTGRES_PASSWORD: uptime-kotlin
+      POSTGRES_PASSWORD: change-me
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - ./storage-db:/var/lib/postgresql/data
-    networks:
-      - app_network
-    # Uncomment to reach the database from your host, and change POSTGRES_PASSWORD first.
-    # ports:
-    #   - "5432:5432"
-
-networks:
-  app_network:
-    driver: bridge
 ```
 
-3. Configure the `variable environnement` file
+2. Replace `ENCRYPTION_MASTER_KEY` with the output of `openssl rand -base64 32` (the application refuses to start until
+   you do), and both `change-me` passwords.
+3. Run `docker compose up -d`.
+4. Open `http://localhost:8080` and create your account.
 
-   3.1 Encrypted variables:
+> [!TIP]
+> Keep the memory limit: the native heap is sized from the memory the container sees, ~50 MB with a limit, several
+> hundred MB without.
+>
+> Behind a reverse proxy, forward every path to port `8080` and allow a 300 s read timeout for exports. Keep the
+> `Host` header, or list the proxy in `QUARKUS_HTTP_PROXY_TRUSTED_PROXIES` (see [Configuration](#configuration)).
 
-    - `ENCRYPTION_MASTER_KEY` : The master key used to encrypt sensitive data
+## Configuration
 
-   3.2 PostgreSQL Configuration:
+| Variable                                                                                        | Default    | Description                                                                                                                                                                                                                                                                                                                                |
+|-------------------------------------------------------------------------------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ENCRYPTION_MASTER_KEY`                                                                         | (required) | At least 32 bytes. Encrypts the stored secrets and the JWT signing key. To change it, see [Rotate the master key](#rotate-the-master-key).                                                                                                                                                                                                 |
+| `QUARKUS_DATASOURCE_USERNAME`<br>`QUARKUS_DATASOURCE_PASSWORD`<br>`QUARKUS_DATASOURCE_JDBC_URL` |            | PostgreSQL access.                                                                                                                                                                                                                                                                                                                         |
+| `MP_JWT_VERIFY_ISSUER`                                                                          |            | Issuer of the JWT tokens.                                                                                                                                                                                                                                                                                                                  |
+| `SCHEDULER_STRATEGY`                                                                            | `database` | `none` when workers run the checks (see [Cluster mode](#cluster-mode)).                                                                                                                                                                                                                                                                    |
+| `SCHEDULER_WORKER_CONCURRENCY`                                                                  | `4`        | Checks run in parallel.                                                                                                                                                                                                                                                                                                                    |
+| `QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING`<br>`QUARKUS_HTTP_PROXY_TRUSTED_PROXIES`           | `false`<br>`127.0.0.1,::1`| Only behind a proxy that changes the `Host` header: `true` reads `X-Forwarded-Host` and `X-Forwarded-For`, but only from the listed proxy addresses (IPs or CIDR). They choose the custom domain of a status page, so never list addresses that clients can use.                                                                           |
+| `MAINTENANCE_HORIZON_DAYS`<br>`MAINTENANCE_MAX_DURATION_HOURS`                                  | `90`, `24` | Maintenance windows. Same values on the application and the workers.                                                                                                                                                                                                                                                                       |
+| `NOTIFICATIONS_DISPLAY_TIMEZONE`                                                                | `UTC`      | Zone of the dates in Slack, Teams, Telegram, Matrix, ntfy, Gotify, Web Push and e-mail notifications (IANA name, e.g. `Europe/Paris`). Same value on the application and the workers. Webhook payloads stay in UTC (ISO-8601).                                                                                                             |
+| `NOTIFICATIONS_DATE_FORMAT`                                                                     | see right  | Format of those dates, as a [Java `DateTimeFormatter` pattern](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html#patterns) (English words). Default `dd/MM/yyyy HH:mm:ss VV`. See [Notification date format](#notification-date-format). Same value on the application and the workers. |
+| `NOTIFICATIONS_WEB_PUSH_SUBJECT`                                                                | repo URL   | Contact given to the browser push services with each Web Push notification (`mailto:you@example.com` or an `https://` URL). Same value on the application and the workers. Browser notifications need the interface served over HTTPS (or `localhost`).                                                                                    |
+| `NOTIFICATIONS_PAGERDUTY_EVENTS_URL`                                                            | PagerDuty  | PagerDuty Events API v2 endpoint (`https://events.pagerduty.com/v2/enqueue`). Accounts in the EU service region use `https://events.eu.pagerduty.com/v2/enqueue`. Same value on the application and the workers.                                                                                                                           |
+| `RESET_ADMIN_PASSWORD`                                                                          |            | E-mail of an admin locked out: on startup, its password is replaced by a temporary one printed in the logs, to change at the next sign-in. Its two-factor authentication is turned off too. Remove it once done.                                                                                                                           |
+| `TWO_FACTOR_ISSUER`                                                                             | see right  | Name of the entry created in Bitwarden or the authenticator app when a user turns on two-factor authentication (`Uptime Kotlin`).                                                                                                                                                                                                          |
 
-    - `QUARKUS_DATASOURCE_USERNAME` : The username of your PostgreSQL database
-    - `QUARKUS_DATASOURCE_PASSWORD` : The password of your PostgreSQL database
-    - `QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://[host][:port][/database]` : The URL of your PostgreSQL database
+<details>
+<summary>Use your own JWT keys</summary>
 
-   3.3 JWT Configuration:
+Set both variables and mount the files: `MP_JWT_VERIFY_PUBLICKEY_LOCATION` (public key) and
+`SMALLRYE_JWT_SIGN_KEY_LOCATION` (private key, PKCS#8).
 
-    - `MP_JWT_VERIFY_PUBLICKEY_LOCATION` : The location of the public key used to verify the JWT token
-    - `MP_JWT_VERIFY_ISSUER` : The issuer of the JWT token
-    - `SMALLRYE_JWT_SIGN_KEY_LOCATION` : The location of the private key used to sign the JWT token
-
-   3.4 Schedulers Configuration:
-
-    - `QUARKUS_SCHEDULER_STRATEGY` : scheduler strategy of the API (`db-lock`, or `none` if the workers produce the
-      checks).
-
-   3.5 Maintenance windows (set the same values on the API and the workers):
-
-    - `MAINTENANCE_HORIZON_DAYS` (default `90`) : how far ahead recurring windows are unrolled into occurrences.
-    - `MAINTENANCE_MAX_DURATION_HOURS` (default `24`) : longest window the API accepts.
-
-
-4. Start the application with docker-compose
-
-```bash
-   docker compose up -d
-```
-
-5. Access the application
-
-```bash
-   http://localhost:8888
-```
+</details>
 
 ### Cluster mode
 
-The cluster mode allows you to run multiple API/Workers instances in parallel, distributing monitoring checks and
-notifications across them. Redis is used for shared state and distributed locking (preventing duplicate checks), while
-RabbitMQ handles task queuing between instances.
-
-#### Add Workers
+Run the `uptime-kotlin` image with `SCHEDULER_STRATEGY: none` (it can be replicated behind a load balancer) and add
+workers. The workers share a job queue stored in PostgreSQL, no extra service is needed.
 
 ```yaml
 uptime-kotlin-worker:
   image: ghcr.io/theomeunier/uptime-kotlin/worker:latest
   container_name: uptime_kotlin_worker
+  restart: unless-stopped
   environment:
     TZ: Europe/Paris
     SCHEDULER_STRATEGY: database
     SCHEDULER_WORKER_NAME: worker-primary
     SCHEDULER_WORKER_CONCURRENCY: "4"
-    MAINTENANCE_HORIZON_DAYS: "90"
-    MAINTENANCE_MAX_DURATION_HOURS: "24"
     QUARKUS_DATASOURCE_USERNAME: uptime-kotlin
-    QUARKUS_DATASOURCE_PASSWORD: uptime-kotlin
-    QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://uptime_database:5432/uptime-kotlin
-    ENCRYPTION_MASTER_KEY: superKeyMasterSensileData0123456789
+    QUARKUS_DATASOURCE_PASSWORD: change-me
+    QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/uptime-kotlin
+    ENCRYPTION_MASTER_KEY: GENERATE_WITH_openssl_rand
   depends_on:
-    - uptime_kotlin_api
-  networks:
-    - app_network
-
+    - uptime-kotlin
 ```
 
-#### Configure the` variable environnement` file
+`SCHEDULER_WORKER_NAME` must be unique per worker. Checks left by a stopped worker are picked up by the others after
+30 seconds.
 
-1. Cluster mode
+### Rotate the master key
 
-   On the **API**: `QUARKUS_SCHEDULER_STRATEGY` set to `db-lock`.
+1. Generate a new key (`openssl rand -base64 32`).
+2. On the application **and every worker**: put the new key in `ENCRYPTION_MASTER_KEY` and the old one in
+   `ENCRYPTION_PREVIOUS_MASTER_KEYS` (comma-separated if there are several).
+3. Restart. On startup the application re-encrypts every stored secret with the new key and logs
+   `Re-encrypted N stored secret(s)`. A warning lists the secrets no key could decrypt, to be re-entered.
+4. Remove `ENCRYPTION_PREVIOUS_MASTER_KEYS` at the next deployment.
 
-   On each **worker** (these are `SCHEDULER_*` variables, not `QUARKUS_SCHEDULER_*`):
+A lost key cannot be recovered: the secrets it encrypted must be re-entered, and the `jwt_signing_keys` row deleted
+(this signs everyone out).
 
-    - `SCHEDULER_STRATEGY`: `database` to run checks from the queue, `none` (default) to stay idle.
-    - `SCHEDULER_WORKER_NAME`: name of the worker, unique for each instance.
-    - `SCHEDULER_WORKER_CONCURRENCY` (default `1`): checks run in parallel by this worker. Keep it under the datasource
-      pool size.
+## Images
+
+| Image                                      | Role                                     |
+|--------------------------------------------|------------------------------------------|
+| `ghcr.io/theomeunier/uptime-kotlin`        | Web interface, API and monitoring checks |
+| `ghcr.io/theomeunier/uptime-kotlin/worker` | Monitoring checks only (cluster mode)    |
+
+Both run on `linux/amd64` and `linux/arm64` (64-bit OS only).
+
+### Build the images yourself
+
+Native compilation needs about 8 GB of RAM for Docker.
+
+```bash
+docker build -f docker/all-in-one/Dockerfile.native -t uptime-kotlin:local .
+docker build -f docker/worker/Dockerfile.native -t uptime-kotlin-worker:local .
+```
+
+## Built With
+
+[Kotlin](https://kotlinlang.org/) · [Quarkus](https://quarkus.io/) (GraalVM native image) ·
+[React](https://react.dev/) · [PostgreSQL](https://www.postgresql.org/) · [Docker](https://www.docker.com/)
 
 ## Contributing
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any
-contributions you make are **greatly appreciated**.
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md), then:
 
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also
-simply open an issue with the tag "enhancement". Don't forget to give the project a star! Thanks again!
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a pull request
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+You can also open an issue with the `enhancement` label. If you like the project, a ⭐ helps a lot!
+
+## Security
+
+To report a vulnerability, please **do not open a public issue**: see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.

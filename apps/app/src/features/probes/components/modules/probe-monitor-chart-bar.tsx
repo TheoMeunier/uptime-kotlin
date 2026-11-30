@@ -10,12 +10,17 @@ interface ProbeMonitorChartBarProps {
 	monitors: Monitor[];
 	probeStatus: string;
 	barCount?: number;
+	compact?: boolean;
 }
 
-export default function ProbeMonitorChartBar({ monitors, probeStatus, barCount = 40 }: ProbeMonitorChartBarProps) {
+export default function ProbeMonitorChartBar({
+	monitors,
+	probeStatus,
+	barCount = 40,
+	compact = false,
+}: ProbeMonitorChartBarProps) {
 	const { t, i18n } = useTranslation();
 
-	/* Les secondes comptent ici : deux checks consecutifs peuvent tomber dans la meme minute. */
 	const formatBarTime = (value: string) => formatTime(value, i18n.language, { withSeconds: true });
 	const formatBarDate = (value: string) => formatDayLong(value, i18n.language);
 
@@ -65,17 +70,14 @@ export default function ProbeMonitorChartBar({ monitors, probeStatus, barCount =
 	const bars = allBars.slice(-barCount);
 	const emptyBars = barCount - bars.length;
 
-	const barBase = 'h-8 flex-1 rounded-[2px] transition-opacity hover:opacity-60';
+	const barHeight = compact ? 'h-6' : 'h-8';
+	const barBase = `${barHeight} flex-1 rounded-[2px] transition-opacity hover:opacity-60`;
 
 	return (
 		<div className="w-full">
-			<div className="my-3 flex h-8 w-full items-end gap-[3px]">
-				{/*
-				 * Slots with no check at all. Much lighter than the paused colour: "we never
-				 * looked" and "we deliberately stopped looking" are different facts.
-				 */}
+			<div className={`flex w-full items-end ${compact ? 'h-6 gap-[2px]' : 'my-3 h-8 gap-[3px]'}`}>
 				{Array.from({ length: emptyBars }).map((_, i) => (
-					<div key={`empty-${i}`} className="bg-status-nodata h-8 flex-1 rounded-[2px]" />
+					<div key={`empty-${i}`} className={`bg-status-nodata ${barHeight} flex-1 rounded-[2px]`} />
 				))}
 
 				{bars.map((item) => {

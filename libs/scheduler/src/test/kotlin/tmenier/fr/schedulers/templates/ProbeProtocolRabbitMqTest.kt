@@ -12,7 +12,7 @@ import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.HttpRabbitMqHealthCheck
 import tmenier.fr.schedulers.services.RabbitMqHealthCheck
 import java.net.InetSocketAddress
-import java.time.LocalDateTime
+import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicReference
 
@@ -96,6 +96,16 @@ class ProbeProtocolRabbitMqTest {
         assertTrue(result.message.contains("authentication failed"))
     }
 
+    @Test
+    fun `passes the probe timeout to the health check`() {
+        var received: Int? = null
+        val executor = ProbeProtocolRabbitMq(RabbitMqHealthCheck { _, timeoutSeconds -> received = timeoutSeconds })
+
+        executor.execute(probe(timeout = 12), content(), true)
+
+        assertEquals(12, received)
+    }
+
     private fun content() =
         ProbeContent.RabbitMq(
             managementNodes = "https://rabbitmq.example.com:15672",
@@ -103,12 +113,12 @@ class ProbeProtocolRabbitMqTest {
             password = "secret",
         )
 
-    private fun probe() =
+    private fun probe(timeout: Int = 5) =
         ProbeDTO(
             id = UUID.randomUUID(),
             name = "RabbitMQ test",
             interval = 60,
-            timeout = 5,
+            timeout = timeout,
             retry = 1,
             intervalRetry = 1,
             enabled = true,
@@ -117,7 +127,7 @@ class ProbeProtocolRabbitMqTest {
             lastRun = null,
             status = ProbeMonitorLogStatus.SUCCESS,
             content = content(),
-            createdAt = LocalDateTime.now(),
-            updatedAt = LocalDateTime.now(),
+            createdAt = Instant.now(),
+            updatedAt = Instant.now(),
         )
 }

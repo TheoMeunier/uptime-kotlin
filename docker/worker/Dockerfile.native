@@ -1,0 +1,42 @@
+ARG MANDREL_IMAGE=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-21
+
+FROM ${MANDREL_IMAGE} AS back
+USER root
+WORKDIR /project
+COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
+COPY gradle/ gradle/
+COPY libs/ libs/
+COPY backend/ backend/
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew :backend:worker:assemble -x test --no-daemon \
+      -Dquarkus.native.enabled=true \
+      -Dquarkus.package.jar.enabled=false \
+      -Dquarkus.native.container-build=false
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.7 AS ping
+RUN microdnf install -y iputils glibc-common libcap \
+    && microdnf clean all \
+    && mkdir -p /out/usr/bin /out/usr/lib64 \
+    && cp /usr/bin/ping /out/usr/bin/ping \
+    && ldd /usr/bin/ping | awk '/=> \// {print $3}' \
+       | grep -vE '/(libc|libm|libpthread|libdl|ld-linux[^/]*)\.so' \
+       | while read -r lib; do cp -L "$lib" /out/usr/lib64/; done \
+    && setcap cap_net_raw+ep /out/usr/bin/ping \
+    && getcap /out/usr/bin/ping \
+    && ls -lR /out
+
+FROM quay.io/quarkus/ubi9-quarkus-micro-image:2.0
+WORKDIR /work/
+RUN chown 1001 /work \
+    && chmod "g+rwX" /work \
+    && chown 1001:root /work
+COPY --from=back --chown=1001:root --chmod=0755 /project/backend/worker/build/*-runner /work/application
+COPY --from=ping /out/ /
+
+ARG APP_VERSION=dev
+ENV UPTIME_VERSION=${APP_VERSION}
+
+EXPOSE 8082 9002
+USER 1001
+
+ENTRYPOINT ["./application", "-Dquarkus.http.host=0.0.0.0"]

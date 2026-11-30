@@ -1,9 +1,49 @@
 const en = {
+	clipboard: {
+		copy: 'Copy',
+		copied: 'Copied',
+		failed: 'Could not copy to the clipboard',
+	},
+	datetime_picker: {
+		pick_date: 'Pick a date',
+		time: 'Time',
+		hours: 'Hours',
+		minutes: 'Minutes',
+		period: 'AM or PM',
+	},
 	errors: {
+		chunk: {
+			title: 'A new version is available',
+			reloading: 'Uptime Kotlin was updated since this tab was opened. Reloading the page…',
+			stalled: 'This page could not load the latest version. Check your connection, then reload.',
+		},
+		crash: {
+			title: 'Something went wrong',
+			description:
+				'This page hit an unexpected error. Reloading usually fixes it; otherwise, go back to the dashboard.',
+			details: 'Technical details',
+		},
+		actions: {
+			reload: 'Reload',
+			dashboard: 'Back to dashboard',
+			report: 'Report this bug',
+			status: 'Global status',
+		},
+		not_found: {
+			title: 'Page not found',
+			description: 'This address doesn’t match any page. Check the link, or go back to the dashboard.',
+		},
 		load: {
 			title: 'Could not load this data',
 			description: 'The API did not answer. It may be restarting, or unreachable from your browser.',
 		},
+	},
+
+	unsaved_changes: {
+		title: 'Leave without saving?',
+		description: 'Your changes to this form have not been saved. They will be lost if you leave this page.',
+		stay: 'Keep editing',
+		leave: 'Leave without saving',
 	},
 
 	app: {
@@ -33,11 +73,29 @@ const en = {
 			username: 'Username',
 			address_from: 'Address From',
 			address_to: 'Address To',
+			section_smtp_server: 'SMTP server',
+			section_authentication: 'Authentication',
+			section_addresses: 'Sender and recipients',
+			see_documentation: 'See the documentation',
 			host: 'Host',
 			url: 'Url',
 			enabled: 'Enabled',
 			method: 'Method',
 			bot_name: 'Bot name',
+			bot_token: 'Bot token',
+			chat_id: 'Chat ID',
+			message_thread_id: 'Topic ID (optional)',
+			server_url: 'Server URL',
+			topic: 'Topic',
+			access_token: 'Access token (optional)',
+			remove_access_token: 'Remove the access token',
+			app_token: 'Application token',
+			routing_key: 'Integration key',
+			homeserver_url: 'Homeserver URL',
+			matrix_access_token: 'Access token',
+			room_id: 'Room ID',
+			severity: 'Severity',
+			web_push: 'Browser notifications',
 		},
 		placeholder: {
 			email: 'john.doe@exemple.com',
@@ -48,7 +106,43 @@ const en = {
 			bot_name: 'Uptime Kotlin',
 		},
 		description: {
+			smtp_security: 'Which one should I pick?',
+			bot_token: 'Given by @BotFather when you create the bot. When editing, leave empty to keep the current token.',
+			chat_id: 'Numeric ID (negative for groups and channels) or @channelname. The bot must be a member of the chat.',
+			message_thread_id: 'To post in a specific topic of a forum group.',
+			server_url: 'https://ntfy.sh, or the address of your self-hosted ntfy server.',
+			topic: 'Letters, digits, - and _. On ntfy.sh topics are public: pick a name that is hard to guess.',
+			access_token: 'Only for a protected topic (tk_… token). When editing, leave empty to keep the current token.',
+			gotify_server_url:
+				'The server address, without /message. Behind a reverse proxy, include its path (e.g. https://example.com/gotify).',
+			app_token: 'Created under Apps in Gotify. When editing, leave empty to keep the current token.',
+			homeserver_url:
+				'Address of the homeserver hosting the bot account (e.g. https://matrix.org). Behind a reverse proxy, include its path.',
+			matrix_access_token:
+				'Access token of the bot account (Settings → Help & About in Element, or the login API). When editing, leave empty to keep the current token.',
+			room_id:
+				'Internal room ID (!…:server, under Settings → Advanced in Element), not an alias. The bot must have joined the room. End-to-end encrypted rooms are not supported: use an unencrypted room.',
+			routing_key:
+				'Events API v2 integration key of a PagerDuty service (Integrations tab). When editing, leave empty to keep the current key.',
+			severity:
+				'Severity of the alert opened when a monitor goes down (critical by default). The test opens an info alert and resolves it at once.',
+			web_push:
+				'Native notifications in the browsers below, even when the tab is closed. Add each browser or device that should be alerted.',
 			password: 'Must be at least 8 characters long',
+		},
+		web_push: {
+			subscribe: 'Add this browser',
+			subscribing: 'Waiting for your permission…',
+			this_browser: 'This browser',
+			empty: 'No browser yet.',
+			remove: 'Remove this browser',
+			label_placeholder: 'Name of this browser',
+			insecure: 'Browser notifications need the interface served over HTTPS (or localhost).',
+			unsupported: 'This browser does not support push notifications.',
+			denied: 'Notifications are blocked for this site: allow them in the browser settings, then reload the page.',
+			failed: 'Could not subscribe this browser. Try again, or check that the server is reachable.',
+			os_hint:
+				'Nothing shows up? Check that the system allows notifications for this browser (on macOS: System Settings › Notifications) and that Focus / Do Not Disturb is off. The test is sent to this browser only.',
 		},
 	},
 
@@ -57,6 +151,7 @@ const en = {
 		retry: 'Try again',
 		close: 'Close',
 		cancel: 'Cancel',
+		download: 'Download',
 		loading: 'Logging...',
 		exporting: 'Exporting...',
 		create: 'Create {{entity}}',
@@ -91,11 +186,23 @@ const en = {
 	},
 
 	validation: {
+		summary: 'Fix the following before saving:',
 		passwords_mismatch: 'Passwords do not match',
 		password_must_differ: 'New password must be different from the current password',
 		password_required: 'Password is required',
 		alert_repeat_seconds: 'Use 0 to disable, or at least 60 seconds',
+		timeout_interval: 'The timeout must be shorter than the interval',
 		recurrence_until_after_start: 'The recurrence must end after its first occurrence',
+		telegram_bot_token: 'Invalid token (expected format: 123456789:AAH…)',
+		telegram_chat_id: 'Invalid chat ID (a number or @channelname)',
+		ntfy_topic: 'Invalid topic (letters, digits, - and _, 64 characters max)',
+		gotify_app_token: 'Application token required',
+		pagerduty_routing_key: 'Integration key required',
+		matrix_room_id: 'Invalid room ID (expected !abcdef:example.org)',
+		matrix_access_token: 'Access token required',
+		web_push_subscription: 'Add at least one browser',
+		hostname: 'Invalid hostname or IP address (e.g. smtp.gmail.com)',
+		email_list: 'Invalid email list (separate addresses with commas)',
 	},
 
 	select: {
@@ -105,6 +212,29 @@ const en = {
 
 	pages: {
 		status_page: {
+			powered_by: 'Powered by',
+			uptime: {
+				state: {
+					up: 'Operational',
+					degraded: 'Degraded',
+					down: 'Outage',
+					maintenance: 'Maintenance',
+					nodata: 'No data',
+				},
+				checks_one: 'over {{count}} check',
+				checks_other: 'over {{count}} checks',
+				failures_one: '{{count}} failed check',
+				failures_other: '{{count}} failed checks',
+				maintenance_one: '{{count}} check during maintenance',
+				maintenance_other: '{{count}} checks during maintenance',
+				ago_hours_one: '{{count}} hour ago',
+				ago_hours_other: '{{count}} hours ago',
+				ago_days_one: '{{count}} day ago',
+				ago_days_other: '{{count}} days ago',
+				today: 'Today',
+				no_data: 'No data',
+				label: 'uptime',
+			},
 			title: 'Health Dashboard',
 			subtitle: 'Real-time infrastructure monitoring',
 			description: {
@@ -124,6 +254,19 @@ const en = {
 				maintenance_one: '1 service under maintenance',
 				maintenance_other: '{{count}} services under maintenance',
 			},
+			layout: {
+				label: 'Display',
+				grid: 'Grid',
+				list: 'List',
+				columns: {
+					service: 'Service',
+				},
+			},
+			not_found: {
+				title: 'Status page not found',
+				description: 'No status page is published at /status/{{slug}}.',
+				description_global: 'No public status page is available at this address.',
+			},
 			empty: {
 				title: 'No monitor yet',
 				description: 'Add a monitor to start watching your infrastructure.',
@@ -132,6 +275,15 @@ const en = {
 		login: {
 			title: 'Login to your account',
 			description: 'Please enter your credentials to log in.',
+			forgot: 'Forgot your password? Ask an admin to reset it.',
+		},
+		change_password: {
+			title: 'Choose a new password',
+			description: 'Your password was reset. Choose your own before continuing.',
+			temporary: 'Temporary password',
+			submit: 'Save and continue',
+			sign_out: 'Sign out',
+			required: 'Change your password before continuing.',
 		},
 	},
 
@@ -150,6 +302,11 @@ const en = {
 			title: 'No notification channel yet',
 			description: 'Create one to be alerted when a monitor goes down.',
 		},
+		type_group: {
+			chat: 'Team chat',
+			push: 'Push notifications',
+			other: 'Email & webhook',
+		},
 		label: {
 			is_default: 'Default',
 			set_as_default: 'Have the notification by default',
@@ -157,9 +314,10 @@ const en = {
 			notification_name: 'Notification name',
 		},
 		placeholder: {
-			notification_name: 'Discord bot',
+			notification_name: '{{ type }} alerts',
 		},
 		alerts: {
+			invalid: 'Some fields are invalid: check the form.',
 			create: 'Notification {{ data }} successfully created',
 			update: 'Notification {{ data }} successfully updated',
 			remove: 'Notification successfully removed',
@@ -175,12 +333,48 @@ const en = {
 			network: 'Web & network',
 			database: 'Databases',
 			messaging: 'Messaging & mail',
+			containers: 'Containers',
+			jobs: 'Jobs & crons',
+		},
+
+		push: {
+			title: 'Push URL',
+			description: 'Call this URL at the end of your job. The monitor goes down if no call arrives in time.',
+			token_hidden: 'Only admins can see the push URL: it is enough to report the probe up or down.',
+			schedule_description:
+				'Your job calls the monitor URL; nothing is contacted from here. Without a call for {{ deadline }}, the monitor goes down. The deadline is checked every minute.',
+			equals: '≈ {{ duration }}',
+			check_description: 'Deadline checked every minute',
+			never: 'No call received yet.',
+			example_cron: 'Cron job',
+			example_failure: 'Report a failure',
+			regenerate: 'New URL',
+			regenerate_title: 'Generate a new URL?',
+			regenerate_description:
+				'The current URL stops working immediately. Every job calling it must be updated, otherwise the monitor will go down.',
+			regenerated: 'New push URL generated',
+			last_call: 'Last call',
+			expected_every: 'Expected every',
+			grace: '+ {{ grace }} grace',
+			calls_received: 'Calls received',
+			just_now: 'Just now',
+			ago: '{{ duration }} ago',
+			never_short: 'Never',
+			failure_reported: 'failure reported',
+			examples: 'Integration examples',
 		},
 
 		section: {
 			target: 'What to monitor',
 			schedule: 'Schedule',
 			schedule_description: 'How often the probe runs, and how it retries before raising an alert.',
+			schedule_check: 'Check',
+			schedule_check_description: 'One check per interval, abandoned if no answer arrives within the timeout.',
+			schedule_retry: 'On failure',
+			schedule_retry_description:
+				'How many retries, and how long between them, before the service is marked down and a notification is sent.',
+			unit_seconds: 's',
+			unit_times: 'times',
 			settings: 'Settings',
 			notifications_description: 'Channels alerted when this monitor goes down.',
 		},
@@ -202,6 +396,8 @@ const en = {
 			duplicate: 'Duplicate monitor',
 		},
 		label: {
+			period_seconds: 'Expected every',
+			grace_seconds: 'Grace period',
 			http_method: 'HTTP method',
 			follow_redirects: 'Follow redirects',
 			max_latency_ms: 'Maximum latency (ms)',
@@ -217,8 +413,14 @@ const en = {
 			dns_port: 'DNS port',
 			notification_certificate: 'Certificate expiry notification',
 			ignore_certificate_errors: 'Ignore TLS / SSL errors for HTTS websites',
+			websocket_url: 'WebSocket URL',
+			websocket_subprotocol: 'Subprotocol (optional)',
+			websocket_ignore_certificate_errors: 'Ignore TLS / SSL errors for wss:// URLs',
+			docker_container_name: 'Container name or ID',
+			docker_host: 'Docker host',
 			http_code_allowed: 'Accepted Status Codes',
 			dns_record: 'DNS record',
+			ping_ip: 'Hostname / IP address',
 			ping_heartbeat_interval: 'Heartbeat interval',
 			ping_max_packet: 'Max packet loss',
 			ping_size: 'Packet size',
@@ -231,6 +433,10 @@ const en = {
 			mysql_query: 'Query',
 			redis_connection_string: 'Redis connection string',
 			redis_command: 'Command',
+			mongodb_connection_string: 'MongoDB connection string',
+			mongodb_command: 'Command (JSON document)',
+			oracle_connection_string: 'Oracle connection string',
+			oracle_query: 'Query',
 			smtp_hostname: 'Hostname / IP address',
 			smtp_port: 'Port',
 			smtp_security: 'SMTP security',
@@ -243,11 +449,13 @@ const en = {
 			rabbitmq_username: 'RabbitMQ username',
 			rabbitmq_password: 'RabbitMQ password',
 			protocol: 'Monitor protocol',
-			interval: 'Check interval (s)',
+			interval: 'Interval',
+			timeout: 'Timeout',
 			name_monitor: 'Monitor name',
 			retry: 'Retries',
-			interval_retry: 'Retry interval (s)',
+			interval_retry: 'Retry delay',
 			alert_repeat_seconds: 'Resend alert every (s)',
+			notifications: 'Notifications',
 			remove_confirmation: 'Confirm the monitor name',
 		},
 		tls: {
@@ -269,6 +477,11 @@ const en = {
 			max_peak: 'Max peak',
 			min: 'Min',
 		},
+		tabs: {
+			logs: 'Logs',
+			incidents: 'Incidents',
+		},
+
 		chart: {
 			title: 'Response time',
 			description: 'Showing probe response times for {{range}}',
@@ -295,14 +508,17 @@ const en = {
 				'The check fails when the response is slower. Between 1 and 5000 ms, since the HTTP client times out after 5 s. Leave empty to disable the threshold.',
 			remove: 'This action is irreversible. All associated data will be permanently deleted',
 			check_now_disabled: 'Resume this monitor to run a check.',
-			purge_logs: 'This will permanently delete the full history for this monitor.',
+			purge_logs:
+				'This will permanently delete the detailed check results of this monitor. Its uptime history is kept.',
 			dns_server: 'Cloudflare is the default server. You can change the resolver server anytime.',
+			websocket_subprotocol: 'Sent in Sec-WebSocket-Protocol. The server must accept it, otherwise the monitor fails.',
+			docker_host:
+				'unix:///var/run/docker.sock for the local engine, or tcp://host:2375 (e.g. a read-only docker-socket-proxy). The worker needs access to it.',
 			dns_port: 'DNS server port. Defaults to 53. You can change the port at any time.',
 			smtp_security:
 				"'SMTPS' tests implicit SMTP/TLS; 'Ignore TLS' connects in plain text; 'STARTTLS' connects, sends STARTTLS and verifies the server certificate. None of these checks sends an email.",
 			rabbitmq_management_nodes:
 				'Enter RabbitMQ management node URLs including protocol and port, separated by commas. Example: https://node1.rabbitmq.com:15672',
-			internal_retry: 'Maximum retries before the service is marked as down and a notification is sent',
 			alert_repeat_seconds:
 				'While the monitor stays down, announce the alert again on the same channels at this interval. 0 sends a single notification, as before. Minimum 60 s.',
 			check_interval: 'Check every {{ interval }} seconds',
@@ -321,6 +537,7 @@ const en = {
 		},
 		placeholder: {
 			name_monitor: 'Production API',
+			alert_repeat_seconds: '0 — disabled',
 			username: 'Username',
 			password: 'Password',
 			bearer_token: 'Bearer token',
@@ -337,6 +554,88 @@ const en = {
 			check_now_already_running: 'A check is already running for this monitor',
 			paused: 'Monitor paused',
 			resumed: 'Monitor resumed',
+		},
+	},
+
+	incidents: {
+		title: 'Incidents',
+		description: 'Every outage that raised an alert, from the first failed check to the recovery.',
+		ongoing: {
+			title: 'Ongoing',
+			description: 'Monitors currently down. The duration counts from the first failed check.',
+			empty: 'No ongoing incident: every alerted monitor has recovered.',
+			since: 'since {{time}}',
+		},
+		history: {
+			title: 'History',
+			closed: 'Resolved incidents',
+			hint: 'Durations are measured between two checks: a monitor checked every 5 minutes cannot see an outage shorter than that.',
+		},
+		summary: {
+			count: 'Incidents',
+			ongoing: '{{count}} ongoing',
+			downtime: 'Total downtime',
+			mttr: 'Mean time to recovery',
+			mttr_empty: 'No incident resolved yet',
+			longest: 'Longest incident',
+		},
+		filters: {
+			probe: 'Monitor',
+			all_probes: 'All monitors',
+			period: 'Period',
+			periods: {
+				'24h': 'Last 24 hours',
+				'7d': 'Last 7 days',
+				'30d': 'Last 30 days',
+				'90d': 'Last 90 days',
+				'365d': 'Last 12 months',
+			},
+			months: 'Calendar months',
+			this_month: 'This month',
+		},
+		table: {
+			probe: 'Monitor',
+			started: 'Started',
+			ended: 'Resolved',
+			duration: 'Duration',
+			cause: 'Cause',
+		},
+		acknowledge: {
+			action: 'Acknowledge',
+			hint: 'Silences the reminders of this outage. The recovery is still announced.',
+			done: 'Acknowledged at {{time}}',
+			success: 'Incident acknowledged: no more reminders for this outage.',
+			closed: 'This incident is already resolved: it can no longer be acknowledged.',
+		},
+		note: {
+			add: 'Add a note',
+			edit: 'Edit the note',
+			title: 'Incident note',
+			description: '{{probe}}, since {{time}}. Shown in the history: the cause, what was done.',
+			placeholder: 'E.g. certificate expired, renewed at 09:40',
+			length: '{{length}} / {{max}}',
+			save: 'Save',
+			saved: 'Note saved',
+		},
+		probe: {
+			see_all: 'Full history',
+		},
+		export: {
+			hint: 'Downloads the incidents of this period, ongoing ones included, as a CSV file.',
+			too_large: 'Too many incidents in this period to export them: choose a shorter one.',
+		},
+		closed_reason: {
+			RECOVERY: 'Recovered',
+			PROBE_DISABLED: 'Monitor paused',
+		},
+		empty: {
+			title: 'No incident over this period',
+			description: 'An incident appears here as soon as a monitor raises an alert.',
+		},
+		pagination: {
+			range: '{{from}}–{{to}} of {{total}}',
+			previous: 'Previous',
+			next: 'Next',
 		},
 	},
 
@@ -424,7 +723,7 @@ const en = {
 		},
 		description: {
 			current_password: 'For security reasons, confirm the password you use today.',
-			update_password: 'Changing your password will log you out of all your sessions. You will need to log in again.',
+			update_password: 'Changing your password signs out your other sessions.',
 			update_profile: 'Manage your personal information to keep your account accurate and secure.',
 			create_first_user: 'Enter your email address to create the first user and initialize the application.',
 			preferences: 'Stored in this browser, not on your account: another browser keeps its own choice.',
@@ -454,7 +753,7 @@ const en = {
 			notifications: 'Notifications',
 			last_24_hours: 'Last 24 hours',
 			response_time_average: 'Response time average',
-			incidents: 'Incidents',
+			incidents: 'Failed checks',
 			checks_executed: 'Checks executed',
 		},
 
@@ -472,8 +771,12 @@ const en = {
 
 		events: {
 			title: 'Recent events',
-			description: 'State changes across your monitors',
-			empty: 'No state change in the last 7 days',
+			description: 'Incidents opened and resolved',
+			empty: 'No incident yet',
+			see_all: 'All incidents',
+			opened: 'Outage',
+			ongoing: 'Ongoing',
+			lasted: 'after {{duration}} down',
 		},
 
 		legend: {
@@ -495,6 +798,249 @@ const en = {
 		last_6_hours: 'Last 6 hours',
 		last_24_hours: 'Last 24 hours',
 		last_7_days: 'Last 7 days',
+	},
+
+	onboarding: {
+		progress: 'Step {{current}} of {{total}}',
+		actions: {
+			start: "Let's go",
+			next: 'Next',
+			previous: 'Back',
+			skip: 'Skip tour',
+			finish: 'Done',
+			create_monitor: 'Create my first monitor',
+		},
+		steps: {
+			welcome: {
+				title: 'Welcome to Uptime Kotlin',
+				description:
+					'A quick tour of the interface — about a minute. You can replay this guide at any time from your profile menu.',
+			},
+			new_monitor: {
+				title: 'Create a monitor',
+				description:
+					'A monitor regularly checks that a service answers: website (HTTP), WebSocket, TCP port, ping, DNS, databases (PostgreSQL, MySQL, SQL Server, Oracle, Redis, MongoDB), SMTP, Kafka, RabbitMQ or Docker containers. Start here.',
+			},
+			dashboard: {
+				title: 'Dashboard',
+				description: 'The big picture: monitors up and down, average uptime, response times and the latest events.',
+			},
+			monitors: {
+				title: 'Your monitors',
+				description:
+					'Every monitor is listed here with its live status. Open one to see its history and response times, or run a check right away. Use the filter once the list grows.',
+			},
+			incidents: {
+				title: 'Incidents',
+				description:
+					'Every outage that raised an alert, from the first failed check to the recovery: what is down right now, the history, total downtime and mean time to recovery.',
+			},
+			maintenances: {
+				title: 'Maintenance',
+				description:
+					'Schedule a maintenance window before planned work: alerts stay silent and uptime is not counted against you, while checks keep running.',
+			},
+			status_page: {
+				title: 'Status pages',
+				description:
+					'Public pages, no sign-in required. /status shows every monitor; create as many curated pages as you like at /status/<name>, with your own groups and order.',
+			},
+			header: {
+				title: 'Freshness and theme',
+				description:
+					'Data refreshes on its own every minute; this indicator shows the last update. Next to it, switch between light and dark themes.',
+			},
+			settings: {
+				title: 'Settings',
+				description:
+					'Your account, your password and above all notifications — Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, browser, email or webhook — to hear about an outage right away. Language, log retention and this guide live here too.',
+			},
+			done: {
+				title: "You're all set",
+				description:
+					'The most useful next step: create your first monitor, then attach a notification so you get alerted.',
+			},
+		},
+	},
+
+	status_pages: {
+		private: 'Private',
+		uptime_period: {
+			H1: 'Last hour, check by check',
+			D1: '24 hours',
+			D7: '7 days',
+			D30: '30 days',
+			D60: '60 days',
+			D90: '90 days',
+		},
+		title: {
+			index: 'Status pages',
+			create: 'New status page',
+			update: 'Edit status page',
+			remove: 'Delete this status page?',
+		},
+		description: {
+			index:
+				'Public pages to share with your users. Each one shows the monitors you pick, in groups and in the order you choose.',
+			editor: 'Pick the monitors to show, group them and drag them into place.',
+			remove: '“{{title}}” will no longer be reachable at /status/{{slug}}. Monitors are not affected.',
+		},
+		actions: {
+			back: 'All status pages',
+			create: 'New status page',
+			view: 'View page',
+		},
+		global: {
+			title: 'All monitors',
+			description: 'Built-in page, every enabled monitor',
+			private_description: 'Only users signed in to this instance can see /status.',
+			alerts: {
+				private: 'The “All monitors” page is now private.',
+				public: 'The “All monitors” page is now public.',
+			},
+		},
+		count: {
+			groups_one: '{{count}} group',
+			groups_other: '{{count}} groups',
+			probes_one: '{{count}} monitor',
+			probes_other: '{{count}} monitors',
+		},
+		empty: {
+			title: 'No custom status page yet',
+			description: 'Create one to publish a selection of monitors at its own address, for instance /status/my-company.',
+		},
+		form: {
+			settings: 'Settings',
+			title: 'Title',
+			title_placeholder: 'My company — service status',
+			slug: 'Address',
+			slug_description: 'Lower-case letters, digits and dashes. This is the public address of the page.',
+			description: 'Description',
+			description_placeholder: 'Shown under the title',
+			default_layout: 'Default layout',
+			default_layout_description: 'Visitors can still switch; their choice is remembered.',
+			uptime_period: 'Availability shown',
+			uptime_period_description: 'How far back the bar of each monitor goes.',
+			private: 'Private page',
+			private_description:
+				'Only users signed in to this instance can see it. Its monitors are also hidden from visitors on /status.',
+			custom_domain: 'Custom domain',
+			custom_domain_description:
+				'Optional. Point a CNAME to {{host}} and add the domain to your reverse proxy, which handles HTTPS. The page is then served at the root of that domain.',
+			save: 'Save',
+			unsaved: 'Unsaved changes',
+			layout_title: 'Groups and monitors',
+			layout_description: 'Drag the handles to reorder groups, or to move a monitor within a group or to another one.',
+			add_group: 'Add a group',
+			group_name: 'Group name',
+			group_name_placeholder: 'Untitled group',
+			remove_group: 'Remove group',
+			move_group: 'Move group',
+			move_probe: 'Move {{name}}',
+			remove_probe: 'Remove {{name}}',
+			add_probe: 'Add a monitor',
+			search_probe: 'Search a monitor…',
+			no_probe_left: 'No monitor left to add.',
+			empty_group: 'Drop a monitor here, or add one below.',
+			unknown_probe: 'Deleted monitor',
+		},
+		validation: {
+			title: 'The title is required.',
+			slug: 'Use lower-case letters, digits and single dashes only.',
+			custom_domain: 'Enter a domain name, e.g. status.example.com.',
+			custom_domain_private: 'A private page cannot have a custom domain.',
+		},
+		alerts: {
+			created: 'Status page “{{title}}” created',
+			updated: 'Status page “{{title}}” saved',
+			removed: 'Status page deleted',
+		},
+	},
+
+	announcements: {
+		title: {
+			index: 'Announcements',
+			create: 'New announcement',
+			update: 'Edit announcement',
+			remove: 'Delete this announcement?',
+		},
+		description: {
+			index:
+				'Messages shown at the top of your public status pages: an ongoing problem, planned work, a piece of news.',
+			remove: '“{{title}}” will disappear from the status pages. This cannot be undone.',
+		},
+		severity: {
+			INFO: 'Information',
+			DEGRADED: 'Degraded service',
+			OUTAGE: 'Outage',
+			MAINTENANCE: 'Maintenance',
+		},
+		state: {
+			SCHEDULED: 'Scheduled',
+			ACTIVE: 'Shown',
+			ENDED: 'Ended',
+		},
+		state_detail: {
+			starts: 'From {{date}}',
+			until: 'Until {{date}}',
+			ended: 'Ended {{date}}',
+			no_end: 'Until you end it',
+		},
+		actions: {
+			create: 'New announcement',
+			publish: 'Publish',
+			save: 'Save',
+			end: 'End now',
+		},
+		form: {
+			title: 'Title',
+			title_placeholder: 'Slow responses on the API',
+			severity: 'Severity',
+			body: 'Message',
+			body_placeholder: 'What is happening, who is affected, what you are doing about it.',
+			body_description: 'Plain text; line breaks are kept.',
+			starts_at: 'Shown from',
+			starts_at_description: 'In your time zone. A later date schedules it.',
+			ends_at: 'Shown until',
+			ends_at_description: 'In your time zone.',
+			has_ends_at: 'Set an end date',
+			has_ends_at_on: 'The announcement disappears on its own at this date.',
+			has_ends_at_off: 'No end date: the announcement stays until you end it.',
+			pages: 'Status pages',
+			pages_description: 'The pages where the announcement appears.',
+			show_on_global: 'Also show on /status',
+			show_on_global_description: 'The built-in page with every monitor.',
+		},
+		validation: {
+			title: 'The title is required.',
+			starts_at: 'Choose when the announcement appears.',
+			ends_after_start: 'The end must come after the start.',
+			ends_at_required: 'Choose when the announcement disappears, or turn off the end date.',
+			target: 'Choose at least one page, or /status.',
+		},
+		table: {
+			title: 'Announcement',
+			state: 'State',
+			pages: 'Pages',
+			actions: 'Actions',
+			no_target: 'No page any more',
+		},
+		empty: {
+			title: 'No announcement yet',
+			description: 'Publish one to tell your users about a problem or planned work, right on your status pages.',
+		},
+		alerts: {
+			created: 'Announcement “{{title}}” published',
+			updated: 'Announcement “{{title}}” saved',
+			ended: 'Announcement ended, it no longer shows on the status pages',
+			removed: 'Announcement deleted',
+			not_started: 'This announcement has not started yet: edit or delete it instead.',
+		},
+		public: {
+			current: 'Current announcements',
+			posted: 'Posted {{date}}',
+			until: 'until {{date}}',
+		},
 	},
 
 	layout: {
@@ -532,10 +1078,274 @@ const en = {
 			},
 			settings: 'Settings',
 			logout: 'Logout',
+			guide: 'User guide',
+			report_issue: 'Report an issue',
+			documentation: 'Documentation',
+			new_tab: '(opens in a new tab)',
+			release_notes: 'Release notes',
 			dashboard: 'Dashboard',
-			status_page: 'Status page',
+			status_page: 'Status pages',
+			announcements: 'Announcements',
+			incidents: 'Incidents',
 			maintenances: 'Maintenance',
 			new_monitor: 'New monitor',
+		},
+	},
+	file_dropzone: {
+		prompt: 'Drop your file here or',
+		browse: 'browse',
+		replace: 'Replace',
+		remove: 'Remove the file',
+	},
+	backup: {
+		tab: 'Backup',
+		download: {
+			title: 'Download a backup',
+			description:
+				'Monitors, notification channels, maintenances, status pages and announcements, in a JSON file. Check history, incidents, users and settings are not included.',
+			plain_label: 'Plain-text secrets',
+			secrets: {
+				encrypted:
+					'Passwords, tokens and connection strings stay encrypted with the master key: the file can only be restored on an instance with the same ENCRYPTION_MASTER_KEY. Webhook URLs, and the headers, request bodies and credentials of HTTP monitors, stay in clear in the file.',
+				plain:
+					'Secrets are written in clear: the file works on any instance, but anyone who reads it gets every password and token. Keep it like a password.',
+			},
+			button: 'Download',
+		},
+		restore: {
+			title: 'Restore a backup',
+			description:
+				'The file is analysed first: nothing is written until you confirm. Valid items are restored in one go, invalid ones are left out.',
+			file: 'Backup file',
+			file_hint: '.json file created with “Download a backup”',
+			conflict: 'When an item already exists',
+			conflict_description: 'An item already exists when it has the same name (the same slug for a status page).',
+			conflict_strategy: {
+				skip: {
+					title: 'Keep the existing one',
+					description: 'Items already present are left untouched; links in the file point to them.',
+				},
+				rename: {
+					title: 'Restore a renamed copy',
+					description: 'A copy is created under a new name, such as “API (2)” or “status-2”.',
+				},
+			},
+			analyze: 'Analyse',
+			confirm: 'Restore {{count}} item(s)',
+			restoring: 'Restoring…',
+			invalid_json: 'This file is not valid JSON',
+			nothing: 'The file holds nothing to restore',
+			done: '{{count}} item(s) restored',
+			summary: {
+				preview: '{{create}} to create · {{skip}} skipped · {{error}} with errors',
+				done: '{{create}} created · {{skip}} skipped · {{error}} with errors',
+			},
+			renamed_from: 'Renamed from “{{name}}”',
+		},
+		column: {
+			kind: 'Type',
+			name: 'Name',
+			result: 'Result',
+		},
+		kind: {
+			NOTIFICATION: 'Notification channel',
+			PROBE: 'Monitor',
+			MAINTENANCE: 'Maintenance',
+			STATUS_PAGE: 'Status page',
+			ANNOUNCEMENT: 'Announcement',
+		},
+		outcome: {
+			preview: {
+				CREATE: 'To create',
+				RENAME: 'To rename',
+				SKIP: 'Skipped',
+				ERROR: 'Error',
+			},
+			done: {
+				CREATE: 'Created',
+				RENAME: 'Renamed',
+				SKIP: 'Skipped',
+				ERROR: 'Not restored',
+			},
+		},
+		issue: {
+			MISSING_KEY: 'Name missing',
+			SECRET_UNREADABLE: 'A secret was encrypted with another master key: back up again with plain-text secrets',
+			INVALID: '{{detail}}',
+			ALREADY_EXISTS: 'Already exists: the existing one is kept',
+			DUPLICATE_IN_FILE: 'Same name earlier in the file: only the first one is restored',
+			UNKNOWN_REFERENCE: 'Link ignored: {{target}} {{detail}} is neither in the file nor restored',
+			PUSH_URL_REGENERATED: 'A new push URL is generated: update the jobs that call it',
+		},
+	},
+	retention: {
+		tab: 'Data retention',
+		title: 'Monitor history retention',
+		description:
+			'How long check results are kept. Older results are deleted every night at 03:30. Each monitor can override this value.',
+		label: {
+			default: 'Keep history for',
+			probe: 'Keep history for',
+			custom_days: 'Number of days',
+		},
+		option: {
+			inherit: 'Default ({{value}})',
+			forever: 'Forever',
+			days: '{{count}} days',
+			custom: 'Custom…',
+		},
+		description_probe:
+			'Detailed check results older than this are deleted every night. The uptime history is kept in hourly summaries and is not affected.',
+		description_default:
+			'Applies to every monitor that has no retention of its own. Only detailed check results are deleted: uptimes keep their whole history. Minimum 7 days.',
+		validation: 'Retention must be at least 7 days and at most 3650 days',
+		alerts: {
+			updated: 'Retention updated',
+		},
+		confirm: {
+			title: 'Shorten the history?',
+			description:
+				'{{count}} check result(s) older than {{days}} days will be permanently deleted at the next nightly purge.',
+			oldest: 'Oldest result kept today: {{date}}',
+			confirm: 'Shorten',
+		},
+	},
+	users: {
+		tab: 'Users',
+		title: {
+			reset_password: 'Reset this password?',
+			reset_password_done: 'Temporary password',
+			index: 'Users',
+			create: 'Add a user',
+			remove: 'Remove this user?',
+		},
+		description: {
+			reset_password:
+				'{{name}} will be signed out everywhere and will have to choose a new password at their next sign-in.',
+			reset_password_done:
+				'Give this password to {{name}}. It is shown only once; they will choose a new one when signing in.',
+			index:
+				'Everyone who can sign in. Admins change everything; read-only users follow the monitoring without changing it.',
+			create: 'Choose the initial password and send it to them yourself. They can change it from their profile.',
+			remove: '{{name}} will be signed out everywhere and will no longer be able to sign in.',
+		},
+		actions: {
+			reset_password: 'Reset password',
+			resetting: 'Resetting...',
+			create: 'Add a user',
+		},
+		form: {
+			password: 'Initial password',
+			password_description: 'At least 8 characters.',
+			role: 'Role',
+		},
+		role: {
+			ADMIN: 'Admin',
+			VIEWER: 'Read-only',
+		},
+		role_description: {
+			ADMIN: 'Full access, including user management.',
+			VIEWER: 'Sees monitors, incidents and status pages; only changes their own profile.',
+		},
+		you: 'You',
+		reset_pending: 'Reset pending',
+		reset_pending_hint: 'Has not chosen a new password yet',
+		alerts: {
+			created: '{{name}} added',
+			removed: 'User removed',
+		},
+		errors: {
+			own_password: 'Change your own password from your profile.',
+			last_admin: 'The instance needs at least one admin.',
+			own_account: 'You cannot remove yourself.',
+			email_already_used: 'An account already uses this email address.',
+			read_only: 'Your account is read-only: ask an admin to make this change.',
+		},
+		read_only: {
+			title: 'Read-only access',
+			description: 'You see everything; ask an admin to make changes.',
+		},
+	},
+	two_factor: {
+		tab: 'Two-factor auth',
+		title: 'Two-factor authentication',
+		description:
+			'Ask for a code from an authenticator app (Bitwarden, Aegis, 1Password, Google Authenticator…) at each sign-in.',
+		status: {
+			on: 'On',
+			off: 'Off',
+			enabled_since: 'On since {{date}}.',
+			codes_remaining_one: '{{count}} recovery code left.',
+			codes_remaining_other: '{{count}} recovery codes left.',
+		},
+		setup: {
+			intro: 'Even with your password, nobody can sign in without the 6-digit code generated by your app.',
+			start: 'Turn on',
+			starting: 'Preparing…',
+			qr_alt: 'QR code to add the account to an authenticator app',
+			scan: 'Scan this QR code with your authenticator app.',
+			bitwarden_hint:
+				'With Bitwarden: edit the login item of this site, then scan the QR code or paste the key below into the "Authenticator key (TOTP)" field. Bitwarden will then fill in the code at sign-in.',
+			manual_key: 'Key for a manual entry',
+			code_label: 'Code from the app',
+			code_hint: 'Enter the 6-digit code shown by the app to confirm.',
+			confirm: 'Confirm and turn on',
+			confirming: 'Checking…',
+		},
+		recovery: {
+			title: 'Your recovery codes',
+			description:
+				'Each code works once, if you lose access to your app. Keep them somewhere safe: they will not be shown again.',
+			copy_all: 'Copy all',
+			done: 'I saved my codes',
+			file_header: 'Uptime Kotlin recovery codes ({{host}}). Each code works once.',
+			regenerate: 'New recovery codes',
+			regenerate_title: 'New recovery codes',
+			regenerate_description: 'The current codes will stop working. Enter a code from your app to continue.',
+			regenerating: 'Generating…',
+		},
+		disable: {
+			button: 'Turn off',
+			title: 'Turn off two-factor authentication',
+			description: 'Your password alone will be enough to sign in again.',
+			code_label: 'Code from the app or recovery code',
+			confirm: 'Turn off',
+			disabling: 'Turning off…',
+		},
+		login: {
+			title: 'Two-factor authentication',
+			description: 'Enter the 6-digit code from your authenticator app.',
+			recovery_description: 'Enter one of your recovery codes. It will no longer work afterwards.',
+			code_label: 'Code',
+			code_hint: 'Bitwarden can fill it in for you.',
+			recovery_label: 'Recovery code',
+			use_recovery: 'Use a recovery code',
+			use_app: 'Use the code from the app',
+			verify: 'Verify',
+			verifying: 'Verifying…',
+			back: 'Back to sign in',
+		},
+		alerts: {
+			disabled: 'Two-factor authentication is off.',
+		},
+		errors: {
+			challenge_invalid: 'This sign-in has expired. Enter your password again.',
+			invalid_code: 'Invalid code.',
+			too_many_attempts: 'Too many invalid codes. Wait 15 minutes, then sign in again.',
+			already_enabled: 'Two-factor authentication is already on.',
+			setup_required: 'Start the setup again.',
+			not_enabled: 'Two-factor authentication is off.',
+			own: 'Turn off your own two-factor authentication from your profile.',
+			invalid_current_password: 'Current password is incorrect.',
+		},
+		admin: {
+			badge: '2FA',
+			badge_hint: 'Two-factor authentication on',
+			disable: 'Turn off two-factor authentication',
+			disable_title: 'Turn off two-factor authentication?',
+			disable_description:
+				'{{name}} will sign in with their password only, then can turn it on again from their profile. Use it when the authenticator and the recovery codes are lost.',
+			disabled: 'Two-factor authentication turned off.',
 		},
 	},
 };

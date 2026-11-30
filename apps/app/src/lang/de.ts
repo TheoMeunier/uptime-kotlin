@@ -2,12 +2,53 @@ import type en from '@/lang/en.ts';
 
 // Typisiert auf `en`: ein fehlender oder überzähliger Schlüssel ist ein Compile-Fehler.
 const de: typeof en = {
+	clipboard: {
+		copy: 'Kopieren',
+		copied: 'Kopiert',
+		failed: 'Kopieren in die Zwischenablage fehlgeschlagen',
+	},
+	datetime_picker: {
+		pick_date: 'Datum wählen',
+		time: 'Uhrzeit',
+		hours: 'Stunden',
+		minutes: 'Minuten',
+		period: 'Vormittag oder Nachmittag',
+	},
 	errors: {
+		chunk: {
+			title: 'Eine neue Version ist verfügbar',
+			reloading: 'Uptime Kotlin wurde aktualisiert, seit dieser Tab geöffnet wurde. Seite wird neu geladen…',
+			stalled: 'Die neue Version konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.',
+		},
+		crash: {
+			title: 'Etwas ist schiefgelaufen',
+			description:
+				'Auf dieser Seite ist ein unerwarteter Fehler aufgetreten. Neu laden hilft meistens; andernfalls kehren Sie zum Dashboard zurück.',
+			details: 'Technische Details',
+		},
+		actions: {
+			reload: 'Neu laden',
+			dashboard: 'Zurück zum Dashboard',
+			report: 'Fehler melden',
+			status: 'Globaler Status',
+		},
+		not_found: {
+			title: 'Seite nicht gefunden',
+			description: 'Diese Adresse entspricht keiner Seite. Prüfen Sie den Link oder kehren Sie zum Dashboard zurück.',
+		},
 		load: {
 			title: 'Diese Daten konnten nicht geladen werden',
 			description:
 				'Die API hat nicht geantwortet. Sie startet möglicherweise neu oder ist vom Browser aus nicht erreichbar.',
 		},
+	},
+
+	unsaved_changes: {
+		title: 'Ohne Speichern verlassen?',
+		description:
+			'Ihre Änderungen an diesem Formular wurden nicht gespeichert. Sie gehen verloren, wenn Sie diese Seite verlassen.',
+		stay: 'Weiter bearbeiten',
+		leave: 'Ohne Speichern verlassen',
 	},
 
 	app: {
@@ -37,11 +78,29 @@ const de: typeof en = {
 			username: 'Benutzername',
 			address_from: 'Absender',
 			address_to: 'Empfänger',
+			section_smtp_server: 'SMTP-Server',
+			section_authentication: 'Authentifizierung',
+			section_addresses: 'Absender und Empfänger',
+			see_documentation: 'Zur Dokumentation',
 			host: 'Host',
 			url: 'URL',
 			enabled: 'Aktiviert',
 			method: 'Methode',
 			bot_name: 'Bot-Name',
+			bot_token: 'Bot-Token',
+			chat_id: 'Chat-ID',
+			message_thread_id: 'Themen-ID (optional)',
+			server_url: 'Server-URL',
+			topic: 'Thema (Topic)',
+			access_token: 'Zugriffstoken (optional)',
+			remove_access_token: 'Zugriffstoken entfernen',
+			app_token: 'Anwendungstoken',
+			routing_key: 'Integrationsschlüssel',
+			homeserver_url: 'Homeserver-URL',
+			matrix_access_token: 'Zugriffstoken',
+			room_id: 'Raum-ID',
+			severity: 'Schweregrad',
+			web_push: 'Browser-Benachrichtigungen',
 		},
 		placeholder: {
 			email: 'max.mustermann@beispiel.de',
@@ -52,7 +111,48 @@ const de: typeof en = {
 			bot_name: 'Uptime Kotlin',
 		},
 		description: {
+			smtp_security: 'Welches Protokoll wählen?',
+			bot_token:
+				'Wird von @BotFather beim Erstellen des Bots ausgegeben. Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
+			chat_id: 'Numerische ID (negativ für Gruppen und Kanäle) oder @kanalname. Der Bot muss Mitglied des Chats sein.',
+			message_thread_id: 'Um in einem bestimmten Thema einer Forengruppe zu posten.',
+			server_url: 'https://ntfy.sh oder die Adresse Ihres selbst gehosteten ntfy-Servers.',
+			topic:
+				'Buchstaben, Ziffern, - und _. Auf ntfy.sh sind Themen öffentlich: wählen Sie einen schwer zu erratenden Namen.',
+			access_token:
+				'Nur für ein geschütztes Thema (tk_…-Token). Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
+			gotify_server_url:
+				'Die Serveradresse, ohne /message. Hinter einem Reverse-Proxy dessen Pfad angeben (z. B. https://example.com/gotify).',
+			app_token: 'Wird in Gotify unter Apps erstellt. Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
+			homeserver_url:
+				'Adresse des Homeservers, der das Bot-Konto hostet (z. B. https://matrix.org). Hinter einem Reverse Proxy dessen Pfad angeben.',
+			matrix_access_token:
+				'Zugriffstoken des Bot-Kontos (Einstellungen → Hilfe und Info in Element oder über die Login-API). Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
+			room_id:
+				'Interne Raum-ID (!…:server, in Element unter Einstellungen → Erweitert), kein Alias. Der Bot muss dem Raum beigetreten sein. Ende-zu-Ende-verschlüsselte Räume werden nicht unterstützt: verwenden Sie einen unverschlüsselten Raum.',
+			routing_key:
+				'Events-API-v2-Integrationsschlüssel eines PagerDuty-Dienstes (Reiter Integrations). Beim Bearbeiten leer lassen, um den aktuellen Schlüssel zu behalten.',
+			severity:
+				'Schweregrad des Alarms, der beim Ausfall eines Monitors geöffnet wird (standardmäßig critical). Der Test öffnet einen info-Alarm und löst ihn sofort auf.',
+			web_push:
+				'Native Benachrichtigungen in den unten aufgeführten Browsern, auch bei geschlossenem Tab. Fügen Sie jeden Browser oder jedes Gerät hinzu, das benachrichtigt werden soll.',
 			password: 'Mindestens 8 Zeichen',
+		},
+		web_push: {
+			subscribe: 'Diesen Browser hinzufügen',
+			subscribing: 'Warte auf Ihre Erlaubnis…',
+			this_browser: 'Dieser Browser',
+			empty: 'Noch kein Browser.',
+			remove: 'Diesen Browser entfernen',
+			label_placeholder: 'Name dieses Browsers',
+			insecure: 'Browser-Benachrichtigungen erfordern eine über HTTPS (oder localhost) ausgelieferte Oberfläche.',
+			unsupported: 'Dieser Browser unterstützt keine Push-Benachrichtigungen.',
+			denied:
+				'Benachrichtigungen sind für diese Seite blockiert: Erlauben Sie sie in den Browsereinstellungen und laden Sie die Seite neu.',
+			failed:
+				'Dieser Browser konnte nicht abonniert werden. Versuchen Sie es erneut oder prüfen Sie, ob der Server erreichbar ist.',
+			os_hint:
+				'Es erscheint nichts? Prüfen Sie, ob das System Benachrichtigungen für diesen Browser erlaubt (unter macOS: Systemeinstellungen › Mitteilungen) und ob der Fokus-Modus aus ist. Der Test geht nur an diesen Browser.',
 		},
 	},
 
@@ -61,6 +161,7 @@ const de: typeof en = {
 		retry: 'Erneut versuchen',
 		close: 'Schließen',
 		cancel: 'Abbrechen',
+		download: 'Herunterladen',
 		loading: 'Anmeldung…',
 		exporting: 'Export läuft…',
 		create: '{{entity}} erstellen',
@@ -95,11 +196,23 @@ const de: typeof en = {
 	},
 
 	validation: {
+		summary: 'Bitte vor dem Speichern korrigieren:',
 		passwords_mismatch: 'Die Passwörter stimmen nicht überein',
 		password_must_differ: 'Das neue Passwort muss sich vom aktuellen unterscheiden',
 		password_required: 'Passwort ist erforderlich',
 		alert_repeat_seconds: '0 zum Deaktivieren, sonst mindestens 60 Sekunden',
+		timeout_interval: 'Das Timeout muss kürzer als das Intervall sein',
 		recurrence_until_after_start: 'Die Wiederholung muss nach ihrem ersten Auftreten enden',
+		telegram_bot_token: 'Ungültiges Token (erwartetes Format: 123456789:AAH…)',
+		telegram_chat_id: 'Ungültige Chat-ID (Zahl oder @kanalname)',
+		ntfy_topic: 'Ungültiges Thema (Buchstaben, Ziffern, - und _, max. 64 Zeichen)',
+		gotify_app_token: 'Anwendungstoken erforderlich',
+		pagerduty_routing_key: 'Integrationsschlüssel erforderlich',
+		matrix_room_id: 'Ungültige Raum-ID (erwartet: !abcdef:example.org)',
+		matrix_access_token: 'Zugriffstoken erforderlich',
+		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
+		hostname: 'Ungültiger Hostname oder ungültige IP-Adresse (z. B. smtp.gmail.com)',
+		email_list: 'Ungültige E-Mail-Liste (Adressen durch Kommas trennen)',
 	},
 
 	select: {
@@ -109,6 +222,29 @@ const de: typeof en = {
 
 	pages: {
 		status_page: {
+			powered_by: 'Bereitgestellt von',
+			uptime: {
+				state: {
+					up: 'Betriebsbereit',
+					degraded: 'Eingeschränkt',
+					down: 'Ausfall',
+					maintenance: 'Wartung',
+					nodata: 'Keine Daten',
+				},
+				checks_one: 'bei {{count}} Prüfung',
+				checks_other: 'bei {{count}} Prüfungen',
+				failures_one: '{{count}} fehlgeschlagene Prüfung',
+				failures_other: '{{count}} fehlgeschlagene Prüfungen',
+				maintenance_one: '{{count}} Prüfung während einer Wartung',
+				maintenance_other: '{{count}} Prüfungen während einer Wartung',
+				ago_hours_one: 'Vor {{count}} Stunde',
+				ago_hours_other: 'Vor {{count}} Stunden',
+				ago_days_one: 'Vor {{count}} Tag',
+				ago_days_other: 'Vor {{count}} Tagen',
+				today: 'Heute',
+				no_data: 'Keine Daten',
+				label: 'Verfügbarkeit',
+			},
 			title: 'Statusübersicht',
 			subtitle: 'Infrastrukturüberwachung in Echtzeit',
 			description: {
@@ -128,6 +264,19 @@ const de: typeof en = {
 				maintenance_one: '1 Dienst in Wartung',
 				maintenance_other: '{{count}} Dienste in Wartung',
 			},
+			layout: {
+				label: 'Ansicht',
+				grid: 'Raster',
+				list: 'Liste',
+				columns: {
+					service: 'Dienst',
+				},
+			},
+			not_found: {
+				title: 'Statusseite nicht gefunden',
+				description: 'Unter /status/{{slug}} ist keine Statusseite veröffentlicht.',
+				description_global: 'Unter dieser Adresse ist keine öffentliche Statusseite verfügbar.',
+			},
 			empty: {
 				title: 'Noch kein Monitor',
 				description: 'Legen Sie einen Monitor an, um Ihre Infrastruktur zu überwachen.',
@@ -136,6 +285,15 @@ const de: typeof en = {
 		login: {
 			title: 'Bei Ihrem Konto anmelden',
 			description: 'Bitte geben Sie Ihre Zugangsdaten ein.',
+			forgot: 'Passwort vergessen? Bitten Sie einen Admin, es zurückzusetzen.',
+		},
+		change_password: {
+			title: 'Neues Passwort wählen',
+			description: 'Ihr Passwort wurde zurückgesetzt. Wählen Sie ein eigenes, um fortzufahren.',
+			temporary: 'Temporäres Passwort',
+			submit: 'Speichern und fortfahren',
+			sign_out: 'Abmelden',
+			required: 'Ändern Sie Ihr Passwort, um fortzufahren.',
 		},
 	},
 
@@ -154,6 +312,11 @@ const de: typeof en = {
 			title: 'Noch kein Benachrichtigungskanal',
 			description: 'Legen Sie einen an, um bei einem Ausfall benachrichtigt zu werden.',
 		},
+		type_group: {
+			chat: 'Team-Chat',
+			push: 'Push-Benachrichtigungen',
+			other: 'E-Mail & Webhook',
+		},
 		label: {
 			is_default: 'Standard',
 			set_as_default: 'Diese Benachrichtigung als Standard verwenden',
@@ -161,9 +324,10 @@ const de: typeof en = {
 			notification_name: 'Name der Benachrichtigung',
 		},
 		placeholder: {
-			notification_name: 'Discord-Bot',
+			notification_name: '{{ type }}-Benachrichtigungen',
 		},
 		alerts: {
+			invalid: 'Einige Felder sind ungültig: Bitte prüfen Sie das Formular.',
 			create: 'Benachrichtigung {{ data }} erstellt',
 			update: 'Benachrichtigung {{ data }} aktualisiert',
 			remove: 'Benachrichtigung gelöscht',
@@ -179,6 +343,37 @@ const de: typeof en = {
 			network: 'Web und Netzwerk',
 			database: 'Datenbanken',
 			messaging: 'Messaging und E-Mail',
+			containers: 'Container',
+			jobs: 'Jobs & Crons',
+		},
+
+		push: {
+			title: 'Push-URL',
+			description:
+				'Rufen Sie diese URL am Ende Ihres Jobs auf. Kommt kein Aufruf rechtzeitig, gilt der Monitor als ausgefallen.',
+			token_hidden:
+				'Nur Administratoren sehen die Push-URL: Sie genügt, um den Monitor als erreichbar oder ausgefallen zu melden.',
+			schedule_description:
+				'Ihr Job ruft die URL des Monitors auf; von hier aus wird nichts kontaktiert. Ohne Aufruf innerhalb von {{ deadline }} gilt der Monitor als ausgefallen. Die Frist wird jede Minute geprüft.',
+			equals: '≈ {{ duration }}',
+			check_description: 'Frist wird jede Minute geprüft',
+			never: 'Noch kein Aufruf empfangen.',
+			example_cron: 'Cronjob',
+			example_failure: 'Fehler melden',
+			regenerate: 'Neue URL',
+			regenerate_title: 'Neue URL erzeugen?',
+			regenerate_description:
+				'Die aktuelle URL funktioniert sofort nicht mehr. Alle Jobs, die sie aufrufen, müssen angepasst werden, sonst fällt der Monitor aus.',
+			regenerated: 'Neue Push-URL erzeugt',
+			last_call: 'Letzter Aufruf',
+			expected_every: 'Erwartet alle',
+			grace: '+ {{ grace }} Toleranz',
+			calls_received: 'Empfangene Aufrufe',
+			just_now: 'Gerade eben',
+			ago: 'Vor {{ duration }}',
+			never_short: 'Nie',
+			failure_reported: 'Fehler gemeldet',
+			examples: 'Integrationsbeispiele',
 		},
 
 		section: {
@@ -186,6 +381,14 @@ const de: typeof en = {
 			schedule: 'Zeitplan',
 			schedule_description:
 				'Wie oft die Prüfung läuft und wie oft sie wiederholt wird, bevor ein Alarm ausgelöst wird.',
+			schedule_check: 'Prüfung',
+			schedule_check_description:
+				'Eine Prüfung pro Intervall, abgebrochen, wenn innerhalb des Timeouts keine Antwort kommt.',
+			schedule_retry: 'Bei Fehlschlag',
+			schedule_retry_description:
+				'Wie viele Wiederholungen und wie lange dazwischen, bevor der Dienst als ausgefallen gilt und benachrichtigt wird.',
+			unit_seconds: 's',
+			unit_times: 'mal',
 			settings: 'Einstellungen',
 			notifications_description: 'Kanäle, die bei einem Ausfall dieses Monitors benachrichtigt werden.',
 		},
@@ -207,6 +410,8 @@ const de: typeof en = {
 			duplicate: 'Monitor duplizieren',
 		},
 		label: {
+			period_seconds: 'Erwartet alle',
+			grace_seconds: 'Toleranz',
 			http_method: 'HTTP-Methode',
 			follow_redirects: 'Weiterleitungen folgen',
 			max_latency_ms: 'Maximale Latenz (ms)',
@@ -222,8 +427,14 @@ const de: typeof en = {
 			dns_port: 'DNS-Port',
 			notification_certificate: 'Benachrichtigung bei Zertifikatsablauf',
 			ignore_certificate_errors: 'TLS-/SSL-Fehler bei HTTPS-Seiten ignorieren',
+			websocket_url: 'WebSocket-URL',
+			websocket_subprotocol: 'Subprotokoll (optional)',
+			websocket_ignore_certificate_errors: 'TLS-/SSL-Fehler bei wss://-URLs ignorieren',
+			docker_container_name: 'Container-Name oder -ID',
+			docker_host: 'Docker-Host',
 			http_code_allowed: 'Akzeptierte Statuscodes',
 			dns_record: 'DNS-Eintrag',
+			ping_ip: 'Hostname / IP-Adresse',
 			ping_heartbeat_interval: 'Heartbeat-Intervall',
 			ping_max_packet: 'Maximaler Paketverlust',
 			ping_size: 'Paketgröße',
@@ -236,6 +447,10 @@ const de: typeof en = {
 			mysql_query: 'Abfrage',
 			redis_connection_string: 'Redis-Verbindungszeichenfolge',
 			redis_command: 'Befehl',
+			mongodb_connection_string: 'MongoDB-Verbindungszeichenfolge',
+			mongodb_command: 'Befehl (JSON-Dokument)',
+			oracle_connection_string: 'Oracle-Verbindungszeichenfolge',
+			oracle_query: 'Abfrage',
 			smtp_hostname: 'Hostname / IP-Adresse',
 			smtp_port: 'Port',
 			smtp_security: 'SMTP-Sicherheit',
@@ -248,11 +463,13 @@ const de: typeof en = {
 			rabbitmq_username: 'RabbitMQ-Benutzername',
 			rabbitmq_password: 'RabbitMQ-Passwort',
 			protocol: 'Protokoll des Monitors',
-			interval: 'Prüfintervall (s)',
+			interval: 'Intervall',
+			timeout: 'Timeout',
 			name_monitor: 'Name des Monitors',
 			retry: 'Wiederholungen',
-			interval_retry: 'Abstand zwischen Wiederholungen (s)',
+			interval_retry: 'Abstand',
 			alert_repeat_seconds: 'Alarm erneut senden alle (s)',
+			notifications: 'Benachrichtigungen',
 			remove_confirmation: 'Namen des Monitors bestätigen',
 		},
 		tls: {
@@ -274,6 +491,11 @@ const de: typeof en = {
 			max_peak: 'Höchstwert',
 			min: 'Minimum',
 		},
+		tabs: {
+			logs: 'Protokoll',
+			incidents: 'Störungen',
+		},
+
 		chart: {
 			title: 'Antwortzeit',
 			description: 'Antwortzeiten der Prüfungen über {{range}}',
@@ -300,15 +522,18 @@ const de: typeof en = {
 				'Die Prüfung schlägt fehl, wenn die Antwort langsamer ist. Zwischen 1 und 5000 ms, da der HTTP-Client nach 5 s abbricht. Leer lassen, um die Schwelle zu deaktivieren.',
 			remove: 'Dieser Vorgang ist unwiderruflich. Alle zugehörigen Daten werden endgültig gelöscht',
 			check_now_disabled: 'Setzen Sie diesen Monitor fort, um eine Prüfung zu starten.',
-			purge_logs: 'Dies löscht die gesamte Historie dieses Monitors endgültig.',
+			purge_logs:
+				'Dies löscht die einzelnen Prüfergebnisse dieses Monitors endgültig. Die Uptime-Historie bleibt erhalten.',
 			dns_server: 'Cloudflare ist der Standardserver. Sie können den Resolver jederzeit wechseln.',
+			websocket_subprotocol:
+				'Wird in Sec-WebSocket-Protocol gesendet. Der Server muss es akzeptieren, sonst schlägt der Monitor fehl.',
+			docker_host:
+				'unix:///var/run/docker.sock für die lokale Engine oder tcp://host:2375 (z. B. ein schreibgeschützter docker-socket-proxy). Der Worker braucht Zugriff darauf.',
 			dns_port: 'Port des DNS-Servers. Standard ist 53. Jederzeit änderbar.',
 			smtp_security:
 				'„SMTPS“ prüft implizites SMTP/TLS; „TLS ignorieren“ verbindet im Klartext; „STARTTLS“ verbindet, sendet STARTTLS und prüft das Serverzertifikat. Keine dieser Prüfungen versendet eine E-Mail.',
 			rabbitmq_management_nodes:
 				'Geben Sie die URLs der RabbitMQ-Management-Knoten samt Protokoll und Port an, durch Kommas getrennt. Beispiel: https://node1.rabbitmq.com:15672',
-			internal_retry:
-				'Anzahl der Wiederholungen, bevor der Dienst als ausgefallen gilt und eine Benachrichtigung ausgeht',
 			alert_repeat_seconds:
 				'Solange der Monitor ausgefallen bleibt, wird der Alarm in diesem Abstand erneut über dieselben Kanäle gesendet. 0 sendet wie bisher nur eine einzige Benachrichtigung. Minimum 60 s.',
 			check_interval: 'Prüfung alle {{ interval }} Sekunden',
@@ -327,6 +552,7 @@ const de: typeof en = {
 		},
 		placeholder: {
 			name_monitor: 'Produktions-API',
+			alert_repeat_seconds: '0 — deaktiviert',
 			username: 'Benutzername',
 			password: 'Passwort',
 			bearer_token: 'Bearer-Token',
@@ -343,6 +569,89 @@ const de: typeof en = {
 			check_now_already_running: 'Für diesen Monitor läuft bereits eine Prüfung',
 			paused: 'Monitor pausiert',
 			resumed: 'Monitor fortgesetzt',
+		},
+	},
+
+	incidents: {
+		title: 'Störungen',
+		description:
+			'Jeder Ausfall, der eine Benachrichtigung ausgelöst hat, von der ersten fehlgeschlagenen Prüfung bis zur Wiederherstellung.',
+		ongoing: {
+			title: 'Laufend',
+			description: 'Derzeit ausgefallene Monitore. Die Dauer zählt ab der ersten fehlgeschlagenen Prüfung.',
+			empty: 'Keine laufende Störung: Alle gemeldeten Monitore sind wiederhergestellt.',
+			since: 'seit {{time}}',
+		},
+		history: {
+			title: 'Verlauf',
+			closed: 'Behobene Störungen',
+			hint: 'Dauern werden zwischen zwei Prüfungen gemessen: Ein Monitor, der alle 5 Minuten prüft, erkennt keinen kürzeren Ausfall.',
+		},
+		summary: {
+			count: 'Störungen',
+			ongoing: '{{count}} laufend',
+			downtime: 'Gesamte Ausfallzeit',
+			mttr: 'Mittlere Wiederherstellungszeit',
+			mttr_empty: 'Noch keine Störung behoben',
+			longest: 'Längste Störung',
+		},
+		filters: {
+			probe: 'Monitor',
+			all_probes: 'Alle Monitore',
+			period: 'Zeitraum',
+			periods: {
+				'24h': 'Letzte 24 Stunden',
+				'7d': 'Letzte 7 Tage',
+				'30d': 'Letzte 30 Tage',
+				'90d': 'Letzte 90 Tage',
+				'365d': 'Letzte 12 Monate',
+			},
+			months: 'Kalendermonate',
+			this_month: 'Dieser Monat',
+		},
+		table: {
+			probe: 'Monitor',
+			started: 'Beginn',
+			ended: 'Behoben',
+			duration: 'Dauer',
+			cause: 'Ursache',
+		},
+		acknowledge: {
+			action: 'Bestätigen',
+			hint: 'Stoppt die Erinnerungen für diesen Ausfall. Die Wiederherstellung wird trotzdem gemeldet.',
+			done: 'Bestätigt um {{time}}',
+			success: 'Störung bestätigt: keine weiteren Erinnerungen für diesen Ausfall.',
+			closed: 'Diese Störung ist bereits behoben und kann nicht mehr bestätigt werden.',
+		},
+		note: {
+			add: 'Notiz hinzufügen',
+			edit: 'Notiz bearbeiten',
+			title: 'Notiz zur Störung',
+			description: '{{probe}}, seit {{time}}. Im Verlauf sichtbar: Ursache und Maßnahmen.',
+			placeholder: 'Z. B. Zertifikat abgelaufen, um 09:40 erneuert',
+			length: '{{length}} / {{max}}',
+			save: 'Speichern',
+			saved: 'Notiz gespeichert',
+		},
+		probe: {
+			see_all: 'Gesamter Verlauf',
+		},
+		export: {
+			hint: 'Lädt die Störungen dieses Zeitraums, laufende eingeschlossen, als CSV-Datei herunter.',
+			too_large: 'Zu viele Störungen in diesem Zeitraum für einen Export: Wählen Sie einen kürzeren Zeitraum.',
+		},
+		closed_reason: {
+			RECOVERY: 'Wiederhergestellt',
+			PROBE_DISABLED: 'Monitor pausiert',
+		},
+		empty: {
+			title: 'Keine Störung in diesem Zeitraum',
+			description: 'Eine Störung erscheint hier, sobald ein Monitor eine Benachrichtigung auslöst.',
+		},
+		pagination: {
+			range: '{{from}}–{{to}} von {{total}}',
+			previous: 'Zurück',
+			next: 'Weiter',
 		},
 	},
 
@@ -431,7 +740,7 @@ const de: typeof en = {
 		},
 		description: {
 			current_password: 'Bestätigen Sie aus Sicherheitsgründen Ihr aktuelles Passwort.',
-			update_password: 'Eine Passwortänderung meldet Sie von allen Sitzungen ab. Sie müssen sich neu anmelden.',
+			update_password: 'Eine Passwortänderung meldet Ihre anderen Sitzungen ab.',
 			update_profile: 'Pflegen Sie Ihre persönlichen Daten, damit Ihr Konto korrekt und sicher bleibt.',
 			create_first_user:
 				'Geben Sie Ihre E-Mail-Adresse ein, um den ersten Benutzer anzulegen und die Anwendung einzurichten.',
@@ -462,7 +771,7 @@ const de: typeof en = {
 			notifications: 'Benachrichtigungen',
 			last_24_hours: 'Letzte 24 Stunden',
 			response_time_average: 'Durchschnittliche Antwortzeit',
-			incidents: 'Störungen',
+			incidents: 'Fehlgeschlagene Prüfungen',
 			checks_executed: 'Ausgeführte Prüfungen',
 		},
 
@@ -480,8 +789,12 @@ const de: typeof en = {
 
 		events: {
 			title: 'Jüngste Ereignisse',
-			description: 'Statuswechsel Ihrer Monitore',
-			empty: 'Kein Statuswechsel in den letzten 7 Tagen',
+			description: 'Eröffnete und behobene Störungen',
+			empty: 'Noch keine Störung',
+			see_all: 'Alle Störungen',
+			opened: 'Ausfall',
+			ongoing: 'Laufend',
+			lasted: 'nach {{duration}} Ausfall',
 		},
 
 		legend: {
@@ -503,6 +816,253 @@ const de: typeof en = {
 		last_6_hours: 'Letzte 6 Stunden',
 		last_24_hours: 'Letzte 24 Stunden',
 		last_7_days: 'Letzte 7 Tage',
+	},
+
+	onboarding: {
+		progress: 'Schritt {{current}} von {{total}}',
+		actions: {
+			start: 'Los geht’s',
+			next: 'Weiter',
+			previous: 'Zurück',
+			skip: 'Tour überspringen',
+			finish: 'Fertig',
+			create_monitor: 'Ersten Monitor erstellen',
+		},
+		steps: {
+			welcome: {
+				title: 'Willkommen bei Uptime Kotlin',
+				description:
+					'Ein kurzer Rundgang durch die Oberfläche – etwa eine Minute. Sie können diese Anleitung jederzeit über Ihr Profilmenü erneut starten.',
+			},
+			new_monitor: {
+				title: 'Monitor erstellen',
+				description:
+					'Ein Monitor prüft regelmäßig, ob ein Dienst antwortet: Website (HTTP), WebSocket, TCP-Port, Ping, DNS, Datenbanken (PostgreSQL, MySQL, SQL Server, Oracle, Redis, MongoDB), SMTP, Kafka, RabbitMQ oder Docker-Container. Beginnen Sie hier.',
+			},
+			dashboard: {
+				title: 'Dashboard',
+				description:
+					'Der Überblick: verfügbare und ausgefallene Monitore, durchschnittliche Verfügbarkeit, Antwortzeiten und die letzten Ereignisse.',
+			},
+			monitors: {
+				title: 'Ihre Monitore',
+				description:
+					'Alle Monitore werden hier mit ihrem Live-Status aufgelistet. Öffnen Sie einen, um Verlauf und Antwortzeiten zu sehen oder sofort eine Prüfung auszulösen. Der Filter hilft, wenn die Liste wächst.',
+			},
+			incidents: {
+				title: 'Störungen',
+				description:
+					'Jeder Ausfall, der eine Benachrichtigung ausgelöst hat, von der ersten fehlgeschlagenen Prüfung bis zur Wiederherstellung: was gerade ausgefallen ist, der Verlauf, die gesamte Ausfallzeit und die mittlere Wiederherstellungszeit.',
+			},
+			maintenances: {
+				title: 'Wartung',
+				description:
+					'Planen Sie vor Arbeiten ein Wartungsfenster: Alarme bleiben stumm und die Verfügbarkeit wird nicht angerechnet, die Prüfungen laufen aber weiter.',
+			},
+			status_page: {
+				title: 'Statusseiten',
+				description:
+					'Öffentliche Seiten ohne Anmeldung. /status zeigt alle Monitore; erstellen Sie beliebig viele eigene Seiten unter /status/<name>, mit eigenen Gruppen und eigener Reihenfolge.',
+			},
+			header: {
+				title: 'Aktualität und Design',
+				description:
+					'Die Daten werden jede Minute automatisch aktualisiert; diese Anzeige zeigt die letzte Aktualisierung. Daneben wechseln Sie zwischen hellem und dunklem Design.',
+			},
+			settings: {
+				title: 'Einstellungen',
+				description:
+					'Ihr Konto, Ihr Passwort und vor allem Benachrichtigungen – Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Browser, E-Mail oder Webhook –, um sofort von einem Ausfall zu erfahren. Sprache, Log-Aufbewahrung und diese Anleitung finden Sie dort ebenfalls.',
+			},
+			done: {
+				title: 'Alles bereit',
+				description:
+					'Der nützlichste nächste Schritt: Erstellen Sie Ihren ersten Monitor und verknüpfen Sie ihn mit einer Benachrichtigung.',
+			},
+		},
+	},
+
+	status_pages: {
+		private: 'Privat',
+		uptime_period: {
+			H1: 'Letzte Stunde, Prüfung für Prüfung',
+			D1: '24 Stunden',
+			D7: '7 Tage',
+			D30: '30 Tage',
+			D60: '60 Tage',
+			D90: '90 Tage',
+		},
+		title: {
+			index: 'Statusseiten',
+			create: 'Neue Statusseite',
+			update: 'Statusseite bearbeiten',
+			remove: 'Diese Statusseite löschen?',
+		},
+		description: {
+			index:
+				'Öffentliche Seiten für Ihre Nutzer. Jede zeigt die Monitore Ihrer Wahl, gruppiert und in Ihrer Reihenfolge.',
+			editor: 'Wählen Sie die Monitore aus, gruppieren Sie sie und ziehen Sie sie an ihren Platz.',
+			remove: '„{{title}}“ ist dann nicht mehr unter /status/{{slug}} erreichbar. Die Monitore bleiben unverändert.',
+		},
+		actions: {
+			back: 'Alle Statusseiten',
+			create: 'Neue Seite',
+			view: 'Seite ansehen',
+		},
+		global: {
+			title: 'Alle Monitore',
+			description: 'Integrierte Seite, alle aktiven Monitore',
+			private_description: 'Nur bei dieser Instanz angemeldete Benutzer können /status sehen.',
+			alerts: {
+				private: 'Die Seite „Alle Monitore“ ist jetzt privat.',
+				public: 'Die Seite „Alle Monitore“ ist jetzt öffentlich.',
+			},
+		},
+		count: {
+			groups_one: '{{count}} Gruppe',
+			groups_other: '{{count}} Gruppen',
+			probes_one: '{{count}} Monitor',
+			probes_other: '{{count}} Monitore',
+		},
+		empty: {
+			title: 'Noch keine eigene Statusseite',
+			description:
+				'Erstellen Sie eine, um eine Auswahl von Monitoren unter einer eigenen Adresse zu veröffentlichen, z. B. /status/meine-firma.',
+		},
+		form: {
+			settings: 'Einstellungen',
+			title: 'Titel',
+			title_placeholder: 'Meine Firma – Dienststatus',
+			slug: 'Adresse',
+			slug_description: 'Kleinbuchstaben, Ziffern und Bindestriche. Das ist die öffentliche Adresse der Seite.',
+			description: 'Beschreibung',
+			description_placeholder: 'Wird unter dem Titel angezeigt',
+			default_layout: 'Standardansicht',
+			default_layout_description: 'Besucher können weiterhin wechseln; ihre Wahl wird gespeichert.',
+			uptime_period: 'Angezeigte Verfügbarkeit',
+			uptime_period_description: 'Wie weit der Balken jedes Monitors zurückreicht.',
+			private: 'Private Seite',
+			private_description:
+				'Nur bei dieser Instanz angemeldete Benutzer können sie sehen. Ihre Monitore werden Besuchern auch auf /status nicht angezeigt.',
+			custom_domain: 'Eigene Domain',
+			custom_domain_description:
+				'Optional. Legen Sie einen CNAME auf {{host}} an und tragen Sie die Domain in Ihrem Reverse Proxy ein, der HTTPS übernimmt. Die Seite erscheint dann im Stammverzeichnis dieser Domain.',
+			save: 'Speichern',
+			unsaved: 'Ungespeicherte Änderungen',
+			layout_title: 'Gruppen und Monitore',
+			layout_description:
+				'Ziehen Sie die Griffe, um Gruppen neu anzuordnen oder einen Monitor innerhalb seiner Gruppe oder in eine andere zu verschieben.',
+			add_group: 'Gruppe hinzufügen',
+			group_name: 'Gruppenname',
+			group_name_placeholder: 'Gruppe ohne Titel',
+			remove_group: 'Gruppe entfernen',
+			move_group: 'Gruppe verschieben',
+			move_probe: '{{name}} verschieben',
+			remove_probe: '{{name}} entfernen',
+			add_probe: 'Monitor hinzufügen',
+			search_probe: 'Monitor suchen…',
+			no_probe_left: 'Kein Monitor mehr verfügbar.',
+			empty_group: 'Monitor hierher ziehen oder unten hinzufügen.',
+			unknown_probe: 'Gelöschter Monitor',
+		},
+		validation: {
+			title: 'Der Titel ist erforderlich.',
+			slug: 'Nur Kleinbuchstaben, Ziffern und einfache Bindestriche verwenden.',
+			custom_domain: 'Geben Sie einen Domainnamen ein, z. B. status.example.com.',
+			custom_domain_private: 'Eine private Seite kann keine eigene Domain haben.',
+		},
+		alerts: {
+			created: 'Statusseite „{{title}}“ erstellt',
+			updated: 'Statusseite „{{title}}“ gespeichert',
+			removed: 'Statusseite gelöscht',
+		},
+	},
+
+	announcements: {
+		title: {
+			index: 'Ankündigungen',
+			create: 'Neue Ankündigung',
+			update: 'Ankündigung bearbeiten',
+			remove: 'Diese Ankündigung löschen?',
+		},
+		description: {
+			index:
+				'Meldungen oben auf Ihren öffentlichen Statusseiten: ein laufendes Problem, geplante Arbeiten, eine Information.',
+			remove: '„{{title}}“ verschwindet von den Statusseiten. Das kann nicht rückgängig gemacht werden.',
+		},
+		severity: {
+			INFO: 'Information',
+			DEGRADED: 'Eingeschränkt',
+			OUTAGE: 'Ausfall',
+			MAINTENANCE: 'Wartung',
+		},
+		state: {
+			SCHEDULED: 'Geplant',
+			ACTIVE: 'Angezeigt',
+			ENDED: 'Beendet',
+		},
+		state_detail: {
+			starts: 'Ab {{date}}',
+			until: 'Bis {{date}}',
+			ended: 'Beendet am {{date}}',
+			no_end: 'Bis Sie sie beenden',
+		},
+		actions: {
+			create: 'Neue Ankündigung',
+			publish: 'Veröffentlichen',
+			save: 'Speichern',
+			end: 'Jetzt beenden',
+		},
+		form: {
+			title: 'Titel',
+			title_placeholder: 'Langsame Antworten der API',
+			severity: 'Schweregrad',
+			body: 'Nachricht',
+			body_placeholder: 'Was passiert, wer betroffen ist, was Sie unternehmen.',
+			body_description: 'Reiner Text; Zeilenumbrüche bleiben erhalten.',
+			starts_at: 'Angezeigt ab',
+			starts_at_description: 'In Ihrer Zeitzone. Ein späteres Datum plant sie ein.',
+			ends_at: 'Angezeigt bis',
+			ends_at_description: 'In Ihrer Zeitzone.',
+			has_ends_at: 'Enddatum festlegen',
+			has_ends_at_on: 'Die Ankündigung verschwindet an diesem Datum von selbst.',
+			has_ends_at_off: 'Kein Enddatum: Die Ankündigung bleibt, bis Sie sie beenden.',
+			pages: 'Statusseiten',
+			pages_description: 'Die Seiten, auf denen die Ankündigung erscheint.',
+			show_on_global: 'Auch auf /status anzeigen',
+			show_on_global_description: 'Die eingebaute Seite mit allen Monitoren.',
+		},
+		validation: {
+			title: 'Der Titel ist erforderlich.',
+			starts_at: 'Geben Sie an, wann die Ankündigung erscheint.',
+			ends_after_start: 'Das Ende muss nach dem Beginn liegen.',
+			ends_at_required: 'Wählen Sie, wann die Ankündigung verschwindet, oder deaktivieren Sie das Enddatum.',
+			target: 'Wählen Sie mindestens eine Seite oder /status.',
+		},
+		table: {
+			title: 'Ankündigung',
+			state: 'Status',
+			pages: 'Seiten',
+			actions: 'Aktionen',
+			no_target: 'Keine Seite mehr',
+		},
+		empty: {
+			title: 'Noch keine Ankündigung',
+			description:
+				'Veröffentlichen Sie eine, um Ihre Nutzer direkt auf Ihren Statusseiten über ein Problem oder Arbeiten zu informieren.',
+		},
+		alerts: {
+			created: 'Ankündigung „{{title}}“ veröffentlicht',
+			updated: 'Ankündigung „{{title}}“ gespeichert',
+			ended: 'Ankündigung beendet, sie erscheint nicht mehr auf den Statusseiten',
+			removed: 'Ankündigung gelöscht',
+			not_started: 'Diese Ankündigung hat noch nicht begonnen: Bearbeiten oder löschen Sie sie.',
+		},
+		public: {
+			current: 'Aktuelle Ankündigungen',
+			posted: 'Veröffentlicht am {{date}}',
+			until: 'bis {{date}}',
+		},
 	},
 
 	layout: {
@@ -540,10 +1100,276 @@ const de: typeof en = {
 			},
 			settings: 'Einstellungen',
 			logout: 'Abmelden',
+			guide: 'Benutzerhandbuch',
+			report_issue: 'Problem melden',
+			documentation: 'Dokumentation',
+			new_tab: '(öffnet in neuem Tab)',
+			release_notes: 'Versionshinweise',
 			dashboard: 'Übersicht',
-			status_page: 'Statusseite',
+			status_page: 'Statusseiten',
+			announcements: 'Ankündigungen',
+			incidents: 'Störungen',
 			maintenances: 'Wartung',
 			new_monitor: 'Neuer Monitor',
+		},
+	},
+	file_dropzone: {
+		prompt: 'Datei hierher ziehen oder',
+		browse: 'durchsuchen',
+		replace: 'Ersetzen',
+		remove: 'Datei entfernen',
+	},
+	backup: {
+		tab: 'Sicherung',
+		download: {
+			title: 'Sicherung herunterladen',
+			description:
+				'Monitore, Benachrichtigungskanäle, Wartungen, Statusseiten und Ankündigungen als JSON-Datei. Prüfverlauf, Vorfälle, Benutzer und Einstellungen sind nicht enthalten.',
+			plain_label: 'Geheimnisse im Klartext',
+			secrets: {
+				encrypted:
+					'Passwörter, Tokens und Verbindungszeichenfolgen bleiben mit dem Hauptschlüssel verschlüsselt: Die Datei lässt sich nur auf einer Instanz mit demselben ENCRYPTION_MASTER_KEY wiederherstellen.',
+				plain:
+					'Geheimnisse werden im Klartext geschrieben: Die Datei funktioniert auf jeder Instanz, aber wer sie liest, erhält alle Passwörter und Tokens. Bewahren Sie sie wie ein Passwort auf.',
+			},
+			button: 'Herunterladen',
+		},
+		restore: {
+			title: 'Sicherung wiederherstellen',
+			description:
+				'Die Datei wird zuerst geprüft: Nichts wird geschrieben, bevor Sie bestätigen. Gültige Elemente werden in einem Schritt wiederhergestellt, ungültige ausgelassen.',
+			file: 'Sicherungsdatei',
+			file_hint: '.json-Datei, erstellt mit „Sicherung herunterladen“',
+			conflict: 'Wenn ein Element bereits existiert',
+			conflict_description:
+				'Ein Element existiert bereits, wenn es denselben Namen hat (denselben Slug bei einer Statusseite).',
+			conflict_strategy: {
+				skip: {
+					title: 'Vorhandenes behalten',
+					description: 'Bereits vorhandene Elemente bleiben unverändert; Links in der Datei verweisen auf sie.',
+				},
+				rename: {
+					title: 'Umbenannte Kopie wiederherstellen',
+					description: 'Eine Kopie wird unter neuem Namen angelegt, z. B. „API (2)“ oder „status-2“.',
+				},
+			},
+			analyze: 'Prüfen',
+			confirm: '{{count}} Element(e) wiederherstellen',
+			restoring: 'Wird wiederhergestellt…',
+			invalid_json: 'Diese Datei ist kein gültiges JSON',
+			nothing: 'Die Datei enthält nichts wiederherzustellen',
+			done: '{{count}} Element(e) wiederhergestellt',
+			summary: {
+				preview: '{{create}} zu erstellen · {{skip}} übersprungen · {{error}} mit Fehlern',
+				done: '{{create}} erstellt · {{skip}} übersprungen · {{error}} mit Fehlern',
+			},
+			renamed_from: 'Umbenannt von „{{name}}“',
+		},
+		column: {
+			kind: 'Typ',
+			name: 'Name',
+			result: 'Ergebnis',
+		},
+		kind: {
+			NOTIFICATION: 'Benachrichtigungskanal',
+			PROBE: 'Monitor',
+			MAINTENANCE: 'Wartung',
+			STATUS_PAGE: 'Statusseite',
+			ANNOUNCEMENT: 'Ankündigung',
+		},
+		outcome: {
+			preview: {
+				CREATE: 'Zu erstellen',
+				RENAME: 'Umzubenennen',
+				SKIP: 'Übersprungen',
+				ERROR: 'Fehler',
+			},
+			done: {
+				CREATE: 'Erstellt',
+				RENAME: 'Umbenannt',
+				SKIP: 'Übersprungen',
+				ERROR: 'Nicht wiederhergestellt',
+			},
+		},
+		issue: {
+			MISSING_KEY: 'Name fehlt',
+			SECRET_UNREADABLE:
+				'Ein Geheimnis wurde mit einem anderen Hauptschlüssel verschlüsselt: Erstellen Sie die Sicherung erneut mit Geheimnissen im Klartext',
+			INVALID: '{{detail}}',
+			ALREADY_EXISTS: 'Existiert bereits: Das vorhandene wird behalten',
+			DUPLICATE_IN_FILE: 'Gleicher Name weiter oben in der Datei: Nur das erste wird wiederhergestellt',
+			UNKNOWN_REFERENCE: 'Link ignoriert: {{target}} {{detail}} ist weder in der Datei noch wiederhergestellt',
+			PUSH_URL_REGENERATED: 'Eine neue Push-URL wird erzeugt: Aktualisieren Sie die Jobs, die sie aufrufen',
+		},
+	},
+	retention: {
+		tab: 'Datenaufbewahrung',
+		title: 'Aufbewahrung des Monitor-Verlaufs',
+		description:
+			'Wie lange Prüfergebnisse aufbewahrt werden. Ältere Ergebnisse werden jede Nacht um 03:30 gelöscht. Jeder Monitor kann diesen Wert überschreiben.',
+		label: {
+			default: 'Verlauf aufbewahren',
+			probe: 'Verlauf aufbewahren',
+			custom_days: 'Anzahl der Tage',
+		},
+		option: {
+			inherit: 'Standard ({{value}})',
+			forever: 'Unbegrenzt',
+			days: '{{count}} Tage',
+			custom: 'Benutzerdefiniert…',
+		},
+		description_probe:
+			'Ältere Prüfergebnisse werden jede Nacht gelöscht. Die Uptime-Historie bleibt als stündliche Zusammenfassung erhalten.',
+		description_default:
+			'Gilt für alle Monitore ohne eigene Aufbewahrung. Gelöscht werden nur die einzelnen Prüfergebnisse: Die Uptime behält ihre gesamte Historie. Mindestens 7 Tage.',
+		validation: 'Die Aufbewahrung muss zwischen 7 und 3650 Tagen liegen',
+		alerts: {
+			updated: 'Aufbewahrung aktualisiert',
+		},
+		confirm: {
+			title: 'Verlauf verkürzen?',
+			description:
+				'{{count}} Prüfergebnis(se) älter als {{days}} Tage werden bei der nächsten nächtlichen Bereinigung endgültig gelöscht.',
+			oldest: 'Ältestes heute aufbewahrtes Ergebnis: {{date}}',
+			confirm: 'Verkürzen',
+		},
+	},
+	users: {
+		tab: 'Benutzer',
+		title: {
+			reset_password: 'Dieses Passwort zurücksetzen?',
+			reset_password_done: 'Temporäres Passwort',
+			index: 'Benutzer',
+			create: 'Benutzer hinzufügen',
+			remove: 'Diesen Benutzer entfernen?',
+		},
+		description: {
+			reset_password: '{{name}} wird überall abgemeldet und muss bei der nächsten Anmeldung ein neues Passwort wählen.',
+			reset_password_done:
+				'Geben Sie dieses Passwort an {{name}} weiter. Es wird nur einmal angezeigt; bei der Anmeldung wird ein neues verlangt.',
+			index:
+				'Alle, die sich anmelden können. Admins ändern alles; Benutzer mit Lesezugriff verfolgen die Überwachung, ohne sie zu ändern.',
+			create: 'Wählen Sie das Anfangspasswort und geben Sie es selbst weiter. Es kann im Profil geändert werden.',
+			remove: '{{name}} wird überall abgemeldet und kann sich nicht mehr anmelden.',
+		},
+		actions: {
+			reset_password: 'Passwort zurücksetzen',
+			resetting: 'Wird zurückgesetzt…',
+			create: 'Benutzer hinzufügen',
+		},
+		form: {
+			password: 'Anfangspasswort',
+			password_description: 'Mindestens 8 Zeichen.',
+			role: 'Rolle',
+		},
+		role: {
+			ADMIN: 'Admin',
+			VIEWER: 'Nur Lesen',
+		},
+		role_description: {
+			ADMIN: 'Voller Zugriff, einschließlich Benutzerverwaltung.',
+			VIEWER: 'Sieht Monitore, Vorfälle und Statusseiten; ändert nur das eigene Profil.',
+		},
+		you: 'Sie',
+		reset_pending: 'Zurücksetzung ausstehend',
+		reset_pending_hint: 'Hat noch kein neues Passwort gewählt',
+		alerts: {
+			created: '{{name}} hinzugefügt',
+			removed: 'Benutzer entfernt',
+		},
+		errors: {
+			own_password: 'Ändern Sie Ihr eigenes Passwort in Ihrem Profil.',
+			last_admin: 'Die Instanz braucht mindestens einen Admin.',
+			own_account: 'Sie können sich nicht selbst entfernen.',
+			email_already_used: 'Diese E-Mail-Adresse wird bereits von einem Konto verwendet.',
+			read_only: 'Ihr Konto hat nur Lesezugriff: Bitten Sie einen Admin um diese Änderung.',
+		},
+		read_only: {
+			title: 'Nur Lesezugriff',
+			description: 'Sie sehen alles; für Änderungen wenden Sie sich an einen Admin.',
+		},
+	},
+	two_factor: {
+		tab: '2FA',
+		title: 'Zwei-Faktor-Authentifizierung',
+		description:
+			'Bei jeder Anmeldung einen Code aus einer Authenticator-App abfragen (Bitwarden, Aegis, 1Password, Google Authenticator…).',
+		status: {
+			on: 'Aktiv',
+			off: 'Inaktiv',
+			enabled_since: 'Aktiv seit {{date}}.',
+			codes_remaining_one: '{{count}} Wiederherstellungscode übrig.',
+			codes_remaining_other: '{{count}} Wiederherstellungscodes übrig.',
+		},
+		setup: {
+			intro: 'Selbst mit Ihrem Passwort kann sich niemand ohne den 6-stelligen Code Ihrer App anmelden.',
+			start: 'Aktivieren',
+			starting: 'Wird vorbereitet…',
+			qr_alt: 'QR-Code, um das Konto zu einer Authenticator-App hinzuzufügen',
+			scan: 'Scannen Sie diesen QR-Code mit Ihrer Authenticator-App.',
+			bitwarden_hint:
+				'Mit Bitwarden: Bearbeiten Sie den Zugangsdaten-Eintrag dieser Seite und scannen Sie den QR-Code oder fügen Sie den Schlüssel unten in das Feld „Authentifizierungsschlüssel (TOTP)“ ein. Bitwarden füllt den Code dann bei der Anmeldung aus.',
+			manual_key: 'Schlüssel für die manuelle Eingabe',
+			code_label: 'Code aus der App',
+			code_hint: 'Geben Sie zur Bestätigung den 6-stelligen Code aus der App ein.',
+			confirm: 'Bestätigen und aktivieren',
+			confirming: 'Wird geprüft…',
+		},
+		recovery: {
+			title: 'Ihre Wiederherstellungscodes',
+			description:
+				'Jeder Code funktioniert einmal, falls Sie keinen Zugriff mehr auf Ihre App haben. Bewahren Sie sie sicher auf: Sie werden nicht erneut angezeigt.',
+			copy_all: 'Alle kopieren',
+			done: 'Ich habe meine Codes gespeichert',
+			file_header: 'Uptime-Kotlin-Wiederherstellungscodes ({{host}}). Jeder Code funktioniert einmal.',
+			regenerate: 'Neue Wiederherstellungscodes',
+			regenerate_title: 'Neue Wiederherstellungscodes',
+			regenerate_description:
+				'Die aktuellen Codes funktionieren dann nicht mehr. Geben Sie einen Code aus Ihrer App ein.',
+			regenerating: 'Wird erzeugt…',
+		},
+		disable: {
+			button: 'Deaktivieren',
+			title: 'Zwei-Faktor-Authentifizierung deaktivieren',
+			description: 'Zur Anmeldung genügt dann wieder Ihr Passwort.',
+			code_label: 'Code aus der App oder Wiederherstellungscode',
+			confirm: 'Deaktivieren',
+			disabling: 'Wird deaktiviert…',
+		},
+		login: {
+			title: 'Zwei-Faktor-Authentifizierung',
+			description: 'Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.',
+			recovery_description: 'Geben Sie einen Ihrer Wiederherstellungscodes ein. Er funktioniert danach nicht mehr.',
+			code_label: 'Code',
+			code_hint: 'Bitwarden kann ihn für Sie ausfüllen.',
+			recovery_label: 'Wiederherstellungscode',
+			use_recovery: 'Wiederherstellungscode verwenden',
+			use_app: 'Code aus der App verwenden',
+			verify: 'Prüfen',
+			verifying: 'Wird geprüft…',
+			back: 'Zurück zur Anmeldung',
+		},
+		alerts: {
+			disabled: 'Zwei-Faktor-Authentifizierung deaktiviert.',
+		},
+		errors: {
+			challenge_invalid: 'Diese Anmeldung ist abgelaufen. Geben Sie Ihr Passwort erneut ein.',
+			invalid_code: 'Ungültiger Code.',
+			too_many_attempts: 'Zu viele ungültige Codes. Warten Sie 15 Minuten und melden Sie sich erneut an.',
+			already_enabled: 'Die Zwei-Faktor-Authentifizierung ist bereits aktiv.',
+			setup_required: 'Starten Sie die Einrichtung erneut.',
+			not_enabled: 'Die Zwei-Faktor-Authentifizierung ist nicht aktiv.',
+			own: 'Deaktivieren Sie Ihre eigene Zwei-Faktor-Authentifizierung in Ihrem Profil.',
+			invalid_current_password: 'Das aktuelle Passwort ist falsch.',
+		},
+		admin: {
+			badge: '2FA',
+			badge_hint: 'Zwei-Faktor-Authentifizierung aktiv',
+			disable: 'Zwei-Faktor-Authentifizierung deaktivieren',
+			disable_title: 'Zwei-Faktor-Authentifizierung deaktivieren?',
+			disable_description:
+				'{{name}} meldet sich dann nur mit dem Passwort an und kann sie im Profil wieder aktivieren. Für den Fall, dass App und Wiederherstellungscodes verloren sind.',
+			disabled: 'Zwei-Faktor-Authentifizierung deaktiviert.',
 		},
 	},
 };

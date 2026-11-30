@@ -1,11 +1,12 @@
 package tmenier.fr.databases.dtos
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import io.quarkus.runtime.annotations.RegisterForReflection
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.enums.probes.PushSignal
 import java.time.Instant
-import java.time.LocalDateTime
 import java.util.UUID
 
 @RegisterForReflection
@@ -15,6 +16,8 @@ data class ProbeListDTO(
     val description: String? = null,
     val url: String? = null,
     val status: ProbeMonitorLogStatus,
+    @field:JsonInclude(JsonInclude.Include.NON_NULL)
+    val logRetentionDays: Int? = null,
 )
 
 @RegisterForReflection
@@ -25,6 +28,18 @@ data class ProbeShowDTO(
     val maintenance: ProbeMaintenanceDto? = null,
     val nextMaintenance: ProbeMaintenanceDto? = null,
     val maintenancePeriods: List<MaintenanceOccurrenceDto> = emptyList(),
+    val incidentPeriods: List<IncidentPeriodDto> = emptyList(),
+    val push: ProbePushDTO? = null,
+)
+
+@RegisterForReflection
+data class ProbePushDTO(
+    val token: String?,
+    val armedAt: Instant,
+    val lastPushAt: Instant?,
+    val lastPushSignal: PushSignal?,
+    val lastPushMessage: String?,
+    val pushCount: Long,
 )
 
 @RegisterForReflection
@@ -32,7 +47,7 @@ data class ProbeStatusDTO(
     val probe: ProbeListDTO,
     val monitors: List<ProbeMonitorDTO>,
     val uptimes: ProbeUptimeDTO? = null,
-    val downSince: LocalDateTime? = null,
+    val downSince: Instant? = null,
     val downDuration: String? = null,
     val maintenance: ProbeMaintenanceDto? = null,
     val nextMaintenance: ProbeMaintenanceDto? = null,
@@ -43,7 +58,7 @@ data class ProbeStatusDTO(
 data class ProbeStatusMetrics(
     val probeId: UUID,
     val uptimes: ProbeUptimeDTO,
-    val lastSuccessAt: LocalDateTime?,
+    val lastSuccessAt: Instant?,
     val maintenance: ProbeMaintenanceState? = null,
     val maintenanceSeconds: Long = 0L,
 )
@@ -71,16 +86,17 @@ data class ProbeDTO(
     val enabled: Boolean,
     val protocol: ProbeProtocol,
     val description: String?,
-    val lastRun: LocalDateTime?,
+    val lastRun: Instant?,
     val status: ProbeMonitorLogStatus,
     val alertRepeatSeconds: Int = 0,
+    val logRetentionDays: Int? = null,
     val content: ProbeContent,
     val regionsOrder: List<String>? = null,
     val url: String? = null,
     val tlsExpiresAt: Instant? = null,
     val tlsCheckedAt: Instant? = null,
-    val createdAt: LocalDateTime,
-    val updatedAt: LocalDateTime,
+    val createdAt: Instant,
+    val updatedAt: Instant,
 )
 
 @RegisterForReflection
@@ -88,6 +104,7 @@ data class StoreProbeDto(
     val id: UUID,
     val name: String,
     val interval: Int,
+    val timeout: Int,
     val intervalRetry: Int,
     val retry: Int,
     val protocol: ProbeProtocol,
@@ -95,20 +112,14 @@ data class StoreProbeDto(
     val description: String?,
     val content: ProbeContent,
     val alertRepeatSeconds: Int = 0,
+    val logRetentionDays: Int? = null,
 )
 
 @RegisterForReflection
 data class UpdateLastRunDto(
     val id: UUID,
     val status: ProbeMonitorLogStatus?,
-    val lastRun: LocalDateTime,
-)
-
-@RegisterForReflection
-data class ProbeOnOffDto(
-    val id: UUID,
-    val enabled: Boolean,
-    val status: ProbeMonitorLogStatus,
+    val lastRun: Instant,
 )
 
 @RegisterForReflection
@@ -122,7 +133,7 @@ data class ProbeUptimeDTO(
 data class ProbesStatusFingerprint(
     val enabledProbes: Long,
     val failingProbes: Long,
-    val lastProbeUpdateAt: LocalDateTime?,
+    val lastProbeUpdateAt: Instant?,
     val logsInWindow: Long,
-    val lastLogAt: LocalDateTime?,
+    val lastLogAt: Instant?,
 )

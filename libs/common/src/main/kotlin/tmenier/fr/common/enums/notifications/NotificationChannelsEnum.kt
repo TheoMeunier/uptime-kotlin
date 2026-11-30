@@ -6,4 +6,10 @@ enum class NotificationChannelsEnum {
     TEAMS,
     SLACK,
     WEBHOOK,
+    TELEGRAM,
+    NTFY,
+    GOTIFY,
+    WEB_PUSH,
+    PAGERDUTY,
+    MATRIX,
 }

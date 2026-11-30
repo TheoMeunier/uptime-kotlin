@@ -1,7 +1,9 @@
 package tmenier.fr.databases.dtos
 
 import io.quarkus.runtime.annotations.RegisterForReflection
-import java.time.LocalDateTime
+import tmenier.fr.common.enums.incidents.IncidentClosedReason
+import tmenier.fr.common.enums.incidents.IncidentEventType
+import java.time.Instant
 import java.util.UUID
 
 @RegisterForReflection
@@ -15,35 +17,35 @@ data class MonitorSummary(
 @RegisterForReflection
 data class ResponseMetrics24h(
     val avgResponseTimeMs: Double,
-    val countIncidents24h: Long,
     val countChecks24h: Long,
 )
 
 @RegisterForReflection
-data class DownProbeDto(
-    val id: UUID,
-    val name: String,
-    val downDuration: String,
-)
-
-@RegisterForReflection
 data class SparklinePoint(
-    val bucket: LocalDateTime,
+    val bucket: Instant,
     val value: Double,
 )
 
+/**
+ * The opening or the closing of an incident. An opening is dated at the first failed check
+ * ([IncidentDto.startedAt]), like on the incidents page, not at the alert.
+ */
 @RegisterForReflection
-data class ProbeEventDto(
+data class IncidentEventDto(
+    val incidentId: UUID,
     val probeId: UUID,
     val probeName: String,
-    val status: String,
+    val type: IncidentEventType,
+    val at: Instant,
     val message: String,
-    val runAt: LocalDateTime,
+    val ongoing: Boolean,
+    val durationSeconds: Long?,
+    val closedReason: IncidentClosedReason?,
 )
 
 @RegisterForReflection
 data class IncidentBar(
-    val hour: LocalDateTime,
+    val hour: Instant,
     val upCount: Long,
     val downCount: Long,
 )

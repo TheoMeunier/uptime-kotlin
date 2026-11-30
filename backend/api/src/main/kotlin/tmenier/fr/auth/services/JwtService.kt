@@ -2,7 +2,9 @@ package tmenier.fr.auth.services
 
 import io.smallrye.jwt.build.Jwt
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.inject.Inject
 import org.eclipse.microprofile.config.inject.ConfigProperty
+import tmenier.fr.common.enums.users.UserRole
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -12,20 +14,38 @@ class JwtService {
     @ConfigProperty(name = "mp.jwt.verify.issuer", defaultValue = "https://uptime-kotlin.theomeunier.fr")
     private lateinit var jwtIssuer: String
 
+    @Inject
+    private lateinit var keyProvider: JwtKeyProvider
+
     fun generateJwt(
         userId: UUID,
         username: String,
         email: String,
-    ): String =
-        Jwt
-            .claims()
-            .subject(userId.toString())
-            .issuer(jwtIssuer)
-            .issuedAt(Instant.now())
-            .expiresAt(Instant.now().plus(Duration.ofHours(10)))
-            .claim("name", username)
-            .claim("email", email)
-            .sign()
+        role: UserRole,
+        mustChangePassword: Boolean = false,
+    ): String {
+        val now = Instant.now()
+
+        val claims =
+            Jwt
+                .claims()
+                .subject(userId.toString())
+                .issuer(jwtIssuer)
+                .issuedAt(now)
+                .expiresAt(now.plus(ACCESS_TOKEN_LIFETIME))
+                .claim("name", username)
+                .claim("email", email)
+                .claim("role", role.securityRole)
+
+        if (mustChangePassword) claims.claim(PASSWORD_CHANGE_CLAIM, true)
+
+        return claims.sign(keyProvider.privateKey)
+    }
 
     fun generateRefreshToken(): UUID = UUID.randomUUID()
+
+    companion object {
+        val ACCESS_TOKEN_LIFETIME: Duration = Duration.ofMinutes(15)
+        const val PASSWORD_CHANGE_CLAIM = "pwd_change"
+    }
 }

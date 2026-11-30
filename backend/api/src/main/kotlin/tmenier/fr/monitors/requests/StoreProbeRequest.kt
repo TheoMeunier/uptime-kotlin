@@ -20,7 +20,9 @@ import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
+import tmenier.fr.common.validations.HostnameOrIp
 import tmenier.fr.common.validations.UrlOrIp
+import tmenier.fr.databases.dtos.LogRetention
 import java.util.UUID
 
 interface OnCreate : Default
@@ -37,18 +39,23 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolSqlServerRequest::class, name = "MICROSOFT SQL SERVER"),
     JsonSubTypes.Type(value = ValidProbeProtocolMySqlRequest::class, name = "MYSQL / MARIADB"),
     JsonSubTypes.Type(value = ValidProbeProtocolRedisRequest::class, name = "REDIS"),
+    JsonSubTypes.Type(value = ValidProbeProtocolMongoDbRequest::class, name = "MONGODB"),
+    JsonSubTypes.Type(value = ValidProbeProtocolOracleRequest::class, name = "ORACLE"),
+    JsonSubTypes.Type(value = ValidProbeProtocolWebSocketUpgradeRequest::class, name = "WEBSOCKET UPGRADE"),
+    JsonSubTypes.Type(value = ValidProbeProtocolDockerContainerRequest::class, name = "DOCKER CONTAINER"),
     JsonSubTypes.Type(value = ValidProbeProtocolSmtpRequest::class, name = "SMTP"),
     JsonSubTypes.Type(value = ValidProbeProtocolKafkaRequest::class, name = "KAFKA PRODUCER"),
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
+    JsonSubTypes.Type(value = ValidProbeProtocolPushRequest::class, name = "PUSH"),
 )
 @RegisterForReflection
-abstract class BaseStoreProbeRequest {
+sealed class BaseStoreProbeRequest {
     @field:NotBlank(message = "Name is required")
     lateinit var name: String
 
     @field:NotNull(message = "Interval is required")
-    @field:Min(value = 1, message = "Interval must be at least 1 second")
-    @field:Positive(message = "Interval must be greater than 0")
+    @field:Min(value = 10, message = "Interval must be at least 10 seconds")
+    @field:Max(value = 3600, message = "Interval must be at most 3600 seconds")
     var interval: Int? = null
 
     @field:NotNull(message = "Protocol is required")
@@ -60,9 +67,17 @@ abstract class BaseStoreProbeRequest {
     @field:Positive(message = "Retry must be greater than 0")
     var retry: Int? = null
 
+    @field:Min(value = 1, message = "Timeout must be at least 1 second")
+    @field:Max(value = 120, message = "Timeout must be at most 120 seconds")
+    var timeout: Int = 5
+
+    @AssertTrue(message = "Timeout must be shorter than the interval")
+    @JsonIgnore
+    fun isTimeoutShorterThanInterval(): Boolean = interval == null || timeout < interval!!
+
     @field:NotNull(message = "Interval Retry is required")
     @field:Min(value = 1, message = "Interval Retry must be at least 1 second")
-    @field:Positive(message = "Interval Retry must be greater than 0")
+    @field:Max(value = 3600, message = "Interval Retry must be at most 3600 seconds")
     var intervalRetry: Int? = null
 
     @field:NotNull(message = "Active is required")
@@ -71,7 +86,6 @@ abstract class BaseStoreProbeRequest {
     @field:Size(min = 10, message = "Description must be at least 10 characters long")
     var description: String? = null
 
-    @field:Size(min = 1, message = "At least one notification is required")
     val notifications: List<UUID> = emptyList()
 
     @field:Min(value = 0, message = "Alert repeat must be 0 or a positive number of seconds")
@@ -81,6 +95,12 @@ abstract class BaseStoreProbeRequest {
     @AssertTrue(message = "Alert repeat must be 0 (disabled) or at least 60 seconds")
     @JsonIgnore
     fun isAlertRepeatValid(): Boolean = alertRepeatSeconds == 0 || alertRepeatSeconds >= 60
+
+    var logRetentionDays: Int? = null
+
+    @AssertTrue(message = "Log retention must be empty (inherit), 0 (keep forever) or between 30 and 3650 days")
+    @JsonIgnore
+    fun isLogRetentionValid(): Boolean = LogRetention.isValidOverride(logRetentionDays)
 }
 
 @RegisterForReflection
@@ -112,9 +132,26 @@ data class ValidProbeProtocolHttpRequest(
 }
 
 @RegisterForReflection
+data class ValidProbeProtocolWebSocketUpgradeRequest(
+    @field:NotBlank(message = "WebSocket URL is required")
+    @field:Pattern(
+        regexp = "\\s*wss?://[^\\s/?#]+\\S*\\s*",
+        message = "WebSocket URL must start with ws:// or wss://",
+    )
+    val url: String = "",
+    val ignoreCertificateErrors: Boolean = false,
+    @field:Size(max = 255, message = "WebSocket subprotocol must be at most 255 characters")
+    @field:Pattern(
+        regexp = "\\s*[!#$%&'*+.^_`|~0-9A-Za-z-]*\\s*",
+        message = "Invalid WebSocket subprotocol",
+    )
+    val subprotocol: String? = null,
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
 data class ValidProbeProtocolTcpRequest(
     @field:NotBlank(message = "Url is required")
-    @field:UrlOrIp(message = "Invalid URL or IP format")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
     var url: String,
     @field:Min(1)
     @field:Max(65535)
@@ -136,8 +173,8 @@ data class ValidProbeProtocolDnsRequest(
 
 @RegisterForReflection
 data class ValidProbeProtocolPingRequest(
-    @field:NotBlank(message = "Url is required")
-    @field:UrlOrIp(message = "Invalid URL or IP format")
+    @field:NotBlank(message = "Hostname or IP address is required")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
     var ip: String,
     @field:Min(1)
     @field:Max(60)
@@ -214,6 +251,56 @@ data class ValidProbeProtocolRedisRequest(
 ) : BaseStoreProbeRequest()
 
 @RegisterForReflection
+data class ValidProbeProtocolMongoDbRequest(
+    @field:NotBlank(
+        message = "MongoDB connection string is required",
+        groups = [OnCreate::class],
+    )
+    @field:Pattern(
+        regexp = "(?:|mongodb(?:\\+srv)?://[^\\s]+)",
+        message = "Invalid MongoDB connection string",
+    )
+    val connectionString: String = "",
+    @field:NotBlank(message = "MongoDB command is required")
+    @field:Pattern(
+        regexp = "\\s*\\{[\\s\\S]*}\\s*",
+        message = "MongoDB command must be a JSON document",
+    )
+    val command: String = ProbeContent.MongoDb.DEFAULT_MONGODB_COMMAND,
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolOracleRequest(
+    @field:NotBlank(
+        message = "Oracle connection string is required",
+        groups = [OnCreate::class],
+    )
+    @field:Pattern(
+        regexp = "(?:|oracle://[^\\s]+)",
+        message = "Invalid Oracle connection string",
+    )
+    val connectionString: String = "",
+    @field:NotBlank(message = "Oracle query is required")
+    val query: String = ProbeContent.Oracle.DEFAULT_ORACLE_QUERY,
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolDockerContainerRequest(
+    @field:NotBlank(message = "Container name is required")
+    @field:Pattern(
+        regexp = "\\s*/?[a-zA-Z0-9][a-zA-Z0-9_.-]*\\s*",
+        message = "Invalid container name or ID",
+    )
+    val containerName: String = "",
+    @field:NotBlank(message = "Docker host is required")
+    @field:Pattern(
+        regexp = "\\s*(?:unix:///\\S+|(?:tcp|https?)://[^\\s/?#]+/?)\\s*",
+        message = "Docker host must look like unix:///var/run/docker.sock or tcp://host:2375",
+    )
+    val dockerHost: String = ProbeContent.DockerContainer.DEFAULT_DOCKER_HOST,
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
 data class ValidProbeProtocolSmtpRequest(
     @field:NotBlank(message = "SMTP hostname is required")
     val hostname: String,
@@ -248,3 +335,23 @@ data class ValidProbeProtocolRabbitMqRequest(
     )
     val password: String = "",
 ) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolPushRequest(
+    @field:Min(value = 60, message = "Expected period must be at least 60 seconds")
+    @field:Max(value = 2_592_000, message = "Expected period must be at most 30 days")
+    val periodSeconds: Int = 86_400,
+    @field:Min(value = 0, message = "Grace period must be 0 or a positive number of seconds")
+    @field:Max(value = 604_800, message = "Grace period must be at most 7 days")
+    val graceSeconds: Int = 3_600,
+) : BaseStoreProbeRequest() {
+    init {
+        interval = PUSH_EVALUATION_INTERVAL_SECONDS
+        retry = 1
+        intervalRetry = PUSH_EVALUATION_INTERVAL_SECONDS
+    }
+
+    companion object {
+        const val PUSH_EVALUATION_INTERVAL_SECONDS = 60
+    }
+}

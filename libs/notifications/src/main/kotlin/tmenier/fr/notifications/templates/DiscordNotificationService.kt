@@ -4,21 +4,18 @@ import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
+import tmenier.fr.notifications.JsonText
+import tmenier.fr.notifications.NotificationHttpClient
 import tmenier.fr.notifications.resolvers.OutageWindow
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
 import java.time.Duration
-import java.time.LocalDateTime
+import java.time.Instant
 
 @ApplicationScoped
-class DiscordNotificationService : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Discord> {
-    private val client = HttpClient.newHttpClient()
-
+class DiscordNotificationService(
+    private val http: NotificationHttpClient,
+) : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Discord> {
     override fun sendSuccess(
         content: NotificationContent.Discord,
         probe: ProbeDTO,
@@ -59,7 +56,7 @@ class DiscordNotificationService : tmenier.fr.notifications.TypedNotificationInt
     override fun sendTest(content: NotificationContent.Discord) {
         sendDiscordEmbed(
             content,
-            buildEmbed("Test", "Test notification", 0x0000FF, LocalDateTime.now(), ProbeMonitorLogStatus.SUCCESS),
+            buildEmbed("Test", "Test notification", 0x0000FF, Instant.now(), ProbeMonitorLogStatus.SUCCESS),
         )
     }
 
@@ -69,13 +66,13 @@ class DiscordNotificationService : tmenier.fr.notifications.TypedNotificationInt
         title: String,
         description: String,
         color: Int,
-        runAt: LocalDateTime,
+        runAt: Instant,
         status: ProbeMonitorLogStatus,
         reminderIndex: Int = 0,
         headlineSuffix: String = "",
     ): String {
-        val escapedTitle = title.replace("\"", "\\\"").replace("\n", "\\n")
-        val escapedDescription = description.replace("\"", "\\\"").replace("\n", "\\n")
+        val escapedTitle = JsonText.escape(title)
+        val escapedDescription = JsonText.escape(description)
         val headline =
             if (reminderIndex > 0) {
                 "Your service $escapedTitle is STILL $status (reminder #$reminderIndex)"
@@ -99,30 +96,5 @@ class DiscordNotificationService : tmenier.fr.notifications.TypedNotificationInt
     private fun sendDiscordEmbed(
         content: NotificationContent.Discord,
         jsonPayload: String,
-    ) {
-        try {
-            logger.info { "Sending Discord notification to: ${content.webhookUrl.take(50)}..." }
-            logger.debug { "Payload: $jsonPayload" }
-
-            val request =
-                HttpRequest
-                    .newBuilder()
-                    .uri(URI.create(content.webhookUrl))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
-                    .build()
-
-            val response = client.send(request, HttpResponse.BodyHandlers.ofString())
-
-            logger.info { "Discord API response: ${response.statusCode()}" }
-
-            if (response.statusCode() !in setOf(200, 204)) {
-                throw IllegalStateException("Discord returned HTTP ${response.statusCode()}: ${response.body()}")
-            }
-            logger.info { "Discord notification sent successfully" }
-        } catch (e: Exception) {
-            logger.error(e) { "Exception while sending Discord notification: ${e.message}" }
-            throw e
-        }
-    }
+    ) = http.deliver("Discord", http.postJson(content.webhookUrl, jsonPayload))
 }

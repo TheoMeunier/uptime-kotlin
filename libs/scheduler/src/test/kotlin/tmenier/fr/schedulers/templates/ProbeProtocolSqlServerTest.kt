@@ -10,7 +10,7 @@ import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.schedulers.services.JdbcSqlServerHealthCheck
 import tmenier.fr.schedulers.services.SqlServerHealthCheck
-import java.time.LocalDateTime
+import java.time.Instant
 import java.util.UUID
 
 class ProbeProtocolSqlServerTest {
@@ -83,6 +83,16 @@ class ProbeProtocolSqlServerTest {
         assertTrue(result.message.contains("authentication failed"))
     }
 
+    @Test
+    fun `passes the probe timeout to the health check`() {
+        var received: Int? = null
+        val executor = ProbeProtocolSqlServer(SqlServerHealthCheck { _, timeoutSeconds -> received = timeoutSeconds })
+
+        executor.execute(probe(timeout = 12), content(), true)
+
+        assertEquals(12, received)
+    }
+
     private fun content() =
         ProbeContent.SqlServer(
             connectionString = "sqlserver://monitor:secret@sql.example.com:1433/application",
@@ -90,12 +100,12 @@ class ProbeProtocolSqlServerTest {
             query = "SELECT 1",
         )
 
-    private fun probe() =
+    private fun probe(timeout: Int = 5) =
         ProbeDTO(
             id = UUID.randomUUID(),
             name = "SQL Server test",
             interval = 60,
-            timeout = 5,
+            timeout = timeout,
             retry = 1,
             intervalRetry = 1,
             enabled = true,
@@ -104,7 +114,7 @@ class ProbeProtocolSqlServerTest {
             lastRun = null,
             status = ProbeMonitorLogStatus.SUCCESS,
             content = content(),
-            createdAt = LocalDateTime.now(),
-            updatedAt = LocalDateTime.now(),
+            createdAt = Instant.now(),
+            updatedAt = Instant.now(),
         )
 }

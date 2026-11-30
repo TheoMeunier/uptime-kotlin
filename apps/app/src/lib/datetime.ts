@@ -46,6 +46,14 @@ export function formatDayLong(value: Date | string | number, locale: string): st
 	return formatter(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
+export function formatMonthYear(value: Date | string | number, locale: string): string {
+	const date = toDate(value);
+	if (!date) return '';
+
+	const label = formatter(locale, { month: 'long', year: 'numeric' }).format(date);
+	return label.charAt(0).toLocaleUpperCase(locale) + label.slice(1);
+}
+
 export function formatShortDateTime(value: Date | string | number, locale: string): string {
 	const date = toDate(value);
 	if (!date) return '';
@@ -87,6 +95,18 @@ export function formatDuration(totalSeconds: number): string {
 	if (minutes > 0 && days === 0) parts.push(`${minutes}m`);
 
 	return parts.join(' ') || '0m';
+}
+
+export function formatOutageDuration(totalSeconds: number): string {
+	const seconds = Math.max(0, Math.round(totalSeconds));
+	if (seconds < 60) return `${seconds}s`;
+	if (seconds < 3600) return `${Math.floor(seconds / 60)}m`;
+	if (seconds < 86400) {
+		const minutes = Math.floor((seconds % 3600) / 60);
+		return `${Math.floor(seconds / 3600)}h ${String(minutes).padStart(2, '0')}m`;
+	}
+
+	return formatDuration(seconds);
 }
 
 export function formatRelativeDuration(value: Date | string | number): string {

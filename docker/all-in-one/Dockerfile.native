@@ -1,0 +1,55 @@
+ARG MANDREL_IMAGE=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-21
+
+FROM node:25-alpine AS front
+WORKDIR /app
+COPY apps/app/package.json apps/app/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+COPY apps/app/ ./
+# true only for the public demo image: the demo banner and login hint are left out of the regular bundle.
+ARG VITE_DEMO=false
+RUN VITE_DEMO=${VITE_DEMO} npm run build
+
+FROM ${MANDREL_IMAGE} AS back
+USER root
+WORKDIR /project
+COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
+COPY gradle/ gradle/
+COPY libs/ libs/
+COPY backend/ backend/
+COPY --from=front /app/dist/ backend/api/src/main/resources/META-INF/resources/
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew :backend:api:assemble -x test --no-daemon \
+      -Dquarkus.native.enabled=true \
+      -Dquarkus.package.jar.enabled=false \
+      -Dquarkus.native.container-build=false
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.7 AS ping
+RUN microdnf install -y iputils glibc-common libcap \
+    && microdnf clean all \
+    && mkdir -p /out/usr/bin /out/usr/lib64 \
+    && cp /usr/bin/ping /out/usr/bin/ping \
+    && ldd /usr/bin/ping | awk '/=> \// {print $3}' \
+       | grep -vE '/(libc|libm|libpthread|libdl|ld-linux[^/]*)\.so' \
+       | while read -r lib; do cp -L "$lib" /out/usr/lib64/; done \
+    && setcap cap_net_raw+ep /out/usr/bin/ping \
+    && getcap /out/usr/bin/ping \
+    && ls -lR /out
+
+FROM quay.io/quarkus/ubi9-quarkus-micro-image:2.0
+WORKDIR /work/
+RUN chown 1001 /work \
+    && chmod "g+rwX" /work \
+    && chown 1001:root /work
+COPY --from=back --chown=1001:root --chmod=0755 /project/backend/api/build/*-runner /work/application
+COPY --from=ping /out/ /
+
+ARG VITE_DEMO=false
+ARG APP_VERSION=dev
+ENV SCHEDULER_STRATEGY=database \
+    DEMO_ENABLED=${VITE_DEMO} \
+    UPTIME_VERSION=${APP_VERSION}
+
+EXPOSE 8080 9000
+USER 1001
+
+ENTRYPOINT ["./application", "-Dquarkus.http.host=0.0.0.0"]
