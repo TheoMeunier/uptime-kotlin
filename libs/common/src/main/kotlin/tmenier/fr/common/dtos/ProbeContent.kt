@@ -3,6 +3,7 @@ package tmenier.fr.common.dtos
 import io.quarkus.runtime.annotations.RegisterForReflection
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
+import tmenier.fr.common.enums.monitors.ModbusRegisterType
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 
@@ -182,6 +183,23 @@ sealed interface ProbeContent {
         val username: String,
         val password: String,
     ) : ProbeContent
+
+    @RegisterForReflection
+    data class ModbusTcp(
+        val host: String,
+        val port: Int = DEFAULT_PORT,
+        val unitId: Int = DEFAULT_UNIT_ID,
+        val registerType: ModbusRegisterType = ModbusRegisterType.HOLDING_REGISTER,
+        val address: Int = 0,
+        val count: Int = 1,
+        val expectedValue: String? = null,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_PORT = 502
+            const val DEFAULT_UNIT_ID = 1
+            const val MAX_COUNT = 125
+        }
+    }
 
     @RegisterForReflection
     data class Push(

@@ -25,6 +25,7 @@ enum class ProbeProtocol(
     DOCKER("DOCKER CONTAINER", ProbeContent.DockerContainer::class.java),
     PUSH("PUSH", ProbeContent.Push::class.java),
     DOCKER_SERVICE("DOCKER SERVICE", ProbeContent.DockerService::class.java),
+    MODBUS_TCP("MODBUS TCP", ProbeContent.ModbusTcp::class.java),
     ;
 
     companion object {

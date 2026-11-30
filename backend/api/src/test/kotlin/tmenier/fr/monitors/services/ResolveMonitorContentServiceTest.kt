@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
+import tmenier.fr.common.enums.monitors.ModbusRegisterType
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.SmtpSecurity
@@ -17,6 +18,7 @@ import tmenier.fr.monitors.requests.OnCreate
 import tmenier.fr.monitors.requests.OnUpdate
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolModbusTcpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
@@ -411,6 +413,59 @@ class ResolveMonitorContentServiceTest {
         }
         val badPort = validator.validate(ValidProbeProtocolTcpRequest(url = "example.com", tcpPort = 70000))
         assertTrue(badPort.any { it.propertyPath.toString() == "tcpPort" })
+    }
+
+    @Test
+    fun `resolves Modbus TCP settings and drops a blank expected value`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolModbusTcpRequest(
+                    host = " plc-01.local ",
+                    port = 1502,
+                    unitId = 3,
+                    registerType = ModbusRegisterType.INPUT_REGISTER,
+                    address = 100,
+                    count = 2,
+                    expectedValue = " 1, 0 ",
+                ),
+            ) as ProbeContent.ModbusTcp
+
+        assertEquals("plc-01.local", content.host)
+        assertEquals(1502, content.port)
+        assertEquals(3, content.unitId)
+        assertEquals(ModbusRegisterType.INPUT_REGISTER, content.registerType)
+        assertEquals(100, content.address)
+        assertEquals(2, content.count)
+        assertEquals("1, 0", content.expectedValue)
+
+        val withoutAssertion =
+            service.resolve(ValidProbeProtocolModbusTcpRequest(host = "10.0.0.5", expectedValue = "  ")) as ProbeContent.ModbusTcp
+        assertEquals(null, withoutAssertion.expectedValue)
+        assertEquals(502, withoutAssertion.port)
+        assertEquals(1, withoutAssertion.unitId)
+    }
+
+    @Test
+    fun `validates Modbus TCP host, ranges and expected value`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+
+        fun invalidFields(request: ValidProbeProtocolModbusTcpRequest) = validator.validate(request).map { it.propertyPath.toString() }.toSet()
+
+        val valid = ValidProbeProtocolModbusTcpRequest(host = "192.168.1.10", count = 2, expectedValue = "12,34")
+        val modbusFields = setOf("host", "port", "unitId", "address", "count", "rangeValid", "expectedValueValid")
+        assertTrue(invalidFields(valid).none { it in modbusFields })
+
+        assertTrue("host" in invalidFields(ValidProbeProtocolModbusTcpRequest(host = "not a host")))
+        assertTrue("unitId" in invalidFields(ValidProbeProtocolModbusTcpRequest(host = "plc", unitId = 256)))
+        assertTrue("count" in invalidFields(ValidProbeProtocolModbusTcpRequest(host = "plc", count = 126)))
+        assertTrue("rangeValid" in invalidFields(ValidProbeProtocolModbusTcpRequest(host = "plc", address = 65535, count = 2)))
+        assertTrue("expectedValueValid" in invalidFields(ValidProbeProtocolModbusTcpRequest(host = "plc", expectedValue = "1,2")))
+        assertTrue(
+            "expectedValueValid" in
+                invalidFields(
+                    ValidProbeProtocolModbusTcpRequest(host = "plc", registerType = ModbusRegisterType.COIL, expectedValue = "2"),
+                ),
+        )
     }
 
     @Test

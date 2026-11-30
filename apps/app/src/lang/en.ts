@@ -338,6 +338,7 @@ const en = {
 			messaging: 'Messaging & mail',
 			containers: 'Containers',
 			jobs: 'Jobs & crons',
+			industrial: 'Industrial',
 		},
 
 		push: {
@@ -423,6 +424,13 @@ const en = {
 			docker_host: 'Docker host',
 			docker_service_name: 'Service name or ID',
 			docker_min_available_percent: 'Minimum available replicas (%)',
+			modbus_host: 'Hostname / IP address',
+			modbus_port: 'Port',
+			modbus_unit_id: 'Unit ID',
+			modbus_register_type: 'Data type',
+			modbus_address: 'Start address',
+			modbus_count: 'Quantity',
+			modbus_expected_value: 'Expected value (optional)',
 			http_code_allowed: 'Accepted Status Codes',
 			dns_record: 'DNS record',
 			ping_ip: 'Hostname / IP address',
@@ -524,6 +532,12 @@ const en = {
 				'Must point to a Swarm manager node: unix:///var/run/docker.sock on a manager, or tcp://host:2375 (e.g. docker-socket-proxy with SERVICES=1 and TASKS=1).',
 			docker_min_available_percent:
 				'Share of desired replicas that must be running for the service to count as available. 100 = every replica (the monitor is up or down). Below 100, a partially running service is shown as degraded: in orange, notified, but still counted as available in the uptime.',
+			modbus_unit_id:
+				'Modbus slave / unit identifier, 0 to 255. Usually 1, or 0/255 for a device reached directly over TCP. Through a gateway, it selects the serial device behind it.',
+			modbus_address:
+				'Protocol address, starting at 0: holding register “40001” in the documentation is address 0, “40108” is 107.',
+			modbus_expected_value:
+				'Leave empty to only check that the device answers. Otherwise, one value per item read, separated by commas: 0–65535 for registers, 0/1 for coils and discrete inputs. The probe is read-only and never writes to the device.',
 			dns_port: 'DNS server port. Defaults to 53. You can change the port at any time.',
 			smtp_security:
 				"'SMTPS' tests implicit SMTP/TLS; 'Ignore TLS' connects in plain text; 'STARTTLS' connects, sends STARTTLS and verifies the server certificate. None of these checks sends an email.",
@@ -541,6 +555,10 @@ const en = {
 		},
 		option: {
 			smtp_ignore_tls: 'Ignore TLS',
+			modbus_holding_register: 'Holding registers (FC 03)',
+			modbus_input_register: 'Input registers (FC 04)',
+			modbus_coil: 'Coils (FC 01)',
+			modbus_discrete_input: 'Discrete inputs (FC 02)',
 			no_authentication: 'No authentication',
 			basic_authentication: 'Basic authentication',
 			bearer_token: 'Bearer token',

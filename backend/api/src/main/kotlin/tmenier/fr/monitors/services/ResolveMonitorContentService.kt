@@ -11,6 +11,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolHttpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolKafkaRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolModbusTcpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
@@ -204,6 +205,17 @@ class ResolveMonitorContentService(
                             existing = (existingProbe?.content as? ProbeContent.RabbitMq)?.password,
                             requiredMessage = "RabbitMQ password is required on creation",
                         ).encrypted,
+                )
+
+            is ValidProbeProtocolModbusTcpRequest ->
+                ProbeContent.ModbusTcp(
+                    host = request.host.trim(),
+                    port = request.port,
+                    unitId = request.unitId,
+                    registerType = request.registerType,
+                    address = request.address,
+                    count = request.count,
+                    expectedValue = request.expectedValue?.trim()?.takeIf { it.isNotEmpty() },
                 )
 
             is ValidProbeProtocolPushRequest ->
