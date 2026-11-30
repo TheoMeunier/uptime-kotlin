@@ -33,12 +33,12 @@ export const BUCKET_TONE: Record<BucketState, { solid: string; text: string }> =
 };
 
 export function bucketUptime(bucket: UptimeBucket): number | null {
-	return bucket.total > 0 ? (bucket.successes * 100) / bucket.total : null;
+	return bucket.total > 0 ? ((bucket.successes + bucket.degraded) * 100) / bucket.total : null;
 }
 
 export function bucketState(bucket: UptimeBucket): BucketState {
 	if (bucket.total === 0) return bucket.maintenance > 0 ? 'maintenance' : 'nodata';
-	if (bucket.failures === 0 && bucket.warnings === 0) return 'up';
+	if (bucket.failures === 0 && bucket.warnings === 0) return bucket.degraded > 0 ? 'degraded' : 'up';
 
 	return (bucketUptime(bucket) ?? 100) < DOWN_BELOW_PERCENT ? 'down' : 'degraded';
 }

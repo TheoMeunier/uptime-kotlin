@@ -28,6 +28,12 @@ export const statusTokens: Record<ProbeStatusEnum, StatusTokens> = {
 		solid: 'bg-status-degraded',
 		bg: 'bg-status-degraded-bg',
 		fg: 'text-status-degraded-fg',
+		labelKey: 'status.retrying',
+	},
+	[ProbeStatusEnum.DEGRADED]: {
+		solid: 'bg-status-degraded',
+		bg: 'bg-status-degraded-bg',
+		fg: 'text-status-degraded-fg',
 		labelKey: 'status.degraded',
 	},
 	[ProbeStatusEnum.FAILURE]: {
@@ -85,7 +91,7 @@ export function summarizeAttention(statuses: Array<ProbeStatusEnum | string> | u
 
 	for (const status of statuses ?? []) {
 		if (status === ProbeStatusEnum.FAILURE) down += 1;
-		else if (status === ProbeStatusEnum.WARNING) degraded += 1;
+		else if (status === ProbeStatusEnum.WARNING || status === ProbeStatusEnum.DEGRADED) degraded += 1;
 	}
 
 	if (down > 0) return { severity: 'down', count: down };

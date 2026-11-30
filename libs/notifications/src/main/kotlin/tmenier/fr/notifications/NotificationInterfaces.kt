@@ -22,6 +22,12 @@ interface TypedNotificationInterfaces<T> : NotificationInterfaces {
         result: ProbeResult,
     )
 
+    fun sendDegraded(
+        content: T,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) = sendFailure(content, probe, result)
+
     fun sendReminder(
         content: T,
         probe: ProbeDTO,

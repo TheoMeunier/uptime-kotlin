@@ -43,6 +43,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolOracleRequest::class, name = "ORACLE"),
     JsonSubTypes.Type(value = ValidProbeProtocolWebSocketUpgradeRequest::class, name = "WEBSOCKET UPGRADE"),
     JsonSubTypes.Type(value = ValidProbeProtocolDockerContainerRequest::class, name = "DOCKER CONTAINER"),
+    JsonSubTypes.Type(value = ValidProbeProtocolDockerServiceRequest::class, name = "DOCKER SERVICE"),
     JsonSubTypes.Type(value = ValidProbeProtocolSmtpRequest::class, name = "SMTP"),
     JsonSubTypes.Type(value = ValidProbeProtocolKafkaRequest::class, name = "KAFKA PRODUCER"),
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
@@ -298,6 +299,25 @@ data class ValidProbeProtocolDockerContainerRequest(
         message = "Docker host must look like unix:///var/run/docker.sock or tcp://host:2375",
     )
     val dockerHost: String = ProbeContent.DockerContainer.DEFAULT_DOCKER_HOST,
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolDockerServiceRequest(
+    @field:NotBlank(message = "Service name is required")
+    @field:Pattern(
+        regexp = "\\s*[a-zA-Z0-9][a-zA-Z0-9_.-]*\\s*",
+        message = "Invalid service name or ID",
+    )
+    val serviceName: String = "",
+    @field:NotBlank(message = "Docker host is required")
+    @field:Pattern(
+        regexp = "\\s*(?:unix:///\\S+|(?:tcp|https?)://[^\\s/?#]+/?)\\s*",
+        message = "Docker host must look like unix:///var/run/docker.sock or tcp://host:2375",
+    )
+    val dockerHost: String = ProbeContent.DockerContainer.DEFAULT_DOCKER_HOST,
+    @field:Min(value = 1, message = "Minimum available replicas must be at least 1%")
+    @field:Max(value = 100, message = "Minimum available replicas must be at most 100%")
+    val minAvailablePercent: Int = ProbeContent.DockerService.DEFAULT_MIN_AVAILABLE_PERCENT,
 ) : BaseStoreProbeRequest()
 
 @RegisterForReflection

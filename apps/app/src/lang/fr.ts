@@ -58,6 +58,7 @@ const fr: typeof en = {
 	status: {
 		healthy: 'Opérationnel',
 		degraded: 'Dégradé',
+		retrying: 'Nouvelle tentative',
 		unhealthy: 'En échec',
 		paused: 'En pause',
 	},
@@ -232,6 +233,8 @@ const fr: typeof en = {
 				checks_other: 'sur {{count}} checks',
 				failures_one: '{{count}} check en échec',
 				failures_other: '{{count}} checks en échec',
+				degraded_checks_one: '{{count}} check dégradé',
+				degraded_checks_other: '{{count}} checks dégradés',
 				maintenance_one: '{{count}} check pendant une maintenance',
 				maintenance_other: '{{count}} checks pendant une maintenance',
 				ago_hours_one: 'Il y a {{count}} heure',
@@ -429,6 +432,8 @@ const fr: typeof en = {
 			websocket_ignore_certificate_errors: 'Ignorer les erreurs TLS / SSL des URL wss://',
 			docker_container_name: 'Nom ou ID du conteneur',
 			docker_host: 'Hôte Docker',
+			docker_service_name: 'Nom ou ID du service',
+			docker_min_available_percent: 'Réplicas disponibles minimum (%)',
 			http_code_allowed: 'Codes de statut acceptés',
 			dns_record: 'Enregistrement DNS',
 			ping_ip: 'Nom d’hôte / adresse IP',
@@ -507,6 +512,7 @@ const fr: typeof en = {
 			description: 'Activité récente de la sonde',
 			filter_all: 'Tous',
 			filter_success: 'Succès',
+			filter_degraded: 'Dégradés',
 			filter_errors: 'Erreurs',
 			no_message: 'Aucun message',
 			empty_filter: 'Aucun journal pour ce filtre',
@@ -525,6 +531,10 @@ const fr: typeof en = {
 			websocket_subprotocol: 'Envoyé dans Sec-WebSocket-Protocol. Le serveur doit l’accepter, sinon la sonde échoue.',
 			docker_host:
 				'unix:///var/run/docker.sock pour le moteur local, ou tcp://hôte:2375 (par exemple un docker-socket-proxy en lecture seule). Le worker doit y avoir accès.',
+			docker_service_host:
+				'Doit viser un nœud manager du Swarm : unix:///var/run/docker.sock sur un manager, ou tcp://hôte:2375 (par exemple docker-socket-proxy avec SERVICES=1 et TASKS=1).',
+			docker_min_available_percent:
+				"Part des réplicas désirées qui doivent tourner pour que le service soit considéré disponible. 100 = toutes les réplicas (le moniteur est UP ou DOWN). En dessous de 100, un service partiellement lancé passe en dégradé : affiché en orange et notifié, mais toujours compté comme disponible dans l'uptime.",
 			dns_port: 'Port du serveur DNS. 53 par défaut. Vous pouvez le changer à tout moment.',
 			smtp_security:
 				'« SMTPS » teste le SMTP/TLS implicite ; « Ignorer TLS » se connecte en clair ; « STARTTLS » se connecte, envoie STARTTLS et vérifie le certificat du serveur. Aucune de ces vérifications n’envoie de courriel.',

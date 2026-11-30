@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  ok:
+    image: nginx:alpine
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    deploy:
+      replicas: 2
+
+  partial:
+    image: nginx:alpine
+    deploy:
+      replicas: 3
+      placement:
+        max_replicas_per_node: 1
+
+  unhealthy:
+    image: nginx:alpine
+    healthcheck:
+      test: ["CMD", "false"]
+      interval: 3s
+      timeout: 2s
+      retries: 1
+      start_period: 0s
+    deploy:
+      replicas: 1
+
+  agent:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    deploy:
+      mode: global

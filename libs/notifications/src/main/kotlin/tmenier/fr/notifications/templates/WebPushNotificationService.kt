@@ -52,6 +52,15 @@ class WebPushNotificationService(
         send(content, buildPayload(title, result, tag = probe.id.toString(), url = "/monitors/${probe.id}", urgent = true), URGENCY_HIGH)
     }
 
+    override fun sendDegraded(
+        content: NotificationContent.WebPush,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val title = "${probe.name} is ${result.status}"
+        send(content, buildPayload(title, result, tag = probe.id.toString(), url = "/monitors/${probe.id}", urgent = false), URGENCY_NORMAL)
+    }
+
     override fun sendReminder(
         content: NotificationContent.WebPush,
         probe: ProbeDTO,

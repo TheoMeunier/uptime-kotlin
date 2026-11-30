@@ -5,4 +5,6 @@ enum class NotificationEvent {
     RECOVERY,
     REMINDER,
     NONE,
+
+    DEGRADED,
 }

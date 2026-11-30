@@ -14,6 +14,7 @@ data class UptimeBucketRow(
     val failures: Long,
     val warnings: Long,
     val maintenance: Long,
+    val degraded: Long = 0,
 )
 
 @RegisterForReflection
@@ -25,6 +26,7 @@ data class UptimeBucketDto(
     val failures: Long,
     val warnings: Long,
     val maintenance: Long,
+    val degraded: Long = 0,
 )
 
 @RegisterForReflection

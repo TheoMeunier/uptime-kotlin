@@ -150,6 +150,17 @@ sealed interface ProbeContent {
     }
 
     @RegisterForReflection
+    data class DockerService(
+        val serviceName: String,
+        val dockerHost: String = DockerContainer.DEFAULT_DOCKER_HOST,
+        val minAvailablePercent: Int = DEFAULT_MIN_AVAILABLE_PERCENT,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_MIN_AVAILABLE_PERCENT = 100
+        }
+    }
+
+    @RegisterForReflection
     data class Smtp(
         val hostname: String,
         val port: Int,

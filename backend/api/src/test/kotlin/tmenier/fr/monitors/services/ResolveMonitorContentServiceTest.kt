@@ -16,6 +16,7 @@ import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.OnCreate
 import tmenier.fr.monitors.requests.OnUpdate
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
@@ -352,6 +353,37 @@ class ResolveMonitorContentServiceTest {
         assertTrue(validator.validate(valid).none { it.propertyPath.toString() in setOf("containerName", "dockerHost") })
         val fields = validator.validate(invalid).map { it.propertyPath.toString() }.toSet()
         assertTrue(fields.containsAll(setOf("containerName", "dockerHost")))
+    }
+
+    @Test
+    fun `resolves Docker Swarm service settings`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolDockerServiceRequest(serviceName = " web_api ", dockerHost = "tcp://swarm-manager:2375/", minAvailablePercent = 50),
+            ) as ProbeContent.DockerService
+
+        assertEquals("web_api", content.serviceName)
+        assertEquals("tcp://swarm-manager:2375", content.dockerHost)
+        assertEquals(50, content.minAvailablePercent)
+        assertEquals(100, ValidProbeProtocolDockerServiceRequest(serviceName = "web").minAvailablePercent)
+    }
+
+    @Test
+    fun `validates Docker Swarm service name, host and threshold`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+        val checked = setOf("serviceName", "dockerHost", "minAvailablePercent")
+
+        val valid = ValidProbeProtocolDockerServiceRequest(serviceName = "stack_web", dockerHost = "unix:///var/run/docker.sock")
+        val invalid = ValidProbeProtocolDockerServiceRequest(serviceName = "my service", dockerHost = "ssh://host", minAvailablePercent = 0)
+
+        assertTrue(validator.validate(valid).none { it.propertyPath.toString() in checked })
+        val fields = validator.validate(invalid).map { it.propertyPath.toString() }.toSet()
+        assertTrue(fields.containsAll(checked))
+        assertTrue(
+            validator.validate(ValidProbeProtocolDockerServiceRequest(serviceName = "web", minAvailablePercent = 101)).any {
+                it.propertyPath.toString() == "minAvailablePercent"
+            },
+        )
     }
 
     @Test

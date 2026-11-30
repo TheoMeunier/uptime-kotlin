@@ -24,9 +24,9 @@ class DashboardRepository(
             """
             SELECT
               COUNT(p),
-              SUM(CASE WHEN p.status = 0 THEN 1 ELSE 0 END),
+              SUM(CASE WHEN p.status = 0 OR p.status = 4 THEN 1 ELSE 0 END),
               SUM(CASE WHEN p.status = 3 THEN 1 ELSE 0 END),
-              COALESCE(ROUND(AVG(CASE WHEN p.status = 0 THEN 1.0 ELSE 0.0 END) * 100, 2), 0)
+              COALESCE(ROUND(AVG(CASE WHEN p.status = 0 OR p.status = 4 THEN 1.0 ELSE 0.0 END) * 100, 2), 0)
             FROM ProbesEntity p
             WHERE p.enabled = true
             """.trimIndent()
@@ -102,7 +102,7 @@ class DashboardRepository(
             """
              SELECT
                 function('date_trunc', 'hour', pml.runAt),
-                SUM(CASE WHEN pml.status = 0 THEN 1 ELSE 0 END),
+                SUM(CASE WHEN pml.status = 0 OR pml.status = 4 THEN 1 ELSE 0 END),
                 SUM(CASE WHEN pml.status = 3 THEN 1 ELSE 0 END)
             FROM ProbesMonitorsLogEntity pml
             JOIN pml.probe p
@@ -155,15 +155,6 @@ class DashboardRepository(
         }
     }
 
-    /**
-     * The latest openings and closings of incidents, newest first, all probes included: a probe
-     * paused during an outage shows how its incident ended.
-     *
-     * Reading the [limit] incidents whose last event is the most recent is enough. An incident
-     * ranked lower has all its events older than the last event of each incident above it, so
-     * it cannot place one among the [limit] newest. The table holds a few dozen rows per probe
-     * and per year, and the retention purge never touches it.
-     */
     fun getRecentEvents(limit: Int = 15): List<IncidentEventDto> =
         em
             .createQuery(

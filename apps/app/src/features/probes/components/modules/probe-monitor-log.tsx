@@ -14,6 +14,7 @@ import { formatShortDateTime } from '@/lib/datetime.ts';
 const filters = [
 	{ key: 'all', labelKey: 'monitors.logs.filter_all' },
 	{ key: ProbeStatusEnum.SUCCESS, labelKey: 'monitors.logs.filter_success' },
+	{ key: ProbeStatusEnum.DEGRADED, labelKey: 'monitors.logs.filter_degraded' },
 	{ key: ProbeStatusEnum.FAILURE, labelKey: 'monitors.logs.filter_errors' },
 ] as const;
 

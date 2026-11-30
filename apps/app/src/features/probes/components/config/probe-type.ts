@@ -304,6 +304,33 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			],
 			advanced_fields: [],
 		},
+		[ProbeProtocol.DOCKER_SERVICE]: {
+			fields: [
+				{
+					name: 'service_name',
+					label: t('monitors.label.docker_service_name'),
+					input_type: 'text',
+					placeholder: 'my-stack_web',
+				},
+				{
+					name: 'docker_host',
+					label: t('monitors.label.docker_host'),
+					input_type: 'text',
+					default_value: 'unix:///var/run/docker.sock',
+					description: t('monitors.description.docker_service_host'),
+				},
+				{
+					name: 'min_available_percent',
+					label: t('monitors.label.docker_min_available_percent'),
+					input_type: 'number',
+					default_value: 100,
+					min: 1,
+					max: 100,
+					description: t('monitors.description.docker_min_available_percent'),
+				},
+			],
+			advanced_fields: [],
+		},
 		[ProbeProtocol.PUSH]: {
 			fields: [],
 			advanced_fields: [],

@@ -45,6 +45,22 @@ class WebhookNotificationService(
         sendWebhook(content, payload)
     }
 
+    override fun sendDegraded(
+        content: NotificationContent.Webhook,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val payload =
+            buildPayload(
+                name = probe.name,
+                message = result.message,
+                runAt = result.runAt,
+                status = result.status,
+                event = NotificationEvent.DEGRADED,
+            )
+        sendWebhook(content, payload)
+    }
+
     override fun sendReminder(
         content: NotificationContent.Webhook,
         probe: ProbeDTO,

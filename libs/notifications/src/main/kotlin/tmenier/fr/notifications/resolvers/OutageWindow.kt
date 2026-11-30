@@ -12,7 +12,7 @@ object OutageWindow {
         at: Instant,
     ): Instant? =
         when (status) {
-            ProbeMonitorLogStatus.SUCCESS -> null
+            ProbeMonitorLogStatus.SUCCESS, ProbeMonitorLogStatus.DEGRADED -> null
             ProbeMonitorLogStatus.WARNING, ProbeMonitorLogStatus.FAILURE -> current ?: at
             ProbeMonitorLogStatus.PAUSE -> current
         }

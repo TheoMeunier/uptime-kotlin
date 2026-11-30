@@ -40,6 +40,15 @@ class GotifyNotificationService(
         send(content, buildPayload(title, result, PRIORITY_HIGH))
     }
 
+    override fun sendDegraded(
+        content: NotificationContent.Gotify,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val title = "Service ${probe.name} is ${result.status}"
+        send(content, buildPayload(title, result, PRIORITY_DEFAULT))
+    }
+
     override fun sendReminder(
         content: NotificationContent.Gotify,
         probe: ProbeDTO,

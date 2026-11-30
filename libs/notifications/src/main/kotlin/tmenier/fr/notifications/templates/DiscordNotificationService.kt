@@ -26,7 +26,7 @@ class DiscordNotificationService(
             buildEmbed(
                 probe.name,
                 result.message,
-                0x00FF00,
+                if (result.status == ProbeMonitorLogStatus.DEGRADED) 0xFFA500 else 0x00FF00,
                 result.runAt,
                 result.status,
                 headlineSuffix = OutageWindow.suffix(downtime),
@@ -40,6 +40,15 @@ class DiscordNotificationService(
         result: ProbeResult,
     ) {
         val jsonPayload = buildEmbed(probe.name, result.message, 0xFF0000, result.runAt, result.status)
+        sendDiscordEmbed(content, jsonPayload)
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Discord,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val jsonPayload = buildEmbed(probe.name, result.message, 0xFFA500, result.runAt, result.status)
         sendDiscordEmbed(content, jsonPayload)
     }
 

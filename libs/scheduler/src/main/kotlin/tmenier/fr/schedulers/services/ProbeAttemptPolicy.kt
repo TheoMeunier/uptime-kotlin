@@ -9,15 +9,29 @@ object ProbeAttemptPolicy {
         attemptNumber: Int,
         retryCount: Int,
     ): ProbeMonitorLogStatus {
-        val unsuccessful =
-            resultStatus == ProbeMonitorLogStatus.WARNING ||
-                resultStatus == ProbeMonitorLogStatus.FAILURE
+        val lastAttempt = attemptNumber >= retryCount + 1
 
-        return when {
-            !unsuccessful -> ProbeMonitorLogStatus.SUCCESS
-            currentStatus == ProbeMonitorLogStatus.FAILURE -> ProbeMonitorLogStatus.FAILURE
-            attemptNumber >= retryCount + 1 -> ProbeMonitorLogStatus.FAILURE
-            else -> ProbeMonitorLogStatus.WARNING
+        return when (resultStatus) {
+            ProbeMonitorLogStatus.WARNING, ProbeMonitorLogStatus.FAILURE -> {
+                when {
+                    currentStatus == ProbeMonitorLogStatus.FAILURE -> ProbeMonitorLogStatus.FAILURE
+                    lastAttempt -> ProbeMonitorLogStatus.FAILURE
+                    else -> ProbeMonitorLogStatus.WARNING
+                }
+            }
+
+            ProbeMonitorLogStatus.DEGRADED -> {
+                when {
+                    currentStatus == ProbeMonitorLogStatus.FAILURE -> ProbeMonitorLogStatus.DEGRADED
+                    currentStatus == ProbeMonitorLogStatus.DEGRADED -> ProbeMonitorLogStatus.DEGRADED
+                    lastAttempt -> ProbeMonitorLogStatus.DEGRADED
+                    else -> ProbeMonitorLogStatus.WARNING
+                }
+            }
+
+            ProbeMonitorLogStatus.SUCCESS, ProbeMonitorLogStatus.PAUSE -> {
+                ProbeMonitorLogStatus.SUCCESS
+            }
         }
     }
 }

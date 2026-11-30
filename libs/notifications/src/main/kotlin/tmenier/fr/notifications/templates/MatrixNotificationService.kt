@@ -31,7 +31,8 @@ class MatrixNotificationService(
         downtime: Duration?,
     ) {
         val title = "Service ${probe.name} is ${result.status}${OutageWindow.suffix(downtime)}"
-        send(content, txnId("recovery", probe.id, result.runAt), buildPayload("✅", title, result.message, result.status, result.runAt))
+        val icon = if (result.status == ProbeMonitorLogStatus.DEGRADED) "🟡" else "✅"
+        send(content, txnId("recovery", probe.id, result.runAt), buildPayload(icon, title, result.message, result.status, result.runAt))
     }
 
     override fun sendFailure(
@@ -41,6 +42,15 @@ class MatrixNotificationService(
     ) {
         val title = "Service ${probe.name} is ${result.status}"
         send(content, txnId("failure", probe.id, result.runAt), buildPayload("🔴", title, result.message, result.status, result.runAt))
+    }
+
+    override fun sendDegraded(
+        content: NotificationContent.Matrix,
+        probe: ProbeDTO,
+        result: ProbeResult,
+    ) {
+        val title = "Service ${probe.name} is ${result.status}"
+        send(content, txnId("degraded", probe.id, result.runAt), buildPayload("🟡", title, result.message, result.status, result.runAt))
     }
 
     override fun sendReminder(
