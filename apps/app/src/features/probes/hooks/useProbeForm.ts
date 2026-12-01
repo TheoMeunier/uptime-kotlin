@@ -179,9 +179,10 @@ const rabbitMqProbeSchema = baseStoreProbeSchema.extend({
 
 const mqttProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('MQTT'),
-	hostname: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
-	port: z.number().int().min(1).max(65535),
-	tls: z.boolean().optional(),
+	url: z
+		.string()
+		.regex(/^\s*(mqtts?|wss?):\/\/[^\s/?#]+\S*\s*$/i, i18n.t('validation.mqtt_url'))
+		.max(2048),
 	ignore_certificate_errors: z.boolean().optional(),
 	username: z.string().max(255).nullish(),
 	password: z.string().max(1024).nullish(),

@@ -214,6 +214,7 @@ const de: typeof en = {
 		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
 		hostname: 'Ungültiger Hostname oder ungültige IP-Adresse (z. B. smtp.gmail.com)',
 		mqtt_topic: 'Platzhalter (+, #) und Topics, die mit $ beginnen, sind nicht erlaubt',
+		mqtt_url: 'Verwenden Sie das Format [mqtt,mqtts,ws,wss]://hostname',
 		email_list: 'Ungültige E-Mail-Liste (Adressen durch Kommas trennen)',
 	},
 
@@ -468,14 +469,12 @@ const de: typeof en = {
 			rabbitmq_management_nodes: 'RabbitMQ-Management-Knoten',
 			rabbitmq_username: 'RabbitMQ-Benutzername',
 			rabbitmq_password: 'RabbitMQ-Passwort',
-			mqtt_hostname: 'Broker-Hostname / IP-Adresse',
-			mqtt_port: 'Port',
-			mqtt_tls: 'TLS verwenden (mqtts://)',
+			mqtt_url: 'Broker-URL',
 			mqtt_username: 'Benutzername (optional)',
 			mqtt_password: 'Passwort (optional)',
 			mqtt_topic: 'Test-Topic (optional)',
 			mqtt_client_id: 'Client-ID (optional)',
-			mqtt_ignore_certificate_errors: 'TLS-/SSL-Zertifikatsfehler ignorieren',
+			mqtt_ignore_certificate_errors: 'TLS-/SSL-Zertifikatsfehler ignorieren (mqtts://, wss://)',
 			protocol: 'Protokoll des Monitors',
 			interval: 'Intervall',
 			timeout: 'Timeout',
@@ -553,7 +552,8 @@ const de: typeof en = {
 				'„SMTPS“ prüft implizites SMTP/TLS; „TLS ignorieren“ verbindet im Klartext; „STARTTLS“ verbindet, sendet STARTTLS und prüft das Serverzertifikat. Keine dieser Prüfungen versendet eine E-Mail.',
 			rabbitmq_management_nodes:
 				'Geben Sie die URLs der RabbitMQ-Management-Knoten samt Protokoll und Port an, durch Kommas getrennt. Beispiel: https://node1.rabbitmq.com:15672',
-			mqtt_port: '1883 ohne TLS, 8883 mit TLS.',
+			mqtt_url:
+				'Format: [mqtt,mqtts,ws,wss]://hostname[:port][/pfad]. Standardports: 1883 (mqtt), 8883 (mqtts), 80 (ws), 443 (wss). Bei WebSocket den Pfad angeben, falls der Broker einen erwartet, z. B. wss://broker.example.com:8084/mqtt.',
 			mqtt_username: 'Für anonymen Zugriff leer lassen. Das Passwort wird nur mit einem Benutzernamen gesendet.',
 			mqtt_topic:
 				'Wenn gesetzt, abonniert der Monitor dieses Topic, veröffentlicht eine Testnachricht (QoS 0, nicht retained) und wartet, bis sie zurückkommt. Keine Platzhalter (+, #).',

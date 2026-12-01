@@ -211,6 +211,7 @@ const fr: typeof en = {
 		web_push_subscription: 'Ajoutez au moins un navigateur',
 		hostname: 'Nom d’hôte ou adresse IP invalide (ex. smtp.gmail.com)',
 		mqtt_topic: 'Les jokers (+, #) et les topics commençant par $ ne sont pas autorisés',
+		mqtt_url: 'Utilisez le format [mqtt,mqtts,ws,wss]://hôte',
 		email_list: 'Liste d’adresses e-mail invalide (séparez les adresses par des virgules)',
 	},
 
@@ -465,14 +466,12 @@ const fr: typeof en = {
 			rabbitmq_management_nodes: 'Nœuds de management RabbitMQ',
 			rabbitmq_username: 'Nom d’utilisateur RabbitMQ',
 			rabbitmq_password: 'Mot de passe RabbitMQ',
-			mqtt_hostname: 'Hôte du broker / adresse IP',
-			mqtt_port: 'Port',
-			mqtt_tls: 'Utiliser TLS (mqtts://)',
+			mqtt_url: 'URL du broker',
 			mqtt_username: 'Nom d’utilisateur (facultatif)',
 			mqtt_password: 'Mot de passe (facultatif)',
 			mqtt_topic: 'Topic de test (facultatif)',
 			mqtt_client_id: 'Identifiant client (facultatif)',
-			mqtt_ignore_certificate_errors: 'Ignorer les erreurs de certificat TLS / SSL',
+			mqtt_ignore_certificate_errors: 'Ignorer les erreurs de certificat TLS / SSL (mqtts://, wss://)',
 			protocol: 'Protocole de la sonde',
 			interval: 'Intervalle',
 			timeout: 'Délai d’expiration',
@@ -549,7 +548,8 @@ const fr: typeof en = {
 				'« SMTPS » teste le SMTP/TLS implicite ; « Ignorer TLS » se connecte en clair ; « STARTTLS » se connecte, envoie STARTTLS et vérifie le certificat du serveur. Aucune de ces vérifications n’envoie de courriel.',
 			rabbitmq_management_nodes:
 				'Saisissez les URL des nœuds de management RabbitMQ, protocole et port compris, séparées par des virgules. Exemple : https://node1.rabbitmq.com:15672',
-			mqtt_port: '1883 sans TLS, 8883 avec TLS.',
+			mqtt_url:
+				'Format : [mqtt,mqtts,ws,wss]://hôte[:port][/chemin]. Ports par défaut : 1883 (mqtt), 8883 (mqtts), 80 (ws), 443 (wss). En WebSocket, ajoutez le chemin si le broker en attend un, par exemple wss://broker.example.com:8084/mqtt.',
 			mqtt_username: 'Laissez vide pour un accès anonyme. Le mot de passe n’est envoyé qu’avec un nom d’utilisateur.',
 			mqtt_topic:
 				'Si renseigné, la sonde s’abonne à ce topic, y publie un message de test (QoS 0, non retenu) et attend de le recevoir. Pas de jokers (+, #).',

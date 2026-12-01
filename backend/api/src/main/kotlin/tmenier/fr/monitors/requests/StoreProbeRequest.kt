@@ -359,13 +359,13 @@ data class ValidProbeProtocolRabbitMqRequest(
 
 @RegisterForReflection
 data class ValidProbeProtocolMqttRequest(
-    @field:NotBlank(message = "MQTT hostname is required")
-    @field:HostnameOrIp(message = "Invalid hostname or IP address")
-    val hostname: String = "",
-    @field:Min(value = 1, message = "MQTT port must be at least 1")
-    @field:Max(value = 65535, message = "MQTT port must be at most 65535")
-    val port: Int = ProbeContent.Mqtt.DEFAULT_MQTT_PORT,
-    val tls: Boolean = false,
+    @field:NotBlank(message = "MQTT URL is required")
+    @field:Size(max = 2048, message = "MQTT URL must be at most 2048 characters")
+    @field:Pattern(
+        regexp = "\\s*(?i:mqtts?|wss?)://[^\\s/?#]+\\S*\\s*",
+        message = "MQTT URL must use the format [mqtt,mqtts,ws,wss]://hostname",
+    )
+    val url: String = "",
     val ignoreCertificateErrors: Boolean = false,
     @field:Size(max = 255, message = "MQTT username must be at most 255 characters")
     val username: String? = null,

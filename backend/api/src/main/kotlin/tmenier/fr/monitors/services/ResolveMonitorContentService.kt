@@ -4,6 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.BadRequestException
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
+import tmenier.fr.common.utils.MqttUrl
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDnsRequest
@@ -209,11 +210,15 @@ class ResolveMonitorContentService(
 
             is ValidProbeProtocolMqttRequest -> {
                 val username = request.username?.trim()?.takeIf { it.isNotEmpty() }
+                val url =
+                    try {
+                        MqttUrl.parse(request.url)
+                    } catch (error: IllegalArgumentException) {
+                        throw BadRequestException(error.message)
+                    }
                 ProbeContent.Mqtt(
-                    hostname = request.hostname.trim(),
-                    port = request.port,
-                    tls = request.tls,
-                    ignoreCertificateErrors = request.tls && request.ignoreCertificateErrors,
+                    url = request.url.trim(),
+                    ignoreCertificateErrors = url.tls && request.ignoreCertificateErrors,
                     username = username,
                     password = mqttPassword(request.password, username, existingProbe?.content as? ProbeContent.Mqtt),
                     clientId = request.clientId?.trim()?.takeIf { it.isNotEmpty() },

@@ -208,6 +208,7 @@ const es: typeof en = {
 		web_push_subscription: 'Añada al menos un navegador',
 		hostname: 'Nombre de host o dirección IP no válidos (p. ej. smtp.gmail.com)',
 		mqtt_topic: 'No se permiten comodines (+, #) ni topics que empiecen por $',
+		mqtt_url: 'Use el formato [mqtt,mqtts,ws,wss]://host',
 		email_list: 'Lista de correos no válida (separe las direcciones con comas)',
 	},
 
@@ -461,14 +462,12 @@ const es: typeof en = {
 			rabbitmq_management_nodes: 'Nodos de gestión de RabbitMQ',
 			rabbitmq_username: 'Nombre de usuario de RabbitMQ',
 			rabbitmq_password: 'Contraseña de RabbitMQ',
-			mqtt_hostname: 'Host del broker / dirección IP',
-			mqtt_port: 'Puerto',
-			mqtt_tls: 'Usar TLS (mqtts://)',
+			mqtt_url: 'URL del broker',
 			mqtt_username: 'Nombre de usuario (opcional)',
 			mqtt_password: 'Contraseña (opcional)',
 			mqtt_topic: 'Topic de prueba (opcional)',
 			mqtt_client_id: 'ID de cliente (opcional)',
-			mqtt_ignore_certificate_errors: 'Ignorar errores de certificado TLS / SSL',
+			mqtt_ignore_certificate_errors: 'Ignorar errores de certificado TLS / SSL (mqtts://, wss://)',
 			protocol: 'Protocolo del monitor',
 			interval: 'Intervalo',
 			timeout: 'Tiempo de espera',
@@ -545,7 +544,8 @@ const es: typeof en = {
 				'«SMTPS» prueba SMTP/TLS implícito; «Ignorar TLS» conecta en texto plano; «STARTTLS» conecta, envía STARTTLS y verifica el certificado del servidor. Ninguna de estas comprobaciones envía un correo.',
 			rabbitmq_management_nodes:
 				'Introduzca las URL de los nodos de gestión de RabbitMQ, con protocolo y puerto, separadas por comas. Ejemplo: https://node1.rabbitmq.com:15672',
-			mqtt_port: '1883 sin TLS, 8883 con TLS.',
+			mqtt_url:
+				'Formato: [mqtt,mqtts,ws,wss]://host[:puerto][/ruta]. Puertos por defecto: 1883 (mqtt), 8883 (mqtts), 80 (ws), 443 (wss). Con WebSocket, añada la ruta si el broker la necesita, p. ej. wss://broker.example.com:8084/mqtt.',
 			mqtt_username: 'Déjelo vacío para un acceso anónimo. La contraseña solo se envía con un nombre de usuario.',
 			mqtt_topic:
 				'Si se indica, el monitor se suscribe a este topic, publica un mensaje de prueba (QoS 0, no retenido) y espera recibirlo. Sin comodines (+, #).',

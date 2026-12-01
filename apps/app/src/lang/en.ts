@@ -204,6 +204,7 @@ const en = {
 		web_push_subscription: 'Add at least one browser',
 		hostname: 'Invalid hostname or IP address (e.g. smtp.gmail.com)',
 		mqtt_topic: 'Wildcards (+, #) and topics starting with $ are not allowed',
+		mqtt_url: 'Use the format [mqtt,mqtts,ws,wss]://hostname',
 		email_list: 'Invalid email list (separate addresses with commas)',
 	},
 
@@ -454,14 +455,12 @@ const en = {
 			rabbitmq_management_nodes: 'RabbitMQ management nodes',
 			rabbitmq_username: 'RabbitMQ username',
 			rabbitmq_password: 'RabbitMQ password',
-			mqtt_hostname: 'Broker hostname / IP address',
-			mqtt_port: 'Port',
-			mqtt_tls: 'Use TLS (mqtts://)',
+			mqtt_url: 'Broker URL',
 			mqtt_username: 'Username (optional)',
 			mqtt_password: 'Password (optional)',
 			mqtt_topic: 'Test topic (optional)',
 			mqtt_client_id: 'Client ID (optional)',
-			mqtt_ignore_certificate_errors: 'Ignore TLS / SSL certificate errors',
+			mqtt_ignore_certificate_errors: 'Ignore TLS / SSL certificate errors (mqtts://, wss://)',
 			protocol: 'Monitor protocol',
 			interval: 'Interval',
 			timeout: 'Timeout',
@@ -538,7 +537,8 @@ const en = {
 				"'SMTPS' tests implicit SMTP/TLS; 'Ignore TLS' connects in plain text; 'STARTTLS' connects, sends STARTTLS and verifies the server certificate. None of these checks sends an email.",
 			rabbitmq_management_nodes:
 				'Enter RabbitMQ management node URLs including protocol and port, separated by commas. Example: https://node1.rabbitmq.com:15672',
-			mqtt_port: '1883 without TLS, 8883 with TLS.',
+			mqtt_url:
+				'Format: [mqtt,mqtts,ws,wss]://hostname[:port][/path]. Default ports: 1883 (mqtt), 8883 (mqtts), 80 (ws), 443 (wss). For WebSocket, add the path if the broker needs one, e.g. wss://broker.example.com:8084/mqtt.',
 			mqtt_username: 'Leave empty for anonymous access. The password is only sent with a username.',
 			mqtt_topic:
 				'If set, the monitor subscribes to this topic, publishes a test message (QoS 0, not retained) and waits to receive it back. No wildcards (+, #).',
