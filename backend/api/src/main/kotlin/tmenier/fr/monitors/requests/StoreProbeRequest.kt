@@ -47,6 +47,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolSmtpRequest::class, name = "SMTP"),
     JsonSubTypes.Type(value = ValidProbeProtocolKafkaRequest::class, name = "KAFKA PRODUCER"),
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
+    JsonSubTypes.Type(value = ValidProbeProtocolMqttRequest::class, name = "MQTT"),
     JsonSubTypes.Type(value = ValidProbeProtocolPushRequest::class, name = "PUSH"),
 )
 @RegisterForReflection
@@ -354,6 +355,31 @@ data class ValidProbeProtocolRabbitMqRequest(
         groups = [OnCreate::class],
     )
     val password: String = "",
+) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolMqttRequest(
+    @field:NotBlank(message = "MQTT hostname is required")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
+    val hostname: String = "",
+    @field:Min(value = 1, message = "MQTT port must be at least 1")
+    @field:Max(value = 65535, message = "MQTT port must be at most 65535")
+    val port: Int = ProbeContent.Mqtt.DEFAULT_MQTT_PORT,
+    val tls: Boolean = false,
+    val ignoreCertificateErrors: Boolean = false,
+    @field:Size(max = 255, message = "MQTT username must be at most 255 characters")
+    val username: String? = null,
+    @field:Size(max = 1024, message = "MQTT password must be at most 1024 characters")
+    val password: String? = null,
+    @field:Size(max = 128, message = "MQTT client ID must be at most 128 characters")
+    @field:Pattern(regexp = "\\s*[\\x21-\\x7E]*\\s*", message = "MQTT client ID must not contain spaces")
+    val clientId: String? = null,
+    @field:Size(max = 255, message = "MQTT topic must be at most 255 characters")
+    @field:Pattern(
+        regexp = "\\s*(?:[^\\s+#\$\\u0000][^+#\\u0000]*)?",
+        message = "MQTT topic must not contain wildcards (+, #) nor start with $",
+    )
+    val topic: String? = null,
 ) : BaseStoreProbeRequest()
 
 @RegisterForReflection

@@ -210,6 +210,7 @@ const fr: typeof en = {
 		matrix_access_token: 'Jeton d’accès requis',
 		web_push_subscription: 'Ajoutez au moins un navigateur',
 		hostname: 'Nom d’hôte ou adresse IP invalide (ex. smtp.gmail.com)',
+		mqtt_topic: 'Les jokers (+, #) et les topics commençant par $ ne sont pas autorisés',
 		email_list: 'Liste d’adresses e-mail invalide (séparez les adresses par des virgules)',
 	},
 
@@ -464,6 +465,14 @@ const fr: typeof en = {
 			rabbitmq_management_nodes: 'Nœuds de management RabbitMQ',
 			rabbitmq_username: 'Nom d’utilisateur RabbitMQ',
 			rabbitmq_password: 'Mot de passe RabbitMQ',
+			mqtt_hostname: 'Hôte du broker / adresse IP',
+			mqtt_port: 'Port',
+			mqtt_tls: 'Utiliser TLS (mqtts://)',
+			mqtt_username: 'Nom d’utilisateur (facultatif)',
+			mqtt_password: 'Mot de passe (facultatif)',
+			mqtt_topic: 'Topic de test (facultatif)',
+			mqtt_client_id: 'Identifiant client (facultatif)',
+			mqtt_ignore_certificate_errors: 'Ignorer les erreurs de certificat TLS / SSL',
 			protocol: 'Protocole de la sonde',
 			interval: 'Intervalle',
 			timeout: 'Délai d’expiration',
@@ -540,6 +549,12 @@ const fr: typeof en = {
 				'« SMTPS » teste le SMTP/TLS implicite ; « Ignorer TLS » se connecte en clair ; « STARTTLS » se connecte, envoie STARTTLS et vérifie le certificat du serveur. Aucune de ces vérifications n’envoie de courriel.',
 			rabbitmq_management_nodes:
 				'Saisissez les URL des nœuds de management RabbitMQ, protocole et port compris, séparées par des virgules. Exemple : https://node1.rabbitmq.com:15672',
+			mqtt_port: '1883 sans TLS, 8883 avec TLS.',
+			mqtt_username: 'Laissez vide pour un accès anonyme. Le mot de passe n’est envoyé qu’avec un nom d’utilisateur.',
+			mqtt_topic:
+				'Si renseigné, la sonde s’abonne à ce topic, y publie un message de test (QoS 0, non retenu) et attend de le recevoir. Pas de jokers (+, #).',
+			mqtt_client_id:
+				'Laissez vide pour un identifiant aléatoire à chaque vérification. Un identifiant fixe déconnecte tout autre client qui l’utilise.',
 			alert_repeat_seconds:
 				'Tant que la sonde reste hors service, l’alerte est rejouée sur les mêmes canaux à cet intervalle. 0 n’envoie qu’une seule notification, comme auparavant. Minimum 60 s.',
 			check_interval: 'Vérification toutes les {{ interval }} secondes',

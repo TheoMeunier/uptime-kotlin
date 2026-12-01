@@ -18,6 +18,7 @@ import tmenier.fr.monitors.requests.OnUpdate
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerContainerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolMqttRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPostgreSqlRequest
@@ -483,5 +484,100 @@ class ResolveMonitorContentServiceTest {
             ) as ProbeContent.RabbitMq
 
         assertEquals(encrypted, content.password)
+    }
+
+    @Test
+    fun `resolves MQTT settings and encrypts the password`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolMqttRequest(
+                    hostname = " broker.example.com ",
+                    port = 8883,
+                    tls = true,
+                    username = " sensor ",
+                    password = "s3cret",
+                    clientId = " ",
+                    topic = " uptime/health ",
+                ),
+            ) as ProbeContent.Mqtt
+
+        assertEquals("broker.example.com", content.hostname)
+        assertEquals(8883, content.port)
+        assertTrue(content.tls)
+        assertEquals("sensor", content.username)
+        assertEquals("s3cret", encryptionService.decrypt(requireNotNull(content.password)))
+        assertEquals(null, content.clientId)
+        assertEquals("uptime/health", content.topic)
+    }
+
+    @Test
+    fun `drops the MQTT password without a username and ignores certificate errors only with TLS`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolMqttRequest(
+                    hostname = "broker.example.com",
+                    password = "orphan",
+                    ignoreCertificateErrors = true,
+                ),
+            ) as ProbeContent.Mqtt
+
+        assertEquals(null, content.username)
+        assertEquals(null, content.password)
+        assertFalse(content.ignoreCertificateErrors)
+    }
+
+    @Test
+    fun `keeps the stored MQTT password only while the username is unchanged`() {
+        val encrypted = encryptionService.encrypt("s3cret")
+        val existingProbe =
+            ProbeDTO(
+                id = UUID.randomUUID(),
+                name = "MQTT",
+                interval = 60,
+                timeout = 5,
+                retry = 1,
+                intervalRetry = 10,
+                enabled = true,
+                protocol = ProbeProtocol.MQTT,
+                description = null,
+                lastRun = null,
+                status = ProbeMonitorLogStatus.SUCCESS,
+                content = ProbeContent.Mqtt(hostname = "broker.example.com", username = "sensor", password = encrypted),
+                createdAt = Instant.now(),
+                updatedAt = Instant.now(),
+            )
+
+        val kept =
+            service.resolve(
+                ValidProbeProtocolMqttRequest(hostname = "broker.example.com", username = "sensor", password = ""),
+                existingProbe,
+            ) as ProbeContent.Mqtt
+        val renamed =
+            service.resolve(
+                ValidProbeProtocolMqttRequest(hostname = "broker.example.com", username = "other", password = ""),
+                existingProbe,
+            ) as ProbeContent.Mqtt
+
+        assertEquals(encrypted, kept.password)
+        assertEquals(null, renamed.password)
+    }
+
+    @Test
+    fun `rejects MQTT topics with wildcards or a leading dollar`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+
+        listOf("sensors/+/temp", "sensors/#", "\$SYS/broker").forEach { topic ->
+            val fields =
+                validator
+                    .validate(ValidProbeProtocolMqttRequest(hostname = "broker.example.com", topic = topic), OnCreate::class.java)
+                    .map { it.propertyPath.toString() }
+                    .toSet()
+            assertTrue(fields.contains("topic"), topic)
+        }
+        val valid =
+            validator
+                .validate(ValidProbeProtocolMqttRequest(hostname = "broker.example.com", topic = "uptime/health"), OnCreate::class.java)
+                .map { it.propertyPath.toString() }
+        assertFalse(valid.contains("topic"))
     }
 }

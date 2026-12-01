@@ -12,6 +12,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolDockerServiceRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolHttpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolKafkaRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMongoDbRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolMqttRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolMySqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPingRequest
@@ -206,12 +207,42 @@ class ResolveMonitorContentService(
                         ).encrypted,
                 )
 
+            is ValidProbeProtocolMqttRequest -> {
+                val username = request.username?.trim()?.takeIf { it.isNotEmpty() }
+                ProbeContent.Mqtt(
+                    hostname = request.hostname.trim(),
+                    port = request.port,
+                    tls = request.tls,
+                    ignoreCertificateErrors = request.tls && request.ignoreCertificateErrors,
+                    username = username,
+                    password = mqttPassword(request.password, username, existingProbe?.content as? ProbeContent.Mqtt),
+                    clientId = request.clientId?.trim()?.takeIf { it.isNotEmpty() },
+                    topic = request.topic?.trim()?.takeIf { it.isNotEmpty() },
+                )
+            }
+
             is ValidProbeProtocolPushRequest ->
                 ProbeContent.Push(
                     periodSeconds = request.periodSeconds,
                     graceSeconds = request.graceSeconds,
                 )
         }
+
+    private fun mqttPassword(
+        incoming: String?,
+        username: String?,
+        existing: ProbeContent.Mqtt?,
+    ): String? {
+        if (username == null) return null
+        val kept = existing?.password?.takeIf { existing.username == username }
+        if (incoming.isNullOrEmpty() && kept == null) return null
+
+        return resolveEncryptedValue(
+            incoming = incoming,
+            existing = kept,
+            requiredMessage = "MQTT password is required",
+        ).encrypted
+    }
 
     private fun resolveEncryptedValue(
         incoming: String?,

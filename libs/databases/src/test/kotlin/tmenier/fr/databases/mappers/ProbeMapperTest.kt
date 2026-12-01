@@ -156,6 +156,25 @@ class ProbeMapperTest {
     }
 
     @Test
+    fun `redacts the MQTT password and describes the broker URL`() {
+        val mqtt =
+            ProbeContent.Mqtt(
+                hostname = "broker.example.com",
+                port = 8883,
+                tls = true,
+                username = "sensor",
+                password = "enc:v2:sensitive",
+            )
+
+        val redacted = ProbeContentMapper.redactSecrets(mqtt) as ProbeContent.Mqtt
+
+        assertEquals("", redacted.password)
+        assertEquals("sensor", redacted.username)
+        assertEquals("mqtts://broker.example.com:8883", ProbeContentMapper.toUrl(mqtt))
+        assertEquals(null, (ProbeContentMapper.redactSecrets(mqtt.copy(password = null)) as ProbeContent.Mqtt).password)
+    }
+
+    @Test
     fun `redacts HTTP headers, body and credentials from probe responses`() {
         val content =
             ProbeContentMapper.redactSecrets(

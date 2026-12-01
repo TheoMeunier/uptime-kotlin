@@ -419,6 +419,64 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			],
 			advanced_fields: [],
 		},
+		[ProbeProtocol.MQTT]: {
+			fields: [
+				{
+					name: 'hostname',
+					label: t('monitors.label.mqtt_hostname'),
+					input_type: 'text',
+					placeholder: 'broker.example.com',
+				},
+				{
+					name: 'port',
+					label: t('monitors.label.mqtt_port'),
+					input_type: 'number',
+					default_value: 1883,
+					min: 1,
+					max: 65535,
+					description: t('monitors.description.mqtt_port'),
+				},
+				{
+					name: 'tls',
+					label: t('monitors.label.mqtt_tls'),
+					input_type: 'switch',
+					default_value: false,
+				},
+				{
+					name: 'username',
+					label: t('monitors.label.mqtt_username'),
+					input_type: 'text',
+					description: t('monitors.description.mqtt_username'),
+				},
+				{
+					name: 'password',
+					label: t('monitors.label.mqtt_password'),
+					input_type: 'password',
+				},
+				{
+					name: 'topic',
+					label: t('monitors.label.mqtt_topic'),
+					input_type: 'text',
+					placeholder: 'uptime/health',
+					description: t('monitors.description.mqtt_topic'),
+				},
+			],
+			advanced_fields: [
+				{
+					name: 'client_id',
+					label: t('monitors.label.mqtt_client_id'),
+					input_type: 'text',
+					placeholder: 'uptime-kotlin-…',
+					description: t('monitors.description.mqtt_client_id'),
+				},
+				{
+					name: 'ignore_certificate_errors',
+					label: t('monitors.label.mqtt_ignore_certificate_errors'),
+					input_type: 'switch',
+					default_value: false,
+				},
+			],
+		},
 	};
 }
 

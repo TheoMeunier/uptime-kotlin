@@ -25,6 +25,7 @@ enum class ProbeProtocol(
     DOCKER("DOCKER CONTAINER", ProbeContent.DockerContainer::class.java),
     PUSH("PUSH", ProbeContent.Push::class.java),
     DOCKER_SERVICE("DOCKER SERVICE", ProbeContent.DockerService::class.java),
+    MQTT("MQTT", ProbeContent.Mqtt::class.java),
     ;
 
     companion object {
