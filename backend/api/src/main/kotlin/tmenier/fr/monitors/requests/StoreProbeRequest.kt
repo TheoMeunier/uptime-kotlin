@@ -19,6 +19,7 @@ import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
+import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition
@@ -53,6 +54,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
     JsonSubTypes.Type(value = ValidProbeProtocolMqttRequest::class, name = "MQTT"),
     JsonSubTypes.Type(value = ValidProbeProtocolSnmpRequest::class, name = "SNMP"),
+    JsonSubTypes.Type(value = ValidProbeProtocolSftpRequest::class, name = "SFTP"),
     JsonSubTypes.Type(value = ValidProbeProtocolPushRequest::class, name = "PUSH"),
 )
 @RegisterForReflection
@@ -446,6 +448,42 @@ data class ValidProbeProtocolSnmpRequest(
             )
     }
 }
+
+@RegisterForReflection
+data class ValidProbeProtocolSftpRequest(
+    @field:NotBlank(message = "SFTP hostname is required")
+    @field:Pattern(
+        regexp = "\\s*(?:[^\\s/@\\[\\]]+|\\[[0-9A-Fa-f:.]+])\\s*",
+        message = "Invalid SFTP hostname",
+    )
+    val hostname: String,
+    @field:Min(value = 1, message = "SFTP port must be at least 1")
+    @field:Max(value = 65535, message = "SFTP port must be at most 65535")
+    val port: Int = ProbeContent.Sftp.DEFAULT_SFTP_PORT,
+    @field:NotBlank(message = "SFTP username is required")
+    @field:Size(max = 255, message = "SFTP username must be at most 255 characters")
+    val username: String,
+    @field:NotNull(message = "SFTP authentication method is required")
+    val authMethod: SftpAuthMethod = SftpAuthMethod.PASSWORD,
+    @field:Size(max = 1024, message = "SFTP password must be at most 1024 characters")
+    val password: String = "",
+    @field:Size(max = 16384, message = "SFTP private key must be at most 16384 characters")
+    @field:Pattern(
+        regexp = "(?s)\\s*|.*(?:-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|PuTTY-User-Key-File-).*",
+        message = "Invalid SFTP private key: paste the whole key, OpenSSH, PEM or PuTTY format",
+    )
+    val privateKey: String = "",
+    @field:Size(max = 1024, message = "SFTP private key passphrase must be at most 1024 characters")
+    val privateKeyPassphrase: String = "",
+    @field:Pattern(
+        regexp = "\\s*|\\s*(?:SHA256:)?[A-Za-z0-9+/]{43}=?\\s*",
+        message = "Invalid host key fingerprint: expected SHA256:… as printed by ssh-keygen -lf",
+    )
+    val hostKeyFingerprint: String? = null,
+    @field:Size(max = 1024, message = "SFTP path must be at most 1024 characters")
+    @field:Pattern(regexp = "[^\\r\\n\\u0000]*", message = "SFTP path must fit on one line")
+    val path: String? = null,
+) : BaseStoreProbeRequest()
 
 @RegisterForReflection
 data class ValidProbeProtocolPushRequest(

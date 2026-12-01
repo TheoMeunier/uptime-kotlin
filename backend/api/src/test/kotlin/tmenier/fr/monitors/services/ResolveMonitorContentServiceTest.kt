@@ -6,6 +6,7 @@ import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -13,6 +14,7 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition
@@ -30,6 +32,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolOracleRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPostgreSqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRabbitMqRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRedisRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolSftpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSmtpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSnmpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSqlServerRequest
@@ -723,4 +726,155 @@ class ResolveMonitorContentServiceTest {
             createdAt = Instant.now(),
             updatedAt = Instant.now(),
         )
+
+    @Test
+    fun `resolves SFTP password settings and encrypts the password`() {
+        val content =
+            service.resolve(
+                sftpRequest(hostname = " [2001:db8::1] ", password = "s3cret", hostKeyFingerprint = " gKO/9b30K7ddenxn5kvnjS1aSN+vSRRx4Zh9rTnMzss= "),
+            ) as ProbeContent.Sftp
+
+        assertEquals("2001:db8::1", content.hostname)
+        assertEquals("s3cret", encryptionService.decrypt(content.password))
+        assertEquals("", content.privateKey)
+        assertEquals("SHA256:gKO/9b30K7ddenxn5kvnjS1aSN+vSRRx4Zh9rTnMzss", content.hostKeyFingerprint)
+        assertEquals("/backups", content.path)
+    }
+
+    @Test
+    fun `requires the secret of the SFTP authentication method`() {
+        assertThrows<BadRequestException> { service.resolve(sftpRequest(password = "")) }
+        assertThrows<BadRequestException> {
+            service.resolve(sftpRequest(authMethod = SftpAuthMethod.PRIVATE_KEY, password = "s3cret"))
+        }
+    }
+
+    @Test
+    fun `keeps stored SFTP key and passphrase when update leaves them blank`() {
+        val existing = sftpProbe(authMethod = SftpAuthMethod.PRIVATE_KEY, privateKey = PRIVATE_KEY, passphrase = "phrase")
+
+        val content =
+            service.resolve(sftpRequest(authMethod = SftpAuthMethod.PRIVATE_KEY, password = ""), existing) as ProbeContent.Sftp
+
+        assertEquals(PRIVATE_KEY, encryptionService.decrypt(content.privateKey))
+        assertEquals("phrase", encryptionService.decrypt(content.privateKeyPassphrase))
+        assertEquals("", content.password)
+    }
+
+    @Test
+    fun `drops the stored passphrase when a new SFTP key is supplied without one`() {
+        val existing = sftpProbe(authMethod = SftpAuthMethod.PRIVATE_KEY, privateKey = PRIVATE_KEY, passphrase = "phrase")
+        val newKey = PRIVATE_KEY.replace("b3Blbn", "c3Rvcm")
+
+        val content =
+            service.resolve(
+                sftpRequest(authMethod = SftpAuthMethod.PRIVATE_KEY, password = "", privateKey = newKey),
+                existing,
+            ) as ProbeContent.Sftp
+
+        assertEquals(newKey.trim(), encryptionService.decrypt(content.privateKey))
+        assertEquals("", content.privateKeyPassphrase)
+    }
+
+    @Test
+    fun `does not reuse stored SFTP secrets after switching the authentication method`() {
+        val existing = sftpProbe(authMethod = SftpAuthMethod.PASSWORD, password = "s3cret")
+
+        assertThrows<BadRequestException> {
+            service.resolve(sftpRequest(authMethod = SftpAuthMethod.PRIVATE_KEY, password = ""), existing)
+        }
+        val switched =
+            service.resolve(
+                sftpRequest(authMethod = SftpAuthMethod.PRIVATE_KEY, password = "", privateKey = PRIVATE_KEY),
+                existing,
+            ) as ProbeContent.Sftp
+        assertEquals("", switched.password)
+    }
+
+    @Test
+    fun `normalizes blank SFTP optional fields to null`() {
+        val content = service.resolve(sftpRequest(hostKeyFingerprint = "  ", path = " ")) as ProbeContent.Sftp
+
+        assertNull(content.hostKeyFingerprint)
+        assertNull(content.path)
+    }
+
+    @Test
+    fun `validates SFTP host, key and fingerprint format`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+        val fields = setOf("hostname", "port", "privateKey", "hostKeyFingerprint", "path")
+
+        val valid = sftpRequest(privateKey = PRIVATE_KEY, hostKeyFingerprint = "SHA256:gKO/9b30K7ddenxn5kvnjS1aSN+vSRRx4Zh9rTnMzss")
+        val invalid =
+            sftpRequest(
+                hostname = "sftp://files.example.com",
+                port = 70000,
+                privateKey = "ssh-ed25519 AAAAC3Nza… public key pasted by mistake",
+                hostKeyFingerprint = "MD5:16:27:ac:a5:76:28:2d:36:63:1b:56:4d:eb:df:a6:48",
+                path = "/backups\nrm -rf /",
+            )
+
+        assertTrue(validator.validate(valid).none { it.propertyPath.toString() in fields })
+        assertEquals(
+            fields,
+            validator
+                .validate(invalid)
+                .map { it.propertyPath.toString() }
+                .filter { it in fields }
+                .toSet(),
+        )
+    }
+
+    private fun sftpRequest(
+        hostname: String = "files.example.com",
+        authMethod: SftpAuthMethod = SftpAuthMethod.PASSWORD,
+        password: String = "s3cret",
+        privateKey: String = "",
+        hostKeyFingerprint: String? = null,
+        path: String? = " /backups ",
+        port: Int = 22,
+    ) = ValidProbeProtocolSftpRequest(
+        hostname = hostname,
+        port = port,
+        username = "backup",
+        authMethod = authMethod,
+        password = password,
+        privateKey = privateKey,
+        hostKeyFingerprint = hostKeyFingerprint,
+        path = path,
+    )
+
+    private fun sftpProbe(
+        authMethod: SftpAuthMethod,
+        password: String = "",
+        privateKey: String = "",
+        passphrase: String = "",
+    ) = ProbeDTO(
+        id = UUID.randomUUID(),
+        name = "SFTP",
+        interval = 60,
+        timeout = 5,
+        retry = 1,
+        intervalRetry = 10,
+        enabled = true,
+        protocol = ProbeProtocol.SFTP,
+        description = null,
+        lastRun = null,
+        status = ProbeMonitorLogStatus.SUCCESS,
+        content =
+            ProbeContent.Sftp(
+                hostname = "files.example.com",
+                username = "backup",
+                authMethod = authMethod,
+                password = if (password.isEmpty()) "" else encryptionService.encrypt(password),
+                privateKey = if (privateKey.isEmpty()) "" else encryptionService.encrypt(privateKey),
+                privateKeyPassphrase = if (passphrase.isEmpty()) "" else encryptionService.encrypt(passphrase),
+            ),
+        createdAt = Instant.now(),
+        updatedAt = Instant.now(),
+    )
+
+    private companion object {
+        const val PRIVATE_KEY = "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----"
+    }
 }

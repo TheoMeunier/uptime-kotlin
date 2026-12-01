@@ -13,6 +13,7 @@ dependencies {
     implementation(libs.quarkus.messaging.kafka)
     implementation(libs.quarkus.mongodb.client)
     implementation(libs.minidns)
+    implementation(libs.jsch)
     implementation(libs.jackson.module.kotlin)
     implementation(rootProject.libs.quarkus.arc)
 

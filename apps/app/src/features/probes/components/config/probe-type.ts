@@ -586,6 +586,75 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			],
 			advanced_fields: [],
 		},
+		[ProbeProtocol.SFTP]: {
+			fields: [
+				{
+					name: 'hostname',
+					label: t('monitors.label.sftp_hostname'),
+					input_type: 'text',
+					placeholder: 'files.example.com',
+				},
+				{
+					name: 'port',
+					label: t('monitors.label.sftp_port'),
+					input_type: 'number',
+					default_value: 22,
+					min: 1,
+					max: 65535,
+				},
+				{
+					name: 'username',
+					label: t('monitors.label.sftp_username'),
+					input_type: 'text',
+				},
+				{
+					name: 'auth_method',
+					label: t('monitors.label.sftp_auth_method'),
+					input_type: 'select',
+					default_value: 'PASSWORD',
+					options: [
+						{ value: 'PASSWORD', label: t('monitors.option.sftp_auth_password') },
+						{ value: 'PRIVATE_KEY', label: t('monitors.option.sftp_auth_private_key') },
+					],
+				},
+				{
+					name: 'password',
+					label: t('monitors.label.sftp_password'),
+					input_type: 'password',
+					visible_when: { field: 'auth_method', values: ['PASSWORD'] },
+				},
+				{
+					name: 'private_key',
+					label: t('monitors.label.sftp_private_key'),
+					input_type: 'textarea',
+					placeholder: '-----BEGIN OPENSSH PRIVATE KEY-----',
+					description: t('monitors.description.sftp_private_key'),
+					visible_when: { field: 'auth_method', values: ['PRIVATE_KEY'] },
+				},
+				{
+					name: 'private_key_passphrase',
+					label: t('monitors.label.sftp_private_key_passphrase'),
+					input_type: 'password',
+					visible_when: { field: 'auth_method', values: ['PRIVATE_KEY'] },
+				},
+				{
+					name: 'path',
+					label: t('monitors.label.sftp_path'),
+					input_type: 'text',
+					placeholder: '/backups/latest.tar.gz',
+					description: t('monitors.description.sftp_path'),
+				},
+			],
+			advanced_fields: [
+				{
+					name: 'host_key_fingerprint',
+					label: t('monitors.label.sftp_host_key_fingerprint'),
+					input_type: 'text',
+					placeholder: 'SHA256:',
+					description: t('monitors.description.sftp_host_key_fingerprint'),
+				},
+			],
+		},
 	};
 }
 

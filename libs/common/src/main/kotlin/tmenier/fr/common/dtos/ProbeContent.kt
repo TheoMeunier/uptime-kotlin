@@ -4,6 +4,7 @@ import io.quarkus.runtime.annotations.RegisterForReflection
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
+import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition
@@ -214,6 +215,23 @@ sealed interface ProbeContent {
     ) : ProbeContent {
         companion object {
             const val DEFAULT_SNMP_PORT = 161
+        }
+    }
+
+    @RegisterForReflection
+    data class Sftp(
+        val hostname: String,
+        val port: Int = DEFAULT_SFTP_PORT,
+        val username: String,
+        val authMethod: SftpAuthMethod = SftpAuthMethod.PASSWORD,
+        val password: String = "",
+        val privateKey: String = "",
+        val privateKeyPassphrase: String = "",
+        val hostKeyFingerprint: String? = null,
+        val path: String? = null,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_SFTP_PORT = 22
         }
     }
 

@@ -219,6 +219,8 @@ const fr: typeof en = {
 		snmp_username: 'Utilisateur SNMPv3 requis',
 		snmp_password: 'Au moins 8 caractères',
 		snmp_privacy_requires_auth: 'Le chiffrement nécessite un protocole d’authentification',
+		sftp_password_required: 'Le mot de passe est obligatoire',
+		sftp_private_key_required: 'La clé privée est obligatoire',
 		email_list: 'Liste d’adresses e-mail invalide (séparez les adresses par des virgules)',
 	},
 
@@ -488,6 +490,15 @@ const fr: typeof en = {
 			snmp_auth_password: 'Mot de passe d’authentification',
 			snmp_priv_protocol: 'Protocole de chiffrement',
 			snmp_priv_password: 'Mot de passe de chiffrement',
+			sftp_hostname: 'Nom d’hôte / adresse IP',
+			sftp_port: 'Port',
+			sftp_username: 'Utilisateur',
+			sftp_auth_method: 'Authentification',
+			sftp_password: 'Mot de passe',
+			sftp_private_key: 'Clé privée',
+			sftp_private_key_passphrase: 'Phrase de passe de la clé (facultatif)',
+			sftp_host_key_fingerprint: 'Empreinte de la clé d’hôte (facultatif)',
+			sftp_path: 'Fichier ou dossier à vérifier (facultatif)',
 			snmp_oid: 'OID',
 			snmp_condition: 'Condition',
 			snmp_expected_value: 'Valeur attendue',
@@ -580,6 +591,12 @@ const fr: typeof en = {
 				'OID numérique de la valeur à lire, par exemple 1.3.6.1.2.1.1.3.0 (sysUpTime). Les valeurs simples se terminent par .0.',
 			snmp_expected_value:
 				'Les nombres sont comparés comme des nombres, le reste comme du texte (sensible à la casse).',
+			sftp_private_key:
+				'Collez la clé entière (OpenSSH, PEM ou PuTTY). Préférez une clé dédiée, limitée à SFTP sur le serveur.',
+			sftp_host_key_fingerprint:
+				'SHA256:… tel qu’affiché par ssh-keygen -lf pour la clé du serveur. Sans empreinte, toute clé est acceptée : le résultat des checks affiche la clé présentée pour que vous la copiiez ici.',
+			sftp_path:
+				'Chemin absolu, ou relatif au dossier personnel. La sonde échoue s’il n’existe pas. Sa taille et sa date de modification apparaissent dans le résultat des checks.',
 			alert_repeat_seconds:
 				'Tant que la sonde reste hors service, l’alerte est rejouée sur les mêmes canaux à cet intervalle. 0 n’envoie qu’une seule notification, comme auparavant. Minimum 60 s.',
 			check_interval: 'Vérification toutes les {{ interval }} secondes',
@@ -595,6 +612,8 @@ const fr: typeof en = {
 			snmp_none: 'Aucun',
 			snmp_any: 'N’importe quelle valeur (l’agent répond)',
 			snmp_contains: 'Contient',
+			sftp_auth_password: 'Mot de passe',
+			sftp_auth_private_key: 'Clé privée',
 			no_authentication: 'Aucune authentification',
 			basic_authentication: 'Authentification Basic',
 			bearer_token: 'Jeton Bearer',

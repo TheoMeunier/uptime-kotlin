@@ -27,6 +27,7 @@ enum class ProbeProtocol(
     DOCKER_SERVICE("DOCKER SERVICE", ProbeContent.DockerService::class.java),
     MQTT("MQTT", ProbeContent.Mqtt::class.java),
     SNMP("SNMP", ProbeContent.Snmp::class.java),
+    SFTP("SFTP", ProbeContent.Sftp::class.java),
     ;
 
     companion object {

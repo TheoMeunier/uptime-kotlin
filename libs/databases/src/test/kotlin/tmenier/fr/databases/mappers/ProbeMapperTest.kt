@@ -9,9 +9,11 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.databases.dtos.StoreProbeDto
 import tmenier.fr.databases.entities.ProbePushStateEntity
+import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -278,5 +280,59 @@ class ProbeMapperTest {
         assertNull(hidden?.token)
         assertEquals(3L, hidden?.pushCount)
         assertEquals("SENTINEL_PUSH_TOKEN", revealed?.token)
+    }
+
+    @Test
+    fun `redacts and reveals every SFTP secret`() {
+        val stored =
+            ProbeContent.Sftp(
+                hostname = "files.example.com",
+                username = "backup",
+                authMethod = SftpAuthMethod.PRIVATE_KEY,
+                privateKey = "enc:v1:key",
+                privateKeyPassphrase = "enc:v1:passphrase",
+            )
+
+        val redacted = ProbeContentMapper.redactSecrets(stored) as ProbeContent.Sftp
+        val revealed = ProbeContentMapper.revealSecrets(stored) { it.removePrefix("enc:v1:") } as ProbeContent.Sftp
+
+        assertEquals(listOf("", "", ""), listOf(redacted.password, redacted.privateKey, redacted.privateKeyPassphrase))
+        assertEquals("files.example.com", redacted.hostname)
+        assertEquals(listOf("", "key", "passphrase"), listOf(revealed.password, revealed.privateKey, revealed.privateKeyPassphrase))
+    }
+
+    @Test
+    fun `round-trips SFTP content through the entity JSON`() {
+        val content =
+            ProbeContent.Sftp(
+                hostname = "files.example.com",
+                port = 2222,
+                username = "backup",
+                password = "enc:v1:secret",
+                hostKeyFingerprint = "SHA256:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU",
+                path = "/backups/latest.tar.gz",
+            )
+
+        val (json, protocol) = ProbeContentMapper.toEntity(content)
+        val entity =
+            ProbesEntity().apply {
+                this.protocol = protocol
+                this.content = json
+            }
+
+        assertEquals(ProbeProtocol.SFTP, protocol)
+        assertEquals(content, ProbeContentMapper.toDto(entity))
+    }
+
+    @Test
+    fun `shows SFTP monitors as an sftp URL without secrets`() {
+        val base = ProbeContent.Sftp(hostname = "files.example.com", username = "backup", password = "enc:v1:secret")
+
+        assertEquals("sftp://backup@files.example.com:22", ProbeContentMapper.toUrl(base))
+        assertEquals(
+            "sftp://backup@[2001:db8::1]:2222/srv/backups",
+            ProbeContentMapper.toUrl(base.copy(hostname = "2001:db8::1", port = 2222, path = "/srv/backups")),
+        )
+        assertEquals("sftp://backup@files.example.com:22/~/backups", ProbeContentMapper.toUrl(base.copy(path = "backups")))
     }
 }

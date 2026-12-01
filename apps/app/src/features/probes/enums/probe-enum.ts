@@ -15,6 +15,7 @@ enum ProbeProtocol {
 	RABBITMQ = 'RABBITMQ',
 	MQTT = 'MQTT',
 	SNMP = 'SNMP',
+	SFTP = 'SFTP',
 	DOCKER = 'DOCKER CONTAINER',
 	DOCKER_SERVICE = 'DOCKER SERVICE',
 	PUSH = 'PUSH',
@@ -37,6 +38,7 @@ export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 	[ProbeProtocol.RABBITMQ]: 'RabbitMQ',
 	[ProbeProtocol.MQTT]: 'MQTT',
 	[ProbeProtocol.SNMP]: 'SNMP',
+	[ProbeProtocol.SFTP]: 'SFTP',
 	[ProbeProtocol.DOCKER]: 'Docker container',
 	[ProbeProtocol.DOCKER_SERVICE]: 'Docker Swarm service',
 	[ProbeProtocol.PUSH]: 'Push (heartbeat)',
@@ -52,6 +54,7 @@ export const PROTOCOL_GROUPS: { labelKey: string; protocols: ProbeProtocol[] }[]
 			ProbeProtocol.PING,
 			ProbeProtocol.DNS,
 			ProbeProtocol.SNMP,
+			ProbeProtocol.SFTP,
 		],
 	},
 	{

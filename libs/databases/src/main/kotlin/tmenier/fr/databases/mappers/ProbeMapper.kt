@@ -44,6 +44,7 @@ object ProbeContentMapper {
             is ProbeContent.Oracle -> content.copy(connectionString = "")
             is ProbeContent.RabbitMq -> content.copy(password = "")
             is ProbeContent.Mqtt -> content.copy(password = content.password?.let { "" })
+            is ProbeContent.Sftp -> content.copy(password = "", privateKey = "", privateKeyPassphrase = "")
             is ProbeContent.Snmp ->
                 content.copy(
                     community = content.community?.let { "" },
@@ -96,6 +97,12 @@ object ProbeContentMapper {
             is ProbeContent.Oracle -> content.copy(connectionString = decrypt(content.connectionString))
             is ProbeContent.RabbitMq -> content.copy(password = decrypt(content.password))
             is ProbeContent.Mqtt -> content.copy(password = content.password?.let(decrypt))
+            is ProbeContent.Sftp ->
+                content.copy(
+                    password = decrypt(content.password),
+                    privateKey = decrypt(content.privateKey),
+                    privateKeyPassphrase = decrypt(content.privateKeyPassphrase),
+                )
             is ProbeContent.Snmp ->
                 content.copy(
                     community = content.community?.let(decrypt),
@@ -135,11 +142,22 @@ object ProbeContentMapper {
             is ProbeContent.Kafka -> content.brokers
             is ProbeContent.RabbitMq -> content.managementNodes
             is ProbeContent.Mqtt -> content.url
+            is ProbeContent.Sftp -> sftpUrl(content)
             is ProbeContent.Snmp -> {
                 val host = if (content.host.contains(':')) "[${content.host}]" else content.host
                 "snmp://$host:${content.port}/${content.oid}"
             }
         }
+
+    internal fun sftpUrl(content: ProbeContent.Sftp): String {
+        val host = if (':' in content.hostname) "[${content.hostname}]" else content.hostname
+        val path =
+            content.path
+                ?.takeIf(String::isNotBlank)
+                ?.let { if (it.startsWith("/")) it else "/~/$it" }
+                .orEmpty()
+        return "sftp://${content.username}@$host:${content.port}$path"
+    }
 }
 
 object ProbeMapper {
