@@ -36,13 +36,13 @@ jobs:
       - name: Get bot token
         id: bot
         if: env.PREVIEW_APP_ID != ''
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ env.PREVIEW_APP_ID }}
           private-key: ${{ secrets.PREVIEW_APP_PRIVATE_KEY }}
 
       - name: Comment build started
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ steps.bot.outputs.token || github.token }}
           script: |
@@ -55,7 +55,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       - name: Build and push
         uses: docker/build-push-action@v7
@@ -70,7 +70,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=preview
 
       - name: Comment image ready
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ steps.bot.outputs.token || github.token }}
           script: |
@@ -78,7 +78,7 @@ jobs:
 
       - name: Comment build failed
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ steps.bot.outputs.token || github.token }}
           script: |
@@ -103,12 +103,12 @@ jobs:
       - name: Get bot token
         id: bot
         if: env.PREVIEW_APP_ID != ''
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ env.PREVIEW_APP_ID }}
           private-key: ${{ secrets.PREVIEW_APP_PRIVATE_KEY }}
 
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         with:
           github-token: ${{ steps.bot.outputs.token || github.token }}
           script: |

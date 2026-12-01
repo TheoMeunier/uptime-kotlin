@@ -33,7 +33,7 @@ jobs:
 
       # gradle-wrapper.jar is the only binary in the repository: check it is the official one.
       - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
+        uses: gradle/actions/wrapper-validation@v6
 
       - name: Run ktlint
         run: ./gradlew ktlintCheck
