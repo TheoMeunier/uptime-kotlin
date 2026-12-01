@@ -2,17 +2,28 @@ package tmenier.fr.schedulers.services
 
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
+import tmenier.fr.common.utils.MqttUrl
+import tmenier.fr.common.utils.describe
 import java.io.ByteArrayOutputStream
-import java.io.DataInputStream
+import java.io.Closeable
 import java.io.EOFException
 import java.io.IOException
-import java.io.OutputStream
+import java.net.ConnectException
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.SocketTimeoutException
+import java.net.http.HttpClient
+import java.net.http.WebSocket
+import java.net.http.WebSocketHandshakeException
+import java.nio.ByteBuffer
 import java.nio.charset.StandardCharsets
 import java.time.Duration
 import java.util.UUID
+import java.util.concurrent.CompletionStage
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
@@ -35,16 +46,18 @@ class MqttTimeoutException(
 @ApplicationScoped
 class SocketMqttHealthCheck(
     private val sslCertificateService: SslCertificateService,
+    private val httpClientFactory: ProbeHttpClientFactory,
 ) : MqttHealthCheck {
     override fun check(
         content: ProbeContent.Mqtt,
         timeout: Duration,
     ): MqttCheckResult {
         val deadline = System.nanoTime() + timeout.toNanos()
+        val url = MqttUrl.parse(content.url)
         val clientId = content.clientId?.takeIf { it.isNotBlank() } ?: generatedClientId()
 
-        return open(content, timeout).use { socket ->
-            val session = MqttSession(socket, deadline, timeout)
+        return open(url, content.ignoreCertificateErrors, timeout).use { transport ->
+            val session = MqttSession(transport, deadline, timeout)
             session.connect(clientId, content.username, content.password)
 
             val roundTripMs = content.topic?.takeIf { it.isNotBlank() }?.let { session.roundTrip(it) }
@@ -55,14 +68,26 @@ class SocketMqttHealthCheck(
     }
 
     private fun open(
-        content: ProbeContent.Mqtt,
+        url: MqttUrl,
+        ignoreCertificateErrors: Boolean,
+        timeout: Duration,
+    ): MqttTransport =
+        if (url.webSocket) {
+            WebSocketMqttTransport.open(httpClientFactory, url, ignoreCertificateErrors, timeout)
+        } else {
+            SocketMqttTransport(openSocket(url, ignoreCertificateErrors, timeout))
+        }
+
+    private fun openSocket(
+        url: MqttUrl,
+        ignoreCertificateErrors: Boolean,
         timeout: Duration,
     ): Socket {
         val timeoutMs = timeout.toMillis().toInt().coerceAtLeast(1)
         val socket =
-            if (content.tls) {
+            if (url.tls) {
                 val factory =
-                    if (content.ignoreCertificateErrors) {
+                    if (ignoreCertificateErrors) {
                         sslCertificateService.createInsecureSSLContext().socketFactory
                     } else {
                         SSLSocketFactory.getDefault() as SSLSocketFactory
@@ -73,10 +98,10 @@ class SocketMqttHealthCheck(
             }
 
         return try {
-            socket.connect(InetSocketAddress(content.hostname, content.port), timeoutMs)
+            socket.connect(InetSocketAddress(url.host, url.port), timeoutMs)
             socket.soTimeout = timeoutMs
             if (socket is SSLSocket) {
-                if (!content.ignoreCertificateErrors) {
+                if (!ignoreCertificateErrors) {
                     socket.sslParameters =
                         socket.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }
                 }
@@ -103,13 +128,164 @@ class SocketMqttHealthCheck(
     }
 }
 
-internal class MqttSession(
+internal interface MqttTransport : Closeable {
+    fun send(bytes: ByteArray)
+
+    fun readByte(timeoutMs: Int): Int
+}
+
+internal class SocketMqttTransport(
     private val socket: Socket,
+) : MqttTransport {
+    private val input = socket.getInputStream().buffered()
+    private val output = socket.getOutputStream()
+
+    override fun send(bytes: ByteArray) {
+        output.write(bytes)
+        output.flush()
+    }
+
+    override fun readByte(timeoutMs: Int): Int {
+        if (socket.soTimeout != timeoutMs) socket.soTimeout = timeoutMs
+        return input.read()
+    }
+
+    override fun close() = socket.close()
+}
+
+internal class WebSocketMqttTransport private constructor(
+    private val client: HttpClient,
+    private val webSocket: WebSocket,
+    private val frames: LinkedBlockingQueue<Any>,
+    private val timeout: Duration,
+) : MqttTransport {
+    private var current = ByteArray(0)
+    private var position = 0
+
+    override fun send(bytes: ByteArray) {
+        webSocket.sendBinary(ByteBuffer.wrap(bytes), true).get(timeout.toMillis(), TimeUnit.MILLISECONDS)
+    }
+
+    override fun readByte(timeoutMs: Int): Int {
+        while (position >= current.size) {
+            when (val frame = frames.poll(timeoutMs.toLong(), TimeUnit.MILLISECONDS)) {
+                null -> throw SocketTimeoutException()
+                is ByteArray -> {
+                    current = frame
+                    position = 0
+                }
+                is Throwable -> throw IOException(frame.describe(), frame)
+                else -> {
+                    frames.put(CLOSED)
+                    return -1
+                }
+            }
+        }
+        return current[position++].toInt() and 0xFF
+    }
+
+    override fun close() {
+        try {
+            webSocket.sendClose(WebSocket.NORMAL_CLOSURE, "").get(CLOSE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        } catch (_: Exception) {
+        } finally {
+            webSocket.abort()
+            client.close()
+        }
+    }
+
+    private class Listener(
+        private val frames: LinkedBlockingQueue<Any>,
+    ) : WebSocket.Listener {
+        private val pending = ByteArrayOutputStream()
+
+        override fun onBinary(
+            webSocket: WebSocket,
+            data: ByteBuffer,
+            last: Boolean,
+        ): CompletionStage<*>? {
+            val bytes = ByteArray(data.remaining()).also(data::get)
+            pending.write(bytes)
+            if (last) {
+                frames.put(pending.toByteArray())
+                pending.reset()
+            }
+            webSocket.request(1)
+            return null
+        }
+
+        override fun onClose(
+            webSocket: WebSocket,
+            statusCode: Int,
+            reason: String,
+        ): CompletionStage<*>? {
+            frames.put(CLOSED)
+            return null
+        }
+
+        override fun onError(
+            webSocket: WebSocket,
+            error: Throwable,
+        ) {
+            frames.put(error)
+        }
+    }
+
+    companion object {
+        private val CLOSED = Any()
+        private const val CLOSE_TIMEOUT_MS = 1_000L
+        private const val SUBPROTOCOL = "mqtt"
+
+        fun open(
+            httpClientFactory: ProbeHttpClientFactory,
+            url: MqttUrl,
+            ignoreCertificateErrors: Boolean,
+            timeout: Duration,
+        ): WebSocketMqttTransport {
+            val frames = LinkedBlockingQueue<Any>()
+            val client = httpClientFactory.create(false, ignoreCertificateErrors, timeout)
+            val future =
+                client
+                    .newWebSocketBuilder()
+                    .subprotocols(SUBPROTOCOL)
+                    .connectTimeout(timeout)
+                    .buildAsync(url.webSocketUri(), Listener(frames))
+            return try {
+                val webSocket = future.get(timeout.toMillis(), TimeUnit.MILLISECONDS)
+                WebSocketMqttTransport(client, webSocket, frames, timeout)
+            } catch (error: Exception) {
+                future.cancel(true)
+                client.close()
+                throw webSocketFailure(error, timeout)
+            }
+        }
+
+        private fun webSocketFailure(
+            error: Exception,
+            timeout: Duration,
+        ): Exception {
+            val cause = if (error is ExecutionException && error.cause != null) error.cause!! else error
+            return when (cause) {
+                is WebSocketHandshakeException ->
+                    IOException(
+                        "server answered HTTP ${cause.response.statusCode()} instead of 101 Switching Protocols " +
+                            "(check the WebSocket path of the URL)",
+                    )
+                is TimeoutException -> MqttTimeoutException("timed out after ${timeout.toSeconds()}s opening the WebSocket")
+                is ConnectException -> IOException(cause.message ?: "connection refused", cause)
+                is Exception -> cause
+                else -> IOException(cause.describe(), cause)
+            }
+        }
+    }
+}
+
+internal class MqttSession(
+    private val transport: MqttTransport,
     private val deadline: Long,
     private val timeout: Duration,
 ) {
-    private val input = DataInputStream(socket.getInputStream().buffered())
-    private val output = socket.getOutputStream()
+    private var expected = ""
 
     fun connect(
         clientId: String,
@@ -202,10 +378,13 @@ internal class MqttSession(
         header: Int,
         body: ByteArray,
     ) {
-        output.write(header)
-        output.writeRemainingLength(body.size)
-        output.write(body)
-        output.flush()
+        val packet =
+            ByteArrayOutputStream(body.size + 5).apply {
+                write(header)
+                writeRemainingLength(body.size)
+                write(body)
+            }
+        transport.send(packet.toByteArray())
     }
 
     private fun readUntil(
@@ -228,18 +407,25 @@ internal class MqttSession(
     }
 
     private fun read(expected: String): MqttPacket {
-        val remaining = Duration.ofNanos(deadline - System.nanoTime())
-        if (remaining.toMillis() <= 0) throw timeoutWaiting(expected)
-        socket.soTimeout = remaining.toMillis().toInt().coerceAtLeast(1)
+        this.expected = expected
+        val header = nextByte()
+        if (header == -1) throw EOFException("broker closed the connection while waiting for $expected")
+        val length = readRemainingLength()
+        require(length <= MAX_PACKET_BYTES) { "packet of $length bytes is too large" }
+        val body = ByteArray(length)
+        for (index in body.indices) {
+            val value = nextByte()
+            if (value == -1) throw EOFException("broker closed the connection while waiting for $expected")
+            body[index] = value.toByte()
+        }
+        return MqttPacket(header shr 4, header and 0x0F, body)
+    }
 
-        try {
-            val header = input.read()
-            if (header == -1) throw EOFException("broker closed the connection while waiting for $expected")
-            val length = readRemainingLength()
-            require(length <= MAX_PACKET_BYTES) { "packet of $length bytes is too large" }
-            val body = ByteArray(length)
-            input.readFully(body)
-            return MqttPacket(header shr 4, header and 0x0F, body)
+    private fun nextByte(): Int {
+        val remainingMs = Duration.ofNanos(deadline - System.nanoTime()).toMillis()
+        if (remainingMs <= 0) throw timeoutWaiting(expected)
+        return try {
+            transport.readByte(remainingMs.toInt())
         } catch (_: SocketTimeoutException) {
             throw timeoutWaiting(expected)
         }
@@ -251,8 +437,8 @@ internal class MqttSession(
         var multiplier = 1
         var value = 0
         repeat(4) {
-            val digit = input.read()
-            if (digit == -1) throw EOFException("broker closed the connection")
+            val digit = nextByte()
+            if (digit == -1) throw EOFException("broker closed the connection while waiting for $expected")
             value += (digit and 0x7F) * multiplier
             if (digit and 0x80 == 0) return value
             multiplier *= 128
@@ -357,7 +543,7 @@ private fun ByteArrayOutputStream.writeString(value: String) {
     write(bytes)
 }
 
-private fun OutputStream.writeRemainingLength(length: Int) {
+private fun ByteArrayOutputStream.writeRemainingLength(length: Int) {
     var value = length
     do {
         var digit = value % 128

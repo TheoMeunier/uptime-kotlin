@@ -185,20 +185,13 @@ sealed interface ProbeContent {
 
     @RegisterForReflection
     data class Mqtt(
-        val hostname: String,
-        val port: Int = DEFAULT_MQTT_PORT,
-        val tls: Boolean = false,
+        val url: String,
         val ignoreCertificateErrors: Boolean = false,
         val username: String? = null,
         val password: String? = null,
         val clientId: String? = null,
         val topic: String? = null,
-    ) : ProbeContent {
-        companion object {
-            const val DEFAULT_MQTT_PORT = 1883
-            const val DEFAULT_MQTTS_PORT = 8883
-        }
-    }
+    ) : ProbeContent
 
     @RegisterForReflection
     data class Push(

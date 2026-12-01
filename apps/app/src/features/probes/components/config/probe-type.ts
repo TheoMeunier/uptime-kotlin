@@ -422,25 +422,11 @@ export function buildProbeFieldsConfig(t: TFunction) {
 		[ProbeProtocol.MQTT]: {
 			fields: [
 				{
-					name: 'hostname',
-					label: t('monitors.label.mqtt_hostname'),
+					name: 'url',
+					label: t('monitors.label.mqtt_url'),
 					input_type: 'text',
-					placeholder: 'broker.example.com',
-				},
-				{
-					name: 'port',
-					label: t('monitors.label.mqtt_port'),
-					input_type: 'number',
-					default_value: 1883,
-					min: 1,
-					max: 65535,
-					description: t('monitors.description.mqtt_port'),
-				},
-				{
-					name: 'tls',
-					label: t('monitors.label.mqtt_tls'),
-					input_type: 'switch',
-					default_value: false,
+					placeholder: 'mqtt://broker.example.com:1883',
+					description: t('monitors.description.mqtt_url'),
 				},
 				{
 					name: 'username',

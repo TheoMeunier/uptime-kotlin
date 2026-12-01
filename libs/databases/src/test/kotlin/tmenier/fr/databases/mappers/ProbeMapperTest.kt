@@ -159,9 +159,7 @@ class ProbeMapperTest {
     fun `redacts the MQTT password and describes the broker URL`() {
         val mqtt =
             ProbeContent.Mqtt(
-                hostname = "broker.example.com",
-                port = 8883,
-                tls = true,
+                url = "mqtts://broker.example.com:8883",
                 username = "sensor",
                 password = "enc:v2:sensitive",
             )

@@ -9,6 +9,7 @@ import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
+import tmenier.fr.schedulers.services.DefaultProbeHttpClientFactory
 import tmenier.fr.schedulers.services.SocketMqttHealthCheck
 import tmenier.fr.schedulers.services.SslCertificateService
 import java.io.DataInputStream
@@ -22,7 +23,12 @@ import kotlin.concurrent.thread
 
 class ProbeProtocolMqttTest {
     private val encryptionService = EncryptionService("a-brand-new-master-key-of-32-bytes!")
-    private val executor = ProbeProtocolMqtt(SocketMqttHealthCheck(SslCertificateService()), encryptionService)
+    private val sslCertificateService = SslCertificateService()
+    private val executor =
+        ProbeProtocolMqtt(
+            SocketMqttHealthCheck(sslCertificateService, DefaultProbeHttpClientFactory(sslCertificateService)),
+            encryptionService,
+        )
     private val servers = mutableListOf<ServerSocket>()
 
     @AfterEach
@@ -142,6 +148,28 @@ class ProbeProtocolMqttTest {
         assertTrue(result.message.startsWith("MQTT check failed"), result.message)
     }
 
+    @Test
+    fun `explains a WebSocket URL with the wrong path`() {
+        val server = ServerSocket(0)
+        servers += server
+        thread(isDaemon = true) {
+            runCatching {
+                server.accept().use { socket ->
+                    val reader = socket.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                    generateSequence { reader.readLine() }.takeWhile { it.isNotEmpty() }.count()
+                    socket.getOutputStream().write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n".toByteArray())
+                    socket.getOutputStream().flush()
+                    runCatching { socket.getInputStream().readAllBytes() }
+                }
+            }
+        }
+
+        val result = executor.execute(probe(), ProbeContent.Mqtt(url = "ws://127.0.0.1:${server.localPort}/wrong"), true)
+
+        assertEquals(ProbeMonitorLogStatus.FAILURE, result.status)
+        assertTrue(result.message.contains("HTTP 404 instead of 101"), result.message)
+    }
+
     private data class Connect(
         val clientId: String,
         val username: String?,
@@ -242,8 +270,7 @@ class ProbeProtocolMqttTest {
         clientId: String? = null,
         topic: String? = null,
     ) = ProbeContent.Mqtt(
-        hostname = "127.0.0.1",
-        port = port,
+        url = "mqtt://127.0.0.1:$port",
         username = username,
         password = password,
         clientId = clientId,
@@ -263,7 +290,7 @@ class ProbeProtocolMqttTest {
             description = null,
             lastRun = null,
             status = ProbeMonitorLogStatus.SUCCESS,
-            content = ProbeContent.Mqtt(hostname = "localhost"),
+            content = ProbeContent.Mqtt(url = "mqtt://localhost"),
             createdAt = Instant.now(),
             updatedAt = Instant.now(),
         )

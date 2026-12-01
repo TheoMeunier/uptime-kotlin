@@ -2,11 +2,13 @@ package tmenier.fr.monitors.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import jakarta.validation.Validation
+import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
@@ -491,9 +493,8 @@ class ResolveMonitorContentServiceTest {
         val content =
             service.resolve(
                 ValidProbeProtocolMqttRequest(
-                    hostname = " broker.example.com ",
-                    port = 8883,
-                    tls = true,
+                    url = " wss://broker.example.com:8084/mqtt ",
+                    ignoreCertificateErrors = true,
                     username = " sensor ",
                     password = "s3cret",
                     clientId = " ",
@@ -501,9 +502,8 @@ class ResolveMonitorContentServiceTest {
                 ),
             ) as ProbeContent.Mqtt
 
-        assertEquals("broker.example.com", content.hostname)
-        assertEquals(8883, content.port)
-        assertTrue(content.tls)
+        assertEquals("wss://broker.example.com:8084/mqtt", content.url)
+        assertTrue(content.ignoreCertificateErrors)
         assertEquals("sensor", content.username)
         assertEquals("s3cret", encryptionService.decrypt(requireNotNull(content.password)))
         assertEquals(null, content.clientId)
@@ -515,7 +515,7 @@ class ResolveMonitorContentServiceTest {
         val content =
             service.resolve(
                 ValidProbeProtocolMqttRequest(
-                    hostname = "broker.example.com",
+                    url = "mqtt://broker.example.com",
                     password = "orphan",
                     ignoreCertificateErrors = true,
                 ),
@@ -542,19 +542,19 @@ class ResolveMonitorContentServiceTest {
                 description = null,
                 lastRun = null,
                 status = ProbeMonitorLogStatus.SUCCESS,
-                content = ProbeContent.Mqtt(hostname = "broker.example.com", username = "sensor", password = encrypted),
+                content = ProbeContent.Mqtt(url = "mqtt://broker.example.com", username = "sensor", password = encrypted),
                 createdAt = Instant.now(),
                 updatedAt = Instant.now(),
             )
 
         val kept =
             service.resolve(
-                ValidProbeProtocolMqttRequest(hostname = "broker.example.com", username = "sensor", password = ""),
+                ValidProbeProtocolMqttRequest(url = "mqtt://broker.example.com", username = "sensor", password = ""),
                 existingProbe,
             ) as ProbeContent.Mqtt
         val renamed =
             service.resolve(
-                ValidProbeProtocolMqttRequest(hostname = "broker.example.com", username = "other", password = ""),
+                ValidProbeProtocolMqttRequest(url = "mqtt://broker.example.com", username = "other", password = ""),
                 existingProbe,
             ) as ProbeContent.Mqtt
 
@@ -569,15 +569,35 @@ class ResolveMonitorContentServiceTest {
         listOf("sensors/+/temp", "sensors/#", "\$SYS/broker").forEach { topic ->
             val fields =
                 validator
-                    .validate(ValidProbeProtocolMqttRequest(hostname = "broker.example.com", topic = topic), OnCreate::class.java)
+                    .validate(ValidProbeProtocolMqttRequest(url = "mqtt://broker.example.com", topic = topic), OnCreate::class.java)
                     .map { it.propertyPath.toString() }
                     .toSet()
             assertTrue(fields.contains("topic"), topic)
         }
         val valid =
             validator
-                .validate(ValidProbeProtocolMqttRequest(hostname = "broker.example.com", topic = "uptime/health"), OnCreate::class.java)
+                .validate(ValidProbeProtocolMqttRequest(url = "mqtt://broker.example.com", topic = "uptime/health"), OnCreate::class.java)
                 .map { it.propertyPath.toString() }
         assertFalse(valid.contains("topic"))
+    }
+
+    @Test
+    fun `accepts the four MQTT URL schemes and rejects the others`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+
+        fun urlErrors(url: String) =
+            validator
+                .validate(ValidProbeProtocolMqttRequest(url = url), OnCreate::class.java)
+                .filter { it.propertyPath.toString() == "url" }
+
+        listOf("mqtt://broker", "mqtts://broker:8883", "ws://10.0.0.5:9001", "WSS://broker/mqtt").forEach { url ->
+            assertTrue(urlErrors(url).isEmpty(), url)
+        }
+        listOf("broker.example.com", "http://broker", "tcp://broker:1883", "mqtt://").forEach { url ->
+            assertFalse(urlErrors(url).isEmpty(), url)
+        }
+        assertThrows<BadRequestException> {
+            service.resolve(ValidProbeProtocolMqttRequest(url = "mqtt://broker:70000"))
+        }
     }
 }

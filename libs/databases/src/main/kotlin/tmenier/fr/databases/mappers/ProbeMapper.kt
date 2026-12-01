@@ -122,7 +122,7 @@ object ProbeContentMapper {
             is ProbeContent.Push -> "Push heartbeat"
             is ProbeContent.Kafka -> content.brokers
             is ProbeContent.RabbitMq -> content.managementNodes
-            is ProbeContent.Mqtt -> "${if (content.tls) "mqtts" else "mqtt"}://${content.hostname}:${content.port}"
+            is ProbeContent.Mqtt -> content.url
         }
 }
 
