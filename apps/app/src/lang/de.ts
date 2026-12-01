@@ -213,6 +213,7 @@ const de: typeof en = {
 		matrix_access_token: 'Zugriffstoken erforderlich',
 		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
 		hostname: 'Ungültiger Hostname oder ungültige IP-Adresse (z. B. smtp.gmail.com)',
+		mqtt_topic: 'Platzhalter (+, #) und Topics, die mit $ beginnen, sind nicht erlaubt',
 		email_list: 'Ungültige E-Mail-Liste (Adressen durch Kommas trennen)',
 	},
 
@@ -467,6 +468,14 @@ const de: typeof en = {
 			rabbitmq_management_nodes: 'RabbitMQ-Management-Knoten',
 			rabbitmq_username: 'RabbitMQ-Benutzername',
 			rabbitmq_password: 'RabbitMQ-Passwort',
+			mqtt_hostname: 'Broker-Hostname / IP-Adresse',
+			mqtt_port: 'Port',
+			mqtt_tls: 'TLS verwenden (mqtts://)',
+			mqtt_username: 'Benutzername (optional)',
+			mqtt_password: 'Passwort (optional)',
+			mqtt_topic: 'Test-Topic (optional)',
+			mqtt_client_id: 'Client-ID (optional)',
+			mqtt_ignore_certificate_errors: 'TLS-/SSL-Zertifikatsfehler ignorieren',
 			protocol: 'Protokoll des Monitors',
 			interval: 'Intervall',
 			timeout: 'Timeout',
@@ -544,6 +553,12 @@ const de: typeof en = {
 				'„SMTPS“ prüft implizites SMTP/TLS; „TLS ignorieren“ verbindet im Klartext; „STARTTLS“ verbindet, sendet STARTTLS und prüft das Serverzertifikat. Keine dieser Prüfungen versendet eine E-Mail.',
 			rabbitmq_management_nodes:
 				'Geben Sie die URLs der RabbitMQ-Management-Knoten samt Protokoll und Port an, durch Kommas getrennt. Beispiel: https://node1.rabbitmq.com:15672',
+			mqtt_port: '1883 ohne TLS, 8883 mit TLS.',
+			mqtt_username: 'Für anonymen Zugriff leer lassen. Das Passwort wird nur mit einem Benutzernamen gesendet.',
+			mqtt_topic:
+				'Wenn gesetzt, abonniert der Monitor dieses Topic, veröffentlicht eine Testnachricht (QoS 0, nicht retained) und wartet, bis sie zurückkommt. Keine Platzhalter (+, #).',
+			mqtt_client_id:
+				'Leer lassen, um bei jeder Prüfung eine zufällige ID zu verwenden. Eine feste ID trennt jeden anderen Client, der sie nutzt.',
 			alert_repeat_seconds:
 				'Solange der Monitor ausgefallen bleibt, wird der Alarm in diesem Abstand erneut über dieselben Kanäle gesendet. 0 sendet wie bisher nur eine einzige Benachrichtigung. Minimum 60 s.',
 			check_interval: 'Prüfung alle {{ interval }} Sekunden',

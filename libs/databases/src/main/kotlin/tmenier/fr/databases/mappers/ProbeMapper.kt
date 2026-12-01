@@ -43,6 +43,7 @@ object ProbeContentMapper {
             is ProbeContent.MongoDb -> content.copy(connectionString = "")
             is ProbeContent.Oracle -> content.copy(connectionString = "")
             is ProbeContent.RabbitMq -> content.copy(password = "")
+            is ProbeContent.Mqtt -> content.copy(password = content.password?.let { "" })
             is ProbeContent.Http ->
                 content.copy(
                     headers = redactHeaders(content.headers),
@@ -88,6 +89,7 @@ object ProbeContentMapper {
             is ProbeContent.MongoDb -> content.copy(connectionString = decrypt(content.connectionString))
             is ProbeContent.Oracle -> content.copy(connectionString = decrypt(content.connectionString))
             is ProbeContent.RabbitMq -> content.copy(password = decrypt(content.password))
+            is ProbeContent.Mqtt -> content.copy(password = content.password?.let(decrypt))
             is ProbeContent.Http,
             is ProbeContent.Dns,
             is ProbeContent.Tcp,
@@ -120,6 +122,7 @@ object ProbeContentMapper {
             is ProbeContent.Push -> "Push heartbeat"
             is ProbeContent.Kafka -> content.brokers
             is ProbeContent.RabbitMq -> content.managementNodes
+            is ProbeContent.Mqtt -> "${if (content.tls) "mqtts" else "mqtt"}://${content.hostname}:${content.port}"
         }
 }
 

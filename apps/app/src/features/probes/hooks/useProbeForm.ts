@@ -177,6 +177,26 @@ const rabbitMqProbeSchema = baseStoreProbeSchema.extend({
 	password: z.string().min(1),
 });
 
+const mqttProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('MQTT'),
+	hostname: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
+	port: z.number().int().min(1).max(65535),
+	tls: z.boolean().optional(),
+	ignore_certificate_errors: z.boolean().optional(),
+	username: z.string().max(255).nullish(),
+	password: z.string().max(1024).nullish(),
+	client_id: z
+		.string()
+		.regex(/^\s*[\x21-\x7E]*\s*$/)
+		.max(128)
+		.nullish(),
+	topic: z
+		.string()
+		.regex(/^\s*(?:[^\s+#$][^+#]*)?$/, i18n.t('validation.mqtt_topic'))
+		.max(255)
+		.nullish(),
+});
+
 export const PUSH_FIXED_SCHEDULE = { interval: 60, timeout: 5, retry: 1, interval_retry: 60 } as const;
 export const PUSH_DEFAULTS = { period_seconds: 86_400, grace_seconds: 3_600 } as const;
 
@@ -205,6 +225,7 @@ export const storeProbeSchema = z
 		smtpProbeSchema,
 		kafkaProbeSchema,
 		rabbitMqProbeSchema,
+		mqttProbeSchema,
 		pushProbeSchema,
 	])
 	.refine((probe) => probe.timeout < probe.interval, {
