@@ -509,8 +509,6 @@ internal object Usm {
     fun macLength(protocol: SnmpAuthProtocol): Int =
         when (protocol) {
             SnmpAuthProtocol.NONE -> 0
-            SnmpAuthProtocol.SHA1 -> 12
-            SnmpAuthProtocol.SHA224 -> 16
             SnmpAuthProtocol.SHA256 -> 24
             SnmpAuthProtocol.SHA384 -> 32
             SnmpAuthProtocol.SHA512 -> 48
@@ -553,8 +551,6 @@ internal object Usm {
 
     private fun hmacName(protocol: SnmpAuthProtocol): String =
         when (protocol) {
-            SnmpAuthProtocol.SHA1 -> "HmacSHA1"
-            SnmpAuthProtocol.SHA224 -> "HmacSHA224"
             SnmpAuthProtocol.SHA256 -> "HmacSHA256"
             SnmpAuthProtocol.SHA384 -> "HmacSHA384"
             SnmpAuthProtocol.SHA512 -> "HmacSHA512"
@@ -563,8 +559,6 @@ internal object Usm {
 
     private fun digestName(protocol: SnmpAuthProtocol): String =
         when (protocol) {
-            SnmpAuthProtocol.SHA1 -> "SHA-1"
-            SnmpAuthProtocol.SHA224 -> "SHA-224"
             SnmpAuthProtocol.SHA256 -> "SHA-256"
             SnmpAuthProtocol.SHA384 -> "SHA-384"
             SnmpAuthProtocol.SHA512 -> "SHA-512"

@@ -510,8 +510,6 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					default_value: 'SHA256',
 					options: [
 						{ value: 'NONE', label: t('monitors.option.snmp_none') },
-						{ value: 'SHA1', label: 'SHA-1' },
-						{ value: 'SHA224', label: 'SHA-224' },
 						{ value: 'SHA256', label: 'SHA-256' },
 						{ value: 'SHA384', label: 'SHA-384' },
 						{ value: 'SHA512', label: 'SHA-512' },

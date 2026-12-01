@@ -23,12 +23,12 @@ class UdpSnmpClientTest {
     fun closeAgents() = agents.forEach { it.close() }
 
     @Test
-    fun `localizes SNMPv3 keys like RFC 3414 appendix A_3`() {
+    fun `localizes SNMPv3 keys with the RFC 3414 algorithm`() {
         val engineId = ByteArray(12).also { it[11] = 2 }
 
         assertEquals(
-            "6695febc9288e36282235fc7151f128497b38f3f",
-            hex(Usm.localizedKey(SnmpAuthProtocol.SHA1, "maplesyrup", engineId)),
+            "8982e0e549e866db361a6b625d84cccc11162d453ee8ce3a6445c2d6776f0f8b",
+            hex(Usm.localizedKey(SnmpAuthProtocol.SHA256, "maplesyrup", engineId)),
         )
     }
 
