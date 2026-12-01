@@ -173,6 +173,27 @@ class ProbeMapperTest {
     }
 
     @Test
+    fun `redacts SNMP secrets and describes the target`() {
+        val snmp =
+            ProbeContent.Snmp(
+                host = "192.0.2.10",
+                community = "enc:v2:community",
+                oid = "1.3.6.1.2.1.1.3.0",
+                authPassword = "enc:v2:auth",
+                privPassword = "enc:v2:priv",
+            )
+
+        val redacted = ProbeContentMapper.redactSecrets(snmp) as ProbeContent.Snmp
+
+        assertEquals("", redacted.community)
+        assertEquals("", redacted.authPassword)
+        assertEquals("", redacted.privPassword)
+        assertEquals(null, (ProbeContentMapper.redactSecrets(snmp.copy(privPassword = null)) as ProbeContent.Snmp).privPassword)
+        assertEquals("snmp://192.0.2.10:161/1.3.6.1.2.1.1.3.0", ProbeContentMapper.toUrl(snmp))
+        assertEquals("snmp://[2001:db8::1]:161/1.3.6.1.2.1.1.3.0", ProbeContentMapper.toUrl(snmp.copy(host = "2001:db8::1")))
+    }
+
+    @Test
     fun `redacts HTTP headers, body and credentials from probe responses`() {
         val content =
             ProbeContentMapper.redactSecrets(

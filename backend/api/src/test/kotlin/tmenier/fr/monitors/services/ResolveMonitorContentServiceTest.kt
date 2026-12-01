@@ -14,6 +14,10 @@ import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.SmtpSecurity
+import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
+import tmenier.fr.common.enums.monitors.SnmpCondition
+import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
+import tmenier.fr.common.enums.monitors.SnmpVersion
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.OnCreate
 import tmenier.fr.monitors.requests.OnUpdate
@@ -27,6 +31,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolPostgreSqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRabbitMqRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRedisRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSmtpRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolSnmpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSqlServerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolTcpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolWebSocketUpgradeRequest
@@ -600,4 +605,122 @@ class ResolveMonitorContentServiceTest {
             service.resolve(ValidProbeProtocolMqttRequest(url = "mqtt://broker:70000"))
         }
     }
+
+    @Test
+    fun `resolves SNMPv2c settings and encrypts the community`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolSnmpRequest(
+                    host = " switch.example.com ",
+                    community = "public",
+                    oid = " .1.3.6.1.2.1.1.3.0 ",
+                    condition = SnmpCondition.GREATER_THAN,
+                    expectedValue = " 0 ",
+                    username = "ignored",
+                    authProtocol = SnmpAuthProtocol.SHA256,
+                    authPassword = "ignored-password",
+                ),
+            ) as ProbeContent.Snmp
+
+        assertEquals("switch.example.com", content.host)
+        assertEquals(161, content.port)
+        assertEquals("1.3.6.1.2.1.1.3.0", content.oid)
+        assertEquals("0", content.expectedValue)
+        assertEquals("public", encryptionService.decrypt(requireNotNull(content.community)))
+        assertEquals(null, content.username)
+        assertEquals(SnmpAuthProtocol.NONE, content.authProtocol)
+        assertEquals(null, content.authPassword)
+    }
+
+    @Test
+    fun `resolves SNMPv3 settings, encrypts the passwords and keeps them for the same user`() {
+        val request =
+            ValidProbeProtocolSnmpRequest(
+                host = "192.0.2.10",
+                version = SnmpVersion.V3,
+                community = "ignored",
+                oid = "1.3.6.1.2.1.1.1.0",
+                username = "monitor",
+                authProtocol = SnmpAuthProtocol.SHA256,
+                authPassword = "authpass123",
+                privProtocol = SnmpPrivProtocol.AES128,
+                privPassword = "privpass123",
+            )
+        val created = service.resolve(request) as ProbeContent.Snmp
+
+        assertEquals(null, created.community)
+        assertEquals("authpass123", encryptionService.decrypt(requireNotNull(created.authPassword)))
+        assertEquals("privpass123", encryptionService.decrypt(requireNotNull(created.privPassword)))
+
+        val existing = snmpProbe(created)
+        val kept = service.resolve(request.copy(authPassword = "", privPassword = ""), existing) as ProbeContent.Snmp
+        assertEquals(created.authPassword, kept.authPassword)
+        assertEquals(created.privPassword, kept.privPassword)
+
+        assertThrows<BadRequestException> {
+            service.resolve(request.copy(username = "other", authPassword = "", privPassword = ""), existing)
+        }
+    }
+
+    @Test
+    fun `drops SNMPv3 encryption without authentication and requires a community in v2c`() {
+        val content =
+            service.resolve(
+                ValidProbeProtocolSnmpRequest(
+                    host = "192.0.2.10",
+                    version = SnmpVersion.V3,
+                    oid = "1.3.6.1.2.1.1.1.0",
+                    username = "monitor",
+                    privProtocol = SnmpPrivProtocol.DES,
+                    privPassword = "privpass123",
+                ),
+            ) as ProbeContent.Snmp
+
+        assertEquals(SnmpPrivProtocol.NONE, content.privProtocol)
+        assertEquals(null, content.privPassword)
+        assertThrows<BadRequestException> {
+            service.resolve(ValidProbeProtocolSnmpRequest(host = "192.0.2.10", oid = "1.3.6.1.2.1.1.1.0"))
+        }
+    }
+
+    @Test
+    fun `validates SNMP OIDs, conditions and SNMPv3 settings`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+
+        fun violations(request: ValidProbeProtocolSnmpRequest) = validator.validate(request, OnCreate::class.java).map { it.propertyPath.toString() }.toSet()
+
+        val valid = ValidProbeProtocolSnmpRequest(host = "192.0.2.10", community = "public", oid = "1.3.6.1.2.1.1.3.0")
+        assertFalse(violations(valid).any { it.startsWith("oid") || it.endsWith("Valid") || it.endsWith("Present") })
+
+        listOf("sysUpTime.0", "1.3.6..1", "4.1.2", "1").forEach { oid ->
+            assertTrue(violations(valid.copy(oid = oid)).contains("oid"), oid)
+        }
+        assertTrue(violations(valid.copy(condition = SnmpCondition.EQUALS)).contains("expectedValuePresent"))
+        assertTrue(violations(valid.copy(condition = SnmpCondition.GREATER_THAN, expectedValue = "up")).contains("expectedValueNumeric"))
+        assertTrue(violations(valid.copy(version = SnmpVersion.V3)).contains("usernamePresent"))
+        assertTrue(
+            violations(
+                valid.copy(version = SnmpVersion.V3, username = "monitor", privProtocol = SnmpPrivProtocol.AES128),
+            ).contains("privacyAuthenticated"),
+        )
+        assertTrue(violations(valid.copy(authPassword = "short")).contains("passwordLengthValid"))
+    }
+
+    private fun snmpProbe(content: ProbeContent.Snmp) =
+        ProbeDTO(
+            id = UUID.randomUUID(),
+            name = "SNMP",
+            interval = 60,
+            timeout = 5,
+            retry = 1,
+            intervalRetry = 10,
+            enabled = true,
+            protocol = ProbeProtocol.SNMP,
+            description = null,
+            lastRun = null,
+            status = ProbeMonitorLogStatus.SUCCESS,
+            content = content,
+            createdAt = Instant.now(),
+            updatedAt = Instant.now(),
+        )
 }

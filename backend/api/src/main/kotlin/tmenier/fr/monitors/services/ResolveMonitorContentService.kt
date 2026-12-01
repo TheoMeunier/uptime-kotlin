@@ -4,6 +4,10 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.BadRequestException
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
+import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
+import tmenier.fr.common.enums.monitors.SnmpCondition
+import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
+import tmenier.fr.common.enums.monitors.SnmpVersion
 import tmenier.fr.common.utils.MqttUrl
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
@@ -22,6 +26,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolPushRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRabbitMqRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRedisRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSmtpRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolSnmpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSqlServerRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolTcpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolWebSocketUpgradeRequest
@@ -226,12 +231,71 @@ class ResolveMonitorContentService(
                 )
             }
 
+            is ValidProbeProtocolSnmpRequest -> resolveSnmp(request, existingProbe?.content as? ProbeContent.Snmp)
+
             is ValidProbeProtocolPushRequest ->
                 ProbeContent.Push(
                     periodSeconds = request.periodSeconds,
                     graceSeconds = request.graceSeconds,
                 )
         }
+
+    private fun resolveSnmp(
+        request: ValidProbeProtocolSnmpRequest,
+        existing: ProbeContent.Snmp?,
+    ): ProbeContent.Snmp {
+        val v3 = request.version == SnmpVersion.V3
+        val username =
+            request.username
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() }
+                .takeIf { v3 }
+        val auth = if (v3) request.authProtocol else SnmpAuthProtocol.NONE
+        val priv = if (auth != SnmpAuthProtocol.NONE) request.privProtocol else SnmpPrivProtocol.NONE
+        val sameUser = existing != null && existing.version == SnmpVersion.V3 && existing.username == username
+
+        return ProbeContent.Snmp(
+            host = request.host.trim(),
+            port = request.port,
+            version = request.version,
+            community =
+                if (v3) {
+                    null
+                } else {
+                    resolveEncryptedValue(
+                        incoming = request.community,
+                        existing = existing?.takeIf { it.version != SnmpVersion.V3 }?.community,
+                        requiredMessage = "SNMP community is required",
+                    ).encrypted
+                },
+            oid = request.oid.trim().removePrefix("."),
+            condition = request.condition,
+            expectedValue = request.expectedValue?.trim()?.takeIf { it.isNotEmpty() && request.condition != SnmpCondition.ANY },
+            username = username,
+            authProtocol = auth,
+            authPassword =
+                if (auth == SnmpAuthProtocol.NONE) {
+                    null
+                } else {
+                    resolveEncryptedValue(
+                        incoming = request.authPassword,
+                        existing = existing?.authPassword?.takeIf { sameUser },
+                        requiredMessage = "SNMPv3 authentication password is required",
+                    ).encrypted
+                },
+            privProtocol = priv,
+            privPassword =
+                if (priv == SnmpPrivProtocol.NONE) {
+                    null
+                } else {
+                    resolveEncryptedValue(
+                        incoming = request.privPassword,
+                        existing = existing?.privPassword?.takeIf { sameUser },
+                        requiredMessage = "SNMPv3 privacy password is required",
+                    ).encrypted
+                },
+        )
+    }
 
     private fun mqttPassword(
         incoming: String?,
