@@ -510,7 +510,6 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					default_value: 'SHA256',
 					options: [
 						{ value: 'NONE', label: t('monitors.option.snmp_none') },
-						{ value: 'MD5', label: 'MD5' },
 						{ value: 'SHA1', label: 'SHA-1' },
 						{ value: 'SHA224', label: 'SHA-224' },
 						{ value: 'SHA256', label: 'SHA-256' },
@@ -533,7 +532,6 @@ export function buildProbeFieldsConfig(t: TFunction) {
 					default_value: 'AES128',
 					options: [
 						{ value: 'NONE', label: t('monitors.option.snmp_none') },
-						{ value: 'DES', label: 'DES' },
 						{ value: 'AES128', label: 'AES-128' },
 					],
 					description: t('monitors.description.snmp_priv_protocol'),

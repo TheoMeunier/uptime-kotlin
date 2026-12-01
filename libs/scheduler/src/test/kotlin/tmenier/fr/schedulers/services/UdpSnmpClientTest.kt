@@ -26,7 +26,6 @@ class UdpSnmpClientTest {
     fun `localizes SNMPv3 keys like RFC 3414 appendix A_3`() {
         val engineId = ByteArray(12).also { it[11] = 2 }
 
-        assertEquals("526f5eed9fcce26f8964c2930787d82b", hex(Usm.localizedKey(SnmpAuthProtocol.MD5, "maplesyrup", engineId)))
         assertEquals(
             "6695febc9288e36282235fc7151f128497b38f3f",
             hex(Usm.localizedKey(SnmpAuthProtocol.SHA1, "maplesyrup", engineId)),
