@@ -14,6 +14,7 @@ enum ProbeProtocol {
 	KAFKA = 'KAFKA PRODUCER',
 	RABBITMQ = 'RABBITMQ',
 	MQTT = 'MQTT',
+	SNMP = 'SNMP',
 	DOCKER = 'DOCKER CONTAINER',
 	DOCKER_SERVICE = 'DOCKER SERVICE',
 	PUSH = 'PUSH',
@@ -35,6 +36,7 @@ export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 	[ProbeProtocol.KAFKA]: 'Kafka producer',
 	[ProbeProtocol.RABBITMQ]: 'RabbitMQ',
 	[ProbeProtocol.MQTT]: 'MQTT',
+	[ProbeProtocol.SNMP]: 'SNMP',
 	[ProbeProtocol.DOCKER]: 'Docker container',
 	[ProbeProtocol.DOCKER_SERVICE]: 'Docker Swarm service',
 	[ProbeProtocol.PUSH]: 'Push (heartbeat)',
@@ -43,7 +45,14 @@ export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 export const PROTOCOL_GROUPS: { labelKey: string; protocols: ProbeProtocol[] }[] = [
 	{
 		labelKey: 'monitors.protocol_group.network',
-		protocols: [ProbeProtocol.HTTP, ProbeProtocol.WEBSOCKET, ProbeProtocol.TCP, ProbeProtocol.PING, ProbeProtocol.DNS],
+		protocols: [
+			ProbeProtocol.HTTP,
+			ProbeProtocol.WEBSOCKET,
+			ProbeProtocol.TCP,
+			ProbeProtocol.PING,
+			ProbeProtocol.DNS,
+			ProbeProtocol.SNMP,
+		],
 	},
 	{
 		labelKey: 'monitors.protocol_group.database',

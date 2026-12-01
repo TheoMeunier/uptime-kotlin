@@ -198,6 +198,57 @@ const mqttProbeSchema = baseStoreProbeSchema.extend({
 		.nullish(),
 });
 
+const SNMP_NUMERIC_CONDITIONS = ['GREATER_THAN', 'GREATER_OR_EQUAL', 'LESS_THAN', 'LESS_OR_EQUAL'];
+
+const snmpProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('SNMP'),
+	host: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
+	port: z.number().int().min(1).max(65535),
+	version: z.enum(['V1', 'V2C', 'V3']),
+	community: z.string().max(255).nullish(),
+	oid: z.string().regex(/^\s*\.?[0-2](\.\d{1,10}){1,127}\s*$/, i18n.t('validation.snmp_oid')),
+	condition: z.enum([
+		'ANY',
+		'EQUALS',
+		'NOT_EQUALS',
+		'GREATER_THAN',
+		'GREATER_OR_EQUAL',
+		'LESS_THAN',
+		'LESS_OR_EQUAL',
+		'CONTAINS',
+	]),
+	expected_value: z.string().max(255).nullish(),
+	username: z.string().max(32).nullish(),
+	auth_protocol: z.enum(['NONE', 'MD5', 'SHA1', 'SHA224', 'SHA256', 'SHA384', 'SHA512']).optional(),
+	auth_password: z.string().max(255).nullish(),
+	priv_protocol: z.enum(['NONE', 'DES', 'AES128']).optional(),
+	priv_password: z.string().max(255).nullish(),
+});
+
+type SnmpProbeValues = z.infer<typeof snmpProbeSchema>;
+
+function validateSnmp(probe: SnmpProbeValues, context: z.RefinementCtx) {
+	const issue = (path: string, key: string) => context.addIssue({ code: 'custom', path: [path], message: i18n.t(key) });
+	const expected = probe.expected_value?.trim() ?? '';
+
+	if (probe.condition !== 'ANY' && expected === '') issue('expected_value', 'validation.snmp_expected_value');
+	if (SNMP_NUMERIC_CONDITIONS.includes(probe.condition) && expected !== '' && Number.isNaN(Number(expected))) {
+		issue('expected_value', 'validation.snmp_expected_number');
+	}
+	if (probe.version !== 'V3') {
+		if (!probe.community?.trim()) issue('community', 'validation.snmp_community');
+		return;
+	}
+	if (!probe.username?.trim()) issue('username', 'validation.snmp_username');
+	const auth = probe.auth_protocol ?? 'NONE';
+	const priv = probe.priv_protocol ?? 'NONE';
+	if (auth !== 'NONE' && (probe.auth_password ?? '').length < 8) issue('auth_password', 'validation.snmp_password');
+	if (priv !== 'NONE' && auth === 'NONE') issue('priv_protocol', 'validation.snmp_privacy_requires_auth');
+	if (priv !== 'NONE' && auth !== 'NONE' && (probe.priv_password ?? '').length < 8) {
+		issue('priv_password', 'validation.snmp_password');
+	}
+}
+
 export const PUSH_FIXED_SCHEDULE = { interval: 60, timeout: 5, retry: 1, interval_retry: 60 } as const;
 export const PUSH_DEFAULTS = { period_seconds: 86_400, grace_seconds: 3_600 } as const;
 
@@ -227,11 +278,15 @@ export const storeProbeSchema = z
 		kafkaProbeSchema,
 		rabbitMqProbeSchema,
 		mqttProbeSchema,
+		snmpProbeSchema,
 		pushProbeSchema,
 	])
 	.refine((probe) => probe.timeout < probe.interval, {
 		path: ['timeout'],
 		error: () => i18n.t('validation.timeout_interval'),
+	})
+	.superRefine((probe, context) => {
+		if (probe.protocol === 'SNMP') validateSnmp(probe, context);
 	});
 
 export type StoreProbeSchema = z.infer<typeof storeProbeSchema>;

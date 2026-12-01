@@ -20,6 +20,10 @@ import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
+import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
+import tmenier.fr.common.enums.monitors.SnmpCondition
+import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
+import tmenier.fr.common.enums.monitors.SnmpVersion
 import tmenier.fr.common.validations.HostnameOrIp
 import tmenier.fr.common.validations.UrlOrIp
 import tmenier.fr.databases.dtos.LogRetention
@@ -48,6 +52,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidProbeProtocolKafkaRequest::class, name = "KAFKA PRODUCER"),
     JsonSubTypes.Type(value = ValidProbeProtocolRabbitMqRequest::class, name = "RABBITMQ"),
     JsonSubTypes.Type(value = ValidProbeProtocolMqttRequest::class, name = "MQTT"),
+    JsonSubTypes.Type(value = ValidProbeProtocolSnmpRequest::class, name = "SNMP"),
     JsonSubTypes.Type(value = ValidProbeProtocolPushRequest::class, name = "PUSH"),
 )
 @RegisterForReflection
@@ -381,6 +386,66 @@ data class ValidProbeProtocolMqttRequest(
     )
     val topic: String? = null,
 ) : BaseStoreProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolSnmpRequest(
+    @field:NotBlank(message = "SNMP host is required")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
+    val host: String = "",
+    @field:Min(value = 1, message = "SNMP port must be at least 1")
+    @field:Max(value = 65535, message = "SNMP port must be at most 65535")
+    val port: Int = ProbeContent.Snmp.DEFAULT_SNMP_PORT,
+    val version: SnmpVersion = SnmpVersion.V2C,
+    @field:Size(max = 255, message = "SNMP community must be at most 255 characters")
+    val community: String? = null,
+    @field:NotBlank(message = "OID is required")
+    @field:Pattern(
+        regexp = "\\s*\\.?[0-2](\\.\\d{1,10}){1,127}\\s*",
+        message = "OID must be numeric, e.g. 1.3.6.1.2.1.1.3.0",
+    )
+    val oid: String = "",
+    val condition: SnmpCondition = SnmpCondition.ANY,
+    @field:Size(max = 255, message = "Expected value must be at most 255 characters")
+    val expectedValue: String? = null,
+    @field:Size(max = 32, message = "SNMPv3 username must be at most 32 characters")
+    val username: String? = null,
+    val authProtocol: SnmpAuthProtocol = SnmpAuthProtocol.NONE,
+    @field:Size(max = 255, message = "SNMPv3 authentication password must be at most 255 characters")
+    val authPassword: String? = null,
+    val privProtocol: SnmpPrivProtocol = SnmpPrivProtocol.NONE,
+    @field:Size(max = 255, message = "SNMPv3 privacy password must be at most 255 characters")
+    val privPassword: String? = null,
+) : BaseStoreProbeRequest() {
+    @AssertTrue(message = "An expected value is required for this condition")
+    @JsonIgnore
+    fun isExpectedValuePresent(): Boolean = condition == SnmpCondition.ANY || !expectedValue.isNullOrBlank()
+
+    @AssertTrue(message = "Greater and less than conditions need a numeric expected value")
+    @JsonIgnore
+    fun isExpectedValueNumeric(): Boolean = condition !in NUMERIC_CONDITIONS || expectedValue?.trim()?.toBigDecimalOrNull() != null
+
+    @AssertTrue(message = "SNMPv3 username is required")
+    @JsonIgnore
+    fun isUsernamePresent(): Boolean = version != SnmpVersion.V3 || !username.isNullOrBlank()
+
+    @AssertTrue(message = "SNMPv3 encryption requires authentication")
+    @JsonIgnore
+    fun isPrivacyAuthenticated(): Boolean = version != SnmpVersion.V3 || privProtocol == SnmpPrivProtocol.NONE || authProtocol != SnmpAuthProtocol.NONE
+
+    @AssertTrue(message = "SNMPv3 passwords must be at least 8 characters")
+    @JsonIgnore
+    fun isPasswordLengthValid(): Boolean = listOf(authPassword, privPassword).all { it.isNullOrEmpty() || it.length >= 8 }
+
+    private companion object {
+        val NUMERIC_CONDITIONS =
+            setOf(
+                SnmpCondition.GREATER_THAN,
+                SnmpCondition.GREATER_OR_EQUAL,
+                SnmpCondition.LESS_THAN,
+                SnmpCondition.LESS_OR_EQUAL,
+            )
+    }
+}
 
 @RegisterForReflection
 data class ValidProbeProtocolPushRequest(

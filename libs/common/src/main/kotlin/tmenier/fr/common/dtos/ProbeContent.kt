@@ -5,6 +5,10 @@ import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
+import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
+import tmenier.fr.common.enums.monitors.SnmpCondition
+import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
+import tmenier.fr.common.enums.monitors.SnmpVersion
 
 @RegisterForReflection
 sealed interface ProbeContent {
@@ -192,6 +196,26 @@ sealed interface ProbeContent {
         val clientId: String? = null,
         val topic: String? = null,
     ) : ProbeContent
+
+    @RegisterForReflection
+    data class Snmp(
+        val host: String,
+        val port: Int = DEFAULT_SNMP_PORT,
+        val version: SnmpVersion = SnmpVersion.V2C,
+        val community: String? = null,
+        val oid: String,
+        val condition: SnmpCondition = SnmpCondition.ANY,
+        val expectedValue: String? = null,
+        val username: String? = null,
+        val authProtocol: SnmpAuthProtocol = SnmpAuthProtocol.NONE,
+        val authPassword: String? = null,
+        val privProtocol: SnmpPrivProtocol = SnmpPrivProtocol.NONE,
+        val privPassword: String? = null,
+    ) : ProbeContent {
+        companion object {
+            const val DEFAULT_SNMP_PORT = 161
+        }
+    }
 
     @RegisterForReflection
     data class Push(

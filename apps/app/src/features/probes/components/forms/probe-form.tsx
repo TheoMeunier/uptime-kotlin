@@ -202,6 +202,13 @@ export default function ProbeForm({
 	const dynamicFields = protocol ? PROBE_FIELDS_CONFIG[protocol] : PROBE_FIELDS_CONFIG[ProbeProtocol.HTTP];
 	const hasAdvancedFields = Boolean(dynamicFields?.advanced_fields?.length);
 
+	const isFieldVisible = (field: object) => {
+		if (!('visible_when' in field)) return true;
+		const rule = field.visible_when as { field: string; values: readonly string[] };
+		const current = form.watch(rule.field as FieldPath<StoreProbeSchema>);
+		return rule.values.includes(String(current ?? ''));
+	};
+
 	const handleProtocolChange = (value: string) => {
 		const nextProtocol = value as ProbeProtocol;
 		const config = PROBE_FIELDS_CONFIG[nextProtocol];
@@ -263,9 +270,9 @@ export default function ProbeForm({
 						</Field>
 
 						{protocol &&
-							dynamicFields?.fields.map((field) => (
-								<FormFieldNotification key={field.name} field={field} form={form} />
-							))}
+							dynamicFields?.fields
+								.filter(isFieldVisible)
+								.map((field) => <FormFieldNotification key={field.name} field={field} form={form} />)}
 					</FormSection>
 
 					<FormSection
@@ -403,9 +410,9 @@ export default function ProbeForm({
 
 						{protocol &&
 							hasAdvancedFields &&
-							dynamicFields.advanced_fields.map((field) => (
-								<FormFieldNotification key={field.name} field={field} form={form} />
-							))}
+							dynamicFields.advanced_fields
+								.filter(isFieldVisible)
+								.map((field) => <FormFieldNotification key={field.name} field={field} form={form} />)}
 
 						<Field>
 							<FieldLabel htmlFor="log_retention_days">{t('retention.label.probe')}</FieldLabel>

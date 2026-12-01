@@ -16,6 +16,7 @@ export interface FieldConfig {
 	update_only?: boolean;
 	section?: string;
 	span?: 'half' | 'wide' | 'narrow';
+	visible_when?: { field: string; values: readonly string[] };
 }
 
 export interface NotificationTypeConfig {

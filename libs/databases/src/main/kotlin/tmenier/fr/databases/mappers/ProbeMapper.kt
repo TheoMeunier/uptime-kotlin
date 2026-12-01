@@ -44,6 +44,12 @@ object ProbeContentMapper {
             is ProbeContent.Oracle -> content.copy(connectionString = "")
             is ProbeContent.RabbitMq -> content.copy(password = "")
             is ProbeContent.Mqtt -> content.copy(password = content.password?.let { "" })
+            is ProbeContent.Snmp ->
+                content.copy(
+                    community = content.community?.let { "" },
+                    authPassword = content.authPassword?.let { "" },
+                    privPassword = content.privPassword?.let { "" },
+                )
             is ProbeContent.Http ->
                 content.copy(
                     headers = redactHeaders(content.headers),
@@ -90,6 +96,12 @@ object ProbeContentMapper {
             is ProbeContent.Oracle -> content.copy(connectionString = decrypt(content.connectionString))
             is ProbeContent.RabbitMq -> content.copy(password = decrypt(content.password))
             is ProbeContent.Mqtt -> content.copy(password = content.password?.let(decrypt))
+            is ProbeContent.Snmp ->
+                content.copy(
+                    community = content.community?.let(decrypt),
+                    authPassword = content.authPassword?.let(decrypt),
+                    privPassword = content.privPassword?.let(decrypt),
+                )
             is ProbeContent.Http,
             is ProbeContent.Dns,
             is ProbeContent.Tcp,
@@ -123,6 +135,10 @@ object ProbeContentMapper {
             is ProbeContent.Kafka -> content.brokers
             is ProbeContent.RabbitMq -> content.managementNodes
             is ProbeContent.Mqtt -> content.url
+            is ProbeContent.Snmp -> {
+                val host = if (content.host.contains(':')) "[${content.host}]" else content.host
+                "snmp://$host:${content.port}/${content.oid}"
+            }
         }
 }
 
