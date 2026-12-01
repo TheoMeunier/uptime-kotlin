@@ -222,6 +222,8 @@ const de: typeof en = {
 		snmp_username: 'SNMPv3-Benutzer erforderlich',
 		snmp_password: 'Mindestens 8 Zeichen',
 		snmp_privacy_requires_auth: 'Verschlüsselung erfordert ein Authentifizierungsprotokoll',
+		sftp_password_required: 'Passwort ist erforderlich',
+		sftp_private_key_required: 'Privater Schlüssel ist erforderlich',
 		email_list: 'Ungültige E-Mail-Liste (Adressen durch Kommas trennen)',
 	},
 
@@ -491,6 +493,15 @@ const de: typeof en = {
 			snmp_auth_password: 'Authentifizierungspasswort',
 			snmp_priv_protocol: 'Verschlüsselungsprotokoll',
 			snmp_priv_password: 'Verschlüsselungspasswort',
+			sftp_hostname: 'Hostname / IP-Adresse',
+			sftp_port: 'Port',
+			sftp_username: 'Benutzername',
+			sftp_auth_method: 'Authentifizierung',
+			sftp_password: 'Passwort',
+			sftp_private_key: 'Privater Schlüssel',
+			sftp_private_key_passphrase: 'Passphrase des Schlüssels (optional)',
+			sftp_host_key_fingerprint: 'Fingerabdruck des Host-Schlüssels (optional)',
+			sftp_path: 'Zu prüfende Datei oder Verzeichnis (optional)',
 			snmp_oid: 'OID',
 			snmp_condition: 'Bedingung',
 			snmp_expected_value: 'Erwarteter Wert',
@@ -584,6 +595,12 @@ const de: typeof en = {
 				'Numerische OID des zu lesenden Werts, z. B. 1.3.6.1.2.1.1.3.0 (sysUpTime). Einfache Werte enden auf .0.',
 			snmp_expected_value:
 				'Zahlen werden als Zahlen verglichen, alles andere als Text (Groß-/Kleinschreibung beachten).',
+			sftp_private_key:
+				'Den ganzen Schlüssel einfügen (OpenSSH, PEM oder PuTTY). Am besten ein eigener Schlüssel, der auf dem Server auf SFTP beschränkt ist.',
+			sftp_host_key_fingerprint:
+				'SHA256:… wie von ssh-keygen -lf für den Server-Schlüssel ausgegeben. Ohne Fingerabdruck wird jeder Schlüssel akzeptiert: Die Prüfergebnisse zeigen den vorgelegten Schlüssel, damit Sie ihn hier einfügen können.',
+			sftp_path:
+				'Absolut oder relativ zum Home-Verzeichnis. Der Monitor schlägt fehl, wenn der Pfad nicht existiert. Größe und Änderungsdatum erscheinen in den Prüfergebnissen.',
 			alert_repeat_seconds:
 				'Solange der Monitor ausgefallen bleibt, wird der Alarm in diesem Abstand erneut über dieselben Kanäle gesendet. 0 sendet wie bisher nur eine einzige Benachrichtigung. Minimum 60 s.',
 			check_interval: 'Prüfung alle {{ interval }} Sekunden',
@@ -599,6 +616,8 @@ const de: typeof en = {
 			snmp_none: 'Keins',
 			snmp_any: 'Beliebiger Wert (der Agent antwortet)',
 			snmp_contains: 'Enthält',
+			sftp_auth_password: 'Passwort',
+			sftp_auth_private_key: 'Privater Schlüssel',
 			no_authentication: 'Keine Authentifizierung',
 			basic_authentication: 'Basic-Authentifizierung',
 			bearer_token: 'Bearer-Token',

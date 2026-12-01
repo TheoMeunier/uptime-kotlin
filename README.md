@@ -64,7 +64,7 @@ Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin
 
 - **Many protocols**: HTTP/HTTPS, WebSocket, TCP, DNS, ping, SMTP, PostgreSQL, MySQL/MariaDB, Microsoft SQL Server,
   Oracle Database, Redis, MongoDB,
-  Kafka, RabbitMQ, MQTT, SNMP (v1, v2c, v3), Docker containers and Docker Swarm services ([setup](docs/docker-swarm.md))
+  Kafka, RabbitMQ, MQTT, SNMP (v1, v2c, v3), SFTP, Docker containers and Docker Swarm services ([setup](docs/docker-swarm.md))
 - **Real-time dashboard** with response times, uptime history and log export
 - **Incidents** opened and closed automatically, with the downtime duration, and a CSV export for monthly reports
 - **TLS certificate expiry** tracking

@@ -216,6 +216,8 @@ const es: typeof en = {
 		snmp_username: 'Usuario SNMPv3 requerido',
 		snmp_password: 'Al menos 8 caracteres',
 		snmp_privacy_requires_auth: 'El cifrado requiere un protocolo de autenticación',
+		sftp_password_required: 'La contraseña es obligatoria',
+		sftp_private_key_required: 'La clave privada es obligatoria',
 		email_list: 'Lista de correos no válida (separe las direcciones con comas)',
 	},
 
@@ -484,6 +486,15 @@ const es: typeof en = {
 			snmp_auth_password: 'Contraseña de autenticación',
 			snmp_priv_protocol: 'Protocolo de cifrado',
 			snmp_priv_password: 'Contraseña de cifrado',
+			sftp_hostname: 'Nombre de host / dirección IP',
+			sftp_port: 'Puerto',
+			sftp_username: 'Usuario',
+			sftp_auth_method: 'Autenticación',
+			sftp_password: 'Contraseña',
+			sftp_private_key: 'Clave privada',
+			sftp_private_key_passphrase: 'Frase de contraseña de la clave (opcional)',
+			sftp_host_key_fingerprint: 'Huella de la clave del host (opcional)',
+			sftp_path: 'Archivo o directorio a comprobar (opcional)',
 			snmp_oid: 'OID',
 			snmp_condition: 'Condición',
 			snmp_expected_value: 'Valor esperado',
@@ -575,6 +586,12 @@ const es: typeof en = {
 			snmp_oid:
 				'OID numérico del valor a leer, p. ej. 1.3.6.1.2.1.1.3.0 (sysUpTime). Los valores simples terminan en .0.',
 			snmp_expected_value: 'Los números se comparan como números; el resto, como texto (distingue mayúsculas).',
+			sftp_private_key:
+				'Pegue la clave completa (OpenSSH, PEM o PuTTY). Mejor una clave dedicada, limitada a SFTP en el servidor.',
+			sftp_host_key_fingerprint:
+				'SHA256:… tal como lo muestra ssh-keygen -lf para la clave del servidor. Sin huella se acepta cualquier clave: los resultados de las comprobaciones muestran la clave presentada para que pueda copiarla aquí.',
+			sftp_path:
+				'Absoluta o relativa al directorio personal. El monitor falla si no existe. Su tamaño y fecha de modificación aparecen en los resultados de las comprobaciones.',
 			alert_repeat_seconds:
 				'Mientras el monitor siga caído, la alerta se reenvía por los mismos canales con este intervalo. 0 envía una sola notificación, como antes. Mínimo 60 s.',
 			check_interval: 'Comprobación cada {{ interval }} segundos',
@@ -591,6 +608,8 @@ const es: typeof en = {
 			snmp_none: 'Ninguno',
 			snmp_any: 'Cualquier valor (el agente responde)',
 			snmp_contains: 'Contiene',
+			sftp_auth_password: 'Contraseña',
+			sftp_auth_private_key: 'Clave privada',
 			no_authentication: 'Sin autenticación',
 			basic_authentication: 'Autenticación Basic',
 			bearer_token: 'Token Bearer',

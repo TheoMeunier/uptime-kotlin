@@ -198,6 +198,30 @@ const mqttProbeSchema = baseStoreProbeSchema.extend({
 		.nullish(),
 });
 
+const sftpProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('SFTP'),
+	hostname: z.string().regex(/^\s*(?:[^\s/@[\]]+|\[[0-9A-Fa-f:.]+\])\s*$/, i18n.t('validation.hostname')),
+	port: z.number().int().min(1).max(65535),
+	username: z.string().regex(/\S/).max(255),
+	auth_method: z.enum(['PASSWORD', 'PRIVATE_KEY']),
+	password: z.string().max(1024).optional(),
+	private_key: z
+		.string()
+		.max(16384)
+		.regex(/^\s*$|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|PuTTY-User-Key-File-/)
+		.optional(),
+	private_key_passphrase: z.string().max(1024).optional(),
+	path: z
+		.string()
+		.max(1024)
+		.regex(/^[^\r\n]*$/)
+		.nullish(),
+	host_key_fingerprint: z
+		.string()
+		.regex(/^\s*(?:(?:SHA256:)?[A-Za-z0-9+/]{43}=?)?\s*$/)
+		.nullish(),
+});
+
 const SNMP_NUMERIC_CONDITIONS = ['GREATER_THAN', 'GREATER_OR_EQUAL', 'LESS_THAN', 'LESS_OR_EQUAL'];
 
 const snmpProbeSchema = baseStoreProbeSchema.extend({
@@ -279,6 +303,7 @@ export const storeProbeSchema = z
 		rabbitMqProbeSchema,
 		mqttProbeSchema,
 		snmpProbeSchema,
+		sftpProbeSchema,
 		pushProbeSchema,
 	])
 	.refine((probe) => probe.timeout < probe.interval, {
@@ -287,6 +312,18 @@ export const storeProbeSchema = z
 	})
 	.superRefine((probe, context) => {
 		if (probe.protocol === 'SNMP') validateSnmp(probe, context);
+		if (probe.protocol === 'SFTP') {
+			if (probe.auth_method === 'PASSWORD' && !probe.password) {
+				context.addIssue({ code: 'custom', path: ['password'], message: i18n.t('validation.sftp_password_required') });
+			}
+			if (probe.auth_method === 'PRIVATE_KEY' && !probe.private_key?.trim()) {
+				context.addIssue({
+					code: 'custom',
+					path: ['private_key'],
+					message: i18n.t('validation.sftp_private_key_required'),
+				});
+			}
+		}
 	});
 
 export type StoreProbeSchema = z.infer<typeof storeProbeSchema>;

@@ -4,6 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.BadRequestException
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.encryption.EncryptionService
+import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition
 import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
@@ -25,6 +26,7 @@ import tmenier.fr.monitors.requests.ValidProbeProtocolPostgreSqlRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolPushRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRabbitMqRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolRedisRequest
+import tmenier.fr.monitors.requests.ValidProbeProtocolSftpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSmtpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSnmpRequest
 import tmenier.fr.monitors.requests.ValidProbeProtocolSqlServerRequest
@@ -233,12 +235,76 @@ class ResolveMonitorContentService(
 
             is ValidProbeProtocolSnmpRequest -> resolveSnmp(request, existingProbe?.content as? ProbeContent.Snmp)
 
+            is ValidProbeProtocolSftpRequest -> resolveSftp(request, existingProbe?.content as? ProbeContent.Sftp)
+
             is ValidProbeProtocolPushRequest ->
                 ProbeContent.Push(
                     periodSeconds = request.periodSeconds,
                     graceSeconds = request.graceSeconds,
                 )
         }
+
+    private fun resolveSftp(
+        request: ValidProbeProtocolSftpRequest,
+        existing: ProbeContent.Sftp?,
+    ): ProbeContent.Sftp {
+        val kept = existing?.takeIf { it.authMethod == request.authMethod }
+        val base =
+            ProbeContent.Sftp(
+                hostname =
+                    request.hostname
+                        .trim()
+                        .removePrefix("[")
+                        .removeSuffix("]"),
+                port = request.port,
+                username = request.username.trim(),
+                authMethod = request.authMethod,
+                hostKeyFingerprint = normalizeHostKeyFingerprint(request.hostKeyFingerprint),
+                path = request.path?.trim()?.takeIf(String::isNotEmpty),
+            )
+
+        return when (request.authMethod) {
+            SftpAuthMethod.PASSWORD ->
+                base.copy(
+                    password =
+                        resolveEncryptedValue(
+                            incoming = request.password.takeIf(String::isNotEmpty),
+                            existing = kept?.password?.takeIf(String::isNotEmpty),
+                            requiredMessage = "SFTP password is required",
+                        ).encrypted,
+                )
+
+            SftpAuthMethod.PRIVATE_KEY -> {
+                val newKey = request.privateKey.trim().takeIf(String::isNotEmpty)
+                val privateKey =
+                    resolveEncryptedValue(
+                        incoming = newKey,
+                        existing = kept?.privateKey?.takeIf(String::isNotEmpty),
+                        requiredMessage = "SFTP private key is required",
+                    )
+                val storedPassphrase = if (newKey == null) kept?.privateKeyPassphrase?.takeIf(String::isNotEmpty) else null
+                val passphrase =
+                    if (request.privateKeyPassphrase.isEmpty() && storedPassphrase == null) {
+                        ""
+                    } else {
+                        resolveEncryptedValue(
+                            incoming = request.privateKeyPassphrase.takeIf(String::isNotEmpty),
+                            existing = storedPassphrase,
+                            requiredMessage = "SFTP private key passphrase is required",
+                        ).encrypted
+                    }
+                base.copy(privateKey = privateKey.encrypted, privateKeyPassphrase = passphrase)
+            }
+        }
+    }
+
+    internal fun normalizeHostKeyFingerprint(value: String?): String? =
+        value
+            ?.trim()
+            ?.takeIf(String::isNotEmpty)
+            ?.removePrefix("SHA256:")
+            ?.trimEnd('=')
+            ?.let { "SHA256:$it" }
 
     private fun resolveSnmp(
         request: ValidProbeProtocolSnmpRequest,

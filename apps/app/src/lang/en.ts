@@ -212,6 +212,8 @@ const en = {
 		snmp_username: 'SNMPv3 username required',
 		snmp_password: 'At least 8 characters',
 		snmp_privacy_requires_auth: 'Encryption requires an authentication protocol',
+		sftp_password_required: 'Password is required',
+		sftp_private_key_required: 'Private key is required',
 		email_list: 'Invalid email list (separate addresses with commas)',
 	},
 
@@ -477,6 +479,15 @@ const en = {
 			snmp_auth_password: 'Authentication password',
 			snmp_priv_protocol: 'Encryption (privacy) protocol',
 			snmp_priv_password: 'Encryption password',
+			sftp_hostname: 'Hostname / IP address',
+			sftp_port: 'Port',
+			sftp_username: 'Username',
+			sftp_auth_method: 'Authentication',
+			sftp_password: 'Password',
+			sftp_private_key: 'Private key',
+			sftp_private_key_passphrase: 'Key passphrase (optional)',
+			sftp_host_key_fingerprint: 'Host key fingerprint (optional)',
+			sftp_path: 'File or directory to check (optional)',
 			snmp_oid: 'OID',
 			snmp_condition: 'Condition',
 			snmp_expected_value: 'Expected value',
@@ -567,6 +578,12 @@ const en = {
 			snmp_priv_protocol: 'Encryption requires an authentication protocol.',
 			snmp_oid: 'Numeric OID of the value to read, e.g. 1.3.6.1.2.1.1.3.0 (sysUpTime). Scalar values end in .0.',
 			snmp_expected_value: 'Numbers are compared as numbers, everything else as text (case-sensitive).',
+			sftp_private_key:
+				'Paste the whole key (OpenSSH, PEM or PuTTY). Prefer a dedicated key, restricted to SFTP on the server.',
+			sftp_host_key_fingerprint:
+				'SHA256:… as printed by ssh-keygen -lf for the server key. Without it any key is accepted: the check results show the presented key so that you can copy it here.',
+			sftp_path:
+				'Absolute, or relative to the home directory. The monitor fails if it does not exist. Its size and modification date appear in the check results.',
 			alert_repeat_seconds:
 				'While the monitor stays down, announce the alert again on the same channels at this interval. 0 sends a single notification, as before. Minimum 60 s.',
 			check_interval: 'Check every {{ interval }} seconds',
@@ -582,6 +599,8 @@ const en = {
 			snmp_none: 'None',
 			snmp_any: 'Any value (the agent answers)',
 			snmp_contains: 'Contains',
+			sftp_auth_password: 'Password',
+			sftp_auth_private_key: 'Private key',
 			no_authentication: 'No authentication',
 			basic_authentication: 'Basic authentication',
 			bearer_token: 'Bearer token',

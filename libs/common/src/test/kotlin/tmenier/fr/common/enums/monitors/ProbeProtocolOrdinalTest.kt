@@ -27,6 +27,7 @@ class ProbeProtocolOrdinalTest {
                 "DOCKER_SERVICE",
                 "MQTT",
                 "SNMP",
+                "SFTP",
             ),
             ProbeProtocol.entries.map { it.name },
         )
