@@ -671,7 +671,7 @@ class ResolveMonitorContentServiceTest {
                     version = SnmpVersion.V3,
                     oid = "1.3.6.1.2.1.1.1.0",
                     username = "monitor",
-                    privProtocol = SnmpPrivProtocol.DES,
+                    privProtocol = SnmpPrivProtocol.AES128,
                     privPassword = "privpass123",
                 ),
             ) as ProbeContent.Snmp

@@ -219,9 +219,9 @@ const snmpProbeSchema = baseStoreProbeSchema.extend({
 	]),
 	expected_value: z.string().max(255).nullish(),
 	username: z.string().max(32).nullish(),
-	auth_protocol: z.enum(['NONE', 'MD5', 'SHA1', 'SHA224', 'SHA256', 'SHA384', 'SHA512']).optional(),
+	auth_protocol: z.enum(['NONE', 'SHA1', 'SHA224', 'SHA256', 'SHA384', 'SHA512']).optional(),
 	auth_password: z.string().max(255).nullish(),
-	priv_protocol: z.enum(['NONE', 'DES', 'AES128']).optional(),
+	priv_protocol: z.enum(['NONE', 'AES128']).optional(),
 	priv_password: z.string().max(255).nullish(),
 });
 

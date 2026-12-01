@@ -394,16 +394,6 @@ internal class SnmpV3Session(
 
     private fun encrypt(scoped: ByteArray): Pair<ByteArray, ByteArray> =
         when (priv) {
-            SnmpPrivProtocol.DES -> {
-                val salt =
-                    ByteBuffer
-                        .allocate(8)
-                        .putInt(engineBoots.toInt())
-                        .putInt(random.nextInt())
-                        .array()
-                val padded = scoped.copyOf((scoped.size + 7) / 8 * 8)
-                desCipher(Cipher.ENCRYPT_MODE, salt).doFinal(padded) to salt
-            }
             SnmpPrivProtocol.AES128 -> {
                 val salt = ByteArray(8).also(random::nextBytes)
                 aesCipher(Cipher.ENCRYPT_MODE, engineBoots, engineTime, salt).doFinal(scoped) to salt
@@ -417,10 +407,6 @@ internal class SnmpV3Session(
     ): ByteArray =
         try {
             when (priv) {
-                SnmpPrivProtocol.DES -> {
-                    require(encrypted.size % 8 == 0) { "invalid DES payload" }
-                    desCipher(Cipher.DECRYPT_MODE, parsed.privParams).doFinal(encrypted)
-                }
                 SnmpPrivProtocol.AES128 -> aesCipher(Cipher.DECRYPT_MODE, parsed.engineBoots, parsed.engineTime, parsed.privParams).doFinal(encrypted)
                 SnmpPrivProtocol.NONE -> throw SnmpException("the agent sent an encrypted response without privacy configured")
             }
@@ -429,17 +415,6 @@ internal class SnmpV3Session(
         } catch (_: Exception) {
             throw SnmpException("could not decrypt the response (check the privacy protocol and password)")
         }
-
-    private fun desCipher(
-        mode: Int,
-        salt: ByteArray,
-    ): Cipher {
-        require(salt.size == 8) { "invalid DES salt" }
-        val iv = ByteArray(8) { (privKey[8 + it].toInt() xor salt[it].toInt()).toByte() }
-        return Cipher.getInstance("DES/CBC/NoPadding").apply {
-            init(mode, SecretKeySpec(privKey.copyOf(8), "DES"), IvParameterSpec(iv))
-        }
-    }
 
     private fun aesCipher(
         mode: Int,
@@ -534,7 +509,7 @@ internal object Usm {
     fun macLength(protocol: SnmpAuthProtocol): Int =
         when (protocol) {
             SnmpAuthProtocol.NONE -> 0
-            SnmpAuthProtocol.MD5, SnmpAuthProtocol.SHA1 -> 12
+            SnmpAuthProtocol.SHA1 -> 12
             SnmpAuthProtocol.SHA224 -> 16
             SnmpAuthProtocol.SHA256 -> 24
             SnmpAuthProtocol.SHA384 -> 32
@@ -570,15 +545,24 @@ internal object Usm {
         key: ByteArray,
         message: ByteArray,
     ): ByteArray {
-        val algorithm = "Hmac" + digestName(protocol).replace("-", "")
+        val algorithm = hmacName(protocol)
         val mac = Mac.getInstance(algorithm)
         mac.init(SecretKeySpec(key, algorithm))
         return mac.doFinal(message).copyOf(macLength(protocol))
     }
 
+    private fun hmacName(protocol: SnmpAuthProtocol): String =
+        when (protocol) {
+            SnmpAuthProtocol.SHA1 -> "HmacSHA1"
+            SnmpAuthProtocol.SHA224 -> "HmacSHA224"
+            SnmpAuthProtocol.SHA256 -> "HmacSHA256"
+            SnmpAuthProtocol.SHA384 -> "HmacSHA384"
+            SnmpAuthProtocol.SHA512 -> "HmacSHA512"
+            SnmpAuthProtocol.NONE -> throw IllegalArgumentException("no authentication protocol")
+        }
+
     private fun digestName(protocol: SnmpAuthProtocol): String =
         when (protocol) {
-            SnmpAuthProtocol.MD5 -> "MD5"
             SnmpAuthProtocol.SHA1 -> "SHA-1"
             SnmpAuthProtocol.SHA224 -> "SHA-224"
             SnmpAuthProtocol.SHA256 -> "SHA-256"
