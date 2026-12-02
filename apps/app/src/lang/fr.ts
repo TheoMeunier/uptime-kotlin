@@ -1424,7 +1424,8 @@ const fr: typeof en = {
 		},
 		errors: {
 			challenge_invalid: 'Cette connexion a expiré. Saisissez de nouveau votre mot de passe.',
-			invalid_code: 'Code invalide.',
+			invalid_code: 'Code invalide. Si vous venez de l’utiliser, attendez le suivant.',
+			code_already_used: 'Ce code vient d’être utilisé. Attendez le suivant dans votre application.',
 			too_many_attempts: 'Trop de codes invalides. Patientez 15 minutes, puis reconnectez-vous.',
 			already_enabled: 'La double authentification est déjà activée.',
 			setup_required: "Recommencez l'activation.",

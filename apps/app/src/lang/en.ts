@@ -1400,7 +1400,8 @@ const en = {
 		},
 		errors: {
 			challenge_invalid: 'This sign-in has expired. Enter your password again.',
-			invalid_code: 'Invalid code.',
+			invalid_code: 'Invalid code. If you just used it, wait for the next one.',
+			code_already_used: 'This code was just used. Wait for the next one in your app.',
 			too_many_attempts: 'Too many invalid codes. Wait 15 minutes, then sign in again.',
 			already_enabled: 'Two-factor authentication is already on.',
 			setup_required: 'Start the setup again.',

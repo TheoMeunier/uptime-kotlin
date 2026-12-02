@@ -27,6 +27,16 @@ class TwoFactorVerifier(
         return totpService.matchingStep(encryptionService.decrypt(stored), code, now, user.totpLastStep)
     }
 
+    fun isReplayedCode(
+        user: UserEntity,
+        code: String,
+        now: Instant = Instant.now(),
+    ): Boolean {
+        val stored = user.totpSecret ?: return false
+
+        return totpService.isReplay(encryptionService.decrypt(stored), code, now, user.totpLastStep)
+    }
+
     fun accept(
         user: UserEntity,
         code: String,

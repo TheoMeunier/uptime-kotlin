@@ -62,6 +62,28 @@ class TotpService(
 
         return match
     }
+    
+    fun isReplay(
+        base32Secret: String,
+        code: String,
+        now: Instant,
+        lastAcceptedStep: Long?,
+    ): Boolean {
+        if (lastAcceptedStep == null) return false
+        val candidate = code.trim().replace(" ", "")
+        if (!isWellFormed(candidate)) return false
+
+        val secret = Base32.decode(base32Secret)
+        val current = stepAt(now)
+        var replayed = false
+
+        for (step in current - DRIFT_STEPS..current + DRIFT_STEPS) {
+            val equal = MessageDigest.isEqual(codeAt(secret, step).toByteArray(), candidate.toByteArray())
+            if (equal && step <= lastAcceptedStep) replayed = true
+        }
+
+        return replayed
+    }
 
     fun provisioningUri(
         issuer: String,

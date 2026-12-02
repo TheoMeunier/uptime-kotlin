@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
+import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
+import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
 import tmenier.fr.common.totp.TotpService
 import tmenier.fr.common.utils.Base32
 import tmenier.fr.databases.mappers.UserDto
@@ -70,6 +72,28 @@ class EnableTwoFactorEndpointTest {
 
         assertEquals(setOf(current.sessionId), sessionIds(current.token))
         twoFactorStatus(current.token).body("enabled", equalTo(true))
+    }
+
+    @Test
+    fun `a code already used is reported as such on profile actions, a wrong one stays invalid`() {
+        val user = userWithPassword()
+        val session = login(user)
+        val secret = setup(session.token)
+        val code = currentCode(secret)
+
+        enable(session.token, mapOf("password" to PASSWORD, "code" to code))
+            .then()
+            .statusCode(200)
+
+        regenerateRecoveryCodes(session.token, code)
+            .then()
+            .statusCode(400)
+            .body("error", equalTo(TwoFactorCodeAlreadyUsedException.ERROR_CODE))
+
+        regenerateRecoveryCodes(session.token, "000000")
+            .then()
+            .statusCode(400)
+            .body("error", equalTo(InvalidTwoFactorCodeException.ERROR_CODE))
     }
 
     @Test
@@ -134,6 +158,16 @@ class EnableTwoFactorEndpointTest {
         .contentType(ContentType.JSON)
         .body(body)
         .post("/api/profile/two-factor/enable")
+
+    private fun regenerateRecoveryCodes(
+        token: String,
+        code: String,
+    ) = given()
+        .auth()
+        .oauth2(token)
+        .contentType(ContentType.JSON)
+        .body(mapOf("code" to code))
+        .post("/api/profile/two-factor/recovery-codes")
 
     private fun twoFactorStatus(token: String) =
         given()
