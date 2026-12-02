@@ -4,6 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
+import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorNotEnabledException
 import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.dtos.requests.DisableTwoFactorRequest
@@ -24,7 +25,10 @@ class DisableTwoFactorAction(
         if (user.totpEnabledAt == null) throw TwoFactorNotEnabledException()
 
         if (!passwordService.verifyPassword(payload.password, user.password)) throw InvalidCurrentPasswordException()
-        if (!verifier.accept(user, payload.code, allowRecoveryCode = true)) throw InvalidTwoFactorCodeException()
+        if (!verifier.accept(user, payload.code, allowRecoveryCode = true)) {
+            if (verifier.isReplayedCode(user, payload.code)) throw TwoFactorCodeAlreadyUsedException()
+            throw InvalidTwoFactorCodeException()
+        }
 
         verifier.disable(user)
     }

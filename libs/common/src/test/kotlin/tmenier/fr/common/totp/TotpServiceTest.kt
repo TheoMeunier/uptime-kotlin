@@ -1,6 +1,7 @@
 package tmenier.fr.common.totp
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -51,6 +52,19 @@ class TotpServiceTest {
         assertNull(service.matchingStep(RFC_BASE32, codeAt(step), now, lastAcceptedStep = step))
         assertNull(service.matchingStep(RFC_BASE32, codeAt(step - 1), now, lastAcceptedStep = step))
         assertEquals(step + 1, service.matchingStep(RFC_BASE32, codeAt(step + 1), now, lastAcceptedStep = step))
+    }
+
+    @Test
+    fun `a used code is told apart from a wrong one`() {
+        val now = Instant.ofEpochSecond(1_234_567_890)
+        val step = service.stepAt(now)
+
+        assertTrue(service.isReplay(RFC_BASE32, codeAt(step), now, lastAcceptedStep = step))
+        assertTrue(service.isReplay(RFC_BASE32, codeAt(step - 1), now, lastAcceptedStep = step))
+        assertFalse(service.isReplay(RFC_BASE32, codeAt(step + 1), now, lastAcceptedStep = step), "a fresh code is not a replay")
+        assertFalse(service.isReplay(RFC_BASE32, "000000", now, lastAcceptedStep = step), "a wrong code is not a replay")
+        assertFalse(service.isReplay(RFC_BASE32, codeAt(step - 2), now, lastAcceptedStep = step), "an expired code is just wrong")
+        assertFalse(service.isReplay(RFC_BASE32, codeAt(step), now, lastAcceptedStep = null), "nothing was accepted yet")
     }
 
     @Test

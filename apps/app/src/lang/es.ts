@@ -1416,7 +1416,8 @@ const es: typeof en = {
 		},
 		errors: {
 			challenge_invalid: 'Este inicio de sesión ha caducado. Vuelve a introducir tu contraseña.',
-			invalid_code: 'Código no válido.',
+			invalid_code: 'Código no válido. Si acabas de usarlo, espera al siguiente.',
+			code_already_used: 'Este código ya se ha usado. Espera al siguiente en tu aplicación.',
 			too_many_attempts: 'Demasiados códigos no válidos. Espera 15 minutos y vuelve a iniciar sesión.',
 			already_enabled: 'La autenticación en dos pasos ya está activada.',
 			setup_required: 'Vuelve a empezar la activación.',

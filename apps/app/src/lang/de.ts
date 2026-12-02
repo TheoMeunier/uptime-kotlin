@@ -1426,7 +1426,8 @@ const de: typeof en = {
 		},
 		errors: {
 			challenge_invalid: 'Diese Anmeldung ist abgelaufen. Geben Sie Ihr Passwort erneut ein.',
-			invalid_code: 'Ungültiger Code.',
+			invalid_code: 'Ungültiger Code. Wenn Sie ihn gerade verwendet haben, warten Sie auf den nächsten.',
+			code_already_used: 'Dieser Code wurde gerade verwendet. Warten Sie auf den nächsten in Ihrer App.',
 			too_many_attempts: 'Zu viele ungültige Codes. Warten Sie 15 Minuten und melden Sie sich erneut an.',
 			already_enabled: 'Die Zwei-Faktor-Authentifizierung ist bereits aktiv.',
 			setup_required: 'Starten Sie die Einrichtung erneut.',
