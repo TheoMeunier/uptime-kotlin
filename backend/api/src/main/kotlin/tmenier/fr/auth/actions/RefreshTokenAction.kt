@@ -29,7 +29,7 @@ class RefreshTokenAction(
         }
 
         val newRefreshToken = jwtService.generateRefreshToken()
-        val token = jwtService.generateJwt(rt.user.id, rt.user.name, rt.user.email, rt.user.role, rt.user.mustChangePassword)
+        val token = jwtService.generateJwt(rt.user.id, rt.user.name, rt.user.email, rt.user.role, rt.user.mustChangePassword, rt.id)
 
         refreshTokenRepository.rotateRefreshToken(
             rt.id,

@@ -6,8 +6,10 @@ import jakarta.validation.constraints.Size
 
 @RegisterForReflection
 data class EnableTwoFactorRequest(
+    @field:NotBlank(message = "Current password is required")
+    @field:Size(max = 72, message = "Current password must be at most 72 characters long")
+    val password: String,
     @field:NotBlank(message = "Code is required")
     @field:Size(max = 32, message = "Code is too long")
     val code: String,
-    val currentSessionId: String? = null,
 )

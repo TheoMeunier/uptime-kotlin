@@ -17,7 +17,7 @@ export function useTwoFactorStatus() {
 export function useTwoFactorSetup() {
 	const invalidate = useInvalidateTwoFactorStatus();
 	const setup = useMutation({ mutationFn: () => twoFactorService.setup() });
-	const enable = useMutation({ mutationFn: (code: string) => twoFactorService.enable(code) });
+	const enable = useMutation({ mutationFn: ({ password, code }: { password: string; code: string }) => twoFactorService.enable(password, code) });
 
 	const reset = () => {
 		setup.reset();
@@ -28,7 +28,7 @@ export function useTwoFactorSetup() {
 		start: () => setup.mutate(),
 		isStarting: setup.isPending,
 		setup: setup.data,
-		confirm: (code: string) => enable.mutate(code),
+		confirm: (password: string, code: string) => enable.mutate({ password, code }),
 		isConfirming: enable.isPending,
 		recoveryCodes: enable.data,
 		cancel: reset,

@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import api from '@/api/kyClient.ts';
-import authService from '@/features/auth/services/authServices.ts';
 import '@/features/two-factor/lib/two-factor-errors.ts';
 
 export const TwoFactorStatusSchema = z.object({
@@ -35,8 +34,8 @@ const twoFactorService = {
 		return SetupSchema.parse(await api.post('profile/two-factor/setup').json());
 	},
 
-	enable(code: string): Promise<string[]> {
-		return postForRecoveryCodes('profile/two-factor/enable', { code, current_session_id: authService.getSessionId() });
+	enable(password: string, code: string): Promise<string[]> {
+		return postForRecoveryCodes('profile/two-factor/enable', { password, code });
 	},
 
 	async disable(password: string, code: string): Promise<void> {

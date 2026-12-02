@@ -287,6 +287,7 @@ private class FakeJwtService : JwtService() {
         email: String,
         role: UserRole,
         mustChangePassword: Boolean,
+        sessionId: UUID?,
     ): String = "jwt-for-$email"
 
     override fun generateRefreshToken(): UUID = UUID.randomUUID()

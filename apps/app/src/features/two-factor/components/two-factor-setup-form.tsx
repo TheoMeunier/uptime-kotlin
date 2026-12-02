@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/atoms/button.tsx';
 import { Field, FieldDescription, FieldLabel } from '@/components/atoms/field.tsx';
+import { Input } from '@/components/atoms/input.tsx';
 import CopyableCode from '@/components/molecules/copyable-code.tsx';
 import OneTimeCodeInput, { ONE_TIME_CODE_LENGTH } from '@/components/molecules/one-time-code-input.tsx';
 import QrCode from '@/components/molecules/qr-code.tsx';
@@ -10,18 +11,19 @@ import type { TwoFactorSetup } from '@/features/two-factor/services/two-factor-s
 
 interface TwoFactorSetupFormProps {
 	setup: TwoFactorSetup;
-	onConfirm: (code: string) => void;
+	onConfirm: (password: string, code: string) => void;
 	onCancel: () => void;
 	isConfirming: boolean;
 }
 
 export default function TwoFactorSetupForm({ setup, onConfirm, onCancel, isConfirming }: TwoFactorSetupFormProps) {
 	const { t } = useTranslation();
+	const [password, setPassword] = useState('');
 	const [code, setCode] = useState('');
 
 	const submit = (event: FormEvent) => {
 		event.preventDefault();
-		onConfirm(code);
+		onConfirm(password, code);
 	};
 
 	return (
@@ -30,7 +32,7 @@ export default function TwoFactorSetupForm({ setup, onConfirm, onCancel, isConfi
 				enabled={false}
 				footer={
 					<>
-						<Button type="submit" disabled={isConfirming || code.length !== ONE_TIME_CODE_LENGTH}>
+						<Button type="submit" disabled={isConfirming || password === '' || code.length !== ONE_TIME_CODE_LENGTH}>
 							{isConfirming ? t('two_factor.setup.confirming') : t('two_factor.setup.confirm')}
 						</Button>
 						<Button type="button" variant="ghost" onClick={onCancel} disabled={isConfirming}>
@@ -50,6 +52,17 @@ export default function TwoFactorSetupForm({ setup, onConfirm, onCancel, isConfi
 						</div>
 					</div>
 				</div>
+				<Field>
+					<FieldLabel htmlFor="two_factor_setup_password">{t('profile.label.current_password')}</FieldLabel>
+					<Input
+						id="two_factor_setup_password"
+						type="password"
+						autoComplete="current-password"
+						value={password}
+						onChange={(event) => setPassword(event.target.value)}
+						required
+					/>
+				</Field>
 				<Field>
 					<FieldLabel htmlFor="two_factor_setup_code">{t('two_factor.setup.code_label')}</FieldLabel>
 					<OneTimeCodeInput id="two_factor_setup_code" value={code} onChange={setCode} required />
