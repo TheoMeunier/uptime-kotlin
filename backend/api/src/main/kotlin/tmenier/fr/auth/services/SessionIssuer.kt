@@ -22,7 +22,7 @@ class SessionIssuer(
             )
 
         return LoginResponse(
-            token = jwtService.generateJwt(user.id, user.name, user.email, user.role, user.mustChangePassword),
+            token = jwtService.generateJwt(user.id, user.name, user.email, user.role, user.mustChangePassword, sessionId),
             refreshToken = refreshToken.toString(),
             sessionId = sessionId.toString(),
         )

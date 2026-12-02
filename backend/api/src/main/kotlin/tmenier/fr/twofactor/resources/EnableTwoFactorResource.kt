@@ -10,6 +10,7 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
+import tmenier.fr.auth.extensions.sessionId
 import tmenier.fr.auth.extensions.userId
 import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.utils.noStore
@@ -28,5 +29,5 @@ class EnableTwoFactorResource(
     @Transactional
     fun enable(
         @Valid payload: EnableTwoFactorRequest,
-    ): Response = Response.ok(enableTwoFactorAction.execute(jwt.userId(), payload)).noStore().build()
+    ): Response = Response.ok(enableTwoFactorAction.execute(jwt.userId(), jwt.sessionId(), payload)).noStore().build()
 }

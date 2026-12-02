@@ -62,6 +62,19 @@ class JwtSigningKeyTest {
     }
 
     @Test
+    fun `an access token names the session it was issued for`() {
+        val sessionId = UUID.randomUUID()
+
+        val withSession = jwtService.generateJwt(UUID.randomUUID(), "Jane Doe", "jane@example.com", UserRole.ADMIN, sessionId = sessionId)
+        val withoutSession = jwtService.generateJwt(UUID.randomUUID(), "Jane Doe", "jane@example.com", UserRole.ADMIN)
+
+        assertEquals(sessionId.toString(), Regex("\"sid\":\"([^\"]+)\"").find(payload(withSession))?.groupValues?.get(1))
+        assertEquals(null, Regex("\"sid\"").find(payload(withoutSession)))
+    }
+
+    private fun payload(token: String) = String(Base64.getUrlDecoder().decode(token.split('.')[1]))
+
+    @Test
     fun `a token signed with another key is rejected`() {
         val foreignKey = KeyUtils.generateKeyPair(2048).private
         val token =

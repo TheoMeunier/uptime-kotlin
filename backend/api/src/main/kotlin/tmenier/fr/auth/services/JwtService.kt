@@ -23,6 +23,7 @@ class JwtService {
         email: String,
         role: UserRole,
         mustChangePassword: Boolean = false,
+        sessionId: UUID? = null,
     ): String {
         val now = Instant.now()
 
@@ -38,6 +39,7 @@ class JwtService {
                 .claim("role", role.securityRole)
 
         if (mustChangePassword) claims.claim(PASSWORD_CHANGE_CLAIM, true)
+        if (sessionId != null) claims.claim(SESSION_ID_CLAIM, sessionId.toString())
 
         return claims.sign(keyProvider.privateKey)
     }
@@ -47,5 +49,6 @@ class JwtService {
     companion object {
         val ACCESS_TOKEN_LIFETIME: Duration = Duration.ofMinutes(15)
         const val PASSWORD_CHANGE_CLAIM = "pwd_change"
+        const val SESSION_ID_CLAIM = "sid"
     }
 }
