@@ -1,31 +1,24 @@
 package tmenier.fr.users.services
 
-object AdminPasswordResetPolicy {
-    enum class Decision {
-        CLEAR_MARKER,
-        NOTHING,
-        UNKNOWN_ACCOUNT,
-        NOT_ADMIN,
-        RESET,
-        ALREADY_APPLIED,
-    }
+import tmenier.fr.common.enums.users.AdminPasswordResetDecision
 
+object AdminPasswordResetPolicy {
     fun decide(
         requestedEmail: String?,
         lastResetEmail: String?,
         accountFound: Boolean,
         accountIsAdmin: Boolean,
         passwordChangePending: Boolean,
-    ): Decision {
+    ): AdminPasswordResetDecision {
         val requested = requestedEmail?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
 
         return when {
-            requested == null -> if (lastResetEmail != null) Decision.CLEAR_MARKER else Decision.NOTHING
-            !accountFound -> Decision.UNKNOWN_ACCOUNT
-            !accountIsAdmin -> Decision.NOT_ADMIN
+            requested == null -> if (lastResetEmail != null) AdminPasswordResetDecision.CLEAR_MARKER else AdminPasswordResetDecision.NOTHING
+            !accountFound -> AdminPasswordResetDecision.UNKNOWN_ACCOUNT
+            !accountIsAdmin -> AdminPasswordResetDecision.NOT_ADMIN
 
-            requested == lastResetEmail?.lowercase() && !passwordChangePending -> Decision.ALREADY_APPLIED
-            else -> Decision.RESET
+            requested == lastResetEmail?.lowercase() && !passwordChangePending -> AdminPasswordResetDecision.ALREADY_APPLIED
+            else -> AdminPasswordResetDecision.RESET
         }
     }
 }

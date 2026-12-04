@@ -12,9 +12,9 @@ import jakarta.enterprise.event.Observes
 import jakarta.transaction.Transactional
 import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.utils.logger
+import tmenier.fr.databases.enums.EncryptedContentTable
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import tmenier.fr.databases.repositories.EncryptedContentRepository
-import tmenier.fr.databases.repositories.EncryptedContentTable
 import tmenier.fr.databases.repositories.JwtSigningKeyRepository
 import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.databases.repositories.WebPushVapidKeyRepository

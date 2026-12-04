@@ -1,5 +1,7 @@
 package tmenier.fr.notifications.templates
 
+import tmenier.fr.notifications.enums.EmailTone
+
 internal data class EmailBody(
     val subject: String,
     val html: String,
@@ -7,17 +9,6 @@ internal data class EmailBody(
 )
 
 internal object EmailTemplate {
-    enum class Tone(
-        val accent: String,
-        val soft: String,
-    ) {
-        DOWN("#DC2626", "#FEF2F2"),
-        DEGRADED("#D97706", "#FFFBEB"),
-        STILL_DOWN("#EA580C", "#FFF7ED"),
-        UP("#16A34A", "#F0FDF4"),
-        TEST("#2563EB", "#EFF6FF"),
-    }
-
     data class Row(
         val label: String,
         val value: String,
@@ -25,7 +16,7 @@ internal object EmailTemplate {
     )
 
     data class Content(
-        val tone: Tone,
+        val tone: EmailTone,
         val badge: String,
         val subject: String,
         val headline: String,

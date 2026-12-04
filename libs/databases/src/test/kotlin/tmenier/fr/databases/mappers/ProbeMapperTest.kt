@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeContent
+import tmenier.fr.common.enums.monitors.HttpAuthenticationType
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeProtocol
@@ -209,7 +210,7 @@ class ProbeMapperTest {
                     body = """{"apiKey":"SENTINEL_BODY"}""",
                     authentication =
                         ProbeContent.HttpAuthentication(
-                            type = ProbeContent.HttpAuthenticationType.BASIC,
+                            type = HttpAuthenticationType.BASIC,
                             username = "SENTINEL_USER",
                             password = "SENTINEL_PASSWORD",
                         ),
@@ -222,7 +223,7 @@ class ProbeMapperTest {
                                 body = "SENTINEL_STEP_BODY",
                                 authentication =
                                     ProbeContent.HttpAuthentication(
-                                        type = ProbeContent.HttpAuthenticationType.BEARER,
+                                        type = HttpAuthenticationType.BEARER,
                                         token = "SENTINEL_STEP_TOKEN",
                                     ),
                             ),
@@ -233,9 +234,9 @@ class ProbeMapperTest {
         assertFalse(content.toString().contains("SENTINEL"), "Secret leaked: $content")
         assertEquals(setOf("Authorization", "X-Custom"), content.headers.keys)
         assertTrue(content.headers.values.all { it == ProbeContentMapper.REDACTED })
-        assertEquals(ProbeContent.HttpAuthenticationType.BASIC, content.authentication?.type)
+        assertEquals(HttpAuthenticationType.BASIC, content.authentication?.type)
         assertEquals(
-            ProbeContent.HttpAuthenticationType.BEARER,
+            HttpAuthenticationType.BEARER,
             content.steps
                 .single()
                 .authentication

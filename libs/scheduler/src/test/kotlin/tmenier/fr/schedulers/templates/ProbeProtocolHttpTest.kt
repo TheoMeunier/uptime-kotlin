@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeContent
+import tmenier.fr.common.enums.monitors.HttpAssertionType
+import tmenier.fr.common.enums.monitors.HttpAuthenticationType
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
@@ -56,7 +58,7 @@ class ProbeProtocolHttpTest {
                 headers = mapOf("X-Test" to "probe"),
                 authentication =
                     ProbeContent.HttpAuthentication(
-                        type = ProbeContent.HttpAuthenticationType.BEARER,
+                        type = HttpAuthenticationType.BEARER,
                         token = "secret",
                     ),
                 steps =
@@ -69,12 +71,12 @@ class ProbeProtocolHttpTest {
                             assertions =
                                 listOf(
                                     ProbeContent.HttpAssertion(
-                                        ProbeContent.HttpAssertionType.JSON_EQUALS,
+                                        HttpAssertionType.JSON_EQUALS,
                                         expected = "ok",
                                         path = "status",
                                     ),
                                     ProbeContent.HttpAssertion(
-                                        ProbeContent.HttpAssertionType.RESPONSE_HEADER_EQUALS,
+                                        HttpAssertionType.RESPONSE_HEADER_EQUALS,
                                         expected = "ready",
                                         header = "X-Result",
                                     ),
@@ -108,7 +110,7 @@ class ProbeProtocolHttpTest {
                 httpCodeAllowed = listOf(HttpCodeEnum.NO_CONTENT),
                 authentication =
                     ProbeContent.HttpAuthentication(
-                        type = ProbeContent.HttpAuthenticationType.BASIC,
+                        type = HttpAuthenticationType.BASIC,
                         username = "monitor",
                         password = "secret",
                     ),
@@ -141,7 +143,7 @@ class ProbeProtocolHttpTest {
                 assertions =
                     listOf(
                         ProbeContent.HttpAssertion(
-                            type = ProbeContent.HttpAssertionType.TEXT_CONTAINS,
+                            type = HttpAssertionType.TEXT_CONTAINS,
                             expected = "healthy",
                         ),
                     ),

@@ -2,6 +2,7 @@ package tmenier.fr.common.policies
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import tmenier.fr.common.enums.probes.ImmediateCheckDecision
 import tmenier.fr.common.enums.probes.ImmediateCheckOutcome
 import tmenier.fr.common.enums.probes.QueueJobStatus
 

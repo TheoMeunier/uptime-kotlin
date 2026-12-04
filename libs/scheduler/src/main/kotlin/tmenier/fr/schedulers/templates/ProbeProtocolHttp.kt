@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
+import tmenier.fr.common.enums.monitors.HttpAssertionType
+import tmenier.fr.common.enums.monitors.HttpAuthenticationType
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
@@ -111,7 +113,7 @@ class ProbeProtocolHttp(
         authentication: ProbeContent.HttpAuthentication?,
     ) {
         when (authentication?.type) {
-            ProbeContent.HttpAuthenticationType.BASIC -> {
+            HttpAuthenticationType.BASIC -> {
                 require(!authentication.username.isNullOrBlank() && authentication.password != null) {
                     "Basic authentication requires a username and password"
                 }
@@ -120,7 +122,7 @@ class ProbeProtocolHttp(
                 request.header("Authorization", "Basic $encoded")
             }
 
-            ProbeContent.HttpAuthenticationType.BEARER -> {
+            HttpAuthenticationType.BEARER -> {
                 require(!authentication.token.isNullOrBlank()) { "Bearer authentication requires a token" }
                 request.header("Authorization", "Bearer ${authentication.token}")
             }
@@ -137,11 +139,11 @@ class ProbeProtocolHttp(
         assertions.forEach { assertion ->
             val matches =
                 when (assertion.type) {
-                    ProbeContent.HttpAssertionType.TEXT_CONTAINS -> response.body().contains(assertion.expected)
-                    ProbeContent.HttpAssertionType.RESPONSE_HEADER_EQUALS ->
+                    HttpAssertionType.TEXT_CONTAINS -> response.body().contains(assertion.expected)
+                    HttpAssertionType.RESPONSE_HEADER_EQUALS ->
                         assertion.header?.let { response.headers().firstValue(it).orElse(null) } == assertion.expected
 
-                    ProbeContent.HttpAssertionType.JSON_EQUALS -> {
+                    HttpAssertionType.JSON_EQUALS -> {
                         val path = requireNotNull(assertion.path) { "JSON assertion requires a path" }
                         val root = objectMapper.readTree(response.body())
                         val pointer = if (path.startsWith("/")) path else "/${path.replace('.', '/')}"

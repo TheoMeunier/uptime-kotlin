@@ -1,6 +1,8 @@
 package tmenier.fr.common.dtos
 
 import io.quarkus.runtime.annotations.RegisterForReflection
+import tmenier.fr.common.enums.monitors.HttpAssertionType
+import tmenier.fr.common.enums.monitors.HttpAuthenticationType
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
@@ -52,8 +54,6 @@ sealed interface ProbeContent {
         val token: String? = null,
     )
 
-    enum class HttpAuthenticationType { BASIC, BEARER }
-
     @RegisterForReflection
     data class HttpAssertion(
         val type: HttpAssertionType,
@@ -61,8 +61,6 @@ sealed interface ProbeContent {
         val path: String? = null,
         val header: String? = null,
     )
-
-    enum class HttpAssertionType { TEXT_CONTAINS, JSON_EQUALS, RESPONSE_HEADER_EQUALS }
 
     @RegisterForReflection
     data class Dns(

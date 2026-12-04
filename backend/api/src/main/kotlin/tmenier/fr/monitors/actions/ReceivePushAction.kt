@@ -4,6 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
+import tmenier.fr.common.enums.probes.PushReceiveOutcome
 import tmenier.fr.common.enums.probes.PushSignal
 import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
@@ -18,21 +19,19 @@ class ReceivePushAction(
     private val probeRepository: ProbeRepository,
     private val probeCheckTaskRepository: ProbeCheckTaskRepository,
 ) {
-    enum class Outcome { ACCEPTED, PAUSED, NOT_FOUND }
-
     @Transactional
     fun execute(
         token: String,
         signal: PushSignal,
         message: String?,
         now: Instant = Instant.now(),
-    ): Outcome {
-        if (!TOKEN_FORMAT.matches(token)) return Outcome.NOT_FOUND
+    ): PushReceiveOutcome {
+        if (!TOKEN_FORMAT.matches(token)) return PushReceiveOutcome.NOT_FOUND
 
-        val state = probePushStateRepository.findByTokenForUpdate(token) ?: return Outcome.NOT_FOUND
+        val state = probePushStateRepository.findByTokenForUpdate(token) ?: return PushReceiveOutcome.NOT_FOUND
         val probe = probeRepository.findByIdOrNull(state.probeId)
-        if (probe == null || probe.protocol != ProbeProtocol.PUSH) return Outcome.NOT_FOUND
-        if (!probe.enabled) return Outcome.PAUSED
+        if (probe == null || probe.protocol != ProbeProtocol.PUSH) return PushReceiveOutcome.NOT_FOUND
+        if (!probe.enabled) return PushReceiveOutcome.PAUSED
 
         state.lastPushAt = now
         state.lastPushSignal = signal
@@ -49,7 +48,7 @@ class ReceivePushAction(
             probeCheckTaskRepository.requestImmediateCheck(probe.id, now)
         }
 
-        return Outcome.ACCEPTED
+        return PushReceiveOutcome.ACCEPTED
     }
 
     companion object {

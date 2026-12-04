@@ -19,8 +19,8 @@ import tmenier.fr.common.validations.EmailListValidator
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.notifications.NotificationDateFormatter
+import tmenier.fr.notifications.enums.EmailTone
 import tmenier.fr.notifications.templates.EmailTemplate.Row
-import tmenier.fr.notifications.templates.EmailTemplate.Tone
 import java.time.Duration
 import java.time.Instant
 
@@ -88,7 +88,7 @@ class EmailNotificationService(
         val state = if (degraded) "degraded" else "down"
         return EmailTemplate.render(
             EmailTemplate.Content(
-                tone = if (degraded) Tone.DEGRADED else Tone.DOWN,
+                tone = if (degraded) EmailTone.DEGRADED else EmailTone.DOWN,
                 badge = if (degraded) "Degraded" else "Down",
                 subject = "${if (degraded) "🟡" else "🔴"} ${probe.name} is $state",
                 headline = "${probe.name} is $state",
@@ -119,7 +119,7 @@ class EmailNotificationService(
     ): EmailBody =
         EmailTemplate.render(
             EmailTemplate.Content(
-                tone = Tone.STILL_DOWN,
+                tone = EmailTone.STILL_DOWN,
                 badge = "Still down · reminder #$reminderIndex",
                 subject = "🟠 ${probe.name} is still down (reminder #$reminderIndex)",
                 headline = "${probe.name} is still down",
@@ -147,7 +147,7 @@ class EmailNotificationService(
         val state = if (degraded) "back, but degraded" else "back up"
         return EmailTemplate.render(
             EmailTemplate.Content(
-                tone = if (degraded) Tone.DEGRADED else Tone.UP,
+                tone = if (degraded) EmailTone.DEGRADED else EmailTone.UP,
                 badge = if (degraded) "Degraded" else "Up",
                 subject = "${if (degraded) "🟡" else "✅"} ${probe.name} is $state" + (down?.let { " (down for $it)" } ?: ""),
                 headline = "${probe.name} is $state",
@@ -176,7 +176,7 @@ class EmailNotificationService(
     ): EmailBody =
         EmailTemplate.render(
             EmailTemplate.Content(
-                tone = Tone.TEST,
+                tone = EmailTone.TEST,
                 badge = "Test",
                 subject = "Uptime Kotlin · test e-mail",
                 headline = "Your e-mail notifications are working",

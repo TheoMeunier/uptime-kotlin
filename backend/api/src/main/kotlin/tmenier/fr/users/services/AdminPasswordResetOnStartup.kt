@@ -7,13 +7,13 @@ import jakarta.enterprise.event.Observes
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.config.DemoMode
+import tmenier.fr.common.enums.users.AdminPasswordResetDecision
 import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
 import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.services.TwoFactorVerifier
-import tmenier.fr.users.services.AdminPasswordResetPolicy.Decision
 import java.util.Optional
 
 @ApplicationScoped
@@ -57,33 +57,33 @@ class AdminPasswordResetOnStartup(
             )
 
         when (decision) {
-            Decision.NOTHING -> {
+            AdminPasswordResetDecision.NOTHING -> {
                 Unit
             }
 
-            Decision.CLEAR_MARKER -> {
+            AdminPasswordResetDecision.CLEAR_MARKER -> {
                 settings.adminPasswordResetEmail = null
             }
 
-            Decision.UNKNOWN_ACCOUNT -> {
+            AdminPasswordResetDecision.UNKNOWN_ACCOUNT -> {
                 logger.error { "RESET_ADMIN_PASSWORD: no account uses $email, nothing was changed." }
             }
 
-            Decision.NOT_ADMIN -> {
+            AdminPasswordResetDecision.NOT_ADMIN -> {
                 logger.error {
                     "RESET_ADMIN_PASSWORD: $email is not an admin, nothing was changed. " +
                         "An admin can reset this account from the users page."
                 }
             }
 
-            Decision.ALREADY_APPLIED -> {
+            AdminPasswordResetDecision.ALREADY_APPLIED -> {
                 logger.warn {
                     "RESET_ADMIN_PASSWORD is still set but $email has already chosen a new password: " +
                         "remove the variable. To reset again, remove it, restart, then set it again."
                 }
             }
 
-            Decision.RESET -> {
+            AdminPasswordResetDecision.RESET -> {
                 val password = passwordGenerator.generate()
 
                 userRepository.setTemporaryPassword(user!!, bcryptService.hashPassword(password))

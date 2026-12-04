@@ -5,9 +5,9 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.persistence.LockModeType
 import jakarta.transaction.Transactional
+import tmenier.fr.common.enums.probes.ImmediateCheckDecision
 import tmenier.fr.common.enums.probes.ImmediateCheckOutcome
 import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.common.policies.ImmediateCheckDecision
 import tmenier.fr.common.policies.ImmediateCheckPolicy
 import tmenier.fr.databases.dtos.ProbeCheckTaskDto
 import tmenier.fr.databases.dtos.StoreProbeCheckTaskDto

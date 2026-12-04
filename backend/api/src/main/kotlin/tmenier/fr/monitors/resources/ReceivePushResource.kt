@@ -9,6 +9,7 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
+import tmenier.fr.common.enums.probes.PushReceiveOutcome
 import tmenier.fr.common.enums.probes.PushSignal
 import tmenier.fr.monitors.actions.ReceivePushAction
 
@@ -46,13 +47,13 @@ class ReceivePushResource(
                     .build()
 
         return when (receivePushAction.execute(token, signal, message)) {
-            ReceivePushAction.Outcome.ACCEPTED ->
+            PushReceiveOutcome.ACCEPTED ->
                 Response.ok(mapOf("ok" to true)).build()
 
-            ReceivePushAction.Outcome.PAUSED ->
+            PushReceiveOutcome.PAUSED ->
                 Response.ok(mapOf("ok" to true, "ignored" to "monitor paused")).build()
 
-            ReceivePushAction.Outcome.NOT_FOUND ->
+            PushReceiveOutcome.NOT_FOUND ->
                 Response
                     .status(Response.Status.NOT_FOUND)
                     .entity(mapOf("ok" to false, "error" to "unknown push token"))

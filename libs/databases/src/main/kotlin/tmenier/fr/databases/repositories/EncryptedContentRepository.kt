@@ -3,14 +3,8 @@ package tmenier.fr.databases.repositories
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
+import tmenier.fr.databases.enums.EncryptedContentTable
 import java.util.UUID
-
-enum class EncryptedContentTable(
-    val tableName: String,
-) {
-    PROBES("probes"),
-    NOTIFICATION_CHANNELS("notifications_channels"),
-}
 
 @RegisterForReflection
 data class EncryptedContentRow(
