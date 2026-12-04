@@ -1,9 +1,9 @@
 dependencies {
     implementation(project(":libs:platform"))
-    implementation(project(":libs:common"))
 
     api(libs.quarkus.hibernate.orm.panache.kotlin)
     api(libs.quarkus.jdbc.postgresql)
+    implementation(libs.quarkus.rest.jackson)
     implementation(libs.quarkus.hibernate.validator)
     implementation(libs.quarkus.flyway)
     implementation(libs.flyway.database.postgresql)

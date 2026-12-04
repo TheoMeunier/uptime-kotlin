@@ -1,9 +1,10 @@
 dependencies {
     implementation(project(":libs:platform"))
-    implementation(project(":libs:common"))
     implementation(project(":libs:databases"))
-    implementation(project(":libs:notifications"))
 
+    implementation(libs.quarkus.rest.jackson)
+    implementation(libs.quarkus.hibernate.validator)
+    implementation(libs.quarkus.mailer)
     implementation(libs.quarkus.scheduler)
     implementation(libs.quarkus.smallrye.health)
     implementation(libs.quarkus.micrometer.registry.prometheus)

@@ -1,9 +1,7 @@
 dependencies {
     implementation(project(":libs:platform"))
-    implementation(project(":libs:common"))
     implementation(project(":libs:databases"))
-    implementation(project(":libs:scheduler"))
-    implementation(project(":libs:notifications"))
+    implementation(project(":libs:core"))
 
     implementation(libs.jackson.module.kotlin)
     implementation(libs.quarkus.scheduler)
