@@ -10,10 +10,10 @@ import com.jcraft.jsch.SftpATTRS
 import com.jcraft.jsch.SftpException
 import com.jcraft.jsch.UIKeyboardInteractive
 import com.jcraft.jsch.UserInfo
+import fr.tmenier.platform.crypto.EncryptionService
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import java.net.ConnectException
 import java.net.NoRouteToHostException

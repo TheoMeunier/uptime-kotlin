@@ -1,16 +1,17 @@
 package tmenier.fr.notifications.templates
 
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.http.DefaultHttpClientFactory
+import fr.tmenier.platform.time.DisplayDateFormatter
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.databases.dtos.NotificationContent
-import tmenier.fr.notifications.NotificationDateFormatter
 import tmenier.fr.notifications.NotificationHttpClient
 import java.net.InetSocketAddress
 import java.net.http.HttpTimeoutException
@@ -21,7 +22,7 @@ import java.util.concurrent.Executors
 class NotificationHttpTimeoutTest {
     private lateinit var server: HttpServer
     private val release = CountDownLatch(1)
-    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofMillis(300))
+    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofMillis(300), DefaultHttpClientFactory())
     private lateinit var url: String
     private val encryption = EncryptionService("0123456789abcdef0123456789abcdef")
 
@@ -58,38 +59,38 @@ class NotificationHttpTimeoutTest {
     @Test
     fun `slack gives up on a receiver that never answers`() =
         assertTimesOut {
-            SlackNotificationService(http, NotificationDateFormatter("UTC")).sendTest(NotificationContent.Slack(url, null))
+            SlackNotificationService(http, DisplayDateFormatter("UTC")).sendTest(NotificationContent.Slack(url, null))
         }
 
     @Test
     fun `teams gives up on a receiver that never answers`() =
         assertTimesOut {
-            TeamsNotificationService(http, NotificationDateFormatter("UTC")).sendTest(NotificationContent.Teams(url, null))
+            TeamsNotificationService(http, DisplayDateFormatter("UTC")).sendTest(NotificationContent.Teams(url, null))
         }
 
     @Test
     fun `telegram gives up on a receiver that never answers`() =
         assertTimesOut {
-            TelegramNotificationService(http, NotificationDateFormatter("UTC"), encryption, "http://127.0.0.1:${server.address.port}")
+            TelegramNotificationService(http, DisplayDateFormatter("UTC"), encryption, "http://127.0.0.1:${server.address.port}")
                 .sendTest(NotificationContent.Telegram("1:token", "42"))
         }
 
     @Test
     fun `ntfy gives up on a receiver that never answers`() =
         assertTimesOut {
-            NtfyNotificationService(http, NotificationDateFormatter("UTC"), encryption).sendTest(NotificationContent.Ntfy(url, "alerts"))
+            NtfyNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Ntfy(url, "alerts"))
         }
 
     @Test
     fun `gotify gives up on a receiver that never answers`() =
         assertTimesOut {
-            GotifyNotificationService(http, NotificationDateFormatter("UTC"), encryption).sendTest(NotificationContent.Gotify(url, "token"))
+            GotifyNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Gotify(url, "token"))
         }
 
     @Test
     fun `matrix gives up on a homeserver that never answers`() =
         assertTimesOut {
-            MatrixNotificationService(http, NotificationDateFormatter("UTC"), encryption)
+            MatrixNotificationService(http, DisplayDateFormatter("UTC"), encryption)
                 .sendTest(NotificationContent.Matrix(url, "token", "!room:example.org"))
         }
 
@@ -113,7 +114,7 @@ class NotificationHttpTimeoutTest {
                     tmenier.fr.notifications.webpush.WebPushCrypto
                         .rawPublicKey(browser.public as java.security.interfaces.ECPublicKey),
                 )
-            WebPushNotificationService(http, NotificationDateFormatter("UTC"), encryption, { vapid }, {}, "mailto:ops@example.com")
+            WebPushNotificationService(http, DisplayDateFormatter("UTC"), encryption, { vapid }, {}, "mailto:ops@example.com")
                 .sendTest(
                     NotificationContent.WebPush(
                         listOf(

@@ -12,12 +12,13 @@ import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
+import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 
 class TlsCertificateInspectorTest {
-    private val inspector = TlsCertificateInspector(SslCertificateService())
+    private val inspector = TlsCertificateInspector(SslCertificateService(), Clock.systemUTC())
     private val now: Instant = Instant.parse("2026-09-16T12:00:00Z")
 
     @Test

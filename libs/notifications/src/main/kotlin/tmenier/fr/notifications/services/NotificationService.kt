@@ -1,10 +1,10 @@
 package tmenier.fr.notifications.services
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationEvent
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.NotificationTaskRepository
 import tmenier.fr.notifications.resolvers.AlertRepeatPolicy

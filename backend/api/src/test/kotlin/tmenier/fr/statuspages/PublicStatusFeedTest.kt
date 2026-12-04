@@ -1,5 +1,8 @@
 package tmenier.fr.statuspages
 
+import fr.tmenier.platform.web.ApiException
+import fr.tmenier.platform.web.BadRequestException
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -18,9 +21,6 @@ import tmenier.fr.announcements.actions.StoreStatusAnnouncementAction
 import tmenier.fr.announcements.requests.StoreStatusAnnouncementRequest
 import tmenier.fr.common.enums.statuspages.AnnouncementSeverity
 import tmenier.fr.common.enums.statuspages.AnnouncementState
-import tmenier.fr.common.exceptions.common.BadRequestException
-import tmenier.fr.common.exceptions.common.NotFoundException
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.statuspages.actions.PublicStatusFeedAction
 import tmenier.fr.statuspages.actions.StoreStatusPageAction

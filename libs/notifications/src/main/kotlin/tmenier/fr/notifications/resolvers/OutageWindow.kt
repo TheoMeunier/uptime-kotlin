@@ -1,7 +1,7 @@
 package tmenier.fr.notifications.resolvers
 
+import fr.tmenier.platform.time.toHumanReadable
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.utils.toHumanReadable
 import java.time.Duration
 import java.time.Instant
 

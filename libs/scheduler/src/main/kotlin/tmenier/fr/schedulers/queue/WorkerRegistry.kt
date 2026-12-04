@@ -1,11 +1,11 @@
 package tmenier.fr.schedulers.queue
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.RollbackException
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.config.SchedulerStrategy
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.WorkerHeartbeatRepository
 import java.net.InetAddress
 

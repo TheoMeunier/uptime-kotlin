@@ -1,7 +1,7 @@
 package tmenier.fr.notifications.webpush
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.WebPushSubscriptionRepository
 
 fun interface ExpiredSubscriptions {

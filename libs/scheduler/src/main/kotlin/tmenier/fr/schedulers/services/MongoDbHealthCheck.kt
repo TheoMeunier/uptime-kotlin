@@ -3,10 +3,10 @@ package tmenier.fr.schedulers.services
 import com.mongodb.ConnectionString
 import com.mongodb.MongoClientSettings
 import com.mongodb.client.MongoClients
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import org.bson.Document
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import java.util.concurrent.TimeUnit
 
 fun interface MongoDbHealthCheck {

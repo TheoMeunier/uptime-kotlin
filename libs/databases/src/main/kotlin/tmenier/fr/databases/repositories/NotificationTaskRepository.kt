@@ -1,5 +1,6 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
@@ -7,7 +8,6 @@ import jakarta.transaction.Transactional
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.notifications.NotificationEvent
 import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.NotificationQueueDto
 import tmenier.fr.databases.entities.NotificationTaskEntity
 import tmenier.fr.databases.entities.ProbesEntity

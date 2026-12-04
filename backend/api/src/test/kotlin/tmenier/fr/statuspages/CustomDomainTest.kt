@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages
 
+import fr.tmenier.platform.web.BadRequestException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -8,7 +9,6 @@ import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.exceptions.common.BadRequestException
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.statuspages.actions.StoreStatusPageAction
 import tmenier.fr.statuspages.domains.CustomDomainRegistry

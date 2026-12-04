@@ -1,8 +1,8 @@
 package tmenier.fr.auth.extensions
 
+import fr.tmenier.platform.web.toUuidOrNull
 import org.eclipse.microprofile.jwt.JsonWebToken
 import tmenier.fr.auth.services.JwtService
-import tmenier.fr.common.utils.toUuidOrNull
 import java.util.UUID
 
 fun JsonWebToken.userId(): UUID = UUID.fromString(name)

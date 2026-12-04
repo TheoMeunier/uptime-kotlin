@@ -1,8 +1,8 @@
 package tmenier.fr.common.totp
 
+import fr.tmenier.platform.crypto.Base32
+import fr.tmenier.platform.crypto.SecureRandomService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.security.SecureRandomService
-import tmenier.fr.common.utils.Base32
 import java.net.URLEncoder
 import java.nio.ByteBuffer
 import java.security.MessageDigest

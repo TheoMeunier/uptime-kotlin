@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages
 
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.inject.Inject
@@ -12,7 +13,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.deployments.RollupFixtures
 import tmenier.fr.incidents.IncidentFixtures

@@ -1,5 +1,7 @@
 package tmenier.fr.incidents
 
+import fr.tmenier.platform.web.ApiException
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -20,8 +22,6 @@ import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.FAILURE
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.SUCCESS
-import tmenier.fr.common.exceptions.common.NotFoundException
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.deployments.ApiOnlyProfile

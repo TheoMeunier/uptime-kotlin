@@ -1,18 +1,14 @@
 package tmenier.fr.databases.mappers
 
 import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import fr.tmenier.platform.json.Json
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.databases.dtos.NotificationQueueDto
 import tmenier.fr.databases.entities.NotificationTaskEntity
 import java.time.Duration
 
 object NotificationTaskMapper {
-    private val objectMapper =
-        ObjectMapper()
-            .registerKotlinModule()
-            .findAndRegisterModules()
+    private val objectMapper = Json.mapper
 
     fun payloadToEntity(payload: ProbeResult): JsonNode = objectMapper.valueToTree(payload)
 

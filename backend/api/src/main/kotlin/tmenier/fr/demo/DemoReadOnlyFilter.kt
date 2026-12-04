@@ -1,5 +1,6 @@
 package tmenier.fr.demo
 
+import fr.tmenier.platform.web.ApiErrorResponse
 import jakarta.ws.rs.container.ContainerRequestContext
 import jakarta.ws.rs.container.ContainerRequestFilter
 import jakarta.ws.rs.container.PreMatching
@@ -7,7 +8,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.ext.Provider
 import tmenier.fr.common.config.DemoMode
-import tmenier.fr.common.exceptions.core.ApiErrorResponse
 
 @Provider
 @PreMatching

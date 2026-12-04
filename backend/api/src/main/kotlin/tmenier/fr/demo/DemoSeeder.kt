@@ -3,6 +3,8 @@ package tmenier.fr.demo
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.platform.crypto.BcryptService
+import fr.tmenier.platform.logging.logger
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
@@ -10,10 +12,8 @@ import jakarta.enterprise.event.Observes
 import jakarta.validation.Validator
 import tmenier.fr.announcements.actions.StoreStatusAnnouncementAction
 import tmenier.fr.announcements.requests.StoreStatusAnnouncementRequest
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.enums.incidents.IncidentClosedReason
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeRepository

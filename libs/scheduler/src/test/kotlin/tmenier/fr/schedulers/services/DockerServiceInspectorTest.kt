@@ -2,6 +2,7 @@ package tmenier.fr.schedulers.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.http.DefaultHttpClientFactory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -17,7 +18,7 @@ import java.time.Duration
 
 class DockerServiceInspectorTest {
     private val mapper = ObjectMapper()
-    private val inspector = DockerEngineServiceInspector(mapper)
+    private val inspector = DockerEngineServiceInspector(mapper, DefaultHttpClientFactory())
     private val cleanups = mutableListOf<() -> Unit>()
 
     @AfterEach

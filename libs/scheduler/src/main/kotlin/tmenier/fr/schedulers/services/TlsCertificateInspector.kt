@@ -4,8 +4,8 @@ import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.SslCertificateInfo
-import tmenier.fr.common.utils.MonitoringClock
 import tmenier.fr.databases.dtos.ProbeDTO
+import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 
@@ -30,6 +30,7 @@ data class TlsInspection(
 @ApplicationScoped
 class TlsCertificateInspector(
     private val sslCertificateService: SslCertificateService,
+    private val clock: Clock,
 ) {
     fun inspect(
         probe: ProbeDTO,
@@ -38,7 +39,7 @@ class TlsCertificateInspector(
     ): TlsInspection {
         if (!isInspectionDue(probe, content, step)) return TlsInspection.NONE
 
-        val checkedAt = MonitoringClock.now()
+        val checkedAt = clock.instant()
 
         return interpret(
             content = content,
@@ -51,7 +52,7 @@ class TlsCertificateInspector(
         probe: ProbeDTO,
         content: ProbeContent.Http,
         step: ProbeContent.HttpStep,
-        now: Instant = MonitoringClock.now(),
+        now: Instant = clock.instant(),
     ): Boolean {
         if (!step.url.startsWith("https://", ignoreCase = true)) return false
         if (content.ignoreCertificateErrors) return false

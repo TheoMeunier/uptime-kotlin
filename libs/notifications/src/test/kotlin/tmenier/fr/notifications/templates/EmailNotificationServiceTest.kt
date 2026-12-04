@@ -1,5 +1,7 @@
 package tmenier.fr.notifications.templates
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.time.DisplayDateFormatter
 import io.vertx.core.Vertx
 import io.vertx.ext.mail.StartTLSOptions
 import org.jboss.logging.Logger
@@ -11,13 +13,11 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.notifications.NotificationDateFormatter
 import java.io.File
 import java.time.Duration
 import java.time.Instant
@@ -31,7 +31,7 @@ class EmailNotificationServiceTest {
             vertx,
             Logger.getLogger(EmailNotificationServiceTest::class.java),
             EncryptionService("0123456789abcdef0123456789abcdef"),
-            NotificationDateFormatter("UTC"),
+            DisplayDateFormatter("UTC"),
             "1.6.0",
         )
 

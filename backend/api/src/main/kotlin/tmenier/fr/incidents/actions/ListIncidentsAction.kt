@@ -1,11 +1,11 @@
 package tmenier.fr.incidents.actions
 
+import fr.tmenier.platform.web.ApiException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.BadRequestException
 import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.incidents.IncidentState
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.databases.dtos.IncidentFilter
 import tmenier.fr.databases.dtos.IncidentPageDto
 import tmenier.fr.databases.dtos.IncidentSummaryDto

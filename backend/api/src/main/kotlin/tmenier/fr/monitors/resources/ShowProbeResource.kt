@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.resources
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.BadRequestException
@@ -14,8 +15,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.utils.MonitoringClock
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.ProbeUptimeDTO
 import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.IncidentRepository
@@ -24,6 +23,7 @@ import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbePushStateRepository
 import tmenier.fr.databases.repositories.ProbeRepository
+import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -40,6 +40,7 @@ class ShowProbeResource(
     private val rollupRepository: ProbeLogRollupRepository,
     private val probePushStateRepository: ProbePushStateRepository,
     private val identity: SecurityIdentity,
+    private val clock: Clock,
 ) {
     @GET
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
@@ -59,7 +60,7 @@ class ShowProbeResource(
             throw BadRequestException("hours must be one of: 1, 3, 6, 24, 168")
         }
 
-        val now = MonitoringClock.now()
+        val now = clock.instant()
         val from = now.minus(hours, ChronoUnit.HOURS)
         val monitors =
             probeMonitorRepository.findByProbeAfter(
@@ -101,7 +102,7 @@ class ShowProbeResource(
     }
 
     private fun computeUptimes(probeId: UUID): ProbeUptimeDTO {
-        val now = MonitoringClock.now()
+        val now = clock.instant()
         val watermark = rollupRepository.watermark()
         return ProbeUptimeDTO(
             h24 = computeUptime(probeId, now.minus(24, ChronoUnit.HOURS), now, watermark),

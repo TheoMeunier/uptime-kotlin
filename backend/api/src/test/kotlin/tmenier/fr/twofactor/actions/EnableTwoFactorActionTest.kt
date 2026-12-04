@@ -1,17 +1,17 @@
 package tmenier.fr.twofactor.actions
 
+import fr.tmenier.platform.crypto.BcryptService
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.crypto.SecureRandomService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.bcrypt.BcryptService
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorSetupRequiredException
 import tmenier.fr.common.security.RecoveryCodeService
-import tmenier.fr.common.security.SecureRandomService
 import tmenier.fr.common.totp.TotpService
 import tmenier.fr.databases.entities.UserEntity
 import tmenier.fr.databases.repositories.RecoveryCodeRepository

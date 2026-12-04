@@ -1,17 +1,16 @@
 package tmenier.fr.schedulers.templates
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.http.DefaultHttpClientFactory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.schedulers.services.DefaultProbeHttpClientFactory
 import tmenier.fr.schedulers.services.SocketMqttHealthCheck
-import tmenier.fr.schedulers.services.SslCertificateService
 import java.io.DataInputStream
 import java.io.OutputStream
 import java.net.ServerSocket
@@ -23,10 +22,9 @@ import kotlin.concurrent.thread
 
 class ProbeProtocolMqttTest {
     private val encryptionService = EncryptionService("a-brand-new-master-key-of-32-bytes!")
-    private val sslCertificateService = SslCertificateService()
     private val executor =
         ProbeProtocolMqtt(
-            SocketMqttHealthCheck(sslCertificateService, DefaultProbeHttpClientFactory(sslCertificateService)),
+            SocketMqttHealthCheck(DefaultHttpClientFactory()),
             encryptionService,
         )
     private val servers = mutableListOf<ServerSocket>()

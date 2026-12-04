@@ -1,10 +1,10 @@
 package tmenier.fr.schedulers.metrics
 
+import fr.tmenier.platform.logging.logger
 import io.micrometer.core.instrument.Gauge
 import io.micrometer.core.instrument.MeterRegistry
 import io.quarkus.scheduler.Scheduled
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.OperationalMetricsRepository
 import java.time.Duration
 import java.time.Instant

@@ -1,10 +1,10 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.auth.dtos.requests.LoginRequest
 import tmenier.fr.auth.dtos.responses.LoginResponse
 import tmenier.fr.auth.services.SessionIssuer
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.exceptions.common.InvalidCredentialsException
 import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.services.MfaChallengeService

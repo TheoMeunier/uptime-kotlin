@@ -1,13 +1,13 @@
 package tmenier.fr.notifications.jobs
 
+import fr.tmenier.platform.concurrent.shutdownGracefully
+import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.config.SchedulerStrategy
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.logger
-import tmenier.fr.common.utils.shutdownGracefully
 import tmenier.fr.databases.repositories.NotificationTaskRepository
 import tmenier.fr.notifications.NotificationDispatcher
 import tmenier.fr.notifications.NotificationRateLimitedException

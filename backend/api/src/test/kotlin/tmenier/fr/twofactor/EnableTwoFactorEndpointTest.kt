@@ -1,5 +1,6 @@
 package tmenier.fr.twofactor
 
+import fr.tmenier.platform.crypto.Base32
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -14,7 +15,6 @@ import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.common.utils.Base32
 import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.users.UserFixtures

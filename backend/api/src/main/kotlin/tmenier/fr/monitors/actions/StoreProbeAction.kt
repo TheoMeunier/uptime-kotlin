@@ -1,10 +1,10 @@
 package tmenier.fr.monitors.actions
 
+import fr.tmenier.platform.web.BadRequestException
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.common.exceptions.common.BadRequestException
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.databases.dtos.StoreProbeDto
 import tmenier.fr.databases.mappers.ProbeMapper

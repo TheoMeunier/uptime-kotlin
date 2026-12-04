@@ -1,8 +1,8 @@
 package tmenier.fr.setup.actions
 
+import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import tmenier.fr.databases.repositories.UserRepository

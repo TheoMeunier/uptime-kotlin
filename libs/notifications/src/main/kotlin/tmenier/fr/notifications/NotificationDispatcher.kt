@@ -1,10 +1,10 @@
 package tmenier.fr.notifications
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.notifications.NotificationEvent
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.NotificationDto
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration

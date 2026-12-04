@@ -1,9 +1,9 @@
 package tmenier.fr.announcements.actions
 
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.announcements.requests.StoreStatusAnnouncementRequest
-import tmenier.fr.common.exceptions.common.BadRequestException
 import tmenier.fr.databases.dtos.StoreStatusAnnouncementDto
 import tmenier.fr.databases.repositories.StatusAnnouncementRepository
 import java.time.Instant

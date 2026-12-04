@@ -1,5 +1,6 @@
 package tmenier.fr.auth.resources
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.Consumes
@@ -11,7 +12,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.auth.actions.RevokeSessionAction
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.exceptions.common.NotFoundException
 import java.util.UUID
 
 @Path("/api/auth/sessions/{sessionId}")

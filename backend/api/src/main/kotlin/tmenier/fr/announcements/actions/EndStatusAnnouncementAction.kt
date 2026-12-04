@@ -1,10 +1,10 @@
 package tmenier.fr.announcements.actions
 
+import fr.tmenier.platform.web.ApiException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.statuspages.AnnouncementState
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.databases.dtos.StatusAnnouncementDto
 import tmenier.fr.databases.repositories.StatusAnnouncementRepository
 import java.time.Instant

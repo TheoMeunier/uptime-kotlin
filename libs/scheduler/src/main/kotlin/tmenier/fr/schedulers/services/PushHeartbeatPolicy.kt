@@ -1,8 +1,8 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.platform.time.toHumanReadable
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.probes.PushSignal
-import tmenier.fr.common.utils.toHumanReadable
 import java.time.Duration
 import java.time.Instant
 

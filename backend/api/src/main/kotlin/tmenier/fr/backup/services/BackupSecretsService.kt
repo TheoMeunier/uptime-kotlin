@@ -1,9 +1,9 @@
 package tmenier.fr.backup.services
 
 import com.fasterxml.jackson.databind.JsonNode
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.backup.support.JsonTrees
-import tmenier.fr.common.encryption.EncryptionService
 
 @ApplicationScoped
 class BackupSecretsService(

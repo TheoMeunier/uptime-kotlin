@@ -1,6 +1,7 @@
 package tmenier.fr.monitors.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.validation.Validation
 import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -11,7 +12,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.SftpAuthMethod

@@ -1,5 +1,6 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
@@ -7,7 +8,6 @@ import jakarta.persistence.Tuple
 import jakarta.persistence.TypedQuery
 import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.incidents.IncidentState
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.IncidentDto
 import tmenier.fr.databases.dtos.IncidentFilter
 import tmenier.fr.databases.dtos.IncidentPageDto

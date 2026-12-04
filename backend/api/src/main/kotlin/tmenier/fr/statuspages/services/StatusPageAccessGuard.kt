@@ -1,9 +1,9 @@
 package tmenier.fr.statuspages.services
 
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.StatusPageRepository
 import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_POLICY

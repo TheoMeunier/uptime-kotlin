@@ -1,9 +1,9 @@
 package tmenier.fr.maintenances.actions
 
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.exceptions.common.BadRequestException
 import tmenier.fr.databases.dtos.StoreMaintenanceWindowDto
 import tmenier.fr.databases.repositories.MaintenanceWindowRepository
 import tmenier.fr.maintenances.requests.StoreMaintenanceRequest

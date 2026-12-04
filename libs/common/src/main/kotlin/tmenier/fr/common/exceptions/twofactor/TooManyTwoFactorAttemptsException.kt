@@ -1,7 +1,7 @@
 package tmenier.fr.common.exceptions.twofactor
 
+import fr.tmenier.platform.web.ApiException
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.exceptions.core.ApiException
 
 class TooManyTwoFactorAttemptsException :
     ApiException(

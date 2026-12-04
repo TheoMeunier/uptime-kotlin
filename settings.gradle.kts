@@ -10,6 +10,7 @@ rootProject.name = "uptime-kotlin"
 
 // libs modules
 include(
+    ":libs:platform",
     ":libs:common",
     ":libs:notifications",
     ":libs:scheduler",

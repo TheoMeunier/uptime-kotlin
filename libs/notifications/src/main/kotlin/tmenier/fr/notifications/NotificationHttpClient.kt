@@ -1,9 +1,10 @@
 package tmenier.fr.notifications
 
+import fr.tmenier.platform.http.HttpClientFactory
+import fr.tmenier.platform.logging.logger
 import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.utils.logger
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -16,12 +17,10 @@ class NotificationHttpClient(
     val connectTimeout: Duration,
     @param:ConfigProperty(name = "notifications.http.request-timeout", defaultValue = "PT10S")
     val requestTimeout: Duration,
+    httpClientFactory: HttpClientFactory,
 ) {
     private val client: HttpClient =
-        HttpClient
-            .newBuilder()
-            .connectTimeout(connectTimeout)
-            .build()
+        httpClientFactory.create(followRedirects = false, ignoreCertificateErrors = false, connectTimeout = connectTimeout)
 
     fun request(url: String): HttpRequest.Builder =
         HttpRequest

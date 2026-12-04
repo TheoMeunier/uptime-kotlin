@@ -1,10 +1,10 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import io.quarkus.panache.common.Sort
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.StoreStatusPageDto
 import tmenier.fr.databases.dtos.StoreStatusPageGroupDto
 import tmenier.fr.databases.entities.StatusPageEntity

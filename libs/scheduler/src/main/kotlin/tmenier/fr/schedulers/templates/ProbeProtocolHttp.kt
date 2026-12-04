@@ -1,6 +1,8 @@
 package tmenier.fr.schedulers.templates
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.platform.http.HttpClientFactory
+import fr.tmenier.platform.logging.describe
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
@@ -9,9 +11,7 @@ import tmenier.fr.common.enums.monitors.HttpAuthenticationType
 import tmenier.fr.common.enums.monitors.HttpCodeEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import tmenier.fr.schedulers.services.TlsCertificateInspector
 import tmenier.fr.schedulers.services.TlsInspection
 import java.net.URI
@@ -24,7 +24,7 @@ import java.util.Base64
 
 @ApplicationScoped
 class ProbeProtocolHttp(
-    private val httpClientFactory: ProbeHttpClientFactory,
+    private val httpClientFactory: HttpClientFactory,
     private val tlsCertificateInspector: TlsCertificateInspector,
     private val objectMapper: ObjectMapper,
 ) : ProbeProtocolAbstract<ProbeContent.Http>() {

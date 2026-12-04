@@ -1,6 +1,6 @@
 package tmenier.fr.common.enums.backup
 
-import tmenier.fr.common.exceptions.common.BadRequestException
+import fr.tmenier.platform.web.BadRequestException
 
 enum class SecretsMode {
     ENCRYPTED,

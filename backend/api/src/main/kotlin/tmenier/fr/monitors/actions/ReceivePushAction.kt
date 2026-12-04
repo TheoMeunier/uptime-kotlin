@@ -1,12 +1,12 @@
 package tmenier.fr.monitors.actions
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.probes.PushReceiveOutcome
 import tmenier.fr.common.enums.probes.PushSignal
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import tmenier.fr.databases.repositories.ProbePushStateRepository
 import tmenier.fr.databases.repositories.ProbePushStateRepository.Companion.TOKEN_FORMAT

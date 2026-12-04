@@ -1,17 +1,18 @@
 package tmenier.fr.notifications.templates
 
+import fr.tmenier.platform.http.DefaultHttpClientFactory
+import fr.tmenier.platform.time.DisplayDateFormatter
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.notifications.NotificationDateFormatter
 import tmenier.fr.notifications.NotificationHttpClient
 import java.time.Duration
 import java.time.Instant
 
 class SlackNotificationServiceTest {
-    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofSeconds(2))
-    private val service = SlackNotificationService(http, NotificationDateFormatter("UTC"))
+    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofSeconds(2), DefaultHttpClientFactory())
+    private val service = SlackNotificationService(http, DisplayDateFormatter("UTC"))
 
     @AfterEach
     fun stop() {

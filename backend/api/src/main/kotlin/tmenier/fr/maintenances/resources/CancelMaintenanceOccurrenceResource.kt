@@ -1,5 +1,6 @@
 package tmenier.fr.maintenances.resources
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
@@ -8,7 +9,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.repositories.MaintenanceOccurrenceRepository
 import java.util.UUID
 

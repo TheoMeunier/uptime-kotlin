@@ -1,9 +1,9 @@
 package tmenier.fr.statuspages.actions
 
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Event
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.BadRequestException
 import tmenier.fr.databases.dtos.StoreStatusPageDto
 import tmenier.fr.databases.dtos.StoreStatusPageGroupDto
 import tmenier.fr.databases.repositories.StatusPageRepository

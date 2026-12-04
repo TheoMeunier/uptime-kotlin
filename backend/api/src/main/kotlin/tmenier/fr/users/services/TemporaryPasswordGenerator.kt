@@ -1,7 +1,7 @@
 package tmenier.fr.users.services
 
+import fr.tmenier.platform.crypto.SecureRandomService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.security.SecureRandomService
 
 @ApplicationScoped
 class TemporaryPasswordGenerator(

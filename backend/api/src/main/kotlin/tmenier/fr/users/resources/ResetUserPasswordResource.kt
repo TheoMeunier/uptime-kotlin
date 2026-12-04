@@ -1,5 +1,6 @@
 package tmenier.fr.users.resources
 
+import fr.tmenier.platform.web.noStore
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
@@ -9,7 +10,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.utils.noStore
 import tmenier.fr.users.actions.ResetUserPasswordAction
 import java.util.UUID
 

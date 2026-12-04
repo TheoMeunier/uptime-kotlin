@@ -1,12 +1,11 @@
 package tmenier.fr.databases.mappers
 
 import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import fr.tmenier.platform.json.Json
+import fr.tmenier.platform.time.toHumanReadable
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.common.utils.toHumanReadable
 import tmenier.fr.databases.dtos.IncidentPeriodDto
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.databases.dtos.ProbeListDTO
@@ -28,7 +27,7 @@ import java.time.Duration
 import java.time.Instant
 
 object ProbeContentMapper {
-    private val objectMapper = ObjectMapper().registerKotlinModule()
+    private val objectMapper = Json.mapper
 
     fun toDto(probe: ProbesEntity): ProbeContent = objectMapper.treeToValue(probe.content, probe.protocol.contentClass)
 

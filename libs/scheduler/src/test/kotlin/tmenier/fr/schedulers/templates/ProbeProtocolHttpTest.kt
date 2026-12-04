@@ -2,6 +2,8 @@ package tmenier.fr.schedulers.templates
 
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.http.DefaultHttpClientFactory
+import fr.tmenier.platform.http.HttpClientFactory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -15,13 +17,12 @@ import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.schedulers.services.DefaultProbeHttpClientFactory
-import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import tmenier.fr.schedulers.services.SslCertificateService
 import tmenier.fr.schedulers.services.TlsCertificateInspector
 import java.net.InetSocketAddress
 import java.net.http.HttpClient
 import java.nio.charset.StandardCharsets
+import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.util.Base64
@@ -418,8 +419,8 @@ class ProbeProtocolHttpTest {
         }
 
     /** Delegates to the production factory and keeps every client it hands out. */
-    private class RecordingHttpClientFactory : ProbeHttpClientFactory {
-        private val delegate = DefaultProbeHttpClientFactory(SslCertificateService())
+    private class RecordingHttpClientFactory : HttpClientFactory {
+        private val delegate = DefaultHttpClientFactory()
         val clients = mutableListOf<HttpClient>()
         val redirectPolicies = mutableListOf<Boolean>()
         val connectTimeouts = mutableListOf<Duration>()
@@ -435,12 +436,12 @@ class ProbeProtocolHttpTest {
         }
     }
 
-    private fun executor(httpClientFactory: ProbeHttpClientFactory = RecordingHttpClientFactory()): ProbeProtocolHttp {
+    private fun executor(httpClientFactory: HttpClientFactory = RecordingHttpClientFactory()): ProbeProtocolHttp {
         val sslCertificateService = SslCertificateService()
 
         return ProbeProtocolHttp(
             httpClientFactory = httpClientFactory,
-            tlsCertificateInspector = TlsCertificateInspector(sslCertificateService),
+            tlsCertificateInspector = TlsCertificateInspector(sslCertificateService, Clock.systemUTC()),
             objectMapper = jacksonObjectMapper(),
         )
     }

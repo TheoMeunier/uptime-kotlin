@@ -1,9 +1,9 @@
 package tmenier.fr.notifications.templates
 
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
 import tmenier.fr.databases.dtos.NotificationContent

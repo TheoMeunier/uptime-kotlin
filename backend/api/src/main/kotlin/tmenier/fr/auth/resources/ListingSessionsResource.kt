@@ -1,5 +1,6 @@
 package tmenier.fr.auth.resources
 
+import fr.tmenier.platform.web.toUuidOrNull
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.GET
@@ -13,7 +14,6 @@ import tmenier.fr.auth.actions.ListingSessionsAction
 import tmenier.fr.auth.extensions.sessionId
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.utils.toUuidOrNull
 
 @Path("/api/auth/sessions")
 @Produces(MediaType.APPLICATION_JSON)

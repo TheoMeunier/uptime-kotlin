@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages.resources
 
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
@@ -10,7 +11,6 @@ import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Request
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.exceptions.common.BadRequestException
 import tmenier.fr.statuspages.services.PublicJsonResponder
 import tmenier.fr.statuspages.services.StatusPageAccessGuard
 import tmenier.fr.statuspages.services.StatusUptimeService

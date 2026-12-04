@@ -1,11 +1,12 @@
 package tmenier.fr.schedulers.templates
 
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.http.DefaultHttpClientFactory
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
@@ -18,7 +19,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 class ProbeProtocolRabbitMqTest {
     private val encryptionService = EncryptionService("0123456789abcdef0123456789abcdef")
-    private val healthCheck = HttpRabbitMqHealthCheck(encryptionService)
+    private val healthCheck = HttpRabbitMqHealthCheck(encryptionService, DefaultHttpClientFactory())
 
     @Test
     fun `checks the alarms endpoint with basic authentication`() {

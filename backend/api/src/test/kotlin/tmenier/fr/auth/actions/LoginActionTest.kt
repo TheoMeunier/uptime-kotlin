@@ -1,5 +1,7 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.platform.crypto.BcryptService
+import fr.tmenier.platform.crypto.SecureRandomService
 import jakarta.ws.rs.core.Cookie
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
@@ -15,10 +17,8 @@ import tmenier.fr.auth.dtos.requests.LoginRequest
 import tmenier.fr.auth.services.JwtService
 import tmenier.fr.auth.services.SessionContextService
 import tmenier.fr.auth.services.SessionIssuer
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.exceptions.common.InvalidCredentialsException
-import tmenier.fr.common.security.SecureRandomService
 import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.MfaChallengeRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository

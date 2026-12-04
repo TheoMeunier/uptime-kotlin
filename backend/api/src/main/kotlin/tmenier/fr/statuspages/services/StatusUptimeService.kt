@@ -1,9 +1,9 @@
 package tmenier.fr.statuspages.services
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.ProbeUptimeBarDto
 import tmenier.fr.databases.dtos.PublicStatusUptimeDto
 import tmenier.fr.databases.dtos.UptimeBucketDto

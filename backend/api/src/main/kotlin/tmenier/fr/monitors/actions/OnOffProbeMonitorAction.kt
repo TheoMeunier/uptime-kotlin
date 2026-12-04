@@ -1,8 +1,8 @@
 package tmenier.fr.monitors.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.repositories.ProbePushStateRepository
 import tmenier.fr.monitors.services.ProbeLifecycleService
 import java.util.UUID

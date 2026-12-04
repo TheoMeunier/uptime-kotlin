@@ -1,10 +1,10 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.http.HttpClientFactory
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import java.net.URI
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.charset.StandardCharsets
@@ -21,6 +21,7 @@ fun interface RabbitMqHealthCheck {
 @ApplicationScoped
 class HttpRabbitMqHealthCheck(
     private val encryptionService: EncryptionService,
+    private val httpClientFactory: HttpClientFactory,
 ) : RabbitMqHealthCheck {
     override fun check(
         content: ProbeContent.RabbitMq,
@@ -35,7 +36,7 @@ class HttpRabbitMqHealthCheck(
 
         val nodes = parseManagementNodes(content.managementNodes)
 
-        HttpClient.newBuilder().connectTimeout(timeout).build().use { client ->
+        httpClientFactory.create(followRedirects = false, ignoreCertificateErrors = false, connectTimeout = timeout).use { client ->
             nodes.forEach { node ->
                 val healthUri = healthUri(node)
                 val request =

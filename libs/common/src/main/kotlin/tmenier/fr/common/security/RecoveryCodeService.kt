@@ -1,7 +1,8 @@
 package tmenier.fr.common.security
 
+import fr.tmenier.platform.crypto.SecureRandomService
+import fr.tmenier.platform.crypto.Sha256
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.utils.Sha256
 
 @ApplicationScoped
 class RecoveryCodeService(

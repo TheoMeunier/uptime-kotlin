@@ -1,7 +1,7 @@
 package tmenier.fr.notifications.webpush
 
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.databases.repositories.StoredVapidKey
 import tmenier.fr.databases.repositories.WebPushVapidKeyRepository
 import java.security.KeyPair

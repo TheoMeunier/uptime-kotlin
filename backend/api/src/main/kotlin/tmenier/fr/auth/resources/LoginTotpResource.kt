@@ -1,5 +1,6 @@
 package tmenier.fr.auth.resources
 
+import fr.tmenier.platform.web.ApiException
 import jakarta.annotation.security.PermitAll
 import jakarta.transaction.Transactional
 import jakarta.validation.Valid
@@ -11,7 +12,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.auth.actions.LoginTotpAction
 import tmenier.fr.auth.dtos.requests.LoginTotpRequest
-import tmenier.fr.common.exceptions.core.ApiException
 
 @Path("/api/auth/login/totp")
 @Produces(MediaType.APPLICATION_JSON)

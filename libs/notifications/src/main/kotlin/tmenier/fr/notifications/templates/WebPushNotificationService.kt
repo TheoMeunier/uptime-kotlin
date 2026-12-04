@@ -1,17 +1,17 @@
 package tmenier.fr.notifications.templates
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.logging.logger
+import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.databases.dtos.WebPushSubscription
 import tmenier.fr.notifications.JsonText
-import tmenier.fr.notifications.NotificationDateFormatter
 import tmenier.fr.notifications.NotificationHttpClient
 import tmenier.fr.notifications.TypedNotificationInterfaces
 import tmenier.fr.notifications.resolvers.OutageWindow
@@ -26,7 +26,7 @@ import java.time.Instant
 @ApplicationScoped
 class WebPushNotificationService(
     private val http: NotificationHttpClient,
-    private val dates: NotificationDateFormatter,
+    private val dates: DisplayDateFormatter,
     private val encryption: EncryptionService,
     private val vapid: VapidKeySource,
     private val expiredSubscriptions: ExpiredSubscriptions,

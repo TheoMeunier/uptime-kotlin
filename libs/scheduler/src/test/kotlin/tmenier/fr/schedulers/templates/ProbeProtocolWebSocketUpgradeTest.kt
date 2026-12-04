@@ -1,5 +1,6 @@
 package tmenier.fr.schedulers.templates
 
+import fr.tmenier.platform.http.HttpClientFactory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -9,7 +10,6 @@ import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.http.HttpClient
@@ -22,7 +22,7 @@ import kotlin.concurrent.thread
 class ProbeProtocolWebSocketUpgradeTest {
     private val executor =
         ProbeProtocolWebSocketUpgrade(
-            ProbeHttpClientFactory { _, _, timeout -> HttpClient.newBuilder().connectTimeout(timeout).build() },
+            HttpClientFactory { _, _, timeout -> HttpClient.newBuilder().connectTimeout(timeout).build() },
         )
     private val servers = mutableListOf<ServerSocket>()
 

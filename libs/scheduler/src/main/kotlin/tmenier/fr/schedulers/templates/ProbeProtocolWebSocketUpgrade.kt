@@ -1,13 +1,13 @@
 package tmenier.fr.schedulers.templates
 
+import fr.tmenier.platform.http.HttpClientFactory
+import fr.tmenier.platform.logging.describe
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.schedulers.services.ProbeHttpClientFactory
 import java.net.URI
 import java.net.http.HttpTimeoutException
 import java.net.http.WebSocket
@@ -20,7 +20,7 @@ import java.util.concurrent.TimeoutException
 
 @ApplicationScoped
 class ProbeProtocolWebSocketUpgrade(
-    private val httpClientFactory: ProbeHttpClientFactory,
+    private val httpClientFactory: HttpClientFactory,
 ) : ProbeProtocolAbstract<ProbeContent.WebSocketUpgrade>() {
     override fun execute(
         probe: ProbeDTO,

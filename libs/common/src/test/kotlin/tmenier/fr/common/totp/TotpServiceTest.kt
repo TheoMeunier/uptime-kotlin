@@ -1,12 +1,12 @@
 package tmenier.fr.common.totp
 
+import fr.tmenier.platform.crypto.Base32
+import fr.tmenier.platform.crypto.SecureRandomService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.security.SecureRandomService
-import tmenier.fr.common.utils.Base32
 import java.time.Instant
 
 class TotpServiceTest {

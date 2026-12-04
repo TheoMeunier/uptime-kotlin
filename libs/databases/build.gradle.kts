@@ -1,4 +1,5 @@
 dependencies {
+    implementation(project(":libs:platform"))
     implementation(project(":libs:common"))
 
     api(libs.quarkus.hibernate.orm.panache.kotlin)

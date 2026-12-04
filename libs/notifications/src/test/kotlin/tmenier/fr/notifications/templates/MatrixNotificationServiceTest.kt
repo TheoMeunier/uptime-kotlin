@@ -1,6 +1,9 @@
 package tmenier.fr.notifications.templates
 
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.http.DefaultHttpClientFactory
+import fr.tmenier.platform.time.DisplayDateFormatter
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -9,10 +12,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.databases.dtos.NotificationContent
-import tmenier.fr.notifications.NotificationDateFormatter
 import tmenier.fr.notifications.NotificationHttpClient
 import java.net.InetSocketAddress
 import java.time.Duration
@@ -21,9 +22,9 @@ import java.util.UUID
 
 class MatrixNotificationServiceTest {
     private lateinit var server: HttpServer
-    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofSeconds(2))
+    private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofSeconds(2), DefaultHttpClientFactory())
     private val encryption = EncryptionService("0123456789abcdef0123456789abcdef")
-    private val service = MatrixNotificationService(http, NotificationDateFormatter("UTC"), encryption)
+    private val service = MatrixNotificationService(http, DisplayDateFormatter("UTC"), encryption)
     private lateinit var baseUrl: String
 
     private var status = 200

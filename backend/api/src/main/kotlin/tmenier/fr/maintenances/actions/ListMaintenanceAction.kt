@@ -1,8 +1,8 @@
 package tmenier.fr.maintenances.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.MaintenanceWindowDto
 import tmenier.fr.databases.dtos.MaintenanceWindowListDto
 import tmenier.fr.databases.mappers.MaintenanceMapper

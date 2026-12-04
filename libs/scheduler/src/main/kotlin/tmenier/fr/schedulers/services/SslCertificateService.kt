@@ -4,43 +4,14 @@ import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.SslCertificateInfo
 import java.net.InetSocketAddress
 import java.net.URI
-import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
-import javax.net.ssl.TrustManager
-import javax.net.ssl.X509TrustManager
 
 @ApplicationScoped
 class SslCertificateService {
-    fun createInsecureSSLContext(): SSLContext {
-        val trustAllCerts =
-            arrayOf<TrustManager>(
-                object : X509TrustManager {
-                    override fun checkClientTrusted(
-                        chain: Array<X509Certificate>,
-                        authType: String,
-                    ) {
-                    }
-
-                    override fun checkServerTrusted(
-                        chain: Array<X509Certificate>,
-                        authType: String,
-                    ) {
-                    }
-
-                    override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-                },
-            )
-
-        return SSLContext.getInstance("TLS").apply {
-            init(null, trustAllCerts, SecureRandom())
-        }
-    }
-
     fun checkSslCertificate(
         url: String,
         warningDays: Int = 30,

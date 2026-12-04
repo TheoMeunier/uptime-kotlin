@@ -1,5 +1,6 @@
 package tmenier.fr.schedulers.metrics
 
+import fr.tmenier.platform.logging.logger
 import io.micrometer.core.instrument.Gauge
 import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.core.instrument.Tags
@@ -9,7 +10,6 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.OperationalMetricsRepository
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong

@@ -1,7 +1,7 @@
 package tmenier.fr.notifications.services
 
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.NotificationDto

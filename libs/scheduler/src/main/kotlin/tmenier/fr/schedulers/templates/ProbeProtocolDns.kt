@@ -1,5 +1,6 @@
 package tmenier.fr.schedulers.templates
 
+import fr.tmenier.platform.logging.describe
 import jakarta.enterprise.context.ApplicationScoped
 import org.minidns.dnsmessage.DnsMessage
 import org.minidns.dnsmessage.Question
@@ -17,7 +18,6 @@ import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.common.enums.monitors.RecordDnsEnum
-import tmenier.fr.common.utils.describe
 import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetAddress
 import java.net.URI

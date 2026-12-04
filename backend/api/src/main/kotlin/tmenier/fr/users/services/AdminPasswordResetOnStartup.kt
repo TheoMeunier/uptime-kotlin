@@ -1,15 +1,15 @@
 package tmenier.fr.users.services
 
+import fr.tmenier.platform.crypto.BcryptService
+import fr.tmenier.platform.logging.logger
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.enums.users.AdminPasswordResetDecision
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
 import tmenier.fr.databases.repositories.UserRepository

@@ -5,13 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ArrayNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.fasterxml.jackson.databind.node.TextNode
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.StartupEvent
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import jakarta.transaction.Transactional
-import tmenier.fr.common.encryption.EncryptionService
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.enums.EncryptedContentTable
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import tmenier.fr.databases.repositories.EncryptedContentRepository

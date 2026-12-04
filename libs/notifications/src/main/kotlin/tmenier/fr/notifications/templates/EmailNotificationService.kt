@@ -1,5 +1,9 @@
 package tmenier.fr.notifications.templates
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.time.DisplayDateFormatter
+import fr.tmenier.platform.time.toHumanReadable
+import fr.tmenier.platform.validation.EmailListValidator
 import io.vertx.core.Vertx
 import io.vertx.ext.mail.LoginOption
 import io.vertx.ext.mail.MailClient
@@ -10,15 +14,11 @@ import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.jboss.logging.Logger
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.SmtpSecurity
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.common.utils.toHumanReadable
-import tmenier.fr.common.validations.EmailListValidator
 import tmenier.fr.databases.dtos.NotificationContent
 import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.notifications.NotificationDateFormatter
 import tmenier.fr.notifications.enums.EmailTone
 import tmenier.fr.notifications.templates.EmailTemplate.Row
 import java.time.Duration
@@ -29,7 +29,7 @@ class EmailNotificationService(
     private val vertx: Vertx,
     private val logger: Logger,
     private val encryptionService: EncryptionService,
-    private val dates: NotificationDateFormatter,
+    private val dates: DisplayDateFormatter,
     @param:ConfigProperty(name = "uptime.version", defaultValue = "dev")
     version: String,
 ) : tmenier.fr.notifications.TypedNotificationInterfaces<NotificationContent.Mail> {

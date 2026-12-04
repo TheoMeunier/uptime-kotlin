@@ -1,9 +1,9 @@
 package tmenier.fr.maintenances.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.enums.maintenances.MaintenanceRecurrence
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.repositories.ProbeRepository
 import tmenier.fr.maintenances.requests.StartAdHocMaintenanceRequest
 import tmenier.fr.maintenances.requests.StoreMaintenanceRequest

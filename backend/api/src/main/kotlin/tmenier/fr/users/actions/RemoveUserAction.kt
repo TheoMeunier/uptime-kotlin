@@ -1,11 +1,11 @@
 package tmenier.fr.users.actions
 
+import fr.tmenier.platform.web.ApiException
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.exceptions.common.NotFoundException
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.databases.repositories.UserRepository
 import java.util.UUID
 

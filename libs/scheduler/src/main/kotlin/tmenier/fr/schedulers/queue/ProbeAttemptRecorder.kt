@@ -1,11 +1,11 @@
 package tmenier.fr.schedulers.queue
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.dtos.ProbeResult
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.StoreProbeCheckTaskDto
 import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import tmenier.fr.databases.repositories.ProbeRepository

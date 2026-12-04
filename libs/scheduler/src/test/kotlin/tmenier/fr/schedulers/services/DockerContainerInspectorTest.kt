@@ -2,6 +2,7 @@ package tmenier.fr.schedulers.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.sun.net.httpserver.HttpServer
+import fr.tmenier.platform.http.DefaultHttpClientFactory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -22,7 +23,7 @@ import java.util.concurrent.TimeoutException
 import kotlin.concurrent.thread
 
 class DockerContainerInspectorTest {
-    private val inspector = DockerEngineContainerInspector(ObjectMapper())
+    private val inspector = DockerEngineContainerInspector(ObjectMapper(), DefaultHttpClientFactory())
     private val cleanups = mutableListOf<() -> Unit>()
 
     @AfterEach

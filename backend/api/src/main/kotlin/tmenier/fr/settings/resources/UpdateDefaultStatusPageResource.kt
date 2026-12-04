@@ -1,5 +1,6 @@
 package tmenier.fr.settings.resources
 
+import fr.tmenier.platform.logging.logger
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.Consumes
@@ -8,7 +9,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.settings.dtos.DefaultStatusPageSettingsDto
 import tmenier.fr.settings.dtos.requests.UpdateDefaultStatusPageRequest

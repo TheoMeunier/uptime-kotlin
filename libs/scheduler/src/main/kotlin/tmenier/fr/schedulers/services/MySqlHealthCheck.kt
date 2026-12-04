@@ -1,9 +1,9 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.platform.crypto.EncryptionService
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import java.net.URI
 import java.sql.DriverManager
 import java.util.Properties

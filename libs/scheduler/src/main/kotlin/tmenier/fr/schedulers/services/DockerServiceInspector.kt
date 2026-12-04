@@ -2,6 +2,7 @@ package tmenier.fr.schedulers.services
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.platform.http.HttpClientFactory
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
@@ -31,6 +32,7 @@ fun interface DockerServiceInspector {
 @ApplicationScoped
 class DockerEngineServiceInspector(
     private val objectMapper: ObjectMapper,
+    private val httpClientFactory: HttpClientFactory,
 ) : DockerServiceInspector {
     override fun inspect(
         content: ProbeContent.DockerService,
@@ -153,7 +155,7 @@ class DockerEngineServiceInspector(
         path: String,
         timeout: Duration,
     ): JsonNode {
-        val response = DockerEngineTransport.get(dockerHost, path, timeout)
+        val response = DockerEngineTransport.get(httpClientFactory, dockerHost, path, timeout)
         val message by lazy { DockerEngineTransport.errorMessage(objectMapper, response.body) }
         return when (response.status) {
             200 -> {

@@ -1,8 +1,8 @@
 package tmenier.fr.users.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.common.exceptions.twofactor.OwnTwoFactorException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorNotEnabledException
 import tmenier.fr.databases.repositories.UserRepository

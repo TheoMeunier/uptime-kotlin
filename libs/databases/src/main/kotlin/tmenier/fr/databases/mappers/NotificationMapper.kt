@@ -1,9 +1,8 @@
 package tmenier.fr.databases.mappers
 
 import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import fr.tmenier.platform.json.Json
 import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
 import tmenier.fr.databases.dtos.ListingNotificationsDto
 import tmenier.fr.databases.dtos.NotificationContent
@@ -12,7 +11,7 @@ import tmenier.fr.databases.dtos.ShowNotificationsDto
 import tmenier.fr.databases.entities.NotificationsChannelEntity
 
 object NotificationContentMapper {
-    private val objectMapper = ObjectMapper().registerKotlinModule()
+    private val objectMapper = Json.mapper
 
     fun toDTO(
         notification: NotificationsChannelEntity,

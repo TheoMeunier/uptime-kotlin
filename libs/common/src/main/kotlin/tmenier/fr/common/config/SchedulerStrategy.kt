@@ -1,9 +1,9 @@
 package tmenier.fr.common.config
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.Startup
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.utils.logger
 import java.util.Optional
 
 @Startup

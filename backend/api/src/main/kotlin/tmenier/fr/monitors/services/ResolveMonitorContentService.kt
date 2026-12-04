@@ -1,9 +1,9 @@
 package tmenier.fr.monitors.services
 
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.BadRequestException
 import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.enums.monitors.SftpAuthMethod
 import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition

@@ -1,11 +1,11 @@
 package tmenier.fr.users
 
+import fr.tmenier.platform.web.ApiException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.exceptions.core.ApiException
 import tmenier.fr.databases.entities.UserEntity
 import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.users.actions.RemoveUserAction

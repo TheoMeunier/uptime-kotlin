@@ -1,9 +1,9 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.entities.MaintenanceWindowEntity
 import tmenier.fr.databases.repositories.MaintenanceOccurrenceRepository
 import tmenier.fr.databases.repositories.MaintenanceWindowRepository

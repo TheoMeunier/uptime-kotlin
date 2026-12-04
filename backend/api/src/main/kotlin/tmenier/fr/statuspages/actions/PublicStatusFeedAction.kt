@@ -1,8 +1,8 @@
 package tmenier.fr.statuspages.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.PublicAnnouncementDto
 import tmenier.fr.databases.dtos.PublicStatusFeedDto
 import tmenier.fr.databases.entities.StatusAnnouncementEntity

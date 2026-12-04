@@ -1,5 +1,6 @@
 package tmenier.fr.common.security
 
+import fr.tmenier.platform.crypto.SecureRandomService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

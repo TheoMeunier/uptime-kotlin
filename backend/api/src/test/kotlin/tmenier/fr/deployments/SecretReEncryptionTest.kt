@@ -1,5 +1,6 @@
 package tmenier.fr.deployments
 
+import fr.tmenier.platform.crypto.EncryptionService
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -10,7 +11,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.encryption.SecretReEncryptionService
 import java.util.UUID
 

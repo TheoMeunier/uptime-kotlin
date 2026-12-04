@@ -1,5 +1,8 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.crypto.SecureRandomService
+import fr.tmenier.platform.crypto.Sha256
 import jakarta.ws.rs.core.HttpHeaders
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -10,14 +13,11 @@ import tmenier.fr.auth.dtos.responses.LoginResponse
 import tmenier.fr.auth.services.JwtService
 import tmenier.fr.auth.services.SessionContextService
 import tmenier.fr.auth.services.SessionIssuer
-import tmenier.fr.common.encryption.EncryptionService
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.MfaChallengeInvalidException
 import tmenier.fr.common.exceptions.twofactor.TooManyTwoFactorAttemptsException
 import tmenier.fr.common.security.RecoveryCodeService
-import tmenier.fr.common.security.SecureRandomService
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.common.utils.Sha256
 import tmenier.fr.databases.entities.MfaChallengeEntity
 import tmenier.fr.databases.entities.UserEntity
 import tmenier.fr.databases.mappers.UserDto

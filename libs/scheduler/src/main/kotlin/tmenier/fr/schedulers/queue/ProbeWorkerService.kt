@@ -1,8 +1,8 @@
 package tmenier.fr.schedulers.queue
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.dtos.ProbeCheckTaskDto
 import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.ProbeRepository

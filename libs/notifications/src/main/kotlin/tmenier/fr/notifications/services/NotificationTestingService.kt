@@ -1,7 +1,7 @@
 package tmenier.fr.notifications.services
 
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.utils.logger
 import tmenier.fr.notifications.NotificationFactory
 import tmenier.fr.notifications.TypedNotificationInterfaces
 import tmenier.fr.notifications.dto.NotificationTestResult

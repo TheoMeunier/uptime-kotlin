@@ -1,10 +1,10 @@
 package tmenier.fr.worker
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import tmenier.fr.common.config.SchedulerStrategy
-import tmenier.fr.common.utils.logger
 
 /**
  * The worker only exists to run the background jobs of libs/scheduler. Started with

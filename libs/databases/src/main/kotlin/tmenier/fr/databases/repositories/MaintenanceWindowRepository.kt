@@ -1,9 +1,9 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.StoreMaintenanceWindowDto
 import tmenier.fr.databases.entities.MaintenanceWindowEntity
 import tmenier.fr.databases.mappers.MaintenanceMapper

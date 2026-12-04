@@ -1,5 +1,7 @@
 package tmenier.fr.schedulers.queue
 
+import fr.tmenier.platform.concurrent.shutdownGracefully
+import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
@@ -7,8 +9,6 @@ import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.config.SchedulerStrategy
 import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.common.utils.logger
-import tmenier.fr.common.utils.shutdownGracefully
 import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import tmenier.fr.schedulers.metrics.ProbeCheckMetrics
 import java.net.InetAddress

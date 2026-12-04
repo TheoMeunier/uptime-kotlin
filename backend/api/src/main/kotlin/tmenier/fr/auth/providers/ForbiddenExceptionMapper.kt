@@ -1,5 +1,6 @@
 package tmenier.fr.auth.providers
 
+import fr.tmenier.platform.web.ApiErrorResponse
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.ws.rs.core.Context
@@ -9,7 +10,6 @@ import jakarta.ws.rs.core.UriInfo
 import jakarta.ws.rs.ext.ExceptionMapper
 import jakarta.ws.rs.ext.Provider
 import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.common.exceptions.core.ApiErrorResponse
 
 @Provider
 class ForbiddenExceptionMapper(

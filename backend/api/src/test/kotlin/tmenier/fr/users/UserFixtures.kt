@@ -1,9 +1,9 @@
 package tmenier.fr.users
 
+import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.auth.services.JwtService
-import tmenier.fr.common.bcrypt.BcryptService
 import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.UserRepository

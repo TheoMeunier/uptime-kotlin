@@ -1,8 +1,8 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.util.UUID
 

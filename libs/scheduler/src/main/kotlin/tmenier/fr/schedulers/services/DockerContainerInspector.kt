@@ -2,6 +2,7 @@ package tmenier.fr.schedulers.services
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.platform.http.HttpClientFactory
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
@@ -11,7 +12,6 @@ import java.net.URI
 import java.net.URISyntaxException
 import java.net.URLEncoder
 import java.net.UnixDomainSocketAddress
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.ByteBuffer
@@ -45,6 +45,7 @@ fun interface DockerContainerInspector {
 @ApplicationScoped
 class DockerEngineContainerInspector(
     private val objectMapper: ObjectMapper,
+    private val httpClientFactory: HttpClientFactory,
 ) : DockerContainerInspector {
     override fun inspect(
         content: ProbeContent.DockerContainer,
@@ -54,7 +55,7 @@ class DockerEngineContainerInspector(
         require(containerName.isNotEmpty()) { "Container name is required" }
         val path = "/containers/${URLEncoder.encode(containerName, StandardCharsets.UTF_8)}/json"
 
-        val response = DockerEngineTransport.get(content.dockerHost, path, timeout)
+        val response = DockerEngineTransport.get(httpClientFactory, content.dockerHost, path, timeout)
 
         return when (response.status) {
             200 -> {
@@ -106,13 +107,14 @@ object DockerEngineTransport {
     private val IO_EXECUTOR = Executors.newVirtualThreadPerTaskExecutor()
 
     fun get(
+        httpClientFactory: HttpClientFactory,
         dockerHost: String,
         path: String,
         timeout: Duration,
     ): RawHttpResponse =
         when (val host = DockerHost.parse(dockerHost)) {
             is DockerHost.Unix -> unixGet(host.socket, path, timeout)
-            is DockerHost.Http -> httpGet(host.baseUri, path, timeout)
+            is DockerHost.Http -> httpGet(httpClientFactory, host.baseUri, path, timeout)
         }
 
     fun errorMessage(
@@ -125,14 +127,13 @@ object DockerEngineTransport {
             ?: String(body, StandardCharsets.UTF_8).trim().take(MAX_ERROR_LENGTH)
 
     private fun httpGet(
+        httpClientFactory: HttpClientFactory,
         baseUri: URI,
         path: String,
         timeout: Duration,
     ): RawHttpResponse =
-        HttpClient
-            .newBuilder()
-            .connectTimeout(timeout)
-            .build()
+        httpClientFactory
+            .create(followRedirects = false, ignoreCertificateErrors = false, connectTimeout = timeout)
             .use { client ->
                 val request =
                     HttpRequest

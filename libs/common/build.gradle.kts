@@ -1,5 +1,5 @@
 dependencies {
-    implementation(libs.bcrypt)
+    implementation(project(":libs:platform"))
     implementation(libs.jackson.module.kotlin)
     implementation(libs.quarkus.rest.jackson)
     implementation(libs.quarkus.hibernate.validator)

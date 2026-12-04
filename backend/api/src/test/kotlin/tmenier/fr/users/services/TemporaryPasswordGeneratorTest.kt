@@ -1,9 +1,9 @@
 package tmenier.fr.users.services
 
+import fr.tmenier.platform.crypto.SecureRandomService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.security.SecureRandomService
 
 class TemporaryPasswordGeneratorTest {
     private val generator = TemporaryPasswordGenerator(SecureRandomService())

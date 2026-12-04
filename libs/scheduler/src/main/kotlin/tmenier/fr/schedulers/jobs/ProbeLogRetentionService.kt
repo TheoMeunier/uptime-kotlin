@@ -1,9 +1,9 @@
 package tmenier.fr.schedulers.jobs
 
+import fr.tmenier.platform.logging.logger
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.scheduler.Scheduled
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository

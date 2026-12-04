@@ -1,10 +1,10 @@
 package tmenier.fr.twofactor.services
 
+import fr.tmenier.platform.crypto.SecureRandomService
+import fr.tmenier.platform.crypto.Sha256
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.exceptions.twofactor.MfaChallengeInvalidException
 import tmenier.fr.common.exceptions.twofactor.TooManyTwoFactorAttemptsException
-import tmenier.fr.common.security.SecureRandomService
-import tmenier.fr.common.utils.Sha256
 import tmenier.fr.databases.entities.MfaChallengeEntity
 import tmenier.fr.databases.repositories.MfaChallengeRepository
 import java.time.Duration

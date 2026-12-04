@@ -1,11 +1,11 @@
 package tmenier.fr.auth.services
 
+import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.Startup
 import io.smallrye.jwt.util.KeyUtils
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.encryption.EncryptionService
-import tmenier.fr.common.utils.logger
 import tmenier.fr.databases.repositories.JwtSigningKeyRepository
 import tmenier.fr.databases.repositories.StoredJwtSigningKey
 import java.security.KeyPair

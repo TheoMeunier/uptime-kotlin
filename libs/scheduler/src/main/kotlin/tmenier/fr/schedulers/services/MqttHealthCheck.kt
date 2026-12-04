@@ -1,9 +1,11 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.platform.http.HttpClientFactory
+import fr.tmenier.platform.http.InsecureTls
+import fr.tmenier.platform.logging.describe
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.utils.MqttUrl
-import tmenier.fr.common.utils.describe
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.EOFException
@@ -45,8 +47,7 @@ class MqttTimeoutException(
 
 @ApplicationScoped
 class SocketMqttHealthCheck(
-    private val sslCertificateService: SslCertificateService,
-    private val httpClientFactory: ProbeHttpClientFactory,
+    private val httpClientFactory: HttpClientFactory,
 ) : MqttHealthCheck {
     override fun check(
         content: ProbeContent.Mqtt,
@@ -88,7 +89,7 @@ class SocketMqttHealthCheck(
             if (url.tls) {
                 val factory =
                     if (ignoreCertificateErrors) {
-                        sslCertificateService.createInsecureSSLContext().socketFactory
+                        InsecureTls.sslContext().socketFactory
                     } else {
                         SSLSocketFactory.getDefault() as SSLSocketFactory
                     }
@@ -237,7 +238,7 @@ internal class WebSocketMqttTransport private constructor(
         private const val SUBPROTOCOL = "mqtt"
 
         fun open(
-            httpClientFactory: ProbeHttpClientFactory,
+            httpClientFactory: HttpClientFactory,
             url: MqttUrl,
             ignoreCertificateErrors: Boolean,
             timeout: Duration,

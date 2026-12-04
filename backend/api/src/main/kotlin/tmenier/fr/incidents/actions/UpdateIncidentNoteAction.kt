@@ -1,8 +1,8 @@
 package tmenier.fr.incidents.actions
 
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.common.NotFoundException
 import tmenier.fr.databases.dtos.IncidentDto
 import tmenier.fr.databases.mappers.IncidentMapper
 import tmenier.fr.databases.repositories.IncidentRepository
