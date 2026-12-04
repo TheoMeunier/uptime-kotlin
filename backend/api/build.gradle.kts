@@ -20,4 +20,5 @@ dependencies {
     // Tests
     testImplementation(libs.quarkus.junit5)
     testImplementation(libs.rest.assured)
+    testImplementation(libs.archunit)
 }
