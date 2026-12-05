@@ -2,11 +2,11 @@ package fr.tmenier.core.notifications.service
 
 import fr.tmenier.databases.notifications.model.NotificationEvent
 import fr.tmenier.databases.notifications.repositories.NotificationTaskRepository
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -16,7 +16,7 @@ class NotificationService(
     private val notificationTaskRepository: NotificationTaskRepository,
 ) {
     fun announce(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         checkTaskId: UUID,
         result: ProbeResult,
         at: Instant,
@@ -76,7 +76,7 @@ class NotificationService(
     }
 
     private fun applyAnnouncedStatus(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         announced: ProbeMonitorLogStatus,
         at: Instant,
     ) {

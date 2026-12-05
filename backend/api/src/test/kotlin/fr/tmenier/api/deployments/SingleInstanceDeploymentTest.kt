@@ -3,6 +3,8 @@ package fr.tmenier.api.deployments
 import fr.tmenier.core.auth.jobs.RefreshTokenPurgeJob
 import fr.tmenier.core.maintenances.jobs.MaintenanceMaterialiserJob
 import fr.tmenier.core.notifications.jobs.NotificationRetryJob
+import fr.tmenier.core.probes.execution.SchedulerStrategy
+import fr.tmenier.core.probes.jobs.ProbeLogRetentionJob
 import io.quarkus.arc.Arc
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -13,8 +15,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.config.SchedulerStrategy
-import tmenier.fr.schedulers.jobs.ProbeLogRetentionService
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -86,7 +86,7 @@ class SingleInstanceDeploymentTest {
         listOf(
             MaintenanceMaterialiserJob::class.java,
             RefreshTokenPurgeJob::class.java,
-            ProbeLogRetentionService::class.java,
+            ProbeLogRetentionJob::class.java,
             NotificationRetryJob::class.java,
         ).forEach { job ->
             assertNotNull(Arc.container().instance(job).get(), "${job.simpleName} must run in a single-instance deployment")

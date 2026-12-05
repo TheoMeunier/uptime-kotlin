@@ -3,7 +3,7 @@ package fr.tmenier.databases.notifications.mappers
 import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
@@ -15,7 +15,7 @@ class NotificationMapperTest {
         NotificationsChannelEntity().apply {
             id = UUID.randomUUID()
             name = "SMTP"
-            type = NotificationChannelsEnum.MAIL
+            type = NotificationChannel.MAIL
             content =
                 ObjectMapper().readTree(
                     """
@@ -68,7 +68,7 @@ class NotificationMapperTest {
     }
 
     private fun channel(
-        type: NotificationChannelsEnum,
+        type: NotificationChannel,
         json: String,
     ) = NotificationsChannelEntity().apply {
         id = UUID.randomUUID()
@@ -80,10 +80,10 @@ class NotificationMapperTest {
 
     private val webhookChannels =
         listOf(
-            channel(NotificationChannelsEnum.DISCORD, """{"webhookUrl":"https://discord.com/api/webhooks/1/secret","username":null}"""),
-            channel(NotificationChannelsEnum.SLACK, """{"webhookUrl":"https://hooks.slack.com/services/T/B/secret","username":null}"""),
-            channel(NotificationChannelsEnum.TEAMS, """{"webhookUrl":"https://example.webhook.office.com/secret","username":null}"""),
-            channel(NotificationChannelsEnum.WEBHOOK, """{"method":"POST","url":"https://example.com/hook?token=secret"}"""),
+            channel(NotificationChannel.DISCORD, """{"webhookUrl":"https://discord.com/api/webhooks/1/secret","username":null}"""),
+            channel(NotificationChannel.SLACK, """{"webhookUrl":"https://hooks.slack.com/services/T/B/secret","username":null}"""),
+            channel(NotificationChannel.TEAMS, """{"webhookUrl":"https://example.webhook.office.com/secret","username":null}"""),
+            channel(NotificationChannel.WEBHOOK, """{"method":"POST","url":"https://example.com/hook?token=secret"}"""),
         )
 
     @Test

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.platform.json.Json
 
 object NotificationContentMapper {
@@ -15,7 +15,7 @@ object NotificationContentMapper {
         isPassword: Boolean = true,
     ): NotificationContent {
         val node = notification.content?.deepCopy<JsonNode>()
-        if (notification.type == NotificationChannelsEnum.MAIL && isPassword) (node as ObjectNode).remove("password")
+        if (notification.type == NotificationChannel.MAIL && isPassword) (node as ObjectNode).remove("password")
         val content = objectMapper.treeToValue(node, contentClass(notification.type))
 
         // The password is write-only for Jackson: take it straight from the stored JSON rather than relying on the conversion.
@@ -46,35 +46,35 @@ object NotificationContentMapper {
             else -> content
         }
 
-    private fun contentClass(type: NotificationChannelsEnum): Class<out NotificationContent> =
+    private fun contentClass(type: NotificationChannel): Class<out NotificationContent> =
         when (type) {
-            NotificationChannelsEnum.DISCORD -> NotificationContent.Discord::class.java
-            NotificationChannelsEnum.TEAMS -> NotificationContent.Teams::class.java
-            NotificationChannelsEnum.SLACK -> NotificationContent.Slack::class.java
-            NotificationChannelsEnum.MAIL -> NotificationContent.Mail::class.java
-            NotificationChannelsEnum.WEBHOOK -> NotificationContent.Webhook::class.java
-            NotificationChannelsEnum.TELEGRAM -> NotificationContent.Telegram::class.java
-            NotificationChannelsEnum.NTFY -> NotificationContent.Ntfy::class.java
-            NotificationChannelsEnum.GOTIFY -> NotificationContent.Gotify::class.java
-            NotificationChannelsEnum.WEB_PUSH -> NotificationContent.WebPush::class.java
-            NotificationChannelsEnum.PAGERDUTY -> NotificationContent.PagerDuty::class.java
-            NotificationChannelsEnum.MATRIX -> NotificationContent.Matrix::class.java
+            NotificationChannel.DISCORD -> NotificationContent.Discord::class.java
+            NotificationChannel.TEAMS -> NotificationContent.Teams::class.java
+            NotificationChannel.SLACK -> NotificationContent.Slack::class.java
+            NotificationChannel.MAIL -> NotificationContent.Mail::class.java
+            NotificationChannel.WEBHOOK -> NotificationContent.Webhook::class.java
+            NotificationChannel.TELEGRAM -> NotificationContent.Telegram::class.java
+            NotificationChannel.NTFY -> NotificationContent.Ntfy::class.java
+            NotificationChannel.GOTIFY -> NotificationContent.Gotify::class.java
+            NotificationChannel.WEB_PUSH -> NotificationContent.WebPush::class.java
+            NotificationChannel.PAGERDUTY -> NotificationContent.PagerDuty::class.java
+            NotificationChannel.MATRIX -> NotificationContent.Matrix::class.java
         }
 
-    fun toEntity(content: NotificationContent): Pair<JsonNode, NotificationChannelsEnum> {
+    fun toEntity(content: NotificationContent): Pair<JsonNode, NotificationChannel> {
         val type =
             when (content) {
-                is NotificationContent.Discord -> NotificationChannelsEnum.DISCORD
-                is NotificationContent.Teams -> NotificationChannelsEnum.TEAMS
-                is NotificationContent.Slack -> NotificationChannelsEnum.SLACK
-                is NotificationContent.Mail -> NotificationChannelsEnum.MAIL
-                is NotificationContent.Webhook -> NotificationChannelsEnum.WEBHOOK
-                is NotificationContent.Telegram -> NotificationChannelsEnum.TELEGRAM
-                is NotificationContent.Ntfy -> NotificationChannelsEnum.NTFY
-                is NotificationContent.Gotify -> NotificationChannelsEnum.GOTIFY
-                is NotificationContent.WebPush -> NotificationChannelsEnum.WEB_PUSH
-                is NotificationContent.PagerDuty -> NotificationChannelsEnum.PAGERDUTY
-                is NotificationContent.Matrix -> NotificationChannelsEnum.MATRIX
+                is NotificationContent.Discord -> NotificationChannel.DISCORD
+                is NotificationContent.Teams -> NotificationChannel.TEAMS
+                is NotificationContent.Slack -> NotificationChannel.SLACK
+                is NotificationContent.Mail -> NotificationChannel.MAIL
+                is NotificationContent.Webhook -> NotificationChannel.WEBHOOK
+                is NotificationContent.Telegram -> NotificationChannel.TELEGRAM
+                is NotificationContent.Ntfy -> NotificationChannel.NTFY
+                is NotificationContent.Gotify -> NotificationChannel.GOTIFY
+                is NotificationContent.WebPush -> NotificationChannel.WEB_PUSH
+                is NotificationContent.PagerDuty -> NotificationChannel.PAGERDUTY
+                is NotificationContent.Matrix -> NotificationChannel.MATRIX
             }
         val jsonNode = objectMapper.valueToTree<JsonNode>(content)
         if (content is NotificationContent.Mail && content.password != null) {

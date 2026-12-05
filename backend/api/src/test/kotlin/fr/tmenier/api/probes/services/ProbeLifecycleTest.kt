@@ -1,15 +1,15 @@
 package fr.tmenier.api.probes.services
 
+import fr.tmenier.databases.probes.dtos.StoreProbeDto
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeContent
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -21,7 +21,7 @@ class ProbeLifecycleTest {
         alertedStatus: ProbeMonitorLogStatus = ProbeMonitorLogStatus.SUCCESS,
         nextAlertAt: Instant? = null,
         alertRepeatCount: Int = 0,
-    ) = ProbesEntity().apply {
+    ) = ProbeEntity().apply {
         id = UUID.randomUUID()
         name = "before"
         interval = 60
@@ -37,7 +37,7 @@ class ProbeLifecycleTest {
     }
 
     private fun edit(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         enabled: Boolean = probe.enabled,
         alertRepeatSeconds: Int = 0,
     ) = StoreProbeDto(

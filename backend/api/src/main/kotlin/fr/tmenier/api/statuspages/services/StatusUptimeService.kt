@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages.services
 
+import fr.tmenier.databases.probes.repositories.ProbeLogRollupRepository
 import fr.tmenier.databases.statuspages.dtos.ProbeUptimeBarDto
 import fr.tmenier.databases.statuspages.dtos.PublicStatusUptimeDto
 import fr.tmenier.databases.statuspages.dtos.UptimeBucketDto
@@ -8,7 +9,6 @@ import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime

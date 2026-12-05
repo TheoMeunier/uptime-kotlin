@@ -3,7 +3,11 @@ package fr.tmenier.core.notifications.channels.email
 import fr.tmenier.core.notifications.channels.email.EmailTemplate.Row
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.databases.probes.model.SmtpSecurity
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import fr.tmenier.platform.time.toHumanReadable
@@ -17,10 +21,6 @@ import io.vertx.ext.mail.StartTLSOptions
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.jboss.logging.Logger
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.SmtpSecurity
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 import java.time.Instant
 
@@ -78,7 +78,7 @@ class EmailNotificationService(
         logger.info("Test mail sent successfully to ${content.to}")
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.MAIL.name
+    override fun getNotificationType() = NotificationChannel.MAIL.name
 
     internal fun failureEmail(
         probe: ProbeDTO,

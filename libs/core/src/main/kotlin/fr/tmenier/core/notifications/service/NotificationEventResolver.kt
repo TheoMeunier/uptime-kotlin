@@ -1,8 +1,8 @@
 package fr.tmenier.core.notifications.service
 
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 
 @ApplicationScoped
 class NotificationEventResolver {

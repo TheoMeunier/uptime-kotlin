@@ -1,15 +1,15 @@
 package fr.tmenier.api.deployments
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.databases.probes.dtos.StoreProbeCheckTaskDto
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.repositories.ProbeCheckTaskRepository
+import fr.tmenier.databases.probes.repositories.WorkerHeartbeatRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.StoreProbeCheckTaskDto
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
-import tmenier.fr.databases.repositories.WorkerHeartbeatRepository
 import java.time.Instant
 import java.util.UUID
 
@@ -42,7 +42,7 @@ class QueueFixtures(
         currentStatus: ProbeMonitorLogStatus = ProbeMonitorLogStatus.SUCCESS,
     ): UUID {
         val probe =
-            ProbesEntity().apply {
+            ProbeEntity().apply {
                 id = UUID.randomUUID()
                 name = "it-$region-$port"
                 interval = intervalSeconds

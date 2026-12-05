@@ -202,7 +202,7 @@ class BackupFixtures(
     @Transactional
     fun probeCount(prefix: String): Int =
         em
-            .createQuery("SELECT COUNT(p) FROM ProbesEntity p WHERE p.name LIKE :name", Long::class.javaObjectType)
+            .createQuery("SELECT COUNT(p) FROM ProbeEntity p WHERE p.name LIKE :name", Long::class.javaObjectType)
             .setParameter("name", "$prefix%")
             .singleResult
             .toInt()
@@ -211,7 +211,7 @@ class BackupFixtures(
     fun probeChannels(probeName: String): List<String> =
         em
             .createQuery(
-                "SELECT n.name FROM ProbesEntity p JOIN p.notifications n WHERE p.name = :name ORDER BY n.name",
+                "SELECT n.name FROM ProbeEntity p JOIN p.notifications n WHERE p.name = :name ORDER BY n.name",
                 String::class.java,
             ).setParameter("name", probeName)
             .resultList

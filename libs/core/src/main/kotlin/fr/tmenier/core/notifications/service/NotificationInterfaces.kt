@@ -1,7 +1,7 @@
 package fr.tmenier.core.notifications.service
 
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.databases.dtos.ProbeDTO
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeResult
 import java.time.Duration
 
 interface NotificationInterfaces {

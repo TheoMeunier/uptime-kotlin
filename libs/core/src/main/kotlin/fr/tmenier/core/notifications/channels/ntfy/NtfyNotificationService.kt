@@ -5,13 +5,13 @@ import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.core.notifications.service.OutageWindow
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 import java.time.Instant
 
@@ -65,7 +65,7 @@ class NtfyNotificationService(
         send(content, buildPayload(content.topic, "Test notification", result, PRIORITY_DEFAULT, "information_source"))
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.NTFY.name
+    override fun getNotificationType() = NotificationChannel.NTFY.name
 
     internal fun buildPayload(
         topic: String,

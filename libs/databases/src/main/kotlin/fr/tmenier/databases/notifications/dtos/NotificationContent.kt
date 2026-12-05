@@ -1,9 +1,9 @@
 package fr.tmenier.databases.notifications.dtos
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import fr.tmenier.databases.probes.model.HttpMethod
+import fr.tmenier.databases.probes.model.SmtpSecurity
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.common.enums.monitors.HttpMethodEnum
-import tmenier.fr.common.enums.monitors.SmtpSecurity
 
 @RegisterForReflection
 sealed interface NotificationContent {
@@ -15,7 +15,7 @@ sealed interface NotificationContent {
 
     @RegisterForReflection
     data class Webhook(
-        val method: HttpMethodEnum,
+        val method: HttpMethod,
         val url: String,
     ) : NotificationContent
 

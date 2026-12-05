@@ -5,14 +5,14 @@ import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.core.notifications.service.OutageWindow
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 import java.time.Instant
 
@@ -68,7 +68,7 @@ class TelegramNotificationService(
         send(content, buildMessage("🔵", "Test notification", "Test notification", ProbeMonitorLogStatus.SUCCESS, Instant.now()))
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.TELEGRAM.name
+    override fun getNotificationType() = NotificationChannel.TELEGRAM.name
 
     internal fun buildMessage(
         emoji: String,

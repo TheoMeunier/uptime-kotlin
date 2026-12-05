@@ -1,6 +1,7 @@
 package fr.tmenier.databases.maintenances.entities
 
 import fr.tmenier.databases.maintenances.model.MaintenanceRecurrence
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column
@@ -16,7 +17,6 @@ import jakarta.persistence.OneToMany
 import jakarta.persistence.Table
 import org.hibernate.annotations.CreationTimestamp
 import org.hibernate.annotations.UpdateTimestamp
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -61,7 +61,7 @@ class MaintenanceWindowEntity : PanacheEntityBase {
         joinColumns = [JoinColumn("maintenance_window_id")],
         inverseJoinColumns = [JoinColumn("probe_id")],
     )
-    var probes: MutableSet<ProbesEntity> = mutableSetOf()
+    var probes: MutableSet<ProbeEntity> = mutableSetOf()
 
     @OneToMany(mappedBy = "window", cascade = [CascadeType.REMOVE], fetch = FetchType.LAZY)
     var occurrences: MutableList<MaintenanceOccurrenceEntity> = mutableListOf()

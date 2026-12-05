@@ -3,9 +3,9 @@ package fr.tmenier.databases.notifications.mappers
 import com.fasterxml.jackson.databind.JsonNode
 import fr.tmenier.databases.notifications.dtos.NotificationQueueDto
 import fr.tmenier.databases.notifications.entities.NotificationTaskEntity
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.json.Json
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.databases.mappers.ProbeMapper
 import java.time.Duration
 
 object NotificationTaskMapper {

@@ -1,6 +1,7 @@
 package fr.tmenier.api.probes.resources
 
 import fr.tmenier.api.settings.actions.PreviewLogRetentionAction
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.settings.dtos.LogRetentionPreviewDto
 import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.databases.users.model.UserRole
@@ -13,7 +14,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/logs/retention-preview")

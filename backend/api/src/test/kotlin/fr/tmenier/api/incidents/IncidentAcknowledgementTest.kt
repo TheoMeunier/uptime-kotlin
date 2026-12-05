@@ -4,8 +4,14 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.AcknowledgeIncidentAction
 import fr.tmenier.api.incidents.actions.UpdateIncidentNoteAction
 import fr.tmenier.api.incidents.requests.UpdateIncidentNoteRequest
+import fr.tmenier.core.probes.service.SaveProbeMonitor
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus.FAILURE
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus.SUCCESS
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.web.ApiException
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
@@ -23,12 +29,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.FAILURE
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.SUCCESS
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -170,11 +170,11 @@ class AcknowledgementFixtures(
         probeId: UUID,
         seconds: Int,
     ) {
-        em.find(ProbesEntity::class.java, probeId).alertRepeatSeconds = seconds
+        em.find(ProbeEntity::class.java, probeId).alertRepeatSeconds = seconds
     }
 
     @Transactional
-    fun alertRepeatCount(probeId: UUID): Int = em.find(ProbesEntity::class.java, probeId).alertRepeatCount
+    fun alertRepeatCount(probeId: UUID): Int = em.find(ProbeEntity::class.java, probeId).alertRepeatCount
 
     /** A check that read the open incident just before the API acknowledged it, then closes it. */
     @Transactional

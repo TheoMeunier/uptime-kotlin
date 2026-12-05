@@ -3,11 +3,11 @@ package fr.tmenier.databases.maintenances.repositories
 import fr.tmenier.databases.maintenances.dtos.SaveMaintenanceWindowDto
 import fr.tmenier.databases.maintenances.entities.MaintenanceWindowEntity
 import fr.tmenier.databases.maintenances.mappers.MaintenanceMapper
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @ApplicationScoped

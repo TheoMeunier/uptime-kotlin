@@ -1,11 +1,11 @@
 package fr.tmenier.api.deployments
 
+import fr.tmenier.core.probes.execution.SchedulerStrategy
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.inject.Inject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.config.SchedulerStrategy
 import java.time.Instant
 
 @QuarkusTest

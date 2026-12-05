@@ -21,17 +21,17 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolSnmpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolSqlServerRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolTcpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolWebSocketUpgradeRequest
+import fr.tmenier.core.probes.checks.mqtt.MqttUrl
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeContent
+import fr.tmenier.databases.probes.model.SftpAuthMethod
+import fr.tmenier.databases.probes.model.SnmpAuthProtocol
+import fr.tmenier.databases.probes.model.SnmpCondition
+import fr.tmenier.databases.probes.model.SnmpPrivProtocol
+import fr.tmenier.databases.probes.model.SnmpVersion
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.BadRequestException
-import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.enums.monitors.SftpAuthMethod
-import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
-import tmenier.fr.common.enums.monitors.SnmpCondition
-import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
-import tmenier.fr.common.enums.monitors.SnmpVersion
-import tmenier.fr.common.utils.MqttUrl
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.URI
 
 @ApplicationScoped

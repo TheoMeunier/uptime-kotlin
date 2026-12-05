@@ -1,10 +1,10 @@
 package fr.tmenier.api.probes.actions
 
 import fr.tmenier.api.probes.services.ProbeLifecycleService
+import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.ProbePushStateRepository
 import java.util.UUID
 
 @ApplicationScoped

@@ -8,6 +8,7 @@ import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.incidents.model.IncidentEventType.CLOSED
 import fr.tmenier.databases.incidents.model.IncidentEventType.OPENED
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -20,7 +21,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -123,14 +123,14 @@ class RecentEventsFixtures(
         endedAt: Instant? = null,
         reason: IncidentClosedReason = IncidentClosedReason.RECOVERY,
     ) {
-        val probe = em.find(ProbesEntity::class.java, probeId)
+        val probe = em.find(ProbeEntity::class.java, probeId)
         incidentRepository.open(probe, startedAt = startedAt, confirmedAt = startedAt, message = "down at $startedAt", checkTaskId = null)
         endedAt?.let { incidentRepository.close(probeId, it, reason) }
     }
 
     @Transactional
     fun disable(probeId: UUID) {
-        em.find(ProbesEntity::class.java, probeId).enabled = false
+        em.find(ProbeEntity::class.java, probeId).enabled = false
     }
 
     @Transactional

@@ -1,5 +1,8 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.databases.probes.mappers.ProbeContentMapper
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
@@ -12,9 +15,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.mappers.ProbeContentMapper
-import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/edit")

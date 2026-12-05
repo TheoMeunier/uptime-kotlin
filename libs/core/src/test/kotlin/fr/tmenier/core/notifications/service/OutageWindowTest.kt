@@ -1,9 +1,9 @@
 package fr.tmenier.core.notifications.service
 
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import java.time.Duration
 import java.time.Instant
 

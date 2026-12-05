@@ -2,6 +2,8 @@ package fr.tmenier.databases.notifications.entities
 
 import com.fasterxml.jackson.databind.JsonNode
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.QueueJobStatus
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -15,8 +17,6 @@ import jakarta.persistence.Table
 import org.hibernate.annotations.CreationTimestamp
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
-import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -76,5 +76,5 @@ class NotificationTaskEntity : PanacheEntityBase {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "probe_id", nullable = false)
-    lateinit var probe: ProbesEntity
+    lateinit var probe: ProbeEntity
 }

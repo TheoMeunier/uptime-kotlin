@@ -1,7 +1,8 @@
 package fr.tmenier.databases.notifications.entities
 
 import com.fasterxml.jackson.databind.JsonNode
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -13,7 +14,6 @@ import org.hibernate.annotations.CreationTimestamp
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.annotations.UpdateTimestamp
 import org.hibernate.type.SqlTypes
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -28,7 +28,7 @@ class NotificationsChannelEntity : PanacheEntityBase {
     lateinit var name: String
 
     @Column(nullable = false)
-    var type: NotificationChannelsEnum = NotificationChannelsEnum.DISCORD
+    var type: NotificationChannel = NotificationChannel.DISCORD
 
     @Column(name = "is_default", nullable = false)
     var isDefault: Boolean = false
@@ -38,7 +38,7 @@ class NotificationsChannelEntity : PanacheEntityBase {
     var content: JsonNode? = null
 
     @ManyToMany(mappedBy = "notifications", fetch = FetchType.LAZY)
-    var probes: MutableSet<ProbesEntity> = mutableSetOf()
+    var probes: MutableSet<ProbeEntity> = mutableSetOf()
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

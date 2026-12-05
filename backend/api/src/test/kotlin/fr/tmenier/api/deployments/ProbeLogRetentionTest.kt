@@ -1,6 +1,11 @@
 package fr.tmenier.api.deployments
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.core.probes.jobs.ProbeLogRetentionJob
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.entities.ProbeMonitorLogEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.settings.repositories.InstanceSettingsRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -12,11 +17,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.entities.ProbesMonitorsLogEntity
-import tmenier.fr.schedulers.jobs.ProbeLogRetentionService
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -28,7 +28,7 @@ class ProbeLogRetentionTest {
     lateinit var fixtures: RetentionFixtures
 
     @Inject
-    lateinit var retention: ProbeLogRetentionService
+    lateinit var retention: ProbeLogRetentionJob
 
     @Inject
     lateinit var rollups: RollupFixtures
@@ -144,7 +144,7 @@ class RetentionFixtures(
         now: Instant,
     ): UUID {
         val probe =
-            ProbesEntity().apply {
+            ProbeEntity().apply {
                 id = UUID.randomUUID()
                 name = "it-retention-${id.toString().take(8)}"
                 interval = 3_600
@@ -160,7 +160,7 @@ class RetentionFixtures(
 
         ageInDays.forEach { days ->
             em.persist(
-                ProbesMonitorsLogEntity().apply {
+                ProbeMonitorLogEntity().apply {
                     id = UUID.randomUUID()
                     status = ProbeMonitorLogStatus.SUCCESS
                     message = "it"

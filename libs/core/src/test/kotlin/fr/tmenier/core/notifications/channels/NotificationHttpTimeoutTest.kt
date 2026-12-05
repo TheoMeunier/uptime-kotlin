@@ -15,6 +15,7 @@ import fr.tmenier.core.notifications.channels.webpush.WebPushNotificationService
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
+import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import fr.tmenier.platform.time.DisplayDateFormatter
@@ -24,7 +25,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import java.net.InetSocketAddress
 import java.net.http.HttpTimeoutException
 import java.time.Duration
@@ -139,7 +139,7 @@ class NotificationHttpTimeoutTest {
     @Test
     fun `generic webhook gives up on a receiver that never answers`() =
         assertTimesOut {
-            WebhookNotificationService(http).sendTest(NotificationContent.Webhook(HttpMethodEnum.POST, url))
+            WebhookNotificationService(http).sendTest(NotificationContent.Webhook(HttpMethod.POST, url))
         }
 
     @Test

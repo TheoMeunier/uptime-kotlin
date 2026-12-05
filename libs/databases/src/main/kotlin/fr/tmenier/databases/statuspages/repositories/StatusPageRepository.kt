@@ -1,5 +1,6 @@
 package fr.tmenier.databases.statuspages.repositories
 
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.statuspages.dtos.SaveStatusPageDto
 import fr.tmenier.databases.statuspages.dtos.SaveStatusPageGroupDto
 import fr.tmenier.databases.statuspages.entities.StatusPageEntity
@@ -9,7 +10,6 @@ import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import io.quarkus.panache.common.Sort
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Instant
 import java.util.UUID
 

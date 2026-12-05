@@ -1,5 +1,8 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.databases.probes.entities.ProbeMonitorLogEntity
+import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.csv.CsvCell
 import jakarta.annotation.security.RolesAllowed
@@ -10,9 +13,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.entities.ProbesMonitorsLogEntity
-import tmenier.fr.databases.repositories.ProbeMonitorRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/logs/export")
@@ -38,7 +38,7 @@ class ExportProbeLogsResource(
             .build()
     }
 
-    private fun buildCsv(logs: List<ProbesMonitorsLogEntity>): String {
+    private fun buildCsv(logs: List<ProbeMonitorLogEntity>): String {
         val rows =
             logs.map { log ->
                 listOf(

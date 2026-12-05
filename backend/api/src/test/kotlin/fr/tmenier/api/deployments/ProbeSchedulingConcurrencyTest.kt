@@ -1,6 +1,7 @@
 package fr.tmenier.api.deployments
 
 import fr.tmenier.databases.locks.repositories.AdvisoryLockRepository
+import fr.tmenier.databases.probes.repositories.ProbeCheckTaskRepository
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -9,7 +10,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors

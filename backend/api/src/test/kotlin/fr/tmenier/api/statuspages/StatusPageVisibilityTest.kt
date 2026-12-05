@@ -6,6 +6,9 @@ import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
 import fr.tmenier.api.users.UserFixtures
+import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -17,9 +20,6 @@ import org.hamcrest.Matchers.hasItem
 import org.hamcrest.Matchers.not
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.util.UUID
 

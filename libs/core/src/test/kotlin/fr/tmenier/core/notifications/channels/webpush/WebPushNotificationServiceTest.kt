@@ -4,6 +4,8 @@ import com.sun.net.httpserver.HttpServer
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import fr.tmenier.platform.time.DisplayDateFormatter
@@ -14,8 +16,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.security.KeyPair

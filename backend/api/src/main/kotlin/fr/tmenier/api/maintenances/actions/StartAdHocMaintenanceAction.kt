@@ -3,10 +3,10 @@ package fr.tmenier.api.maintenances.actions
 import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
 import fr.tmenier.databases.maintenances.model.MaintenanceRecurrence
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Clock
 import java.util.UUID
 

@@ -16,6 +16,7 @@ import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
 import fr.tmenier.core.demo.DemoMode
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
@@ -25,7 +26,6 @@ import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import jakarta.validation.Validator
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit

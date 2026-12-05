@@ -1,6 +1,8 @@
 package fr.tmenier.api.probes.resources
 
 import fr.tmenier.api.probes.actions.ReceivePushAction
+import fr.tmenier.databases.probes.model.PushReceiveOutcome
+import fr.tmenier.databases.probes.model.PushSignal
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.POST
@@ -10,8 +12,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.probes.PushReceiveOutcome
-import tmenier.fr.common.enums.probes.PushSignal
 
 @Path("/api/push/{token}")
 @Produces(MediaType.APPLICATION_JSON)

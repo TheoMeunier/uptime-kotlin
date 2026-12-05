@@ -4,14 +4,14 @@ import fr.tmenier.databases.notifications.dtos.NotificationQueueDto
 import fr.tmenier.databases.notifications.entities.NotificationTaskEntity
 import fr.tmenier.databases.notifications.mappers.NotificationTaskMapper
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.databases.probes.model.QueueJobStatus
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -21,7 +21,7 @@ class NotificationTaskRepository(
     private val em: EntityManager,
 ) : PanacheRepositoryBase<NotificationTaskEntity, UUID> {
     fun enqueueDeliveries(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         checkTaskId: UUID,
         result: ProbeResult,
         event: NotificationEvent,
@@ -49,7 +49,7 @@ class NotificationTaskRepository(
         bringForwardWaitingRetries(probe)
     }
 
-    private fun bringForwardWaitingRetries(probe: ProbesEntity) {
+    private fun bringForwardWaitingRetries(probe: ProbeEntity) {
         em
             .createNativeQuery(
                 """

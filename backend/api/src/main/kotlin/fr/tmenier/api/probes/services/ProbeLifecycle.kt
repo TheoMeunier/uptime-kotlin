@@ -1,9 +1,9 @@
 package fr.tmenier.api.probes.services
 
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.mappers.ProbeContentMapper
+import fr.tmenier.databases.probes.dtos.StoreProbeDto
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.mappers.ProbeContentMapper
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import java.time.Instant
 
 object ProbeLifecycle {
@@ -17,7 +17,7 @@ object ProbeLifecycle {
     )
 
     fun applyEdit(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         dto: StoreProbeDto,
         now: Instant,
     ): EditEffects {
@@ -39,7 +39,7 @@ object ProbeLifecycle {
     }
 
     fun applySwitch(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         enabled: Boolean,
         now: Instant,
     ): SwitchEffects {
@@ -57,7 +57,7 @@ object ProbeLifecycle {
     }
 
     private fun applyAlertRepeat(
-        probe: ProbesEntity,
+        probe: ProbeEntity,
         alertRepeatSeconds: Int,
         now: Instant,
     ) {

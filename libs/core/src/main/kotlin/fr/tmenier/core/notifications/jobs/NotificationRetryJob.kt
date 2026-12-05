@@ -3,7 +3,8 @@ package fr.tmenier.core.notifications.jobs
 import fr.tmenier.core.notifications.exceptions.NotificationRateLimitedException
 import fr.tmenier.core.notifications.metrics.NotificationMetrics
 import fr.tmenier.core.notifications.service.NotificationDispatcher
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.core.probes.execution.SchedulerStrategy
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.notifications.repositories.NotificationTaskRepository
 import fr.tmenier.platform.concurrent.shutdownGracefully
 import fr.tmenier.platform.logging.logger
@@ -11,7 +12,6 @@ import io.quarkus.scheduler.Scheduled
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.config.SchedulerStrategy
 import java.net.InetAddress
 import java.time.Duration
 import java.util.concurrent.Executors
@@ -71,7 +71,7 @@ class NotificationRetryJob(
             try {
                 executor.submit {
                     watchdog.started(id)
-                    var channel: NotificationChannelsEnum? = null
+                    var channel: NotificationChannel? = null
                     try {
                         logger.info { "Starting notification delivery $id" }
                         val delivery = notificationTaskRepository.findByIdWithRelations(id)

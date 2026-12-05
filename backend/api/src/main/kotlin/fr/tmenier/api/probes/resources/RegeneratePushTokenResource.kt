@@ -1,5 +1,6 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.NotFoundException
@@ -9,7 +10,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.repositories.ProbePushStateRepository
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/push/regenerate")

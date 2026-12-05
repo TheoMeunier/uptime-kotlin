@@ -1,10 +1,10 @@
 package fr.tmenier.api.probes.actions
 
+import fr.tmenier.databases.probes.model.ImmediateCheckOutcome
+import fr.tmenier.databases.probes.repositories.ProbeCheckTaskRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.NotFoundException
-import tmenier.fr.common.enums.probes.ImmediateCheckOutcome
-import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @ApplicationScoped

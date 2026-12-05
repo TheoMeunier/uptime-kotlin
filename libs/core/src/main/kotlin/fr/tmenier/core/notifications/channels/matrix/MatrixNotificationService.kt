@@ -5,13 +5,13 @@ import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.core.notifications.service.OutageWindow
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.time.Duration
@@ -76,7 +76,7 @@ class MatrixNotificationService(
         )
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.MATRIX.name
+    override fun getNotificationType() = NotificationChannel.MATRIX.name
 
     internal fun txnId(
         event: String,

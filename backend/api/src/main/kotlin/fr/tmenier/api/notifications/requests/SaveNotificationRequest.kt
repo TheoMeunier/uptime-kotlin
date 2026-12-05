@@ -2,7 +2,9 @@ package fr.tmenier.api.notifications.requests
 
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.model.HttpMethod
+import fr.tmenier.databases.probes.model.SmtpSecurity
 import fr.tmenier.platform.validation.EmailList
 import fr.tmenier.platform.validation.HostnameOrIp
 import io.quarkus.runtime.annotations.RegisterForReflection
@@ -16,8 +18,6 @@ import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import jakarta.validation.groups.Default
 import org.hibernate.validator.constraints.URL
-import tmenier.fr.common.enums.monitors.HttpMethodEnum
-import tmenier.fr.common.enums.monitors.SmtpSecurity
 
 interface OnCreate : Default
 
@@ -43,7 +43,7 @@ abstract class BaseSaveNotificationRequest {
     lateinit var name: String
 
     @field:NotNull(message = "Type notification channel is required")
-    lateinit var notificationType: NotificationChannelsEnum
+    lateinit var notificationType: NotificationChannel
 
     @field:NotNull(message = "Is default is required")
     var isDefault: Boolean? = false
@@ -67,7 +67,7 @@ data class ValidNotificationChannelTeamsRequest(
 data class ValidNotificationChannelWebhookRequest(
     @field:URL(message = "Invalid URL format")
     val url: String,
-    val method: HttpMethodEnum,
+    val method: HttpMethod,
 ) : BaseSaveNotificationRequest()
 
 @RegisterForReflection

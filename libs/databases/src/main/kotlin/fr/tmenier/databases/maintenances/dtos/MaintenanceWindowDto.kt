@@ -1,8 +1,8 @@
 package fr.tmenier.databases.maintenances.dtos
 
 import fr.tmenier.databases.maintenances.model.MaintenanceRecurrence
+import fr.tmenier.databases.probes.dtos.ProbeListDTO
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.databases.dtos.ProbeListDTO
 import java.time.Instant
 import java.util.UUID
 

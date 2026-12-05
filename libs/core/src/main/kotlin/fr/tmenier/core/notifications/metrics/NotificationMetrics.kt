@@ -1,6 +1,6 @@
 package fr.tmenier.core.notifications.metrics
 
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import io.micrometer.core.instrument.Counter
 import io.micrometer.core.instrument.MeterRegistry
 import jakarta.enterprise.context.ApplicationScoped
@@ -10,7 +10,7 @@ class NotificationMetrics(
     private val registry: MeterRegistry,
 ) {
     fun recordDelivery(
-        channel: NotificationChannelsEnum?,
+        channel: NotificationChannel?,
         sent: Boolean,
     ) {
         Counter

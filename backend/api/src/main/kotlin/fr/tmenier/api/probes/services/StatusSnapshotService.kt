@@ -1,9 +1,9 @@
 package fr.tmenier.api.probes.services
 
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
+import fr.tmenier.databases.probes.dtos.ProbeStatusDTO
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.dtos.ProbeStatusDTO
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.security.MessageDigest
 import java.time.Duration
 import java.time.Instant

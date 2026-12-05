@@ -12,7 +12,7 @@ import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
 import fr.tmenier.databases.notifications.mappers.NotificationContentMapper
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.validation.Validation
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -30,7 +30,7 @@ class ResolveNotificationContentServiceTest {
     private fun telegram(botToken: String?) =
         ValidNotificationChannelTelegramRequest(botToken = botToken, chatId = "42").apply {
             name = "Telegram"
-            notificationType = NotificationChannelsEnum.TELEGRAM
+            notificationType = NotificationChannel.TELEGRAM
         }
 
     private fun ntfy(
@@ -43,7 +43,7 @@ class ResolveNotificationContentServiceTest {
         removeAccessToken = remove,
     ).apply {
         name = "ntfy"
-        notificationType = NotificationChannelsEnum.NTFY
+        notificationType = NotificationChannel.NTFY
     }
 
     private fun pagerDuty(
@@ -51,13 +51,13 @@ class ResolveNotificationContentServiceTest {
         severity: String? = null,
     ) = ValidNotificationChannelPagerDutyRequest(routingKey = routingKey, severity = severity).apply {
         name = "PagerDuty"
-        notificationType = NotificationChannelsEnum.PAGERDUTY
+        notificationType = NotificationChannel.PAGERDUTY
     }
 
     private fun gotify(appToken: String?) =
         ValidNotificationChannelGotifyRequest(serverUrl = " https://push.example.com/ ", appToken = appToken).apply {
             name = "Gotify"
-            notificationType = NotificationChannelsEnum.GOTIFY
+            notificationType = NotificationChannel.GOTIFY
         }
 
     private fun matrix(accessToken: String?) =
@@ -67,7 +67,7 @@ class ResolveNotificationContentServiceTest {
             roomId = " !room:example.org ",
         ).apply {
             name = "Matrix"
-            notificationType = NotificationChannelsEnum.MATRIX
+            notificationType = NotificationChannel.MATRIX
         }
 
     private fun stored(content: NotificationContent) =
@@ -196,7 +196,7 @@ class ResolveNotificationContentServiceTest {
     private fun webPush(vararg browsers: WebPushSubscriptionRequest) =
         ValidNotificationChannelWebPushRequest(subscriptions = browsers.toList()).apply {
             name = "Browsers"
-            notificationType = NotificationChannelsEnum.WEB_PUSH
+            notificationType = NotificationChannel.WEB_PUSH
         }
 
     private fun newBrowser(
@@ -307,7 +307,7 @@ class ResolveNotificationContentServiceTest {
         to = "to@example.com",
     ).apply {
         name = "Mail"
-        notificationType = NotificationChannelsEnum.MAIL
+        notificationType = NotificationChannel.MAIL
     }
 
     private fun NotificationContent.password() = (this as NotificationContent.Mail).password

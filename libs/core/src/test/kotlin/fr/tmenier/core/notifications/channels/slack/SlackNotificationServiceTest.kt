@@ -1,12 +1,12 @@
 package fr.tmenier.core.notifications.channels.slack
 
 import fr.tmenier.core.notifications.service.NotificationHttpClient
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import fr.tmenier.platform.time.DisplayDateFormatter
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import java.time.Duration
 import java.time.Instant
 

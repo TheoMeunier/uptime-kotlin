@@ -2,6 +2,13 @@ package fr.tmenier.api.probes.resources
 
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
+import fr.tmenier.databases.probes.dtos.ProbeUptimeDTO
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.repositories.ProbeLogRollupRepository
+import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
+import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.logging.logger
 import io.quarkus.security.identity.SecurityIdentity
@@ -16,13 +23,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.ProbeUptimeDTO
-import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.ProbeLogRollupRepository
-import tmenier.fr.databases.repositories.ProbeMonitorRepository
-import tmenier.fr.databases.repositories.ProbePushStateRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant

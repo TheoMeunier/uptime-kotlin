@@ -1,9 +1,9 @@
 package fr.tmenier.api.probes.requests
 
 import com.fasterxml.jackson.annotation.JsonSubTypes
+import fr.tmenier.databases.probes.model.ProbeProtocol
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeProtocol
 
 class SaveProbeRequestSubtypesTest {
     private val subtypes = BaseSaveProbeRequest::class.java.getAnnotation(JsonSubTypes::class.java).value

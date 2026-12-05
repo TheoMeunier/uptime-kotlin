@@ -1,6 +1,6 @@
 package fr.tmenier.databases.notifications.repositories
 
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
@@ -26,6 +26,6 @@ class WebPushSubscriptionRepository(
                   AND content -> 'subscriptions' @> jsonb_build_array(jsonb_build_object('endpoint', CAST(:endpoint AS text)))
                 """.trimIndent(),
             ).setParameter("endpoint", endpoint)
-            .setParameter("type", NotificationChannelsEnum.WEB_PUSH.ordinal)
+            .setParameter("type", NotificationChannel.WEB_PUSH.ordinal)
             .executeUpdate()
 }

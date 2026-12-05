@@ -6,8 +6,8 @@ import fr.tmenier.databases.maintenances.dtos.MaintenanceWindowListDto
 import fr.tmenier.databases.maintenances.dtos.SaveMaintenanceWindowDto
 import fr.tmenier.databases.maintenances.entities.MaintenanceOccurrenceEntity
 import fr.tmenier.databases.maintenances.entities.MaintenanceWindowEntity
-import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.ProbeNameOrder
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.repositories.ProbeNameOrder
 
 object MaintenanceMapper {
     fun toEntity(dto: SaveMaintenanceWindowDto): MaintenanceWindowEntity =

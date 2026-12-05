@@ -15,11 +15,11 @@ import fr.tmenier.api.probes.requests.BaseSaveProbeRequest
 import fr.tmenier.api.probes.requests.OnCreate
 import fr.tmenier.api.probes.services.ResolveProbeContentService
 import fr.tmenier.databases.notifications.repositories.NotificationRepository
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.mappers.ProbeContentMapper
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.mappers.ProbeContentMapper
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @ApplicationScoped
@@ -58,7 +58,7 @@ class ProbeBackupSection(
         notificationRepository.hasDefault() ||
             context.accepted(BackupItemKind.NOTIFICATION).any { it.path("is_default").asBoolean(false) }
 
-    private fun toItem(probe: ProbesEntity): ObjectNode {
+    private fun toItem(probe: ProbeEntity): ObjectNode {
         val item = JsonTrees.factory.objectNode()
         item.put(BackupSection.REF, probe.id.toString())
         item.put("name", probe.name)
@@ -79,7 +79,7 @@ class ProbeBackupSection(
         return item
     }
 
-    private fun requestContent(probe: ProbesEntity): ObjectNode {
+    private fun requestContent(probe: ProbeEntity): ObjectNode {
         val content =
             runCatching { objectMapper.valueToTree<ObjectNode>(ProbeContentMapper.toDto(probe)) }
                 .getOrElse { JsonTrees.toSnakeCase(probe.content ?: JsonTrees.factory.objectNode()) as ObjectNode }

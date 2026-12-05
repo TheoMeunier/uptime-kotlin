@@ -1,11 +1,11 @@
 package fr.tmenier.api.probes.services
 
+import fr.tmenier.databases.probes.dtos.ProbeStatusMetrics
+import fr.tmenier.databases.probes.dtos.ProbeUptimeDTO
+import fr.tmenier.databases.probes.repositories.ProbeLogRollupRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.statuspages.dtos.UptimeCounts
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.dtos.ProbeStatusMetrics
-import tmenier.fr.databases.dtos.ProbeUptimeDTO
-import tmenier.fr.databases.repositories.ProbeLogRollupRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

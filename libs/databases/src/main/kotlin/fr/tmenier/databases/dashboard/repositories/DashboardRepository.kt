@@ -27,7 +27,7 @@ class DashboardRepository(
               SUM(CASE WHEN p.status = 0 OR p.status = 4 THEN 1 ELSE 0 END),
               SUM(CASE WHEN p.status = 3 THEN 1 ELSE 0 END),
               COALESCE(ROUND(AVG(CASE WHEN p.status = 0 OR p.status = 4 THEN 1.0 ELSE 0.0 END) * 100, 2), 0)
-            FROM ProbesEntity p
+            FROM ProbeEntity p
             WHERE p.enabled = true
             """.trimIndent()
 
@@ -49,7 +49,7 @@ class DashboardRepository(
             SELECT
               COALESCE(AVG(pml.responseTime), 0),
               COUNT(pml)
-            FROM ProbesEntity p
+            FROM ProbeEntity p
             LEFT JOIN p.probesMonitorLogs pml WITH pml.runAt > :since
             WHERE p.enabled = true
             """.trimIndent()
@@ -74,7 +74,7 @@ class DashboardRepository(
             SELECT
                 function('date_trunc', 'hour', pml.runAt),
                 COALESCE(AVG(pml.responseTime), 0)
-            FROM ProbesMonitorsLogEntity pml
+            FROM ProbeMonitorLogEntity pml
             JOIN pml.probe p
             WHERE pml.runAt > :since AND p.enabled = true
             GROUP BY function('date_trunc', 'hour', pml.runAt)
@@ -104,7 +104,7 @@ class DashboardRepository(
                 function('date_trunc', 'hour', pml.runAt),
                 SUM(CASE WHEN pml.status = 0 OR pml.status = 4 THEN 1 ELSE 0 END),
                 SUM(CASE WHEN pml.status = 3 THEN 1 ELSE 0 END)
-            FROM ProbesMonitorsLogEntity pml
+            FROM ProbeMonitorLogEntity pml
             JOIN pml.probe p
             WHERE pml.runAt > :since AND p.enabled = true
             GROUP BY function('date_trunc', 'hour', pml.runAt)
@@ -134,7 +134,7 @@ class DashboardRepository(
             SELECT
                 function('date_trunc', 'hour', pml.runAt),
                 COUNT(pml)
-            FROM ProbesMonitorsLogEntity pml
+            FROM ProbeMonitorLogEntity pml
             JOIN pml.probe p
             WHERE pml.runAt > :since AND p.enabled = true
             GROUP BY function('date_trunc', 'hour', pml.runAt)

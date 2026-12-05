@@ -1,6 +1,6 @@
 package fr.tmenier.core.notifications.service
 
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.inject.Instance
 
@@ -8,7 +8,7 @@ import jakarta.enterprise.inject.Instance
 class NotificationFactory(
     private val notificationServices: Instance<TypedNotificationInterfaces<*>>,
 ) {
-    fun getNotification(notificationType: NotificationChannelsEnum): TypedNotificationInterfaces<*>? =
+    fun getNotification(notificationType: NotificationChannel): TypedNotificationInterfaces<*>? =
         notificationServices
             .stream()
             .filter { it.getNotificationType() == notificationType.name }

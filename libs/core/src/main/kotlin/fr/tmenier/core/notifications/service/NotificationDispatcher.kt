@@ -3,10 +3,10 @@ package fr.tmenier.core.notifications.service
 import fr.tmenier.core.demo.DemoMode
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 
 @ApplicationScoped

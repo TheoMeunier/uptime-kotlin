@@ -1,5 +1,8 @@
 package fr.tmenier.api.deployments
 
+import fr.tmenier.core.probes.metrics.ProbeCheckMetrics
+import fr.tmenier.core.probes.metrics.QueueMetrics
+import fr.tmenier.core.probes.metrics.WorkerMetrics
 import io.micrometer.core.instrument.MeterRegistry
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -12,9 +15,6 @@ import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.schedulers.metrics.ProbeCheckMetrics
-import tmenier.fr.schedulers.metrics.QueueMetrics
-import tmenier.fr.schedulers.metrics.WorkerMetrics
 import java.time.Instant
 import java.util.UUID
 

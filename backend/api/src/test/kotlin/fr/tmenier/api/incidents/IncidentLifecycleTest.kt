@@ -5,10 +5,15 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
 import fr.tmenier.api.probes.actions.OnOffProbeAction
+import fr.tmenier.core.probes.service.SaveProbeMonitor
 import fr.tmenier.databases.incidents.dtos.IncidentDto
 import fr.tmenier.databases.incidents.dtos.IncidentFilter
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.model.ProbeResult
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -21,11 +26,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -224,7 +224,7 @@ class IncidentFixtures(
     @Transactional
     fun probe(retry: Int = 0): UUID {
         val probe =
-            ProbesEntity().apply {
+            ProbeEntity().apply {
                 id = UUID.randomUUID()
                 name = "it-incident-${id.toString().take(8)}"
                 interval = 3_600

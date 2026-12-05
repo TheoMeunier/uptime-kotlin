@@ -7,6 +7,8 @@ import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
 import fr.tmenier.api.statuspages.services.StatusUptimeService
+import fr.tmenier.core.probes.jobs.ProbeLogRollupJob
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.statuspages.model.StatusPageUptimePeriod
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
@@ -19,8 +21,6 @@ import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.schedulers.jobs.ProbeLogRollupService
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -45,7 +45,7 @@ class StatusUptimeTest {
     lateinit var rollups: RollupFixtures
 
     @Inject
-    lateinit var rollupJob: ProbeLogRollupService
+    lateinit var rollupJob: ProbeLogRollupJob
 
     private val createdProbes = mutableListOf<UUID>()
     private val createdPages = mutableListOf<UUID>()

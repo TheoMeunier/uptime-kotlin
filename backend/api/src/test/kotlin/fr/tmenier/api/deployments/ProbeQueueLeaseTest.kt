@@ -1,5 +1,7 @@
 package fr.tmenier.api.deployments
 
+import fr.tmenier.databases.probes.model.ImmediateCheckOutcome
+import fr.tmenier.databases.probes.repositories.ProbeCheckTaskRepository
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -11,8 +13,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.probes.ImmediateCheckOutcome
-import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import java.time.Duration
 import java.util.UUID
 import java.util.concurrent.CountDownLatch

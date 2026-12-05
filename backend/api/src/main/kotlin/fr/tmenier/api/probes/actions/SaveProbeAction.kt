@@ -6,16 +6,16 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolPushRequest.Companion.PU
 import fr.tmenier.api.probes.services.ProbeLifecycleService
 import fr.tmenier.api.probes.services.ResolveProbeContentService
 import fr.tmenier.databases.notifications.repositories.NotificationRepository
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.dtos.StoreProbeDto
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.platform.web.BadRequestException
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.ProbeDTO
-import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.ProbePushStateRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @ApplicationScoped

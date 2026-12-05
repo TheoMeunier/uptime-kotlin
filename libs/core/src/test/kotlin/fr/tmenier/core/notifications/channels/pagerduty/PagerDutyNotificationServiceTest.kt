@@ -6,6 +6,11 @@ import com.sun.net.httpserver.HttpServer
 import fr.tmenier.core.notifications.exceptions.NotificationRateLimitedException
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.databases.notifications.dtos.NotificationContent
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeContent
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import org.junit.jupiter.api.AfterEach
@@ -17,11 +22,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.InetSocketAddress
 import java.time.Duration
 import java.time.Instant

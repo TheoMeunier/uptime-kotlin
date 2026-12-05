@@ -1,10 +1,10 @@
 package fr.tmenier.api.settings.actions
 
+import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
 import fr.tmenier.databases.settings.dtos.LogRetentionPreviewDto
 import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.databases.settings.repositories.InstanceSettingsRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

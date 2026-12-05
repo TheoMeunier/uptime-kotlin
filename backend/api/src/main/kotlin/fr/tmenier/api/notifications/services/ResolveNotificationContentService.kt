@@ -15,9 +15,9 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebhookRequ
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
+import fr.tmenier.databases.probes.model.SmtpSecurity
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.monitors.SmtpSecurity
 
 @ApplicationScoped
 class ResolveNotificationContentService(

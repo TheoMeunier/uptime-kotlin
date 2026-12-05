@@ -1,5 +1,7 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
@@ -10,8 +12,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.repositories.ProbeMonitorRepository
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/logs/purge")

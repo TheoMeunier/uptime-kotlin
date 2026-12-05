@@ -4,13 +4,13 @@ import fr.tmenier.core.notifications.service.JsonText
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.HttpMethod
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.HttpMethodEnum
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.http.HttpRequest
 import java.time.Duration
 import java.time.Instant
@@ -93,7 +93,7 @@ class WebhookNotificationService(
         )
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.WEBHOOK.name
+    override fun getNotificationType() = NotificationChannel.WEBHOOK.name
 
     private fun buildPayload(
         name: String,
@@ -126,7 +126,7 @@ class WebhookNotificationService(
     ) {
         val body =
             when (content.method) {
-                HttpMethodEnum.GET -> HttpRequest.BodyPublishers.noBody()
+                HttpMethod.GET -> HttpRequest.BodyPublishers.noBody()
                 else -> HttpRequest.BodyPublishers.ofString(jsonPayload)
             }
         http.deliver("Webhook", http.request(content.url).method(content.method.name, body).build())

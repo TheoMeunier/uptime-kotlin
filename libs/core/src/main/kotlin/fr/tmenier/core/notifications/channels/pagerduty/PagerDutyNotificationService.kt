@@ -4,13 +4,13 @@ import fr.tmenier.core.notifications.service.JsonText
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -70,7 +70,7 @@ class PagerDutyNotificationService(
         send(content, buildResolve(content, key))
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.PAGERDUTY.name
+    override fun getNotificationType() = NotificationChannel.PAGERDUTY.name
 
     internal fun dedupKey(probe: ProbeDTO) = "$DEDUP_PREFIX:probe:${probe.id}"
 

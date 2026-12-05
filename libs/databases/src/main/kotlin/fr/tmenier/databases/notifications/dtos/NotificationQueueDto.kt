@@ -1,10 +1,10 @@
 package fr.tmenier.databases.notifications.dtos
 
 import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.databases.probes.model.QueueJobStatus
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.probes.QueueJobStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.time.Duration
 import java.util.UUID
 

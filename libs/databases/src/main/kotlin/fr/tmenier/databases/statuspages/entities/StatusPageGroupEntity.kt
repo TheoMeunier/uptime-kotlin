@@ -1,5 +1,6 @@
 package fr.tmenier.databases.statuspages.entities
 
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -11,7 +12,6 @@ import jakarta.persistence.ManyToMany
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.OrderColumn
 import jakarta.persistence.Table
-import tmenier.fr.databases.entities.ProbesEntity
 import java.util.UUID
 
 @Entity
@@ -38,7 +38,7 @@ class StatusPageGroupEntity : PanacheEntityBase {
         inverseJoinColumns = [JoinColumn(name = "probe_id")],
     )
     @OrderColumn(name = "position")
-    var probes: MutableList<ProbesEntity> = mutableListOf()
+    var probes: MutableList<ProbeEntity> = mutableListOf()
 
-    fun orderedProbes(): List<ProbesEntity> = probes.filterNotNull()
+    fun orderedProbes(): List<ProbeEntity> = probes.filterNotNull()
 }

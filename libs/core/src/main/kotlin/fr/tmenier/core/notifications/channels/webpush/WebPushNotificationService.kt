@@ -6,15 +6,15 @@ import fr.tmenier.core.notifications.service.OutageWindow
 import fr.tmenier.core.notifications.service.TypedNotificationInterfaces
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
-import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
+import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.ProbeDTO
 import java.net.URI
 import java.net.http.HttpRequest
 import java.time.Duration
@@ -73,7 +73,7 @@ class WebPushNotificationService(
         send(content, buildPayload("Test notification", result, tag = "uptime-kotlin-test", url = "/", urgent = false), URGENCY_NORMAL)
     }
 
-    override fun getNotificationType() = NotificationChannelsEnum.WEB_PUSH.name
+    override fun getNotificationType() = NotificationChannel.WEB_PUSH.name
 
     internal fun buildPayload(
         title: String,

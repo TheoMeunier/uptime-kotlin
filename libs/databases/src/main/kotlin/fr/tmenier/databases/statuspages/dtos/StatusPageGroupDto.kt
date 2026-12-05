@@ -1,7 +1,7 @@
 package fr.tmenier.databases.statuspages.dtos
 
+import fr.tmenier.databases.probes.dtos.ProbeListDTO
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.databases.dtos.ProbeListDTO
 
 @RegisterForReflection
 data class StatusPageGroupDto(

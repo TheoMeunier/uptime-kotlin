@@ -1,6 +1,11 @@
 package fr.tmenier.api.deployments
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.core.probes.jobs.ProbeLogRollupJob
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.repositories.ProbeLogRollupRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -12,11 +17,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.ProbeLogRollupRepository
-import tmenier.fr.schedulers.jobs.ProbeLogRollupService
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -28,7 +28,7 @@ class ProbeLogRollupTest {
     lateinit var fixtures: RollupFixtures
 
     @Inject
-    lateinit var job: ProbeLogRollupService
+    lateinit var job: ProbeLogRollupJob
 
     @Inject
     lateinit var rollups: ProbeLogRollupRepository
@@ -183,7 +183,7 @@ class RollupFixtures(
     @Transactional
     fun probe(): UUID {
         val probe =
-            ProbesEntity().apply {
+            ProbeEntity().apply {
                 id = UUID.randomUUID()
                 name = "it-rollup-${id.toString().take(8)}"
                 interval = 3_600

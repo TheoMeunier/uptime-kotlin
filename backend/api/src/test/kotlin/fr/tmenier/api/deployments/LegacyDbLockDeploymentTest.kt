@@ -1,5 +1,6 @@
 package fr.tmenier.api.deployments
 
+import fr.tmenier.core.probes.execution.SchedulerStrategy
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.inject.Inject
@@ -7,7 +8,6 @@ import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.config.SchedulerStrategy
 
 /** An installation upgraded with QUARKUS_SCHEDULER_STRATEGY=db-lock keeps checking its Probes. */
 @QuarkusTest

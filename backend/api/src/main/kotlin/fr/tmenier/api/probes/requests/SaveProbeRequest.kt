@@ -3,6 +3,17 @@ package fr.tmenier.api.probes.requests
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import fr.tmenier.databases.probes.model.DnsRecordType
+import fr.tmenier.databases.probes.model.HttpMethod
+import fr.tmenier.databases.probes.model.HttpStatusCode
+import fr.tmenier.databases.probes.model.ProbeContent
+import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.probes.model.SftpAuthMethod
+import fr.tmenier.databases.probes.model.SmtpSecurity
+import fr.tmenier.databases.probes.model.SnmpAuthProtocol
+import fr.tmenier.databases.probes.model.SnmpCondition
+import fr.tmenier.databases.probes.model.SnmpPrivProtocol
+import fr.tmenier.databases.probes.model.SnmpVersion
 import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.platform.validation.HostnameOrIp
 import fr.tmenier.platform.validation.UrlOrIp
@@ -17,17 +28,6 @@ import jakarta.validation.constraints.Positive
 import jakarta.validation.constraints.Size
 import jakarta.validation.groups.Default
 import org.hibernate.validator.constraints.IpAddress
-import tmenier.fr.common.dtos.ProbeContent
-import tmenier.fr.common.enums.monitors.HttpCodeEnum
-import tmenier.fr.common.enums.monitors.HttpMethodEnum
-import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.common.enums.monitors.RecordDnsEnum
-import tmenier.fr.common.enums.monitors.SftpAuthMethod
-import tmenier.fr.common.enums.monitors.SmtpSecurity
-import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
-import tmenier.fr.common.enums.monitors.SnmpCondition
-import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
-import tmenier.fr.common.enums.monitors.SnmpVersion
 import java.util.UUID
 
 interface OnCreate : Default
@@ -120,8 +120,8 @@ data class ValidProbeProtocolHttpRequest(
     val notificationCertificate: Boolean,
     val ignoreCertificateErrors: Boolean,
     @field:Size(min = 1, message = "At least one HTTP code is required")
-    val httpCodeAllowed: List<HttpCodeEnum> = emptyList(),
-    val method: HttpMethodEnum = HttpMethodEnum.GET,
+    val httpCodeAllowed: List<HttpStatusCode> = emptyList(),
+    val method: HttpMethod = HttpMethod.GET,
     val headers: Map<String, String> = emptyMap(),
     val body: String? = null,
     val authentication: ProbeContent.HttpAuthentication? = null,
@@ -177,7 +177,7 @@ data class ValidProbeProtocolDnsRequest(
     val dnsPort: Int,
     @field:IpAddress()
     val dnsServer: String,
-    val recordType: RecordDnsEnum,
+    val recordType: DnsRecordType,
 ) : BaseSaveProbeRequest()
 
 @RegisterForReflection

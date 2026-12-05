@@ -1,5 +1,7 @@
 package fr.tmenier.api.statuspages.actions
 
+import fr.tmenier.databases.probes.dtos.ProbeStatusDTO
+import fr.tmenier.databases.probes.mappers.ProbeMapper
 import fr.tmenier.databases.statuspages.dtos.PublicStatusPageDto
 import fr.tmenier.databases.statuspages.dtos.PublicStatusPageGroupDto
 import fr.tmenier.databases.statuspages.dtos.StatusPageDto
@@ -10,8 +12,6 @@ import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.dtos.ProbeStatusDTO
-import tmenier.fr.databases.mappers.ProbeMapper
 import java.time.Instant
 import java.util.UUID
 

@@ -1,6 +1,11 @@
 package fr.tmenier.api.deployments
 
 import fr.tmenier.api.probes.services.ProbeLifecycleService
+import fr.tmenier.databases.probes.dtos.StoreProbeDto
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.mappers.ProbeMapper
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.repositories.ProbeRepository
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -11,11 +16,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -110,7 +110,7 @@ class ProbeEditConcurrencyTest {
 
     private fun nameAndStatus(probeId: UUID): Pair<String, ProbeMonitorLogStatus> =
         QuarkusTransaction.requiringNew().call {
-            val probe = em.find(ProbesEntity::class.java, probeId)
+            val probe = em.find(ProbeEntity::class.java, probeId)
             probe.name to probe.status
         }
 

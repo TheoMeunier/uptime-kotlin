@@ -3,6 +3,9 @@ package fr.tmenier.api.incidents
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.ListIncidentsAction
 import fr.tmenier.api.users.UserFixtures
+import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeResult
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -14,9 +17,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset

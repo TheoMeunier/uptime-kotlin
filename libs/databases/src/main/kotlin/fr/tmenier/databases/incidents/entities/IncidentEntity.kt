@@ -1,6 +1,7 @@
 package fr.tmenier.databases.incidents.entities
 
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -14,7 +15,6 @@ import jakarta.persistence.Table
 import org.hibernate.annotations.CreationTimestamp
 import org.hibernate.annotations.DynamicUpdate
 import org.hibernate.annotations.UpdateTimestamp
-import tmenier.fr.databases.entities.ProbesEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -28,7 +28,7 @@ class IncidentEntity : PanacheEntityBase {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "probe_id", nullable = false)
-    lateinit var probe: ProbesEntity
+    lateinit var probe: ProbeEntity
 
     @Column(name = "started_at", nullable = false)
     lateinit var startedAt: Instant

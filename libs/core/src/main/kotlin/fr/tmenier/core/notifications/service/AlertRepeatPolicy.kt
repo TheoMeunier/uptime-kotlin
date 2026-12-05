@@ -1,6 +1,6 @@
 package fr.tmenier.core.notifications.service
 
-import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import java.time.Instant
 
 object AlertRepeatPolicy {
