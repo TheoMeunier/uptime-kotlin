@@ -9,10 +9,10 @@ import java.util.Optional
 @Startup
 @ApplicationScoped
 class SchedulerStrategy(
-    @ConfigProperty(name = "scheduler.strategy") configured: Optional<String>,
+    config: SchedulerConfig,
     @ConfigProperty(name = "quarkus.scheduler.strategy") legacy: Optional<String>,
 ) {
-    val value: String = resolve(configured.orElse(null), legacy.orElse(null))
+    val value: String = resolve(config.strategy().orElse(null), legacy.orElse(null))
 
     val runsBackgroundJobs: Boolean
         get() = value == DATABASE

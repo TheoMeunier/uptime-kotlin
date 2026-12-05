@@ -9,7 +9,6 @@ import io.quarkus.scheduler.Scheduled
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.net.InetAddress
 import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
@@ -25,12 +24,10 @@ class ProbeWorker(
     private val probeLoopHeartbeat: ProbeLoopHeartbeat,
     private val schedulerStrategy: SchedulerStrategy,
     private val probeCheckMetrics: ProbeCheckMetrics,
+    config: SchedulerConfig,
 ) {
-    @ConfigProperty(name = "scheduler.worker.name", defaultValue = "default")
-    lateinit var region: String
-
-    @ConfigProperty(name = "scheduler.worker.concurrency", defaultValue = "16")
-    var concurrency: Int = 16
+    private val region: String = config.worker().name()
+    private val concurrency: Int = config.worker().concurrency()
 
     private val leaseDuration = Duration.ofMinutes(2)
     private val shutdownTimeout = Duration.ofSeconds(30)

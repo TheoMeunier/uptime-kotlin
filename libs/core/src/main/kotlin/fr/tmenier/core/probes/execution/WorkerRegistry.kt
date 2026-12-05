@@ -5,16 +5,15 @@ import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.RollbackException
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.net.InetAddress
 
 @ApplicationScoped
 class WorkerRegistry(
     private val workerHeartbeatRepository: WorkerHeartbeatRepository,
     private val schedulerStrategy: SchedulerStrategy,
+    config: SchedulerConfig,
 ) {
-    @ConfigProperty(name = "scheduler.worker.name", defaultValue = "default")
-    private lateinit var myRegion: String
+    private val myRegion: String = config.worker().name()
 
     private val workerId by lazy { "$myRegion-${InetAddress.getLocalHost().hostName}" }
 

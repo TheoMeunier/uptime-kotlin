@@ -4,18 +4,19 @@ import fr.tmenier.api.backup.dtos.BackupDocument
 import fr.tmenier.api.backup.model.SecretsMode
 import fr.tmenier.api.backup.sections.BackupSections
 import fr.tmenier.api.backup.services.BackupSecretsService
+import fr.tmenier.platform.config.UptimeConfig
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Instant
 
 @ApplicationScoped
 class CreateBackupAction(
     private val sections: BackupSections,
     private val secretsService: BackupSecretsService,
-    @ConfigProperty(name = "uptime.version", defaultValue = "dev")
-    private val version: String,
+    config: UptimeConfig,
 ) {
+    private val version: String = config.version()
+
     @Transactional
     fun execute(
         secrets: SecretsMode,

@@ -1,7 +1,6 @@
 package fr.tmenier.core.probes.execution
 
 import jakarta.enterprise.context.ApplicationScoped
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.eclipse.microprofile.health.HealthCheck
 import org.eclipse.microprofile.health.HealthCheckResponse
 import org.eclipse.microprofile.health.Readiness
@@ -11,9 +10,9 @@ import org.eclipse.microprofile.health.Readiness
 class ProbeWorkerReadinessCheck(
     private val probeLoopHeartbeat: ProbeLoopHeartbeat,
     private val schedulerStrategy: SchedulerStrategy,
+    config: SchedulerConfig,
 ) : HealthCheck {
-    @ConfigProperty(name = "scheduler.worker.name", defaultValue = "default")
-    lateinit var region: String
+    private val region: String = config.worker().name()
 
     override fun call(): HealthCheckResponse =
         HealthCheckResponse

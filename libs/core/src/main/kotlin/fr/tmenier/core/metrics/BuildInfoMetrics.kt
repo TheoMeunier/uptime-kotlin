@@ -1,11 +1,11 @@
 package fr.tmenier.core.metrics
 
+import fr.tmenier.platform.config.UptimeConfig
 import io.micrometer.core.instrument.Gauge
 import io.micrometer.core.instrument.MeterRegistry
 import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicLong
 import java.util.function.Supplier
@@ -13,9 +13,9 @@ import java.util.function.Supplier
 @ApplicationScoped
 class BuildInfoMetrics(
     private val registry: MeterRegistry,
+    config: UptimeConfig,
 ) {
-    @ConfigProperty(name = "uptime.version", defaultValue = "dev")
-    lateinit var version: String
+    private val version: String = config.version()
 
     private val startedAt = AtomicLong()
 

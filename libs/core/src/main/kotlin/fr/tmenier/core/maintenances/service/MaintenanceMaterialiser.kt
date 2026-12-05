@@ -6,7 +6,6 @@ import fr.tmenier.databases.maintenances.repositories.MaintenanceWindowRepositor
 import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -15,9 +14,9 @@ import java.util.UUID
 class MaintenanceMaterialiser(
     private val maintenanceWindowRepository: MaintenanceWindowRepository,
     private val maintenanceOccurrenceRepository: MaintenanceOccurrenceRepository,
+    config: MaintenanceConfig,
 ) {
-    @ConfigProperty(name = "maintenance.horizon-days", defaultValue = "90")
-    var horizonDays: Int = 90
+    private val horizonDays: Int = config.horizonDays()
 
     @Transactional
     fun materialiseAll(now: Instant): Int =
