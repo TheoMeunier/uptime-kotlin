@@ -127,7 +127,7 @@ class IncidentRepository(
                     "SELECT i FROM IncidentEntity i JOIN FETCH i.probe $where ORDER BY i.startedAt DESC, i.id",
                     IncidentEntity::class.java,
                 ).bind(filter)
-                .setFirstResult(page * size)
+                .setFirstResult(Math.multiplyExact(page, size))
                 .setMaxResults(size)
                 .resultList
                 .map(IncidentMapper::toDto)
