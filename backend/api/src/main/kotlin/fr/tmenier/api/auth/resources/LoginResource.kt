@@ -3,7 +3,6 @@ package fr.tmenier.api.auth.resources
 import fr.tmenier.api.auth.actions.LoginAction
 import fr.tmenier.api.auth.requests.LoginRequest
 import jakarta.annotation.security.PermitAll
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -20,7 +19,6 @@ class LoginResource(
 ) {
     @POST
     @PermitAll
-    @Transactional
     fun login(
         @Valid payload: LoginRequest,
     ): Response {

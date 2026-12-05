@@ -9,6 +9,7 @@ import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.util.UUID
 
 @ApplicationScoped
@@ -17,6 +18,7 @@ class DisableTwoFactorAction(
     private val passwordService: BcryptService,
     private val verifier: TwoFactorVerifier,
 ) {
+    @Transactional
     fun execute(
         userId: UUID,
         payload: DisableTwoFactorRequest,

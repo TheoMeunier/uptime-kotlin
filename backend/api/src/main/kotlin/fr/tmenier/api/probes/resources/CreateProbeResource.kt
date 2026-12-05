@@ -5,7 +5,6 @@ import fr.tmenier.api.probes.requests.BaseSaveProbeRequest
 import fr.tmenier.api.probes.requests.OnCreate
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.validation.groups.ConvertGroup
 import jakarta.ws.rs.Consumes
@@ -23,7 +22,6 @@ class CreateProbeResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE)
-    @Transactional
     fun store(
         @Valid @ConvertGroup(to = OnCreate::class) payload: BaseSaveProbeRequest,
     ): Response {

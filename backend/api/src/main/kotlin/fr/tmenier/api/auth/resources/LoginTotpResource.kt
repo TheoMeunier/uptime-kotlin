@@ -2,9 +2,7 @@ package fr.tmenier.api.auth.resources
 
 import fr.tmenier.api.auth.actions.LoginTotpAction
 import fr.tmenier.api.auth.requests.LoginTotpRequest
-import fr.tmenier.platform.web.ApiException
 import jakarta.annotation.security.PermitAll
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -21,7 +19,6 @@ class LoginTotpResource(
 ) {
     @POST
     @PermitAll
-    @Transactional(dontRollbackOn = [ApiException::class])
     fun login(
         @Valid payload: LoginTotpRequest,
     ): Response = Response.ok(loginTotpAction.execute(payload)).build()

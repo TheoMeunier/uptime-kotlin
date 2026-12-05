@@ -4,6 +4,7 @@ import fr.tmenier.api.auth.responses.LoginResponse
 import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 
 @ApplicationScoped
 class SessionIssuer(
@@ -11,6 +12,7 @@ class SessionIssuer(
     private val jwtService: JwtService,
     private val sessionContextService: SessionContextService,
 ) {
+    @Transactional
     fun open(user: UserDto): LoginResponse {
         val refreshToken = jwtService.generateRefreshToken()
         val sessionId =

@@ -5,7 +5,6 @@ import fr.tmenier.api.auth.extensions.userId
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.noStore
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
@@ -21,6 +20,5 @@ class SetupTwoFactorResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun setup(): Response = Response.ok(setupTwoFactorAction.execute(jwt.userId())).noStore().build()
 }

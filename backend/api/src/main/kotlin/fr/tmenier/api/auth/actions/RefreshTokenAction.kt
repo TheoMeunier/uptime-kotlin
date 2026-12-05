@@ -7,6 +7,7 @@ import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.api.auth.services.SessionContextService
 import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.time.Instant
 import java.util.UUID
 
@@ -16,6 +17,7 @@ class RefreshTokenAction(
     private val jwtService: JwtService,
     private val sessionContextService: SessionContextService,
 ) {
+    @Transactional
     fun execute(payload: RefreshTokenRequest): LoginResponse {
         val submittedToken =
             runCatching { UUID.fromString(payload.refreshToken) }

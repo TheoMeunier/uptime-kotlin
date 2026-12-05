@@ -5,7 +5,6 @@ import fr.tmenier.api.auth.extensions.userId
 import fr.tmenier.api.auth.requests.DisableTwoFactorRequest
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -24,7 +23,6 @@ class DisableTwoFactorResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun disable(
         @Valid payload: DisableTwoFactorRequest,
     ): Response {
