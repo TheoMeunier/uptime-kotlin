@@ -1,0 +1,52 @@
+package fr.tmenier.databases.notifications.mappers
+
+import fr.tmenier.databases.notifications.dtos.ListNotificationsDto
+import fr.tmenier.databases.notifications.dtos.NotificationDto
+import fr.tmenier.databases.notifications.dtos.ShowNotificationsDto
+import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
+
+object NotificationMapper {
+    fun toEntity(dto: NotificationDto): NotificationsChannelEntity =
+        NotificationsChannelEntity().apply {
+            id = dto.id
+            name = dto.name
+            type = dto.type
+            isDefault = dto.isDefault
+            content = NotificationContentMapper.toEntity(dto.content).first
+        }
+
+    fun toDto(
+        entity: NotificationsChannelEntity,
+        withSecrets: Boolean = false,
+    ): NotificationDto =
+        NotificationDto(
+            id = entity.id,
+            name = entity.name,
+            type = entity.type,
+            isDefault = entity.isDefault,
+            content = NotificationContentMapper.toDTO(entity, isPassword = !withSecrets),
+        )
+
+    fun toSmallDto(entity: NotificationsChannelEntity): ListNotificationsDto =
+        ListNotificationsDto(
+            id = entity.id,
+            name = entity.name,
+            isDefault = entity.isDefault,
+        )
+
+    fun toShowDto(
+        entity: NotificationsChannelEntity,
+        revealWebhookUrls: Boolean = false,
+    ): ShowNotificationsDto =
+        ShowNotificationsDto(
+            id = entity.id,
+            name = entity.name,
+            notificationType = entity.type,
+            content =
+                NotificationContentMapper
+                    .withoutTokens(NotificationContentMapper.toDTO(entity, false))
+                    .let { if (revealWebhookUrls) it else NotificationContentMapper.withoutWebhookUrls(it) },
+            isDefault = entity.isDefault,
+            createdAt = entity.createdAt,
+        )
+}

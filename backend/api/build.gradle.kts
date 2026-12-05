@@ -1,8 +1,7 @@
 dependencies {
-    implementation(project(":libs:common"))
+    implementation(project(":libs:platform"))
     implementation(project(":libs:databases"))
-    implementation(project(":libs:scheduler"))
-    implementation(project(":libs:notifications"))
+    implementation(project(":libs:core"))
 
     // Quarkus core
     implementation(libs.quarkus.rest.jackson)
@@ -19,4 +18,24 @@ dependencies {
     // Tests
     testImplementation(libs.quarkus.junit5)
     testImplementation(libs.rest.assured)
+    testImplementation(libs.archunit)
+}
+
+val testSourceSet = the<SourceSetContainer>()["test"]
+
+tasks.test {
+    exclude("fr/tmenier/architecture/**")
+}
+
+val architectureTest by tasks.registering(Test::class) {
+    description = "Checks the architecture rules with ArchUnit."
+    group = "verification"
+    testClassesDirs = testSourceSet.output.classesDirs
+    classpath = testSourceSet.runtimeClasspath
+    include("fr/tmenier/architecture/**")
+    useJUnitPlatform()
+}
+
+tasks.check {
+    dependsOn(architectureTest)
 }

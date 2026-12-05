@@ -1,0 +1,8 @@
+#
+#Fri Dec 04 22:25:25 CET 2026
+classes\ that\ are\ annotated\ with\ @Entity\ should\ have\ simple\ name\ ending\ with\ 'Entity'=7c8d4b1f-7d8c-4342-b541-a5cc74abf52b
+classes\ that\ reside\ in\ a\ package\ '..actions..'\ and\ are\ top\ level\ classes\ and\ have\ simple\ name\ not\ ending\ with\ 'Kt'\ should\ have\ simple\ name\ ending\ with\ 'Action'=6b062a6a-287d-4607-b64b-99f58819ba6a
+classes\ that\ reside\ in\ a\ package\ '..resources..'\ and\ are\ top\ level\ classes\ and\ have\ simple\ name\ not\ ending\ with\ 'Kt'\ should\ have\ simple\ name\ ending\ with\ 'Resource'=10b6c479-d292-4c80-ac7c-7c05ac231f2c
+no\ classes\ should\ have\ simple\ name\ ending\ with\ 'Enum'=d38bb836-1505-42bb-bcd4-ff78c39e3794
+no\ classes\ that\ reside\ in\ a\ package\ '..resources..'\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['..repositories..',\ '..entities..',\ '..persistence..']=03347af8-486b-4858-9601-30ba445f5b5b
+no\ classes\ that\ reside\ outside\ of\ package\ 'fr.tmenier.platform..'\ should\ call\ method\ Instant.now(),\ because\ an\ injected\ java.time.Clock\ keeps\ time\ testable=3addbc82-ef5e-4346-a0b2-cf0434340419

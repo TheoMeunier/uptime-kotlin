@@ -104,6 +104,42 @@ Pull requests must pass the same checks as the CI:
   (`feat(scope): …`, `fix(scope): …`, `refactor(scope): …`, `chore(deps): …`).
 - Never commit secrets (tokens, passwords, private keys), even for testing.
 
+### Architecture
+
+The backend is organised by feature. The full rationale is in
+[ADR 0001](docs/adr/0001-feature-based-architecture.md); the short version:
+
+| Module | Package | What goes there |
+|---|---|---|
+| `libs/platform` | `fr.tmenier.platform` | Technical helpers with no business word: HTTP client, JSON, clock and date formatting, crypto, web errors |
+| `libs/databases` | `fr.tmenier.databases.<feature>` | Stored data: entities, repositories, mappers, DTOs, enums and contents (`model`) |
+| `libs/core` | `fr.tmenier.core.<feature>` | Business logic shared by the API and the worker: services, policies, jobs, probe checks, notification channels |
+| `backend/api` | `fr.tmenier.api.<feature>` | HTTP layer only: resources, actions, requests, responses, API-only services |
+| `backend/worker` | `fr.tmenier.worker` | Worker startup only |
+
+Dependencies go one way: `api`/`worker` → `core` → `databases` → `platform`.
+
+Where does a new file go?
+
+- It describes stored data (entity, repository, enum stored in a column) → `databases.<feature>`.
+- It holds business logic the worker needs too → `core.<feature>`.
+- It is only used by the API → `api.<feature>`.
+- It contains no business word → `platform`.
+
+Rules to keep in mind:
+
+- Say `probe` in the code, never `monitor` (the UI may still say "monitor").
+- A resource never touches a repository or an entity: Resource → Action → Service/Repository.
+- Do not create `ObjectMapper()`, `HttpClient.newBuilder()` or call `Instant.now()` outside `platform`: inject them.
+- Never read an injected field in a default parameter value of a CDI bean (`now: Instant = clock.instant()`);
+  Kotlin evaluates it on the Quarkus proxy, where the field is null.
+- One public class per file. Fixed suffixes (`Entity`, `Repository`, `Mapper`, `Service`, `Policy`, `Action`,
+  `Resource`, `Request`, `Response`, `Job`, `Exception`), no `Enum` suffix, CRUD verbs `List`/`Show`/`Create`/`Update`/`Delete`.
+
+These rules are checked by ArchUnit tests, run with `./gradlew architectureTest` (also part of `./gradlew check`).
+Known violations are frozen in `backend/api/src/test/resources/archunit_store`; that store may only shrink, so do
+not add entries to it to make a new violation pass.
+
 ### Tests policy
 
 - **New functionality must come with automated tests.** A pull request that adds a feature or changes
@@ -116,7 +152,7 @@ Pull requests must pass the same checks as the CI:
 
 ### Backend tests
 
-The deployment tests (`backend/api/src/test/kotlin/tmenier/fr/deployments`) start the API with real background jobs,
+The deployment tests (`backend/api/src/test/kotlin/fr/tmenier/api/deployments`) start the API with real background jobs,
 so they run against a dedicated database instead of the dev one. Create it once in the PostgreSQL of `compose.yaml`:
 
 ```bash
