@@ -12,6 +12,7 @@ import fr.tmenier.databases.probes.repositories.RollupSplit
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import java.sql.Timestamp
+import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -21,6 +22,7 @@ import java.time.ZonedDateTime
 class DashboardRepository(
     private val em: EntityManager,
     private val rollupRepository: ProbeLogRollupRepository,
+    private val clock: Clock,
 ) {
     fun getMonitorsSummary(): MonitorSummary {
         val jpql =
@@ -44,7 +46,8 @@ class DashboardRepository(
         )
     }
 
-    fun getLast24hActivity(now: Instant = Instant.now()): DashboardActivity {
+    fun getLast24hActivity(): DashboardActivity {
+        val now = clock.instant()
         val split = RollupSplit.of(now.minus(Duration.ofHours(24)), now, rollupRepository.watermark())
 
         @Suppress("UNCHECKED_CAST")
