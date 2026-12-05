@@ -2,6 +2,7 @@ package fr.tmenier.api.maintenances.resources
 
 import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
@@ -11,7 +12,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import java.util.UUID
 
 @Path("/api/probes/{probeId}/maintenance")

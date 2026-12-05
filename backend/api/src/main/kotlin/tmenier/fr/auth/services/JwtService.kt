@@ -1,10 +1,10 @@
 package tmenier.fr.auth.services
 
+import fr.tmenier.databases.users.model.UserRole
 import io.smallrye.jwt.build.Jwt
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.enums.users.UserRole
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID

@@ -1,5 +1,6 @@
 package tmenier.fr.auth.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.toUuidOrNull
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.Consumes
@@ -13,7 +14,6 @@ import org.eclipse.microprofile.jwt.JsonWebToken
 import tmenier.fr.auth.actions.ListingSessionsAction
 import tmenier.fr.auth.extensions.sessionId
 import tmenier.fr.common.config.DemoMode
-import tmenier.fr.common.enums.users.UserRole
 
 @Path("/api/auth/sessions")
 @Produces(MediaType.APPLICATION_JSON)

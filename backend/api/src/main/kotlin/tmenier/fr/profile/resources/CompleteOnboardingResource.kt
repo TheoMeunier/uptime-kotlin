@@ -1,5 +1,7 @@
 package tmenier.fr.profile.resources
 
+import fr.tmenier.databases.users.model.UserRole
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.POST
@@ -7,8 +9,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.profile.dtos.responses.OnboardingResponse
 import java.time.Instant
 import java.util.UUID

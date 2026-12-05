@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.enterprise.event.Event
 import jakarta.transaction.Transactional
@@ -9,7 +10,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.repositories.StatusPageRepository
 import tmenier.fr.statuspages.domains.StatusPagesChanged
 import java.util.UUID

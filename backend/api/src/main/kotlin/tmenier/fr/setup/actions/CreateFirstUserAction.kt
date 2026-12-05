@@ -1,11 +1,11 @@
 package tmenier.fr.setup.actions
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.setup.dto.CreateFirstUserRequest
 import java.util.Locale
 import java.util.UUID

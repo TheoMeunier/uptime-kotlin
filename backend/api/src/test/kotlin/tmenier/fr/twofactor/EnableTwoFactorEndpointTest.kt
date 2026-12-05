@@ -1,5 +1,8 @@
 package tmenier.fr.twofactor
 
+import fr.tmenier.api.users.UserFixtures
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.crypto.Base32
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -10,14 +13,11 @@ import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.users.UserFixtures
 import java.time.Instant
 import java.util.UUID
 

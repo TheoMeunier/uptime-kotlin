@@ -1,13 +1,13 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.databases.users.mappers.UserMapper
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.auth.dtos.requests.LoginTotpRequest
 import tmenier.fr.auth.dtos.responses.LoginResponse
 import tmenier.fr.auth.services.SessionIssuer
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.MfaChallengeInvalidException
-import tmenier.fr.databases.mappers.UserMapper
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.services.MfaChallengeService
 import tmenier.fr.twofactor.services.TwoFactorVerifier
 import java.time.Instant

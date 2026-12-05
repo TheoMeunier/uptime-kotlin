@@ -1,5 +1,6 @@
 package tmenier.fr.backup.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.Consumes
@@ -13,7 +14,6 @@ import tmenier.fr.backup.actions.RestoreBackupAction
 import tmenier.fr.backup.dtos.BackupDocument
 import tmenier.fr.backup.dtos.RestoreReport
 import tmenier.fr.common.enums.backup.ConflictStrategy
-import tmenier.fr.common.enums.users.UserRole
 
 @Path("/api/backup/restore")
 @Produces(MediaType.APPLICATION_JSON)

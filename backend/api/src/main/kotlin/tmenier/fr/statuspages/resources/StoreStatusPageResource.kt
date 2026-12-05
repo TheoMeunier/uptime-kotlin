@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import io.vertx.core.http.HttpServerRequest
 import jakarta.annotation.security.RolesAllowed
 import jakarta.validation.Valid
@@ -10,7 +11,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.statuspages.actions.StoreStatusPageAction
 import tmenier.fr.statuspages.domains.RequestHost
 import tmenier.fr.statuspages.requests.StoreStatusPageRequest

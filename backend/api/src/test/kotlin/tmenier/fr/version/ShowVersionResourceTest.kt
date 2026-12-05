@@ -1,5 +1,6 @@
 package tmenier.fr.version
 
+import fr.tmenier.api.users.UserFixtures
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -8,7 +9,6 @@ import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.users.UserFixtures
 import tmenier.fr.version.resources.ShowVersionResource
 
 @QuarkusTest

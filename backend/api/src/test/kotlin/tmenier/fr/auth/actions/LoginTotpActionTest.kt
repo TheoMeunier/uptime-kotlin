@@ -1,5 +1,8 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.entities.UserEntity
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.crypto.SecureRandomService
 import fr.tmenier.platform.crypto.Sha256
@@ -19,12 +22,9 @@ import tmenier.fr.common.exceptions.twofactor.TooManyTwoFactorAttemptsException
 import tmenier.fr.common.security.RecoveryCodeService
 import tmenier.fr.common.totp.TotpService
 import tmenier.fr.databases.entities.MfaChallengeEntity
-import tmenier.fr.databases.entities.UserEntity
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.MfaChallengeRepository
 import tmenier.fr.databases.repositories.RecoveryCodeRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.services.MfaChallengeService
 import tmenier.fr.twofactor.services.TwoFactorVerifier
 import java.lang.reflect.Proxy

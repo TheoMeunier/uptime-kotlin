@@ -1,5 +1,6 @@
 package tmenier.fr.settings.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.BadRequestException
 import jakarta.ws.rs.GET
@@ -7,7 +8,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.dtos.LogRetention
 import tmenier.fr.databases.dtos.LogRetentionPreviewDto
 import tmenier.fr.settings.actions.PreviewLogRetentionAction

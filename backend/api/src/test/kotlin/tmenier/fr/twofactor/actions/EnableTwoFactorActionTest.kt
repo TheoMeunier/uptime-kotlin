@@ -1,5 +1,7 @@
 package tmenier.fr.twofactor.actions
 
+import fr.tmenier.databases.users.entities.UserEntity
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.crypto.SecureRandomService
@@ -13,10 +15,8 @@ import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorSetupRequiredException
 import tmenier.fr.common.security.RecoveryCodeService
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.entities.UserEntity
 import tmenier.fr.databases.repositories.RecoveryCodeRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.dtos.requests.EnableTwoFactorRequest
 import tmenier.fr.twofactor.services.TwoFactorVerifier
 import java.time.Instant

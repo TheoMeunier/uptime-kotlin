@@ -1,5 +1,6 @@
 package tmenier.fr.twofactor.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.validation.Valid
@@ -11,7 +12,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
 import tmenier.fr.auth.extensions.userId
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.twofactor.actions.DisableTwoFactorAction
 import tmenier.fr.twofactor.dtos.requests.DisableTwoFactorRequest
 

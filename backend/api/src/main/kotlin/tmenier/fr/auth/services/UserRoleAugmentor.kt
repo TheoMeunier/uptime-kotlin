@@ -1,5 +1,6 @@
 package tmenier.fr.auth.services
 
+import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.security.AuthenticationFailedException
 import io.quarkus.security.identity.AuthenticationRequestContext
 import io.quarkus.security.identity.SecurityIdentity
@@ -7,7 +8,6 @@ import io.quarkus.security.identity.SecurityIdentityAugmentor
 import io.quarkus.security.runtime.QuarkusSecurityIdentity
 import io.smallrye.mutiny.Uni
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.users.UserRole
 import java.util.UUID
 
 @ApplicationScoped

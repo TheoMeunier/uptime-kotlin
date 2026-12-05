@@ -1,8 +1,8 @@
 package tmenier.fr.auth.services
 
+import fr.tmenier.databases.users.dtos.UserDto
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.auth.dtos.responses.LoginResponse
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.RefreshTokenRepository
 
 @ApplicationScoped

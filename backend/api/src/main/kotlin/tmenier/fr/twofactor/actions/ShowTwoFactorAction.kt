@@ -1,8 +1,8 @@
 package tmenier.fr.twofactor.actions
 
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.databases.repositories.RecoveryCodeRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.dtos.responses.TwoFactorStatusResponse
 import java.util.UUID
 

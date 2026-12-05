@@ -1,9 +1,9 @@
 package tmenier.fr.auth.services
 
+import fr.tmenier.databases.users.model.UserRole
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.context.control.ActivateRequestContext
-import tmenier.fr.common.enums.users.UserRole
-import tmenier.fr.databases.repositories.UserRepository
 import java.util.UUID
 
 data class AccountAccess(

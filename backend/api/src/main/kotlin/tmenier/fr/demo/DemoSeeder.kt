@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.api.maintenances.actions.SaveMaintenanceAction
 import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.logging.logger
 import io.quarkus.narayana.jta.QuarkusTransaction
@@ -16,10 +18,8 @@ import tmenier.fr.announcements.actions.StoreStatusAnnouncementAction
 import tmenier.fr.announcements.requests.StoreStatusAnnouncementRequest
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.enums.incidents.IncidentClosedReason
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.monitors.actions.StoreProbeAction
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.notifications.actions.StoreNotificationAction

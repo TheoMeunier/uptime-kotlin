@@ -1,5 +1,6 @@
 package tmenier.fr.incidents
 
+import fr.tmenier.api.users.UserFixtures
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -16,7 +17,6 @@ import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.incidents.actions.ListIncidentsAction
 import tmenier.fr.schedulers.services.SaveProbeMonitor
-import tmenier.fr.users.UserFixtures
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset

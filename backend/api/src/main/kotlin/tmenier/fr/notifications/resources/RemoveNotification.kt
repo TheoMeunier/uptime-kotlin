@@ -1,5 +1,6 @@
 package tmenier.fr.notifications.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.logging.logger
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
@@ -10,7 +11,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.repositories.NotificationRepository
 import java.util.UUID
 

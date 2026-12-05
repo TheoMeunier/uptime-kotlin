@@ -1,5 +1,7 @@
 package tmenier.fr.databases.mappers
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.mappers.UserMapper
 import io.quarkus.runtime.annotations.RegisterForReflection
 import tmenier.fr.databases.entities.RefreshTokenEntity
 import java.time.Instant

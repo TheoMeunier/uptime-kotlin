@@ -1,5 +1,6 @@
 package tmenier.fr.incidents.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
@@ -8,7 +9,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.incidents.actions.AcknowledgeIncidentAction
 import java.util.UUID
 

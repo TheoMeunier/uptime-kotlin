@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ArrayNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.fasterxml.jackson.databind.node.TextNode
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.StartupEvent
@@ -16,7 +17,6 @@ import tmenier.fr.databases.enums.EncryptedContentTable
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import tmenier.fr.databases.repositories.EncryptedContentRepository
 import tmenier.fr.databases.repositories.JwtSigningKeyRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.databases.repositories.WebPushVapidKeyRepository
 
 @RegisterForReflection

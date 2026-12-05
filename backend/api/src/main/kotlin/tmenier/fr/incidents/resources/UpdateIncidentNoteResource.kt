@@ -1,5 +1,6 @@
 package tmenier.fr.incidents.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
@@ -9,7 +10,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.incidents.actions.UpdateIncidentNoteAction
 import tmenier.fr.incidents.requests.UpdateIncidentNoteRequest
 import java.util.UUID

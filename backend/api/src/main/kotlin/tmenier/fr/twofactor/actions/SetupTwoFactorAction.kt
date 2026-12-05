@@ -1,10 +1,10 @@
 package tmenier.fr.twofactor.actions
 
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.dtos.responses.TwoFactorSetupResponse
 import tmenier.fr.twofactor.services.TwoFactorVerifier
 import java.util.UUID

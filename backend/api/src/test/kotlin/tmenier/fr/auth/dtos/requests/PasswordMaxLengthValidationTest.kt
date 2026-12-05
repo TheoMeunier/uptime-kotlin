@@ -1,12 +1,12 @@
 package tmenier.fr.auth.dtos.requests
 
+import fr.tmenier.api.users.requests.CreateUserRequest
 import jakarta.validation.Validation
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.profile.dtos.requests.UpdatePasswordRequest
 import tmenier.fr.setup.dto.CreateFirstUserRequest
-import tmenier.fr.users.requests.StoreUserRequest
 
 class PasswordMaxLengthValidationTest {
     private val validator = Validation.buildDefaultValidatorFactory().validator
@@ -31,7 +31,7 @@ class PasswordMaxLengthValidationTest {
     @Test
     fun `user creation rejects a password longer than 72 characters`() {
         val request =
-            StoreUserRequest().apply {
+            CreateUserRequest().apply {
                 name = "User"
                 email = "u@example.com"
                 password = tooLong

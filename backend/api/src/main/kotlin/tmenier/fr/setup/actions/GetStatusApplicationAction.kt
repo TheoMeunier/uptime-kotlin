@@ -1,7 +1,7 @@
 package tmenier.fr.setup.actions
 
+import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.repositories.UserRepository
 
 @ApplicationScoped
 class GetStatusApplicationAction(

@@ -1,5 +1,6 @@
 package tmenier.fr.databases.entities
 
+import fr.tmenier.databases.users.entities.UserEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.Column
 import jakarta.persistence.Entity

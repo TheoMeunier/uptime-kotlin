@@ -2,6 +2,7 @@ package fr.tmenier.api.maintenances.resources
 
 import fr.tmenier.api.maintenances.actions.SaveMaintenanceAction
 import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
@@ -10,7 +11,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 
 @Path("/api/maintenances/new")
 @Produces(MediaType.APPLICATION_JSON)

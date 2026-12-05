@@ -1,5 +1,6 @@
 package tmenier.fr.twofactor.actions
 
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
@@ -7,7 +8,6 @@ import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorSetupRequiredException
 import tmenier.fr.databases.repositories.RefreshTokenRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.dtos.requests.EnableTwoFactorRequest
 import tmenier.fr.twofactor.dtos.responses.RecoveryCodesResponse
 import tmenier.fr.twofactor.services.TwoFactorVerifier

@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.validation.Valid
@@ -10,7 +11,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.monitors.actions.OnOffProbeMonitorAction
 import tmenier.fr.monitors.requests.OnOffRequest
 import java.util.UUID

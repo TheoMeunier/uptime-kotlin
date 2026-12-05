@@ -1,5 +1,7 @@
 package tmenier.fr.auth
 
+import fr.tmenier.api.users.UserFixtures
+import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -9,9 +11,7 @@ import org.hamcrest.Matchers.equalTo
 import org.hamcrest.Matchers.not
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.users.UserFixtures
 import java.util.UUID
 
 @QuarkusTest

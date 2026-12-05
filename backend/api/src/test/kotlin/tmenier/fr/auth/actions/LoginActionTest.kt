@@ -1,5 +1,8 @@
 package tmenier.fr.auth.actions
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.model.UserRole
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.crypto.SecureRandomService
 import jakarta.ws.rs.core.Cookie
@@ -17,12 +20,9 @@ import tmenier.fr.auth.dtos.requests.LoginRequest
 import tmenier.fr.auth.services.JwtService
 import tmenier.fr.auth.services.SessionContextService
 import tmenier.fr.auth.services.SessionIssuer
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.common.exceptions.common.InvalidCredentialsException
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.MfaChallengeRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.twofactor.services.MfaChallengeService
 import java.time.Instant
 import java.util.Date

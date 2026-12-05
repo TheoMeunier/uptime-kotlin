@@ -1,5 +1,6 @@
 package tmenier.fr.statuspages
 
+import fr.tmenier.api.users.UserFixtures
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
@@ -19,7 +20,6 @@ import tmenier.fr.schedulers.services.SaveProbeMonitor
 import tmenier.fr.statuspages.actions.StoreStatusPageAction
 import tmenier.fr.statuspages.requests.StoreStatusPageGroupRequest
 import tmenier.fr.statuspages.requests.StoreStatusPageRequest
-import tmenier.fr.users.UserFixtures
 import java.time.Instant
 import java.util.UUID
 

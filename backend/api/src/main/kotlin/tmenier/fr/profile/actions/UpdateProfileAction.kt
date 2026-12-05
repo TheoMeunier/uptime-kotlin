@@ -1,13 +1,13 @@
 package tmenier.fr.profile.actions
 
+import fr.tmenier.api.users.actions.CreateUserAction.Companion.EMAIL_ALREADY_USED
+import fr.tmenier.databases.users.mappers.UserMapper
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.web.ApiException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.databases.mappers.UserMapper
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.profile.dtos.requests.UpdateProfileRequest
-import tmenier.fr.users.actions.StoreUserAction.Companion.EMAIL_ALREADY_USED
 import java.util.UUID
 
 @ApplicationScoped

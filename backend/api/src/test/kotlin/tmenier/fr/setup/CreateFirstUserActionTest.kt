@@ -1,5 +1,7 @@
 package tmenier.fr.setup
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.persistence.EntityManager
 import jakarta.validation.Validation
@@ -7,9 +9,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.AdvisoryLockRepository
-import tmenier.fr.databases.repositories.UserRepository
 import tmenier.fr.setup.actions.CreateFirstUserAction
 import tmenier.fr.setup.dto.CreateFirstUserRequest
 import java.lang.reflect.Proxy

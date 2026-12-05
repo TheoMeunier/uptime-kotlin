@@ -1,5 +1,6 @@
 package tmenier.fr.announcements.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
@@ -8,7 +9,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.announcements.actions.ListStatusAnnouncementAction
-import tmenier.fr.common.enums.users.UserRole
 import java.util.UUID
 
 @Path("/api/announcements/{announcementId}")

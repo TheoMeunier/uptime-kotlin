@@ -1,5 +1,6 @@
 package tmenier.fr.announcements.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
@@ -10,7 +11,6 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import tmenier.fr.announcements.actions.StoreStatusAnnouncementAction
 import tmenier.fr.announcements.requests.StoreStatusAnnouncementRequest
-import tmenier.fr.common.enums.users.UserRole
 
 @Path("/api/announcements/new")
 @Produces(MediaType.APPLICATION_JSON)

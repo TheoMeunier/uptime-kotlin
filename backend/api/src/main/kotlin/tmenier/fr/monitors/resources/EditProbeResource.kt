@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
 import jakarta.annotation.security.RolesAllowed
@@ -11,7 +12,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.mappers.ProbeContentMapper
 import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.ProbeRepository

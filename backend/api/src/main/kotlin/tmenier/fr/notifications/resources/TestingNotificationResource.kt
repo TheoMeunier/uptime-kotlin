@@ -1,5 +1,6 @@
 package tmenier.fr.notifications.resources
 
+import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
 import jakarta.validation.Valid
@@ -10,7 +11,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.notifications.actions.TestingNotificationAction
 import tmenier.fr.notifications.dto.NotificationTestResult
 import tmenier.fr.notifications.requests.BaseStoreNotificationRequest

@@ -1,5 +1,7 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.databases.users.dtos.UserDto
+import fr.tmenier.databases.users.mappers.UserMapper
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import io.quarkus.panache.common.Sort
 import jakarta.enterprise.context.ApplicationScoped
@@ -7,8 +9,6 @@ import tmenier.fr.common.exceptions.common.InvalidCredentialsException
 import tmenier.fr.databases.entities.RefreshTokenEntity
 import tmenier.fr.databases.mappers.RefreshTokenDto
 import tmenier.fr.databases.mappers.RefreshTokenMapper
-import tmenier.fr.databases.mappers.UserDto
-import tmenier.fr.databases.mappers.UserMapper
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
