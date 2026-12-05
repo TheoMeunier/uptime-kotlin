@@ -1,13 +1,13 @@
 package fr.tmenier.api.auth.services
 
+import fr.tmenier.databases.auth.repositories.JwtSigningKeyRepository
+import fr.tmenier.databases.auth.repositories.StoredJwtSigningKey
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
 import io.quarkus.runtime.Startup
 import io.smallrye.jwt.util.KeyUtils
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.databases.repositories.JwtSigningKeyRepository
-import tmenier.fr.databases.repositories.StoredJwtSigningKey
 import java.security.KeyPair
 import java.security.PrivateKey
 import java.security.PublicKey

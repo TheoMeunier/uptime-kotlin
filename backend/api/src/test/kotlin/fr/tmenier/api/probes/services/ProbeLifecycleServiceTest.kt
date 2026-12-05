@@ -3,6 +3,7 @@ package fr.tmenier.api.probes.services
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.deployments.QueueFixtures
 import fr.tmenier.api.incidents.IncidentFixtures
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -15,7 +16,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.databases.dtos.StoreProbeDto
 import tmenier.fr.databases.mappers.ProbeMapper

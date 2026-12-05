@@ -1,7 +1,7 @@
 package fr.tmenier.api.incidents.dtos
 
+import fr.tmenier.databases.incidents.dtos.IncidentDto
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.databases.dtos.IncidentDto
 import java.time.Instant
 import java.time.ZoneId
 

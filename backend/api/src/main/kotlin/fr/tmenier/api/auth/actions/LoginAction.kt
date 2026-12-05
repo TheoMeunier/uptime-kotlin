@@ -1,5 +1,6 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidCredentialsException
 import fr.tmenier.api.auth.requests.LoginRequest
 import fr.tmenier.api.auth.responses.LoginResponse
 import fr.tmenier.api.auth.services.MfaChallengeService
@@ -7,7 +8,6 @@ import fr.tmenier.api.auth.services.SessionIssuer
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.exceptions.common.InvalidCredentialsException
 import java.util.UUID
 
 @ApplicationScoped

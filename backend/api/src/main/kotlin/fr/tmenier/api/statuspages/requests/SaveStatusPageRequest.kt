@@ -1,13 +1,13 @@
 package fr.tmenier.api.statuspages.requests
 
+import fr.tmenier.databases.statuspages.model.StatusPageLayout
+import fr.tmenier.databases.statuspages.model.StatusPageUptimePeriod
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
-import tmenier.fr.common.enums.statuspages.StatusPageLayout
-import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
 import java.util.UUID
 
 @RegisterForReflection

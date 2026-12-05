@@ -1,10 +1,10 @@
 package fr.tmenier.api.statuspages.actions
 
 import fr.tmenier.api.statuspages.domains.StatusPagesChanged
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Event
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.util.UUID
 
 @ApplicationScoped

@@ -2,6 +2,7 @@ package fr.tmenier.api.auth.resources
 
 import fr.tmenier.api.auth.actions.ListSessionsAction
 import fr.tmenier.api.auth.extensions.sessionId
+import fr.tmenier.core.demo.DemoMode
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.toUuidOrNull
 import jakarta.annotation.security.RolesAllowed
@@ -13,7 +14,6 @@ import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.common.config.DemoMode
 
 @Path("/api/auth/sessions")
 @Produces(MediaType.APPLICATION_JSON)

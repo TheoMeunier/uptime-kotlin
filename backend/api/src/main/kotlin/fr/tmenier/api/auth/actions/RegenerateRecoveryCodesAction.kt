@@ -1,13 +1,13 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
+import fr.tmenier.api.auth.exceptions.TwoFactorCodeAlreadyUsedException
+import fr.tmenier.api.auth.exceptions.TwoFactorNotEnabledException
 import fr.tmenier.api.auth.requests.RegenerateRecoveryCodesRequest
 import fr.tmenier.api.auth.responses.RecoveryCodesResponse
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorNotEnabledException
 import java.util.UUID
 
 @ApplicationScoped

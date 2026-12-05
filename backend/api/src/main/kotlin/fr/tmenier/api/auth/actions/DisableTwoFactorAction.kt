@@ -1,14 +1,14 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidCurrentPasswordException
+import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
+import fr.tmenier.api.auth.exceptions.TwoFactorCodeAlreadyUsedException
+import fr.tmenier.api.auth.exceptions.TwoFactorNotEnabledException
 import fr.tmenier.api.auth.requests.DisableTwoFactorRequest
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
-import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorNotEnabledException
 import java.util.UUID
 
 @ApplicationScoped

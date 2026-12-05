@@ -2,9 +2,9 @@ package fr.tmenier.api.incidents.services
 
 import fr.tmenier.api.incidents.dtos.IncidentExport
 import fr.tmenier.api.incidents.dtos.IncidentExportRow
+import fr.tmenier.databases.incidents.model.IncidentState
 import fr.tmenier.platform.csv.CsvCell
 import fr.tmenier.platform.time.toHumanReadable
-import tmenier.fr.common.enums.incidents.IncidentState
 import java.time.Duration
 import java.time.Instant
 import java.time.YearMonth

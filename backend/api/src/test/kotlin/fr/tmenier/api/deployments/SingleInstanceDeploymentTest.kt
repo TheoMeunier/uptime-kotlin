@@ -1,6 +1,8 @@
 package fr.tmenier.api.deployments
 
+import fr.tmenier.core.auth.jobs.RefreshTokenPurgeJob
 import fr.tmenier.core.maintenances.jobs.MaintenanceMaterialiserJob
+import fr.tmenier.core.notifications.jobs.NotificationRetryJob
 import io.quarkus.arc.Arc
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -12,9 +14,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.config.SchedulerStrategy
-import tmenier.fr.notifications.jobs.NotificationRetryJob
 import tmenier.fr.schedulers.jobs.ProbeLogRetentionService
-import tmenier.fr.schedulers.jobs.RefreshTokenPurgeService
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -85,7 +85,7 @@ class SingleInstanceDeploymentTest {
 
         listOf(
             MaintenanceMaterialiserJob::class.java,
-            RefreshTokenPurgeService::class.java,
+            RefreshTokenPurgeJob::class.java,
             ProbeLogRetentionService::class.java,
             NotificationRetryJob::class.java,
         ).forEach { job ->

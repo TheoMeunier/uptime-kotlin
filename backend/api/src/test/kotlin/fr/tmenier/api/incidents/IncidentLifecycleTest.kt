@@ -5,6 +5,10 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
 import fr.tmenier.api.probes.actions.OnOffProbeAction
+import fr.tmenier.databases.incidents.dtos.IncidentDto
+import fr.tmenier.databases.incidents.dtos.IncidentFilter
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -18,13 +22,9 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
-import tmenier.fr.databases.dtos.IncidentDto
-import tmenier.fr.databases.dtos.IncidentFilter
 import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit

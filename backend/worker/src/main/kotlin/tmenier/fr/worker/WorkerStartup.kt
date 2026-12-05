@@ -6,10 +6,6 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import tmenier.fr.common.config.SchedulerStrategy
 
-/**
- * The worker only exists to run the background jobs of libs/scheduler. Started with
- * scheduler.strategy=none it would stay up and healthy while checking nothing, so say it loudly.
- */
 @ApplicationScoped
 class WorkerStartup(
     private val schedulerStrategy: SchedulerStrategy,

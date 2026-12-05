@@ -9,6 +9,8 @@ import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusAnnouncementRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
+import fr.tmenier.databases.statuspages.model.AnnouncementSeverity
+import fr.tmenier.databases.statuspages.model.AnnouncementState
 import fr.tmenier.platform.web.ApiException
 import fr.tmenier.platform.web.BadRequestException
 import fr.tmenier.platform.web.NotFoundException
@@ -24,8 +26,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.statuspages.AnnouncementSeverity
-import tmenier.fr.common.enums.statuspages.AnnouncementState
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit

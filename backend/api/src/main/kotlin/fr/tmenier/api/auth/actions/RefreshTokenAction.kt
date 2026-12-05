@@ -1,12 +1,12 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidCredentialsException
 import fr.tmenier.api.auth.requests.RefreshTokenRequest
 import fr.tmenier.api.auth.responses.LoginResponse
 import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.api.auth.services.SessionContextService
+import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.exceptions.common.InvalidCredentialsException
-import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.time.Instant
 import java.util.UUID
 
@@ -21,7 +21,7 @@ class RefreshTokenAction(
             runCatching { UUID.fromString(payload.refreshToken) }
                 .getOrElse { throw InvalidCredentialsException() }
 
-        val rt = refreshTokenRepository.findByRefreshToken(submittedToken)
+        val rt = refreshTokenRepository.findByRefreshToken(submittedToken) ?: throw InvalidCredentialsException()
 
         if (rt.expiredAt.isBefore(Instant.now())) {
             refreshTokenRepository.revokeByRefreshToken(rt.token)

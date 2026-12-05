@@ -3,11 +3,11 @@ package fr.tmenier.api.incidents
 import fr.tmenier.api.incidents.dtos.IncidentExport
 import fr.tmenier.api.incidents.dtos.IncidentExportRow
 import fr.tmenier.api.incidents.services.IncidentCsvWriter
+import fr.tmenier.databases.incidents.dtos.IncidentDto
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
-import tmenier.fr.databases.dtos.IncidentDto
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset

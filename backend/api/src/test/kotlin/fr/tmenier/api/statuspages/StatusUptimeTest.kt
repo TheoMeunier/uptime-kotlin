@@ -7,6 +7,7 @@ import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
 import fr.tmenier.api.statuspages.services.StatusUptimeService
+import fr.tmenier.databases.statuspages.model.StatusPageUptimePeriod
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -19,7 +20,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
 import tmenier.fr.schedulers.jobs.ProbeLogRollupService
 import java.time.Instant
 import java.time.LocalDateTime

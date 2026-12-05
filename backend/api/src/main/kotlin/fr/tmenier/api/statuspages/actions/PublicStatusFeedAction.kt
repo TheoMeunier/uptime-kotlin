@@ -1,13 +1,13 @@
 package fr.tmenier.api.statuspages.actions
 
+import fr.tmenier.databases.statuspages.dtos.PublicAnnouncementDto
+import fr.tmenier.databases.statuspages.dtos.PublicStatusFeedDto
+import fr.tmenier.databases.statuspages.entities.StatusAnnouncementEntity
+import fr.tmenier.databases.statuspages.repositories.StatusAnnouncementRepository
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.dtos.PublicAnnouncementDto
-import tmenier.fr.databases.dtos.PublicStatusFeedDto
-import tmenier.fr.databases.entities.StatusAnnouncementEntity
-import tmenier.fr.databases.repositories.StatusAnnouncementRepository
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.time.Instant
 import java.util.UUID
 

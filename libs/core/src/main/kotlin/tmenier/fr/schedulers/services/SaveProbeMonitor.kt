@@ -1,20 +1,20 @@
 package tmenier.fr.schedulers.services
 
+import fr.tmenier.core.notifications.service.NotificationService
+import fr.tmenier.core.notifications.service.OutageWindow
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
+import fr.tmenier.databases.notifications.model.NotificationEvent
 import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.common.enums.notifications.NotificationEvent
 import tmenier.fr.databases.dtos.StoreProbeMonitorLogDto
 import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbeRepository
-import tmenier.fr.notifications.resolvers.OutageWindow
-import tmenier.fr.notifications.services.NotificationService
 import java.time.Instant
 import java.util.UUID
 

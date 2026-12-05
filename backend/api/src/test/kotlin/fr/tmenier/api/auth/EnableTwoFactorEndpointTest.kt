@@ -1,5 +1,9 @@
 package fr.tmenier.api.auth
 
+import fr.tmenier.api.auth.exceptions.InvalidCurrentPasswordException
+import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
+import fr.tmenier.api.auth.exceptions.TwoFactorCodeAlreadyUsedException
+import fr.tmenier.api.auth.services.TotpService
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.databases.users.dtos.UserDto
@@ -14,10 +18,6 @@ import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
-import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
-import tmenier.fr.common.totp.TotpService
 import java.time.Instant
 import java.util.UUID
 

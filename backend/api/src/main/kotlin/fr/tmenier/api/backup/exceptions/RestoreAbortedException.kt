@@ -1,8 +1,8 @@
 package fr.tmenier.api.backup.exceptions
 
+import fr.tmenier.api.backup.model.BackupItemKind
 import fr.tmenier.platform.web.ApiException
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.backup.BackupItemKind
 
 class RestoreAbortedException(
     kind: BackupItemKind,

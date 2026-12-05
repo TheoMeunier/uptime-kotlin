@@ -1,11 +1,11 @@
 package fr.tmenier.api.statuspages.actions
 
 import fr.tmenier.api.statuspages.requests.SaveStatusAnnouncementRequest
+import fr.tmenier.databases.statuspages.dtos.SaveStatusAnnouncementDto
+import fr.tmenier.databases.statuspages.repositories.StatusAnnouncementRepository
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.dtos.StoreStatusAnnouncementDto
-import tmenier.fr.databases.repositories.StatusAnnouncementRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -34,7 +34,7 @@ class SaveStatusAnnouncementAction(
         }
 
         val dto =
-            StoreStatusAnnouncementDto(
+            SaveStatusAnnouncementDto(
                 id = announcementId ?: UUID.randomUUID(),
                 title = payload.title.trim(),
                 body = payload.body?.trim()?.ifEmpty { null },

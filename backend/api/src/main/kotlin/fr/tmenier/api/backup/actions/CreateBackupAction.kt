@@ -1,12 +1,12 @@
 package fr.tmenier.api.backup.actions
 
 import fr.tmenier.api.backup.dtos.BackupDocument
+import fr.tmenier.api.backup.model.SecretsMode
 import fr.tmenier.api.backup.sections.BackupSections
 import fr.tmenier.api.backup.services.BackupSecretsService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.enums.backup.SecretsMode
 import java.time.Instant
 
 @ApplicationScoped

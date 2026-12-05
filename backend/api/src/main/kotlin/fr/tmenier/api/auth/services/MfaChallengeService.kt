@@ -1,12 +1,12 @@
 package fr.tmenier.api.auth.services
 
+import fr.tmenier.api.auth.exceptions.MfaChallengeInvalidException
+import fr.tmenier.api.auth.exceptions.TooManyTwoFactorAttemptsException
+import fr.tmenier.databases.auth.entities.MfaChallengeEntity
+import fr.tmenier.databases.auth.repositories.MfaChallengeRepository
 import fr.tmenier.platform.crypto.SecureRandomService
 import fr.tmenier.platform.crypto.Sha256
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.exceptions.twofactor.MfaChallengeInvalidException
-import tmenier.fr.common.exceptions.twofactor.TooManyTwoFactorAttemptsException
-import tmenier.fr.databases.entities.MfaChallengeEntity
-import tmenier.fr.databases.repositories.MfaChallengeRepository
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID

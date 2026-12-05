@@ -1,6 +1,9 @@
 package fr.tmenier.api.users.services
 
 import fr.tmenier.api.auth.services.TwoFactorVerifier
+import fr.tmenier.core.demo.DemoMode
+import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
+import fr.tmenier.databases.settings.repositories.InstanceSettingsRepository
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
@@ -10,9 +13,6 @@ import io.quarkus.runtime.StartupEvent
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.config.DemoMode
-import tmenier.fr.databases.repositories.InstanceSettingsRepository
-import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.util.Optional
 
 @ApplicationScoped

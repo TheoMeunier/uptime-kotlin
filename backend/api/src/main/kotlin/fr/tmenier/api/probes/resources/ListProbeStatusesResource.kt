@@ -4,6 +4,7 @@ import fr.tmenier.api.probes.services.StatusSnapshotService
 import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_POLICY
 import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 import fr.tmenier.api.statuspages.services.StatusPageAccessGuard
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.Consumes
@@ -16,7 +17,6 @@ import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Request
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.time.Instant
 
 @Path("/api/probes/status")

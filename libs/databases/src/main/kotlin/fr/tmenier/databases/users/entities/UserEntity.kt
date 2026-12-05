@@ -1,5 +1,6 @@
 package fr.tmenier.databases.users.entities
 
+import fr.tmenier.databases.auth.entities.RefreshTokenEntity
 import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.CascadeType
@@ -11,7 +12,6 @@ import jakarta.persistence.Id
 import jakarta.persistence.OneToMany
 import jakarta.persistence.Table
 import org.hibernate.annotations.CreationTimestamp
-import tmenier.fr.databases.entities.RefreshTokenEntity
 import java.time.Instant
 import java.util.UUID
 

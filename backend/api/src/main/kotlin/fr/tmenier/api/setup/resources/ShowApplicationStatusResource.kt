@@ -2,6 +2,7 @@ package fr.tmenier.api.setup.resources
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import fr.tmenier.api.setup.actions.ShowApplicationStatusAction
+import fr.tmenier.core.demo.DemoMode
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.Consumes
@@ -10,7 +11,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.config.DemoMode
 
 @RegisterForReflection
 @JsonInclude(JsonInclude.Include.NON_NULL)

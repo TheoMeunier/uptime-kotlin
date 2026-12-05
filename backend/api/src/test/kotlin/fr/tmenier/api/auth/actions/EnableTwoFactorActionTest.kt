@@ -1,7 +1,15 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidCurrentPasswordException
+import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
+import fr.tmenier.api.auth.exceptions.TwoFactorAlreadyEnabledException
+import fr.tmenier.api.auth.exceptions.TwoFactorSetupRequiredException
 import fr.tmenier.api.auth.requests.EnableTwoFactorRequest
+import fr.tmenier.api.auth.services.RecoveryCodeService
+import fr.tmenier.api.auth.services.TotpService
 import fr.tmenier.api.auth.services.TwoFactorVerifier
+import fr.tmenier.databases.auth.repositories.RecoveryCodeRepository
+import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.entities.UserEntity
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
@@ -11,14 +19,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
-import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorSetupRequiredException
-import tmenier.fr.common.security.RecoveryCodeService
-import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.repositories.RecoveryCodeRepository
-import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.time.Instant
 import java.util.UUID
 

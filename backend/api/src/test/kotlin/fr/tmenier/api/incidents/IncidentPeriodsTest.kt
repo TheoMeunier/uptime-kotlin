@@ -1,6 +1,9 @@
 package fr.tmenier.api.incidents
 
 import fr.tmenier.api.deployments.ApiOnlyProfile
+import fr.tmenier.databases.incidents.dtos.IncidentPeriodDto
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -11,10 +14,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
-import tmenier.fr.databases.dtos.IncidentPeriodDto
 import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.IncidentRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

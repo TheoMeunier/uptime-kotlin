@@ -3,6 +3,7 @@ package fr.tmenier.api.backup.sections
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.api.backup.model.BackupItemKind
 import fr.tmenier.api.backup.restore.RestoreContext
 import fr.tmenier.api.backup.services.RequestReader
 import fr.tmenier.api.backup.support.JsonTrees
@@ -10,10 +11,9 @@ import fr.tmenier.api.notifications.actions.SaveNotificationAction
 import fr.tmenier.api.notifications.requests.BaseSaveNotificationRequest
 import fr.tmenier.api.notifications.requests.OnCreate
 import fr.tmenier.api.notifications.services.ResolveNotificationContentService
+import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
+import fr.tmenier.databases.notifications.repositories.NotificationRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.backup.BackupItemKind
-import tmenier.fr.databases.entities.NotificationsChannelEntity
-import tmenier.fr.databases.repositories.NotificationRepository
 import java.util.UUID
 
 @ApplicationScoped

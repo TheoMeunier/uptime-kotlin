@@ -2,6 +2,7 @@ package fr.tmenier.api.backup.sections
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.api.backup.model.BackupItemKind
 import fr.tmenier.api.backup.restore.RestoreContext
 import fr.tmenier.api.backup.services.RequestReader
 import fr.tmenier.api.backup.support.JsonTrees
@@ -10,7 +11,6 @@ import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
 import fr.tmenier.databases.maintenances.entities.MaintenanceWindowEntity
 import fr.tmenier.databases.maintenances.repositories.MaintenanceWindowRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.backup.BackupItemKind
 import java.util.UUID
 
 @ApplicationScoped

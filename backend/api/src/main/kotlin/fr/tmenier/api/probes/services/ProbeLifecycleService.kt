@@ -1,10 +1,10 @@
 package fr.tmenier.api.probes.services
 
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeCheckTaskRepository
 import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Instant

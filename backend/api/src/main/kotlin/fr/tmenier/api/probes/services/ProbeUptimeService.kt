@@ -1,9 +1,9 @@
 package fr.tmenier.api.probes.services
 
+import fr.tmenier.databases.statuspages.dtos.UptimeCounts
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.databases.dtos.ProbeStatusMetrics
 import tmenier.fr.databases.dtos.ProbeUptimeDTO
-import tmenier.fr.databases.dtos.UptimeCounts
 import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import tmenier.fr.databases.repositories.ProbeRepository
 import java.time.Instant

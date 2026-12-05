@@ -1,12 +1,21 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
+import fr.tmenier.api.auth.exceptions.MfaChallengeInvalidException
+import fr.tmenier.api.auth.exceptions.TooManyTwoFactorAttemptsException
 import fr.tmenier.api.auth.requests.LoginTotpRequest
 import fr.tmenier.api.auth.responses.LoginResponse
 import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.api.auth.services.MfaChallengeService
+import fr.tmenier.api.auth.services.RecoveryCodeService
 import fr.tmenier.api.auth.services.SessionContextService
 import fr.tmenier.api.auth.services.SessionIssuer
+import fr.tmenier.api.auth.services.TotpService
 import fr.tmenier.api.auth.services.TwoFactorVerifier
+import fr.tmenier.databases.auth.entities.MfaChallengeEntity
+import fr.tmenier.databases.auth.repositories.MfaChallengeRepository
+import fr.tmenier.databases.auth.repositories.RecoveryCodeRepository
+import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.entities.UserEntity
 import fr.tmenier.databases.users.repositories.UserRepository
@@ -18,15 +27,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
-import tmenier.fr.common.exceptions.twofactor.MfaChallengeInvalidException
-import tmenier.fr.common.exceptions.twofactor.TooManyTwoFactorAttemptsException
-import tmenier.fr.common.security.RecoveryCodeService
-import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.entities.MfaChallengeEntity
-import tmenier.fr.databases.repositories.MfaChallengeRepository
-import tmenier.fr.databases.repositories.RecoveryCodeRepository
-import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.lang.reflect.Proxy
 import java.time.Instant
 import java.util.UUID

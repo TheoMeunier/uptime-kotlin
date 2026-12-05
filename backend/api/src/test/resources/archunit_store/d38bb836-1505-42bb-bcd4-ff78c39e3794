@@ -1,4 +1,4 @@
 Class <tmenier.fr.common.enums.monitors.HttpCodeEnum> has simple name ending with 'Enum' in (HttpCodeEnum.kt:0)
 Class <tmenier.fr.common.enums.monitors.HttpMethodEnum> has simple name ending with 'Enum' in (HttpMethodEnum.kt:0)
 Class <tmenier.fr.common.enums.monitors.RecordDnsEnum> has simple name ending with 'Enum' in (RecordDnsEnum.kt:0)
-Class <tmenier.fr.common.enums.notifications.NotificationChannelsEnum> has simple name ending with 'Enum' in (NotificationChannelsEnum.kt:0)
+Class <fr.tmenier.databases.notifications.model.NotificationChannelsEnum> has simple name ending with 'Enum' in (NotificationChannelsEnum.kt:0)

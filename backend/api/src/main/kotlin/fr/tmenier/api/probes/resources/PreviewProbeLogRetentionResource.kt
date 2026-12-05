@@ -1,6 +1,8 @@
 package fr.tmenier.api.probes.resources
 
 import fr.tmenier.api.settings.actions.PreviewLogRetentionAction
+import fr.tmenier.databases.settings.dtos.LogRetentionPreviewDto
+import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.BadRequestException
@@ -11,8 +13,6 @@ import jakarta.ws.rs.PathParam
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
-import tmenier.fr.databases.dtos.LogRetention
-import tmenier.fr.databases.dtos.LogRetentionPreviewDto
 import tmenier.fr.databases.repositories.ProbeRepository
 import java.util.UUID
 

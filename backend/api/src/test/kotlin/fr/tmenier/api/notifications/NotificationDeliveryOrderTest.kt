@@ -2,6 +2,8 @@ package fr.tmenier.api.notifications
 
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.IncidentFixtures
+import fr.tmenier.databases.notifications.model.NotificationEvent
+import fr.tmenier.databases.notifications.repositories.NotificationTaskRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -11,8 +13,6 @@ import jakarta.transaction.Transactional
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.notifications.NotificationEvent
-import tmenier.fr.databases.repositories.NotificationTaskRepository
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID

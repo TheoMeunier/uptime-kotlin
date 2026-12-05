@@ -1,11 +1,11 @@
 package fr.tmenier.core.maintenances.jobs
 
 import fr.tmenier.core.maintenances.service.MaintenanceMaterialiser
+import fr.tmenier.databases.locks.repositories.AdvisoryLockRepository
 import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import java.time.Clock
 
 @ApplicationScoped

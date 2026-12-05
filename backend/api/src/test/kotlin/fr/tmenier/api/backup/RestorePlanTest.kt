@@ -1,15 +1,15 @@
 package fr.tmenier.api.backup
 
 import com.fasterxml.jackson.databind.node.JsonNodeFactory
+import fr.tmenier.api.backup.model.BackupItemKind
+import fr.tmenier.api.backup.model.ConflictStrategy
+import fr.tmenier.api.backup.model.RestoreIssueCode
+import fr.tmenier.api.backup.model.RestoreOutcome
 import fr.tmenier.api.backup.restore.RestorePlan
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.backup.BackupItemKind
-import tmenier.fr.common.enums.backup.ConflictStrategy
-import tmenier.fr.common.enums.backup.RestoreIssueCode
-import tmenier.fr.common.enums.backup.RestoreOutcome
 import java.util.UUID
 
 class RestorePlanTest {

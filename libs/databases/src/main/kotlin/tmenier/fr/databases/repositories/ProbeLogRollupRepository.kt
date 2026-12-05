@@ -1,11 +1,11 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.databases.statuspages.dtos.UptimeBucketRow
+import fr.tmenier.databases.statuspages.dtos.UptimeCounts
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.persistence.Query
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
-import tmenier.fr.databases.dtos.UptimeBucketRow
-import tmenier.fr.databases.dtos.UptimeCounts
 import tmenier.fr.databases.support.RollupSplit
 import java.sql.Timestamp
 import java.time.Duration

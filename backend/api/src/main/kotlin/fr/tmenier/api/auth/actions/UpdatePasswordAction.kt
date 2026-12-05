@@ -2,12 +2,12 @@ package fr.tmenier.api.auth.actions
 
 import fr.tmenier.api.auth.extensions.sessionId
 import fr.tmenier.api.auth.requests.UpdatePasswordRequest
+import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.databases.repositories.RefreshTokenRepository
 import java.util.UUID
 
 @ApplicationScoped

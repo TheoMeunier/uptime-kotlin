@@ -3,6 +3,7 @@ package fr.tmenier.api.backup.resources
 import fr.tmenier.api.backup.actions.RestoreBackupAction
 import fr.tmenier.api.backup.dtos.BackupDocument
 import fr.tmenier.api.backup.dtos.RestoreReport
+import fr.tmenier.api.backup.model.ConflictStrategy
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.annotation.security.RolesAllowed
@@ -13,7 +14,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
-import tmenier.fr.common.enums.backup.ConflictStrategy
 
 @Path("/api/backup/restore")
 @Produces(MediaType.APPLICATION_JSON)

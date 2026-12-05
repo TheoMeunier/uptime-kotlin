@@ -1,8 +1,8 @@
 package fr.tmenier.api.statuspages.actions
 
+import fr.tmenier.databases.statuspages.repositories.StatusAnnouncementRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.StatusAnnouncementRepository
 import java.util.UUID
 
 @ApplicationScoped

@@ -1,9 +1,9 @@
 package fr.tmenier.api.auth.actions
 
 import fr.tmenier.api.auth.responses.TwoFactorStatusResponse
+import fr.tmenier.databases.auth.repositories.RecoveryCodeRepository
 import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.repositories.RecoveryCodeRepository
 import java.util.UUID
 
 @ApplicationScoped

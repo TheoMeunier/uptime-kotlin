@@ -1,11 +1,11 @@
 package fr.tmenier.api.statuspages.services
 
+import fr.tmenier.databases.statuspages.dtos.PublicStatusPageDto
+import fr.tmenier.databases.statuspages.model.StatusPageLayout
+import fr.tmenier.databases.statuspages.model.StatusPageUptimePeriod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.statuspages.StatusPageLayout
-import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
-import tmenier.fr.databases.dtos.PublicStatusPageDto
 import java.time.Instant
 
 class PublicStatusPageCacheTest {

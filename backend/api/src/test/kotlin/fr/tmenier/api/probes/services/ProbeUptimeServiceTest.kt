@@ -1,10 +1,10 @@
 package fr.tmenier.api.probes.services
 
+import fr.tmenier.databases.statuspages.dtos.UptimeCounts
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import tmenier.fr.databases.dtos.ProbeUptimeDTO
-import tmenier.fr.databases.dtos.UptimeCounts
 import java.time.Instant
 import java.util.UUID
 

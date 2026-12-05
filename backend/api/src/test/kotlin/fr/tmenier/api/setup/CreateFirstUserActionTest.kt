@@ -2,6 +2,7 @@ package fr.tmenier.api.setup
 
 import fr.tmenier.api.setup.actions.CreateFirstUserAction
 import fr.tmenier.api.setup.dtos.CreateFirstUserRequest
+import fr.tmenier.databases.locks.repositories.AdvisoryLockRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
@@ -11,7 +12,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import java.lang.reflect.Proxy
 
 class CreateFirstUserActionTest {

@@ -3,13 +3,13 @@ package fr.tmenier.api.statuspages.actions
 import fr.tmenier.api.statuspages.domains.RequestHost
 import fr.tmenier.api.statuspages.domains.StatusPagesChanged
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
+import fr.tmenier.databases.statuspages.dtos.SaveStatusPageDto
+import fr.tmenier.databases.statuspages.dtos.SaveStatusPageGroupDto
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Event
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.dtos.StoreStatusPageDto
-import tmenier.fr.databases.dtos.StoreStatusPageGroupDto
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.util.UUID
 
 @ApplicationScoped
@@ -34,7 +34,7 @@ class SaveStatusPageAction(
         validateCustomDomain(customDomain, payload.isPrivate, statusPageId, RequestHost.normalize(currentHost))
 
         val dto =
-            StoreStatusPageDto(
+            SaveStatusPageDto(
                 id = statusPageId ?: UUID.randomUUID(),
                 slug = slug,
                 title = payload.title.trim(),
@@ -44,7 +44,7 @@ class SaveStatusPageAction(
                 isPrivate = payload.isPrivate,
                 groups =
                     payload.groups.map { group ->
-                        StoreStatusPageGroupDto(
+                        SaveStatusPageGroupDto(
                             name = group.name?.trim()?.ifEmpty { null },
                             probeIds = group.probeIds,
                         )

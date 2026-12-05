@@ -2,10 +2,10 @@ package fr.tmenier.api.backup.sections
 
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.api.backup.dtos.RestoreIssue
+import fr.tmenier.api.backup.model.RestoreIssueCode
 import fr.tmenier.api.backup.restore.RestoreContext
 import fr.tmenier.api.backup.services.RequestRead
 import fr.tmenier.api.backup.services.RequestReader
-import tmenier.fr.common.enums.backup.RestoreIssueCode
 import java.util.UUID
 
 abstract class RequestBackupSection<R : Any> : BackupSection {

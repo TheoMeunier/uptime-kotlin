@@ -1,6 +1,7 @@
 package fr.tmenier.api.deployments
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.databases.settings.repositories.InstanceSettingsRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -15,7 +16,6 @@ import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.entities.ProbesMonitorsLogEntity
-import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.schedulers.jobs.ProbeLogRetentionService
 import java.time.Instant
 import java.time.temporal.ChronoUnit

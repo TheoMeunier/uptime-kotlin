@@ -1,9 +1,9 @@
 package fr.tmenier.api.settings.requests
 
 import com.fasterxml.jackson.annotation.JsonIgnore
+import fr.tmenier.databases.settings.model.LogRetention
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.validation.constraints.AssertTrue
-import tmenier.fr.databases.dtos.LogRetention
 
 @RegisterForReflection
 data class UpdateLogRetentionRequest(

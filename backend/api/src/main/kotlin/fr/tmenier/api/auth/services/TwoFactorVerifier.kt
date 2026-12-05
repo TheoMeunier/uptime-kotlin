@@ -1,12 +1,10 @@
 package fr.tmenier.api.auth.services
 
+import fr.tmenier.databases.auth.repositories.RecoveryCodeRepository
 import fr.tmenier.databases.users.entities.UserEntity
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.security.RecoveryCodeService
-import tmenier.fr.common.totp.TotpService
-import tmenier.fr.databases.repositories.RecoveryCodeRepository
 import java.time.Instant
 
 @ApplicationScoped

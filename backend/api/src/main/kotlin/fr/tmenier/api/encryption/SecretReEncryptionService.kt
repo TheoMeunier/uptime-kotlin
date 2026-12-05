@@ -5,6 +5,11 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ArrayNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.fasterxml.jackson.databind.node.TextNode
+import fr.tmenier.databases.auth.repositories.JwtSigningKeyRepository
+import fr.tmenier.databases.encryption.model.EncryptedContentTable
+import fr.tmenier.databases.encryption.repositories.EncryptedContentRepository
+import fr.tmenier.databases.locks.repositories.AdvisoryLockRepository
+import fr.tmenier.databases.notifications.repositories.WebPushVapidKeyRepository
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
@@ -13,11 +18,6 @@ import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.enums.EncryptedContentTable
-import tmenier.fr.databases.repositories.AdvisoryLockRepository
-import tmenier.fr.databases.repositories.EncryptedContentRepository
-import tmenier.fr.databases.repositories.JwtSigningKeyRepository
-import tmenier.fr.databases.repositories.WebPushVapidKeyRepository
 
 @RegisterForReflection
 data class ReEncryptionReport(

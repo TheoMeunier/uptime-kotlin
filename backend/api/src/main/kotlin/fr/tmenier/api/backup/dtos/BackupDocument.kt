@@ -1,9 +1,9 @@
 package fr.tmenier.api.backup.dtos
 
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.api.backup.model.BackupItemKind
+import fr.tmenier.api.backup.model.SecretsMode
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.common.enums.backup.BackupItemKind
-import tmenier.fr.common.enums.backup.SecretsMode
 import java.time.Instant
 
 @RegisterForReflection

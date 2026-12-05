@@ -1,13 +1,13 @@
 package fr.tmenier.api.incidents.actions
 
+import fr.tmenier.databases.incidents.dtos.IncidentDto
+import fr.tmenier.databases.incidents.mappers.IncidentMapper
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.platform.web.ApiException
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import jakarta.ws.rs.core.Response
-import tmenier.fr.databases.dtos.IncidentDto
-import tmenier.fr.databases.mappers.IncidentMapper
-import tmenier.fr.databases.repositories.IncidentRepository
 import java.time.Instant
 import java.util.UUID
 

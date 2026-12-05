@@ -2,10 +2,10 @@ package fr.tmenier.api.backup.services
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.api.backup.model.BackupItemKind
 import fr.tmenier.api.backup.sections.ReferenceField
 import fr.tmenier.api.backup.support.JsonTrees
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.backup.BackupItemKind
 import java.util.UUID
 
 data class UnknownReference(

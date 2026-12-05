@@ -3,12 +3,12 @@ package fr.tmenier.api.backup.actions
 import fr.tmenier.api.backup.dtos.BackupDocument
 import fr.tmenier.api.backup.dtos.RestoreReport
 import fr.tmenier.api.backup.exceptions.UnsupportedBackupFormatException
+import fr.tmenier.api.backup.model.ConflictStrategy
 import fr.tmenier.api.backup.restore.RestoreStep
 import fr.tmenier.api.backup.services.RestoreExecutor
 import fr.tmenier.api.backup.services.RestorePlanner
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.backup.ConflictStrategy
 import java.time.Instant
 
 @ApplicationScoped

@@ -12,12 +12,12 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelTeamsReques
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTelegramRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebPushRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebhookRequest
+import fr.tmenier.databases.notifications.dtos.NotificationContent
+import fr.tmenier.databases.notifications.dtos.NotificationDto
+import fr.tmenier.databases.notifications.dtos.WebPushSubscription
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.enums.monitors.SmtpSecurity
-import tmenier.fr.databases.dtos.NotificationContent
-import tmenier.fr.databases.dtos.NotificationDto
-import tmenier.fr.databases.dtos.WebPushSubscription
 
 @ApplicationScoped
 class ResolveNotificationContentService(

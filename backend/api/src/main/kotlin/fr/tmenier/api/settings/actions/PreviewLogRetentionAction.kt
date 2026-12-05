@@ -1,9 +1,9 @@
 package fr.tmenier.api.settings.actions
 
+import fr.tmenier.databases.settings.dtos.LogRetentionPreviewDto
+import fr.tmenier.databases.settings.model.LogRetention
+import fr.tmenier.databases.settings.repositories.InstanceSettingsRepository
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.databases.dtos.LogRetention
-import tmenier.fr.databases.dtos.LogRetentionPreviewDto
-import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit

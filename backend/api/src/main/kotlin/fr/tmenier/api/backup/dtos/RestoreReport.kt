@@ -1,9 +1,9 @@
 package fr.tmenier.api.backup.dtos
 
+import fr.tmenier.api.backup.model.BackupItemKind
+import fr.tmenier.api.backup.model.RestoreIssueCode
+import fr.tmenier.api.backup.model.RestoreOutcome
 import io.quarkus.runtime.annotations.RegisterForReflection
-import tmenier.fr.common.enums.backup.BackupItemKind
-import tmenier.fr.common.enums.backup.RestoreIssueCode
-import tmenier.fr.common.enums.backup.RestoreOutcome
 
 @RegisterForReflection
 data class RestoreReport(

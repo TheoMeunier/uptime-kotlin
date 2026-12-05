@@ -1,12 +1,12 @@
 package fr.tmenier.api.users.actions
 
+import fr.tmenier.api.auth.exceptions.OwnTwoFactorException
+import fr.tmenier.api.auth.exceptions.TwoFactorNotEnabledException
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.exceptions.twofactor.OwnTwoFactorException
-import tmenier.fr.common.exceptions.twofactor.TwoFactorNotEnabledException
 import java.util.UUID
 
 @ApplicationScoped

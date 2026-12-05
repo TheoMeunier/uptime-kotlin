@@ -1,5 +1,6 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.logging.logger
@@ -18,7 +19,6 @@ import jakarta.ws.rs.core.Response
 import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.ProbeUptimeDTO
 import tmenier.fr.databases.mappers.ProbeMapper
-import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbePushStateRepository

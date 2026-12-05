@@ -1,8 +1,8 @@
 package fr.tmenier.api.backup.sections
 
+import fr.tmenier.api.backup.model.BackupItemKind
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.inject.Instance
-import tmenier.fr.common.enums.backup.BackupItemKind
 
 @ApplicationScoped
 class BackupSections(

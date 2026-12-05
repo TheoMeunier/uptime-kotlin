@@ -1,14 +1,14 @@
 package fr.tmenier.api.statuspages.services
 
+import fr.tmenier.databases.statuspages.dtos.ProbeUptimeBarDto
+import fr.tmenier.databases.statuspages.dtos.PublicStatusUptimeDto
+import fr.tmenier.databases.statuspages.dtos.UptimeBucketDto
+import fr.tmenier.databases.statuspages.model.StatusPageUptimePeriod
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
-import tmenier.fr.databases.dtos.ProbeUptimeBarDto
-import tmenier.fr.databases.dtos.PublicStatusUptimeDto
-import tmenier.fr.databases.dtos.UptimeBucketDto
 import tmenier.fr.databases.repositories.ProbeLogRollupRepository
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime

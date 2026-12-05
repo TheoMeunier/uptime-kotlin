@@ -3,9 +3,9 @@ package fr.tmenier.api.backup.restore
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.api.backup.dtos.RestoreIssue
 import fr.tmenier.api.backup.dtos.RestoreItemReport
-import tmenier.fr.common.enums.backup.BackupItemKind
-import tmenier.fr.common.enums.backup.RestoreIssueCode
-import tmenier.fr.common.enums.backup.RestoreOutcome
+import fr.tmenier.api.backup.model.BackupItemKind
+import fr.tmenier.api.backup.model.RestoreIssueCode
+import fr.tmenier.api.backup.model.RestoreOutcome
 import java.util.UUID
 
 class RestoreStep(

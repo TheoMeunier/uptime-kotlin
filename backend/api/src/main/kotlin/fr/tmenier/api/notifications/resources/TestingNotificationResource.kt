@@ -2,6 +2,7 @@ package fr.tmenier.api.notifications.resources
 
 import fr.tmenier.api.notifications.actions.TestingNotificationAction
 import fr.tmenier.api.notifications.requests.BaseSaveNotificationRequest
+import fr.tmenier.core.notifications.service.NotificationTestResult
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.transaction.Transactional
@@ -13,7 +14,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.notifications.dto.NotificationTestResult
 import java.util.UUID
 
 @Path("/api/notifications/testing")

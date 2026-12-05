@@ -4,6 +4,8 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.AcknowledgeIncidentAction
 import fr.tmenier.api.incidents.actions.UpdateIncidentNoteAction
 import fr.tmenier.api.incidents.requests.UpdateIncidentNoteRequest
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.platform.web.ApiException
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.test.junit.QuarkusTest
@@ -22,12 +24,10 @@ import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.dtos.ProbeResult
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.FAILURE
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.SUCCESS
 import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit

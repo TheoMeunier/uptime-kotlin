@@ -1,12 +1,12 @@
 package fr.tmenier.api.setup.actions
 
 import fr.tmenier.api.setup.dtos.CreateFirstUserRequest
+import fr.tmenier.databases.locks.repositories.AdvisoryLockRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.repositories.AdvisoryLockRepository
 import java.util.Locale
 import java.util.UUID
 

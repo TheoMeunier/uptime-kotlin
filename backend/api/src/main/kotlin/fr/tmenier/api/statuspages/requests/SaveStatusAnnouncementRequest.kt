@@ -1,10 +1,10 @@
 package fr.tmenier.api.statuspages.requests
 
+import fr.tmenier.databases.statuspages.model.AnnouncementSeverity
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
-import tmenier.fr.common.enums.statuspages.AnnouncementSeverity
 import java.time.Instant
 import java.util.UUID
 

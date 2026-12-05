@@ -8,6 +8,11 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRe
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTelegramRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebPushRequest
 import fr.tmenier.api.notifications.requests.WebPushSubscriptionRequest
+import fr.tmenier.databases.notifications.dtos.NotificationContent
+import fr.tmenier.databases.notifications.dtos.NotificationDto
+import fr.tmenier.databases.notifications.dtos.WebPushSubscription
+import fr.tmenier.databases.notifications.mappers.NotificationContentMapper
+import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.validation.Validation
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -16,11 +21,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
-import tmenier.fr.databases.dtos.NotificationContent
-import tmenier.fr.databases.dtos.NotificationDto
-import tmenier.fr.databases.dtos.WebPushSubscription
-import tmenier.fr.databases.mappers.NotificationContentMapper
 import java.util.UUID
 
 class ResolveNotificationContentServiceTest {

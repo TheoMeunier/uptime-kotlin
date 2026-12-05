@@ -1,7 +1,7 @@
 package fr.tmenier.api.backup.restore
 
 import com.fasterxml.jackson.databind.node.ObjectNode
-import tmenier.fr.common.enums.backup.BackupItemKind
+import fr.tmenier.api.backup.model.BackupItemKind
 import java.time.Instant
 
 class RestoreContext(

@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages.domains
 
+import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.runtime.ShutdownEvent
 import io.quarkus.runtime.StartupEvent
@@ -7,7 +8,6 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.event.Observes
 import jakarta.enterprise.event.TransactionPhase
 import org.jboss.logging.Logger
-import tmenier.fr.databases.repositories.StatusPageRepository
 import java.time.Duration
 import java.time.Instant
 import java.util.concurrent.ExecutorService

@@ -2,6 +2,12 @@ package fr.tmenier.api.dashboard
 
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.IncidentFixtures
+import fr.tmenier.databases.dashboard.dtos.IncidentEventDto
+import fr.tmenier.databases.dashboard.repositories.DashboardRepository
+import fr.tmenier.databases.incidents.model.IncidentClosedReason
+import fr.tmenier.databases.incidents.model.IncidentEventType.CLOSED
+import fr.tmenier.databases.incidents.model.IncidentEventType.OPENED
+import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -14,13 +20,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.common.enums.incidents.IncidentClosedReason
-import tmenier.fr.common.enums.incidents.IncidentEventType.CLOSED
-import tmenier.fr.common.enums.incidents.IncidentEventType.OPENED
-import tmenier.fr.databases.dtos.IncidentEventDto
 import tmenier.fr.databases.entities.ProbesEntity
-import tmenier.fr.databases.repositories.DashboardRepository
-import tmenier.fr.databases.repositories.IncidentRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

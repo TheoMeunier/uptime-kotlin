@@ -1,5 +1,6 @@
 package tmenier.fr.databases.repositories
 
+import fr.tmenier.databases.notifications.repositories.NotificationRepository
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager

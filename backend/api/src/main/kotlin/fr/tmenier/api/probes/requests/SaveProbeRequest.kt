@@ -3,6 +3,7 @@ package fr.tmenier.api.probes.requests
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.platform.validation.HostnameOrIp
 import fr.tmenier.platform.validation.UrlOrIp
 import io.quarkus.runtime.annotations.RegisterForReflection
@@ -27,7 +28,6 @@ import tmenier.fr.common.enums.monitors.SnmpAuthProtocol
 import tmenier.fr.common.enums.monitors.SnmpCondition
 import tmenier.fr.common.enums.monitors.SnmpPrivProtocol
 import tmenier.fr.common.enums.monitors.SnmpVersion
-import tmenier.fr.databases.dtos.LogRetention
 import java.util.UUID
 
 interface OnCreate : Default

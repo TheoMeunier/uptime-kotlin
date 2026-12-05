@@ -1,12 +1,12 @@
 package fr.tmenier.api.statuspages.actions
 
+import fr.tmenier.databases.statuspages.dtos.AnnouncementPageRefDto
+import fr.tmenier.databases.statuspages.dtos.StatusAnnouncementDto
+import fr.tmenier.databases.statuspages.entities.StatusAnnouncementEntity
+import fr.tmenier.databases.statuspages.model.AnnouncementState
+import fr.tmenier.databases.statuspages.repositories.StatusAnnouncementRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.common.enums.statuspages.AnnouncementState
-import tmenier.fr.databases.dtos.AnnouncementPageRefDto
-import tmenier.fr.databases.dtos.StatusAnnouncementDto
-import tmenier.fr.databases.entities.StatusAnnouncementEntity
-import tmenier.fr.databases.repositories.StatusAnnouncementRepository
 import java.time.Instant
 import java.util.UUID
 

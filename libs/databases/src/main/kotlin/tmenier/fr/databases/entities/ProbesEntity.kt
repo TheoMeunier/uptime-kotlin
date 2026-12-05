@@ -2,6 +2,7 @@ package tmenier.fr.databases.entities
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.JsonNodeFactory
+import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column

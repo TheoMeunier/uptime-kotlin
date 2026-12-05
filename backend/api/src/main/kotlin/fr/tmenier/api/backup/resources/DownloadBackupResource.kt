@@ -1,6 +1,7 @@
 package fr.tmenier.api.backup.resources
 
 import fr.tmenier.api.backup.actions.CreateBackupAction
+import fr.tmenier.api.backup.model.SecretsMode
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.DefaultValue
@@ -11,7 +12,6 @@ import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import tmenier.fr.common.enums.backup.SecretsMode
 import java.time.LocalDate
 import java.time.ZoneOffset
 

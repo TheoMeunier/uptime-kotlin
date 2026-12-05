@@ -3,14 +3,14 @@ package fr.tmenier.api.backup.services
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.api.backup.dtos.BackupDocument
 import fr.tmenier.api.backup.dtos.RestoreIssue
+import fr.tmenier.api.backup.model.ConflictStrategy
+import fr.tmenier.api.backup.model.RestoreIssueCode
 import fr.tmenier.api.backup.restore.RestoreContext
 import fr.tmenier.api.backup.restore.RestorePlan
 import fr.tmenier.api.backup.sections.BackupSection
 import fr.tmenier.api.backup.sections.BackupSections
 import fr.tmenier.api.backup.support.JsonTrees
 import jakarta.enterprise.context.ApplicationScoped
-import tmenier.fr.common.enums.backup.ConflictStrategy
-import tmenier.fr.common.enums.backup.RestoreIssueCode
 import java.time.Instant
 
 @ApplicationScoped

@@ -2,6 +2,7 @@ package fr.tmenier.api.notifications.requests
 
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import fr.tmenier.databases.notifications.model.NotificationChannelsEnum
 import fr.tmenier.platform.validation.EmailList
 import fr.tmenier.platform.validation.HostnameOrIp
 import io.quarkus.runtime.annotations.RegisterForReflection
@@ -17,7 +18,6 @@ import jakarta.validation.groups.Default
 import org.hibernate.validator.constraints.URL
 import tmenier.fr.common.enums.monitors.HttpMethodEnum
 import tmenier.fr.common.enums.monitors.SmtpSecurity
-import tmenier.fr.common.enums.notifications.NotificationChannelsEnum
 
 interface OnCreate : Default
 

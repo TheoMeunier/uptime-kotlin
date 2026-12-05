@@ -1,12 +1,12 @@
 package fr.tmenier.api.auth.actions
 
+import fr.tmenier.api.auth.exceptions.TwoFactorAlreadyEnabledException
 import fr.tmenier.api.auth.responses.TwoFactorSetupResponse
+import fr.tmenier.api.auth.services.TotpService
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
 import org.eclipse.microprofile.config.inject.ConfigProperty
-import tmenier.fr.common.exceptions.twofactor.TwoFactorAlreadyEnabledException
-import tmenier.fr.common.totp.TotpService
 import java.util.UUID
 
 @ApplicationScoped

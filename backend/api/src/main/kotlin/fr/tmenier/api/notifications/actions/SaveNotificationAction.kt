@@ -2,11 +2,11 @@ package fr.tmenier.api.notifications.actions
 
 import fr.tmenier.api.notifications.requests.BaseSaveNotificationRequest
 import fr.tmenier.api.notifications.services.ResolveNotificationContentService
+import fr.tmenier.databases.notifications.dtos.NotificationDto
+import fr.tmenier.databases.notifications.mappers.NotificationMapper
+import fr.tmenier.databases.notifications.repositories.NotificationRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.databases.dtos.NotificationDto
-import tmenier.fr.databases.mappers.NotificationMapper
-import tmenier.fr.databases.repositories.NotificationRepository
 import java.util.UUID
 
 @ApplicationScoped
