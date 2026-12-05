@@ -4,14 +4,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.platform.http.HttpClientFactory
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.time.Duration
 import java.util.concurrent.TimeoutException
 
-@RegisterForReflection
 data class DockerServiceState(
     val name: String,
     val global: Boolean,

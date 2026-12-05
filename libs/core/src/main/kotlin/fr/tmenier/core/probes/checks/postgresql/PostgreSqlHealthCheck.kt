@@ -2,7 +2,6 @@ package fr.tmenier.core.probes.checks.postgresql
 
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.platform.crypto.EncryptionService
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.net.URI
 import java.sql.DriverManager
@@ -64,7 +63,6 @@ class JdbcPostgreSqlHealthCheck(
     }
 }
 
-@RegisterForReflection
 data class PostgreSqlConnection(
     val jdbcUrl: String,
     val username: String?,

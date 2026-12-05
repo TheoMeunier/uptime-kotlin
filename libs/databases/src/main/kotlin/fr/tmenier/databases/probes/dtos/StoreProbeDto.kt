@@ -2,10 +2,8 @@ package fr.tmenier.databases.probes.dtos
 
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.ProbeProtocol
-import io.quarkus.runtime.annotations.RegisterForReflection
 import java.util.UUID
 
-@RegisterForReflection
 data class StoreProbeDto(
     val id: UUID,
     val name: String,

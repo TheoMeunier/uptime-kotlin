@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.platform.http.HttpClientFactory
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.io.ByteArrayOutputStream
 import java.net.StandardProtocolFamily
@@ -25,7 +24,6 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
-@RegisterForReflection
 data class DockerContainerState(
     val name: String,
     val status: String,

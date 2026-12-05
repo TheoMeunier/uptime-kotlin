@@ -4,7 +4,6 @@ import fr.tmenier.databases.incidents.dtos.IncidentPeriodDto
 import fr.tmenier.databases.maintenances.dtos.ProbeMaintenanceState
 import fr.tmenier.databases.maintenances.entities.MaintenanceOccurrenceEntity
 import fr.tmenier.databases.maintenances.mappers.MaintenanceMapper
-import fr.tmenier.databases.notifications.mappers.NotificationMapper
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.dtos.ProbeListDTO
 import fr.tmenier.databases.probes.dtos.ProbeMonitorDTO
@@ -13,7 +12,6 @@ import fr.tmenier.databases.probes.dtos.ProbeShowDTO
 import fr.tmenier.databases.probes.dtos.ProbeStatusDTO
 import fr.tmenier.databases.probes.dtos.ProbeStatusMetrics
 import fr.tmenier.databases.probes.dtos.ProbeUptimeDTO
-import fr.tmenier.databases.probes.dtos.ProbeWithNotificationsDTO
 import fr.tmenier.databases.probes.dtos.ProbeWithNotificationsIdsDTO
 import fr.tmenier.databases.probes.dtos.StoreProbeDto
 import fr.tmenier.databases.probes.entities.ProbeEntity
@@ -78,32 +76,6 @@ object ProbeMapper {
             logRetentionDays = entity.logRetentionDays,
         )
     }
-
-    fun toProbeWithNotificationsDto(entity: ProbeEntity): ProbeWithNotificationsDTO =
-        ProbeWithNotificationsDTO(
-            probe =
-                ProbeDTO(
-                    id = entity.id,
-                    name = entity.name,
-                    interval = entity.interval,
-                    timeout = entity.timeout,
-                    retry = entity.retry,
-                    intervalRetry = entity.intervalRetry,
-                    enabled = entity.enabled,
-                    protocol = entity.protocol,
-                    description = entity.description,
-                    lastRun = entity.lastRun,
-                    status = entity.status,
-                    alertRepeatSeconds = entity.alertRepeatSeconds,
-                    logRetentionDays = entity.logRetentionDays,
-                    tlsExpiresAt = entity.tlsExpiresAt,
-                    tlsCheckedAt = entity.tlsCheckedAt,
-                    createdAt = entity.createdAt,
-                    updatedAt = entity.updatedAt,
-                    content = ProbeContentMapper.redactSecrets(ProbeContentMapper.toDto(entity)),
-                ),
-            notifications = entity.notifications.map { NotificationMapper.toDto(it) },
-        )
 
     fun toProbeWithNotificationsIdsDto(
         entity: ProbeEntity,
