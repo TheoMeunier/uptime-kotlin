@@ -1,5 +1,6 @@
 package fr.tmenier.api.dashboard.actions
 
+import fr.tmenier.api.dashboard.responses.DashboardResponse
 import fr.tmenier.databases.dashboard.repositories.DashboardRepository
 import jakarta.enterprise.context.ApplicationScoped
 
@@ -7,21 +8,16 @@ import jakarta.enterprise.context.ApplicationScoped
 class ShowDashboardAction(
     private val dashboardRepository: DashboardRepository,
 ) {
-    fun execute(): Map<String, Any> {
-        val summary = dashboardRepository.getMonitorsSummary()
-        val metricsLastDay = dashboardRepository.get24hResponseMetrics()
-        val getLatencySparkline = dashboardRepository.getLatencySparkline()
-        val getIncidentBar = dashboardRepository.getIncidentBars()
-        val getCheckSparkLine = dashboardRepository.getChecksSparkline()
-        val recentEvents = dashboardRepository.getRecentEvents()
+    fun execute(): DashboardResponse {
+        val activity = dashboardRepository.getLast24hActivity()
 
-        return mapOf(
-            "summary" to summary,
-            "metrics_last_days" to metricsLastDay,
-            "latency_spark_line" to getLatencySparkline,
-            "incident_bar" to getIncidentBar,
-            "check_spark_line" to getCheckSparkLine,
-            "recent_events" to recentEvents,
+        return DashboardResponse(
+            summary = dashboardRepository.getMonitorsSummary(),
+            metricsLastDays = activity.responseMetrics(),
+            latencySparkLine = activity.latencySparkline(),
+            incidentBar = activity.incidentBars(),
+            checkSparkLine = activity.checksSparkline(),
+            recentEvents = dashboardRepository.getRecentEvents(),
         )
     }
 }

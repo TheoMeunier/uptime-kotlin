@@ -1,23 +1,26 @@
 package fr.tmenier.databases.dashboard.repositories
 
-import fr.tmenier.databases.dashboard.dtos.IncidentBar
+import fr.tmenier.databases.dashboard.dtos.DashboardActivity
+import fr.tmenier.databases.dashboard.dtos.HourlyActivity
 import fr.tmenier.databases.dashboard.dtos.IncidentEventDto
 import fr.tmenier.databases.dashboard.dtos.MonitorSummary
-import fr.tmenier.databases.dashboard.dtos.ResponseMetrics24h
-import fr.tmenier.databases.dashboard.dtos.SparklinePoint
 import fr.tmenier.databases.incidents.entities.IncidentEntity
 import fr.tmenier.databases.incidents.model.IncidentEventType
+import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.databases.probes.repositories.ProbeLogRollupRepository
+import fr.tmenier.databases.probes.repositories.RollupSplit
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
-import jakarta.persistence.Tuple
 import java.sql.Timestamp
+import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
-import java.time.temporal.ChronoUnit
+import java.time.ZonedDateTime
 
 @ApplicationScoped
 class DashboardRepository(
     private val em: EntityManager,
+    private val rollupRepository: ProbeLogRollupRepository,
 ) {
     fun getMonitorsSummary(): MonitorSummary {
         val jpql =
@@ -41,118 +44,79 @@ class DashboardRepository(
         )
     }
 
-    fun get24hResponseMetrics(): ResponseMetrics24h {
-        val since = Instant.now().minus(24, ChronoUnit.HOURS)
+    fun getLast24hActivity(now: Instant = Instant.now()): DashboardActivity {
+        val split = RollupSplit.of(now.minus(Duration.ofHours(24)), now, rollupRepository.watermark())
 
-        val jpql =
-            """
-            SELECT
-              COALESCE(AVG(pml.responseTime), 0),
-              COUNT(pml)
-            FROM ProbeEntity p
-            LEFT JOIN p.probesMonitorLogs pml WITH pml.runAt > :since
-            WHERE p.enabled = true
-            """.trimIndent()
-
-        val single =
+        @Suppress("UNCHECKED_CAST")
+        val rows =
             em
-                .createQuery(jpql)
-                .setParameter("since", since)
-                .singleResult as Array<*>
+                .createNativeQuery(
+                    """
+                    SELECT s.hour, SUM(s.checks), SUM(s.up), SUM(s.down), SUM(s.rt_sum), SUM(s.rt_count)
+                    FROM (
+                        SELECT h.bucket_start                         AS hour,
+                               h.checks_total + h.checks_maintenance  AS checks,
+                               h.checks_success + h.checks_degraded   AS up,
+                               h.checks_failure                       AS down,
+                               h.response_time_sum                    AS rt_sum,
+                               h.response_time_count                  AS rt_count
+                        FROM probes p
+                        CROSS JOIN LATERAL (
+                            SELECT x.*
+                            FROM probe_logs_hourly x
+                            WHERE x.probe_id = p.id
+                              AND x.bucket_start >= CAST(:rollupStart AS timestamptz)
+                              AND x.bucket_start < CAST(:rollupEnd AS timestamptz)
+                        ) h
+                        WHERE p.enabled = true
+                        UNION ALL
+                        SELECT date_trunc('hour', l.run_at, 'UTC'), 1,
+                               CASE WHEN NOT l.under_maintenance AND l.status IN (:success, :degraded) THEN 1 ELSE 0 END,
+                               CASE WHEN NOT l.under_maintenance AND l.status = :failure THEN 1 ELSE 0 END,
+                               CASE WHEN l.status IN (:success, :warning, :degraded) THEN l.response_time ELSE 0 END,
+                               CASE WHEN l.status IN (:success, :warning, :degraded) THEN 1 ELSE 0 END
+                        FROM probes_monitors_logs l
+                        JOIN probes p ON p.id = l.probe_id
+                        WHERE p.enabled = true
+                          AND l.run_at > CAST(:from AS timestamptz)
+                          AND l.run_at < CAST(:rollupStart AS timestamptz)
+                        UNION ALL
+                        SELECT date_trunc('hour', l.run_at, 'UTC'), 1,
+                               CASE WHEN NOT l.under_maintenance AND l.status IN (:success, :degraded) THEN 1 ELSE 0 END,
+                               CASE WHEN NOT l.under_maintenance AND l.status = :failure THEN 1 ELSE 0 END,
+                               CASE WHEN l.status IN (:success, :warning, :degraded) THEN l.response_time ELSE 0 END,
+                               CASE WHEN l.status IN (:success, :warning, :degraded) THEN 1 ELSE 0 END
+                        FROM probes_monitors_logs l
+                        JOIN probes p ON p.id = l.probe_id
+                        WHERE p.enabled = true
+                          AND l.run_at >= CAST(:rollupEnd AS timestamptz)
+                          AND l.run_at <= CAST(:to AS timestamptz)
+                    ) s
+                    GROUP BY s.hour
+                    ORDER BY s.hour
+                    """.trimIndent(),
+                ).setParameter("from", split.from)
+                .setParameter("to", split.to)
+                .setParameter("rollupStart", split.rollupStart)
+                .setParameter("rollupEnd", split.rollupEnd)
+                .setParameter("success", ProbeMonitorLogStatus.SUCCESS.ordinal)
+                .setParameter("warning", ProbeMonitorLogStatus.WARNING.ordinal)
+                .setParameter("failure", ProbeMonitorLogStatus.FAILURE.ordinal)
+                .setParameter("degraded", ProbeMonitorLogStatus.DEGRADED.ordinal)
+                .resultList as List<Array<Any?>>
 
-        return ResponseMetrics24h(
-            avgResponseTimeMs = ((single[0] as Number?) ?: 0.0).toDouble(),
-            countChecks24h = ((single[1] as Number?) ?: 0L).toLong(),
+        return DashboardActivity(
+            rows.map { row ->
+                HourlyActivity(
+                    hour = toInstant(row[0], "hour"),
+                    checks = (row[1] as Number).toLong(),
+                    up = (row[2] as Number).toLong(),
+                    down = (row[3] as Number).toLong(),
+                    responseTimeSum = (row[4] as Number).toLong(),
+                    responseTimeCount = (row[5] as Number).toLong(),
+                )
+            },
         )
-    }
-
-    fun getLatencySparkline(): List<SparklinePoint> {
-        val since = Instant.now().minus(24, ChronoUnit.HOURS)
-
-        val jpql =
-            """
-            SELECT
-                function('date_trunc', 'hour', pml.runAt),
-                COALESCE(AVG(pml.responseTime), 0)
-            FROM ProbeMonitorLogEntity pml
-            JOIN pml.probe p
-            WHERE pml.runAt > :since AND p.enabled = true
-            GROUP BY function('date_trunc', 'hour', pml.runAt)
-            ORDER BY function('date_trunc', 'hour', pml.runAt)
-            """.trimIndent()
-
-        val results =
-            em
-                .createQuery(jpql, Tuple::class.java)
-                .setParameter("since", since)
-                .resultList
-
-        return results.map { row ->
-            SparklinePoint(
-                bucket = toInstant(row[0], "bucket"),
-                value = (row[1] as Number).toDouble(),
-            )
-        }
-    }
-
-    fun getIncidentBars(): List<IncidentBar> {
-        val since = Instant.now().minus(24, ChronoUnit.HOURS)
-
-        val jpql =
-            """
-             SELECT
-                function('date_trunc', 'hour', pml.runAt),
-                SUM(CASE WHEN pml.status = 0 OR pml.status = 4 THEN 1 ELSE 0 END),
-                SUM(CASE WHEN pml.status = 3 THEN 1 ELSE 0 END)
-            FROM ProbeMonitorLogEntity pml
-            JOIN pml.probe p
-            WHERE pml.runAt > :since AND p.enabled = true
-            GROUP BY function('date_trunc', 'hour', pml.runAt)
-            ORDER BY function('date_trunc', 'hour', pml.runAt)
-            """.trimIndent()
-
-        val results =
-            em
-                .createQuery(jpql, Tuple::class.java)
-                .setParameter("since", since)
-                .resultList
-
-        return results.map { row ->
-            IncidentBar(
-                hour = toInstant(row[0], "hour"),
-                upCount = (row[1] as Number).toLong(),
-                downCount = (row[2] as Number).toLong(),
-            )
-        }
-    }
-
-    fun getChecksSparkline(): List<SparklinePoint> {
-        val since = Instant.now().minus(24, ChronoUnit.HOURS)
-
-        val jpql =
-            """
-            SELECT
-                function('date_trunc', 'hour', pml.runAt),
-                COUNT(pml)
-            FROM ProbeMonitorLogEntity pml
-            JOIN pml.probe p
-            WHERE pml.runAt > :since AND p.enabled = true
-            GROUP BY function('date_trunc', 'hour', pml.runAt)
-            ORDER BY function('date_trunc', 'hour', pml.runAt)
-            """.trimIndent()
-
-        val results =
-            em
-                .createQuery(jpql, Tuple::class.java)
-                .setParameter("since", since)
-                .resultList
-
-        return results.map { row ->
-            SparklinePoint(
-                bucket = toInstant(row[0], "bucket"),
-                value = (row[1] as Number).toDouble(),
-            )
-        }
     }
 
     fun getRecentEvents(limit: Int = 15): List<IncidentEventDto> =
@@ -201,6 +165,7 @@ class DashboardRepository(
         when (value) {
             is Instant -> value
             is OffsetDateTime -> value.toInstant()
+            is ZonedDateTime -> value.toInstant()
             is Timestamp -> value.toInstant()
             else -> error("Unsupported timestamp type for column '$column': ${value?.javaClass?.name}")
         }
