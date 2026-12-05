@@ -1,4 +1,4 @@
-Class <fr.tmenier.api.notifications.resources.WebPushPublicKeyResponse> does not have simple name ending with 'Resource' in (WebPushPublicKeyResource.kt:0)
-Class <fr.tmenier.api.setup.resources.DemoCredentials> does not have simple name ending with 'Resource' in (ShowApplicationStatusResource.kt:0)
-Class <fr.tmenier.api.setup.resources.StatusResponse> does not have simple name ending with 'Resource' in (ShowApplicationStatusResource.kt:0)
-Class <fr.tmenier.api.version.resources.VersionResponse> does not have simple name ending with 'Resource' in (ShowVersionResource.kt:0)
+Class <fr.tmenier.api.notifications.responses.WebPushPublicKeyResponse> does not have simple name ending with 'Resource' in (WebPushPublicKeyResource.kt:0)
+Class <fr.tmenier.api.setup.responses.DemoCredentials> does not have simple name ending with 'Resource' in (ShowApplicationStatusResource.kt:0)
+Class <fr.tmenier.api.setup.responses.StatusResponse> does not have simple name ending with 'Resource' in (ShowApplicationStatusResource.kt:0)
+Class <fr.tmenier.api.version.responses.VersionResponse> does not have simple name ending with 'Resource' in (ShowVersionResource.kt:0)

@@ -1,10 +1,10 @@
 package fr.tmenier.api.probes.resources
 
+import fr.tmenier.api.probes.actions.ListPrivateProbeIdsAction
 import fr.tmenier.api.probes.services.StatusSnapshotService
 import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_POLICY
 import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 import fr.tmenier.api.statuspages.services.StatusPageAccessGuard
-import fr.tmenier.databases.statuspages.repositories.StatusPageRepository
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.Consumes
@@ -24,7 +24,7 @@ import java.time.Instant
 @Consumes(MediaType.APPLICATION_JSON)
 class ListProbeStatusesResource(
     private val statusSnapshotService: StatusSnapshotService,
-    private val statusPageRepository: StatusPageRepository,
+    private val listPrivateProbeIdsAction: ListPrivateProbeIdsAction,
     private val accessGuard: StatusPageAccessGuard,
     private val identity: SecurityIdentity,
 ) {
@@ -37,7 +37,7 @@ class ListProbeStatusesResource(
 
         val now = Instant.now()
         val anonymous = identity.isAnonymous
-        val hidden = if (anonymous) statusPageRepository.findPrivateOnlyProbeIds() else emptySet()
+        val hidden = listPrivateProbeIdsAction.execute(anonymous)
         val cachePolicy = if (anonymous) CACHE_POLICY else PRIVATE_CACHE_POLICY
         val tag =
             EntityTag(

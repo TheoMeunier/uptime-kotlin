@@ -1,8 +1,8 @@
 package fr.tmenier.api.auth.resources
 
+import fr.tmenier.api.auth.actions.ShowOnboardingAction
 import fr.tmenier.api.auth.responses.OnboardingResponse
 import fr.tmenier.databases.users.model.UserRole
-import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
@@ -15,9 +15,9 @@ import java.util.UUID
 @Produces(MediaType.APPLICATION_JSON)
 class ShowOnboardingResource(
     private val jwt: JsonWebToken,
-    private val userRepository: UserRepository,
+    private val showOnboardingAction: ShowOnboardingAction,
 ) {
     @GET
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    fun show(): OnboardingResponse = OnboardingResponse(userRepository.isOnboardingCompleted(UUID.fromString(jwt.name)))
+    fun show(): OnboardingResponse = OnboardingResponse(showOnboardingAction.execute(UUID.fromString(jwt.name)))
 }

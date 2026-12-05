@@ -1,9 +1,9 @@
 package fr.tmenier.api.setup.resources
 
-import com.fasterxml.jackson.annotation.JsonInclude
 import fr.tmenier.api.setup.actions.ShowApplicationStatusAction
+import fr.tmenier.api.setup.responses.DemoCredentials
+import fr.tmenier.api.setup.responses.StatusResponse
 import fr.tmenier.core.demo.DemoMode
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.GET
@@ -11,19 +11,6 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-
-@RegisterForReflection
-@JsonInclude(JsonInclude.Include.NON_NULL)
-data class StatusResponse(
-    val status: String,
-    val demo: DemoCredentials? = null,
-)
-
-@RegisterForReflection
-data class DemoCredentials(
-    val email: String,
-    val password: String,
-)
 
 @Path("/api/app/status")
 @Produces(MediaType.APPLICATION_JSON)

@@ -66,7 +66,7 @@ class EndpointSecurityAnnotationsTest {
     }
 
     companion object {
-        private val ROOT_PACKAGES = listOf("tmenier.fr", "fr.tmenier")
+        private val ROOT_PACKAGES = listOf("fr.tmenier")
 
         private val HTTP_METHODS =
             listOf(GET::class.java, POST::class.java, PUT::class.java, DELETE::class.java, PATCH::class.java, HEAD::class.java, OPTIONS::class.java)

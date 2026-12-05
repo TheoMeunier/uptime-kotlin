@@ -21,7 +21,7 @@ class ArchitectureTest {
             .resideInAPackage("$PLATFORM..")
             .should()
             .dependOnClassesThat()
-            .resideInAnyPackage("$LEGACY_ROOT..", "$ROOT.core..", "$ROOT.api..", "$ROOT.worker..")
+            .resideInAnyPackage("$ROOT.databases..", "$ROOT.core..", "$ROOT.api..", "$ROOT.worker..")
             .checkProject()
 
     @Test
@@ -97,12 +97,11 @@ class ArchitectureTest {
 
     private companion object {
         const val ROOT = "fr.tmenier"
-        const val LEGACY_ROOT = "tmenier.fr"
         const val PLATFORM = "$ROOT.platform"
 
         val projectClasses: JavaClasses =
             ClassFileImporter()
                 .withImportOption(ImportOption.DoNotIncludeTests())
-                .importPackages(ROOT, LEGACY_ROOT)
+                .importPackages(ROOT)
     }
 }
