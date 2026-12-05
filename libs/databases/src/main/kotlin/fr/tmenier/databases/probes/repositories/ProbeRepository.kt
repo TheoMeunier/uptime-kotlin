@@ -118,7 +118,7 @@ class ProbeRepository(
         probe.notifications.addAll(notificationsEntities)
     }
 
-    fun delete(probeId: UUID) = delete("id = ?1", probeId)
+    fun delete(probeId: UUID): Boolean = delete("id = ?1", probeId) > 0
 
     fun save(
         dto: StoreProbeDto,

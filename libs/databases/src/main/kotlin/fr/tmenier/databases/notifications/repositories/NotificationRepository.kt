@@ -36,5 +36,5 @@ class NotificationRepository : PanacheRepositoryBase<NotificationsChannelEntity,
         entity.persist()
     }
 
-    fun delete(id: UUID) = delete("id = ?1", id)
+    fun delete(id: UUID): Boolean = delete("id = ?1", id) > 0
 }

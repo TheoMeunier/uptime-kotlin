@@ -1,6 +1,7 @@
 package fr.tmenier.api.maintenances.actions
 
 import fr.tmenier.databases.maintenances.repositories.MaintenanceWindowRepository
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import java.util.UUID
@@ -11,6 +12,8 @@ class DeleteMaintenanceAction(
 ) {
     @Transactional
     fun execute(maintenanceId: UUID) {
-        maintenanceWindowRepository.delete(maintenanceId)
+        if (!maintenanceWindowRepository.delete(maintenanceId)) {
+            throw NotFoundException("Maintenance not found")
+        }
     }
 }

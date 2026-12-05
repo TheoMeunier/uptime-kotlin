@@ -2,7 +2,6 @@ package fr.tmenier.api.notifications.resources
 
 import fr.tmenier.api.notifications.actions.DeleteNotificationAction
 import fr.tmenier.databases.users.model.UserRole
-import fr.tmenier.platform.logging.logger
 import jakarta.annotation.security.RolesAllowed
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -24,13 +23,8 @@ class DeleteNotificationResource(
     fun delete(
         @PathParam("id") id: UUID,
     ): Response {
-        try {
-            deleteNotificationAction.execute(id)
+        deleteNotificationAction.execute(id)
 
-            return Response.status(Response.Status.NO_CONTENT).build()
-        } catch (e: Exception) {
-            logger.error(e) { "Failed to remove notification ${e.message}" }
-            return Response.serverError().build()
-        }
+        return Response.noContent().build()
     }
 }

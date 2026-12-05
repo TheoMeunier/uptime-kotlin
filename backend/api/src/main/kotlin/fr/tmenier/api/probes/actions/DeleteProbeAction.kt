@@ -1,6 +1,7 @@
 package fr.tmenier.api.probes.actions
 
 import fr.tmenier.databases.probes.repositories.ProbeRepository
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import java.util.UUID
@@ -11,6 +12,8 @@ class DeleteProbeAction(
 ) {
     @Transactional
     fun execute(probeId: UUID) {
-        probeRepository.delete(probeId)
+        if (!probeRepository.delete(probeId)) {
+            throw NotFoundException("Probe not found")
+        }
     }
 }

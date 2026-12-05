@@ -99,5 +99,5 @@ class MaintenanceWindowRepository(
         window.probes.addAll(probeRepository.findByIds(probeIds))
     }
 
-    fun delete(windowId: UUID) = delete("id = ?1", windowId)
+    fun delete(windowId: UUID): Boolean = delete("id = ?1", windowId) > 0
 }
