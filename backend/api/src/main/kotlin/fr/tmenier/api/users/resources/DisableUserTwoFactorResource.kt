@@ -1,5 +1,6 @@
 package fr.tmenier.api.users.resources
 
+import fr.tmenier.api.auth.extensions.userId
 import fr.tmenier.api.users.actions.DisableUserTwoFactorAction
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
@@ -10,7 +11,6 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
-import tmenier.fr.auth.extensions.userId
 import java.util.UUID
 
 @Path("/api/users/{userId}/disable-two-factor")

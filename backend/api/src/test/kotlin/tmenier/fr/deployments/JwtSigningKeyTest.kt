@@ -1,5 +1,6 @@
 package tmenier.fr.deployments
 
+import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.test.junit.QuarkusTest
@@ -13,7 +14,6 @@ import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.auth.services.JwtService
 import tmenier.fr.databases.repositories.JwtSigningKeyRepository
 import tmenier.fr.databases.repositories.StoredJwtSigningKey
 import java.time.Instant

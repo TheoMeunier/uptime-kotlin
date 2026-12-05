@@ -1,5 +1,6 @@
 package fr.tmenier.api.users.services
 
+import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
@@ -12,7 +13,6 @@ import org.eclipse.microprofile.config.inject.ConfigProperty
 import tmenier.fr.common.config.DemoMode
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.RefreshTokenRepository
-import tmenier.fr.twofactor.services.TwoFactorVerifier
 import java.util.Optional
 
 @ApplicationScoped

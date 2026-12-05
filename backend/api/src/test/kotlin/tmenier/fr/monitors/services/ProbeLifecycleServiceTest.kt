@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.services
 
+import fr.tmenier.api.incidents.IncidentFixtures
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -19,7 +20,6 @@ import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.ProbeRepository
 import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.deployments.QueueFixtures
-import tmenier.fr.incidents.IncidentFixtures
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit

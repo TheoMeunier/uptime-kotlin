@@ -1,5 +1,6 @@
 package tmenier.fr.notifications
 
+import fr.tmenier.api.incidents.IncidentFixtures
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -12,7 +13,6 @@ import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.notifications.NotificationEvent
 import tmenier.fr.databases.repositories.NotificationTaskRepository
 import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.incidents.IncidentFixtures
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID

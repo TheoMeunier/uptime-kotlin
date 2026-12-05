@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.resources
 
+import fr.tmenier.api.statuspages.services.StatusPageAccessGuard
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.annotation.security.PermitAll
 import jakarta.ws.rs.Consumes
@@ -16,7 +17,6 @@ import tmenier.fr.databases.repositories.StatusPageRepository
 import tmenier.fr.monitors.services.StatusSnapshotService
 import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_POLICY
 import tmenier.fr.monitors.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
-import tmenier.fr.statuspages.services.StatusPageAccessGuard
 import java.time.Instant
 
 @Path("/api/probes/status")

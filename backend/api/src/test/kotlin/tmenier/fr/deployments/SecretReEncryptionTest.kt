@@ -1,5 +1,6 @@
 package tmenier.fr.deployments
 
+import fr.tmenier.api.encryption.SecretReEncryptionService
 import fr.tmenier.platform.crypto.EncryptionService
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -11,7 +12,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.encryption.SecretReEncryptionService
 import java.util.UUID
 
 class KeyRotationProfile :

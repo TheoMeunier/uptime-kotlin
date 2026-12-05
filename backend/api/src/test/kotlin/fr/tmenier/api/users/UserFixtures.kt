@@ -1,12 +1,12 @@
 package fr.tmenier.api.users
 
+import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import tmenier.fr.auth.services.JwtService
 import java.util.UUID
 
 @ApplicationScoped
