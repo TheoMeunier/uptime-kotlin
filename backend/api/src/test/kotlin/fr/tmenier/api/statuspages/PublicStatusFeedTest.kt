@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.statuspages.actions.EndStatusAnnouncementAction
 import fr.tmenier.api.statuspages.actions.ListStatusAnnouncementAction
 import fr.tmenier.api.statuspages.actions.PublicStatusFeedAction
@@ -25,7 +26,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.statuspages.AnnouncementSeverity
 import tmenier.fr.common.enums.statuspages.AnnouncementState
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit

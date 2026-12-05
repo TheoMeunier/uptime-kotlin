@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages.resources
 
+import fr.tmenier.api.probes.services.StatusSnapshotService
 import fr.tmenier.api.statuspages.actions.ListStatusPageAction
 import fr.tmenier.api.statuspages.services.PublicStatusPageCache
 import fr.tmenier.api.statuspages.services.StatusPageAccessGuard
@@ -15,7 +16,6 @@ import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Request
 import jakarta.ws.rs.core.Response
-import tmenier.fr.monitors.services.StatusSnapshotService
 import java.time.Instant
 
 @Path("/api/status/{slug}")

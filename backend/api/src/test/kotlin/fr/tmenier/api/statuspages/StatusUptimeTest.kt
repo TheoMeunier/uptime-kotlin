@@ -1,5 +1,7 @@
 package fr.tmenier.api.statuspages
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
+import fr.tmenier.api.deployments.RollupFixtures
 import fr.tmenier.api.incidents.IncidentFixtures
 import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
@@ -18,8 +20,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
 import tmenier.fr.common.enums.statuspages.StatusPageUptimePeriod
-import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.deployments.RollupFixtures
 import tmenier.fr.schedulers.jobs.ProbeLogRollupService
 import java.time.Instant
 import java.time.LocalDateTime

@@ -1,13 +1,13 @@
 package fr.tmenier.api.statuspages.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_POLICY
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.core.EntityTag
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Request
 import jakarta.ws.rs.core.Response
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_POLICY
 import java.security.MessageDigest
 import java.util.Base64
 

@@ -1,5 +1,6 @@
 package fr.tmenier.api.incidents
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.AcknowledgeIncidentAction
 import fr.tmenier.api.incidents.actions.UpdateIncidentNoteAction
 import fr.tmenier.api.incidents.requests.UpdateIncidentNoteRequest
@@ -27,7 +28,6 @@ import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.FAILURE
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus.SUCCESS
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.IncidentRepository
-import tmenier.fr.deployments.ApiOnlyProfile
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit

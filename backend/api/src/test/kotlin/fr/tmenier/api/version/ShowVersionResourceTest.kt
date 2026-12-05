@@ -1,5 +1,6 @@
 package fr.tmenier.api.version
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.api.version.resources.ShowVersionResource
 import io.quarkus.test.junit.QuarkusTest
@@ -9,7 +10,6 @@ import jakarta.inject.Inject
 import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 
 @QuarkusTest
 @TestProfile(ApiOnlyProfile::class)

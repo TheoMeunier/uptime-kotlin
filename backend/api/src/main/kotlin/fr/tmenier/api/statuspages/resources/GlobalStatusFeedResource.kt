@@ -1,5 +1,7 @@
 package fr.tmenier.api.statuspages.resources
 
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_POLICY
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 import fr.tmenier.api.statuspages.actions.PublicStatusFeedAction
 import fr.tmenier.api.statuspages.services.PublicJsonResponder
 import fr.tmenier.api.statuspages.services.StatusPageAccessGuard
@@ -12,8 +14,6 @@ import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Request
 import jakarta.ws.rs.core.Response
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_POLICY
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 
 @Path("/api/status-feed")
 @Produces(MediaType.APPLICATION_JSON)

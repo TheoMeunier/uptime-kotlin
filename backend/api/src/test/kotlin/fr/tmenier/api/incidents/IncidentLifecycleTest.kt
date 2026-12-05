@@ -1,8 +1,10 @@
 package fr.tmenier.api.incidents
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
+import fr.tmenier.api.probes.actions.OnOffProbeAction
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -23,8 +25,6 @@ import tmenier.fr.databases.dtos.IncidentDto
 import tmenier.fr.databases.dtos.IncidentFilter
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.IncidentRepository
-import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.monitors.actions.OnOffProbeMonitorAction
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -40,7 +40,7 @@ class IncidentLifecycleTest {
     lateinit var saveProbeMonitor: SaveProbeMonitor
 
     @Inject
-    lateinit var onOff: OnOffProbeMonitorAction
+    lateinit var onOff: OnOffProbeAction
 
     @Inject
     lateinit var startAdHocMaintenance: StartAdHocMaintenanceAction

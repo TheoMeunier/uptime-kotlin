@@ -1,5 +1,6 @@
 package fr.tmenier.api.auth
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.model.UserRole
@@ -17,7 +18,6 @@ import tmenier.fr.common.exceptions.common.InvalidCurrentPasswordException
 import tmenier.fr.common.exceptions.twofactor.InvalidTwoFactorCodeException
 import tmenier.fr.common.exceptions.twofactor.TwoFactorCodeAlreadyUsedException
 import tmenier.fr.common.totp.TotpService
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.time.Instant
 import java.util.UUID
 

@@ -1,5 +1,6 @@
 package fr.tmenier.api.users
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
@@ -13,7 +14,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.util.UUID
 
 @QuarkusTest

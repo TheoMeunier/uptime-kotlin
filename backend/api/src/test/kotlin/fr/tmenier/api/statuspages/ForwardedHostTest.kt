@@ -1,5 +1,7 @@
 package fr.tmenier.api.statuspages
 
+import fr.tmenier.api.deployments.TrustedProxyProfile
+import fr.tmenier.api.deployments.UntrustedProxyProfile
 import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.domains.CustomDomainRegistry
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
@@ -10,8 +12,6 @@ import jakarta.inject.Inject
 import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.TrustedProxyProfile
-import tmenier.fr.deployments.UntrustedProxyProfile
 import java.util.UUID
 
 abstract class ForwardedHostTestBase {

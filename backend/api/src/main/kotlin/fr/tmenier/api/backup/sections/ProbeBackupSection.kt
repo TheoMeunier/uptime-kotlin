@@ -8,6 +8,10 @@ import fr.tmenier.api.backup.restore.RestoreContext
 import fr.tmenier.api.backup.services.RequestReader
 import fr.tmenier.api.backup.support.JsonTrees
 import fr.tmenier.api.backup.support.JsonTrees.isAbsent
+import fr.tmenier.api.probes.actions.SaveProbeAction
+import fr.tmenier.api.probes.requests.BaseSaveProbeRequest
+import fr.tmenier.api.probes.requests.OnCreate
+import fr.tmenier.api.probes.services.ResolveProbeContentService
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.common.enums.backup.BackupItemKind
 import tmenier.fr.common.enums.backup.RestoreIssueCode
@@ -16,10 +20,6 @@ import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.mappers.ProbeContentMapper
 import tmenier.fr.databases.repositories.NotificationRepository
 import tmenier.fr.databases.repositories.ProbeRepository
-import tmenier.fr.monitors.actions.StoreProbeAction
-import tmenier.fr.monitors.requests.BaseStoreProbeRequest
-import tmenier.fr.monitors.requests.OnCreate
-import tmenier.fr.monitors.services.ResolveMonitorContentService
 import java.util.UUID
 
 @ApplicationScoped
@@ -27,12 +27,12 @@ class ProbeBackupSection(
     override val requestReader: RequestReader,
     private val probeRepository: ProbeRepository,
     private val notificationRepository: NotificationRepository,
-    private val storeProbeAction: StoreProbeAction,
-    private val contentService: ResolveMonitorContentService,
+    private val saveProbeAction: SaveProbeAction,
+    private val contentService: ResolveProbeContentService,
     private val objectMapper: ObjectMapper,
-) : RequestBackupSection<BaseStoreProbeRequest>() {
+) : RequestBackupSection<BaseSaveProbeRequest>() {
     override val kind = BackupItemKind.PROBE
-    override val requestType = BaseStoreProbeRequest::class.java
+    override val requestType = BaseSaveProbeRequest::class.java
     override val validationGroups: Array<Class<*>> = arrayOf(OnCreate::class.java)
     override val references = listOf(ReferenceField("notifications", "notifications", BackupItemKind.NOTIFICATION))
 
@@ -41,7 +41,7 @@ class ProbeBackupSection(
     override fun existingKeys(): Map<String, UUID> = probeRepository.getAll().associate { it.name to it.id }
 
     override fun rules(
-        request: BaseStoreProbeRequest,
+        request: BaseSaveProbeRequest,
         context: RestoreContext,
     ): List<String> =
         listOfNotNull(
@@ -49,10 +49,10 @@ class ProbeBackupSection(
             violationOf { contentService.resolve(request) },
         )
 
-    override fun notes(request: BaseStoreProbeRequest): List<RestoreIssue> =
+    override fun notes(request: BaseSaveProbeRequest): List<RestoreIssue> =
         if (request.protocol == ProbeProtocol.PUSH) listOf(RestoreIssue(RestoreIssueCode.PUSH_URL_REGENERATED)) else emptyList()
 
-    override fun store(request: BaseStoreProbeRequest): UUID = storeProbeAction.execute(request)
+    override fun store(request: BaseSaveProbeRequest): UUID = saveProbeAction.execute(request)
 
     private fun hasDefaultNotification(context: RestoreContext): Boolean =
         notificationRepository.hasDefault() ||

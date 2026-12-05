@@ -1,5 +1,6 @@
 package fr.tmenier.api.users
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
 import io.quarkus.test.junit.QuarkusTest
@@ -11,7 +12,6 @@ import org.hamcrest.Matchers.equalTo
 import org.hamcrest.Matchers.hasItem
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.util.UUID
 
 @QuarkusTest

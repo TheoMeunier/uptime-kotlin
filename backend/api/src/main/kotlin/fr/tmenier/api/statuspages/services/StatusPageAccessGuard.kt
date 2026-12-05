@@ -1,13 +1,13 @@
 package fr.tmenier.api.statuspages.services
 
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_POLICY
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import tmenier.fr.databases.repositories.InstanceSettingsRepository
 import tmenier.fr.databases.repositories.StatusPageRepository
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_POLICY
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.PRIVATE_CACHE_POLICY
 
 @ApplicationScoped
 class StatusPageAccessGuard(

@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.test.junit.QuarkusTest
@@ -12,7 +13,6 @@ import org.hamcrest.Matchers.containsString
 import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 
 @QuarkusTest
 @TestProfile(ApiOnlyProfile::class)

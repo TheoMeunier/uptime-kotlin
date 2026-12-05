@@ -1,5 +1,6 @@
 package fr.tmenier.api.dashboard
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.IncidentFixtures
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -20,7 +21,6 @@ import tmenier.fr.databases.dtos.IncidentEventDto
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.DashboardRepository
 import tmenier.fr.databases.repositories.IncidentRepository
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

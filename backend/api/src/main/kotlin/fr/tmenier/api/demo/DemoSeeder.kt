@@ -5,6 +5,10 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
 import fr.tmenier.api.maintenances.actions.SaveMaintenanceAction
 import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
+import fr.tmenier.api.notifications.actions.SaveNotificationAction
+import fr.tmenier.api.notifications.requests.BaseSaveNotificationRequest
+import fr.tmenier.api.probes.actions.SaveProbeAction
+import fr.tmenier.api.probes.requests.BaseSaveProbeRequest
 import fr.tmenier.api.statuspages.actions.SaveStatusAnnouncementAction
 import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusAnnouncementRequest
@@ -22,16 +26,12 @@ import tmenier.fr.common.config.DemoMode
 import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeRepository
-import tmenier.fr.monitors.actions.StoreProbeAction
-import tmenier.fr.monitors.requests.BaseStoreProbeRequest
-import tmenier.fr.notifications.actions.StoreNotificationAction
-import tmenier.fr.notifications.requests.BaseStoreNotificationRequest
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
-import tmenier.fr.monitors.requests.OnCreate as ProbeOnCreate
-import tmenier.fr.notifications.requests.OnCreate as NotificationOnCreate
+import fr.tmenier.api.notifications.requests.OnCreate as NotificationOnCreate
+import fr.tmenier.api.probes.requests.OnCreate as ProbeOnCreate
 
 @ApplicationScoped
 class DemoSeeder(
@@ -40,8 +40,8 @@ class DemoSeeder(
     private val probeRepository: ProbeRepository,
     private val incidentRepository: IncidentRepository,
     private val bcryptService: BcryptService,
-    private val storeNotificationAction: StoreNotificationAction,
-    private val storeProbeAction: StoreProbeAction,
+    private val saveNotificationAction: SaveNotificationAction,
+    private val saveProbeAction: SaveProbeAction,
     private val saveStatusPageAction: SaveStatusPageAction,
     private val saveMaintenanceAction: SaveMaintenanceAction,
     private val saveStatusAnnouncementAction: SaveStatusAnnouncementAction,
@@ -84,12 +84,12 @@ class DemoSeeder(
             ),
         )
 
-        storeNotificationAction.execute(
-            read(seed.required("notification"), BaseStoreNotificationRequest::class.java, NotificationOnCreate::class.java),
+        saveNotificationAction.execute(
+            read(seed.required("notification"), BaseSaveNotificationRequest::class.java, NotificationOnCreate::class.java),
         )
 
         seed.path("probes").forEach {
-            storeProbeAction.execute(read(it, BaseStoreProbeRequest::class.java, ProbeOnCreate::class.java))
+            saveProbeAction.execute(read(it, BaseSaveProbeRequest::class.java, ProbeOnCreate::class.java))
         }
 
         val probeIds = probeRepository.getAll().associate { it.name to it.id }

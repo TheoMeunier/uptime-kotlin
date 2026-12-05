@@ -1,5 +1,6 @@
 package fr.tmenier.api.statuspages
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.domains.CustomDomainRegistry
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
@@ -12,7 +13,6 @@ import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.util.UUID
 
 @QuarkusTest

@@ -1,5 +1,6 @@
 package fr.tmenier.api.backup
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.databases.users.model.UserRole
 import io.quarkus.test.junit.QuarkusTest
@@ -16,7 +17,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.util.UUID
 
 @QuarkusTest

@@ -1,5 +1,6 @@
 package fr.tmenier.api.incidents
 
+import fr.tmenier.api.deployments.ApiOnlyProfile
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.enterprise.context.ApplicationScoped
@@ -14,7 +15,6 @@ import tmenier.fr.common.enums.incidents.IncidentClosedReason
 import tmenier.fr.databases.dtos.IncidentPeriodDto
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.IncidentRepository
-import tmenier.fr.deployments.ApiOnlyProfile
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID

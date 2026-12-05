@@ -1,8 +1,8 @@
 package fr.tmenier.api.statuspages.services
 
+import fr.tmenier.api.probes.services.StatusSnapshotService.Companion.CACHE_MAX_AGE_SECONDS
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.databases.dtos.PublicStatusPageDto
-import tmenier.fr.monitors.services.StatusSnapshotService.Companion.CACHE_MAX_AGE_SECONDS
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 
