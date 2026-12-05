@@ -3,7 +3,7 @@ package fr.tmenier.api.incidents
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.ListIncidentsAction
 import fr.tmenier.api.users.UserFixtures
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
 import io.quarkus.test.junit.QuarkusTest
@@ -33,7 +33,7 @@ class IncidentExportTest {
     lateinit var fixtures: IncidentFixtures
 
     @Inject
-    lateinit var saveProbeMonitor: SaveProbeMonitor
+    lateinit var probeResultService: ProbeResultService
 
     @Inject
     lateinit var action: ListIncidentsAction
@@ -131,7 +131,7 @@ class IncidentExportTest {
         at: Instant,
         message: String = status.name.lowercase(),
     ) {
-        saveProbeMonitor.saveProbeMonitorLog(
+        probeResultService.saveProbeMonitorLog(
             probeId = probeId,
             runAt = at,
             result = ProbeResult(status = status, responseTime = 1, message = message, runAt = at),

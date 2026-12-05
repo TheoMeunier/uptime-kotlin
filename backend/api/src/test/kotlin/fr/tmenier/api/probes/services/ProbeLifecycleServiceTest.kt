@@ -3,7 +3,7 @@ package fr.tmenier.api.probes.services
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.deployments.QueueFixtures
 import fr.tmenier.api.incidents.IncidentFixtures
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.probes.dtos.StoreProbeDto
 import fr.tmenier.databases.probes.mappers.ProbeMapper
@@ -38,7 +38,7 @@ class ProbeLifecycleServiceTest {
     lateinit var queueFixtures: QueueFixtures
 
     @Inject
-    lateinit var saveProbeMonitor: SaveProbeMonitor
+    lateinit var probeResultService: ProbeResultService
 
     @Inject
     lateinit var probeRepository: ProbeRepository
@@ -98,7 +98,7 @@ class ProbeLifecycleServiceTest {
     }
 
     private fun fail(probe: UUID) {
-        saveProbeMonitor.saveProbeMonitorLog(
+        probeResultService.saveProbeMonitorLog(
             probeId = probe,
             runAt = t0,
             result = ProbeResult(status = ProbeMonitorLogStatus.FAILURE, responseTime = 1, message = "down", runAt = t0),

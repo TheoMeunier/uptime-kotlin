@@ -4,7 +4,7 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.AcknowledgeIncidentAction
 import fr.tmenier.api.incidents.actions.UpdateIncidentNoteAction
 import fr.tmenier.api.incidents.requests.UpdateIncidentNoteRequest
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.probes.entities.ProbeEntity
@@ -43,7 +43,7 @@ class IncidentAcknowledgementTest {
     lateinit var fixtures: AcknowledgementFixtures
 
     @Inject
-    lateinit var saveProbeMonitor: SaveProbeMonitor
+    lateinit var probeResultService: ProbeResultService
 
     @Inject
     lateinit var acknowledge: AcknowledgeIncidentAction
@@ -152,7 +152,7 @@ class IncidentAcknowledgementTest {
         status: ProbeMonitorLogStatus,
         at: Instant,
     ) {
-        saveProbeMonitor.saveProbeMonitorLog(
+        probeResultService.saveProbeMonitorLog(
             probeId = probeId,
             runAt = at,
             result = ProbeResult(status = status, responseTime = 1, message = status.name.lowercase(), runAt = at),

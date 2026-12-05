@@ -1,7 +1,7 @@
 package fr.tmenier.core.probes.execution
 
 import fr.tmenier.core.probes.service.ProbeAttemptPolicy
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.probes.dtos.StoreProbeCheckTaskDto
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
@@ -20,7 +20,7 @@ class ProbeAttemptRecorder(
     private val probeCheckTaskRepository: ProbeCheckTaskRepository,
     private val probeRepository: ProbeRepository,
     private val workerHeartbeatRepository: WorkerHeartbeatRepository,
-    private val saveProbeMonitor: SaveProbeMonitor,
+    private val probeResultService: ProbeResultService,
 ) {
     @Transactional
     fun completeAttempt(
@@ -65,7 +65,7 @@ class ProbeAttemptRecorder(
             )
 
         val stored =
-            saveProbeMonitor.saveProbeMonitorLog(
+            probeResultService.saveProbeMonitorLog(
                 probeId = probe.id,
                 runAt = completedAt,
                 result = durableResult,

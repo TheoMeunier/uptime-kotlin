@@ -1,14 +1,11 @@
 package fr.tmenier.core.probes.service
 
+import fr.tmenier.core.incidents.service.IncidentLifecycleService
 import fr.tmenier.core.notifications.service.NotificationService
 import fr.tmenier.core.notifications.service.OutageWindow
-import fr.tmenier.databases.incidents.model.IncidentClosedReason
-import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
-import fr.tmenier.databases.notifications.model.NotificationEvent
 import fr.tmenier.databases.probes.dtos.StoreProbeMonitorLogDto
 import fr.tmenier.databases.probes.mappers.ProbeMapper
-import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
 import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
@@ -19,12 +16,12 @@ import java.time.Instant
 import java.util.UUID
 
 @ApplicationScoped
-class SaveProbeMonitor(
+class ProbeResultService(
     private val probeRepository: ProbeRepository,
     private val probeMonitorRepository: ProbeMonitorRepository,
     private val maintenanceOccurrenceRepository: MaintenanceOccurrenceRepository,
     private val notificationService: NotificationService,
-    private val incidentRepository: IncidentRepository,
+    private val incidentLifecycleService: IncidentLifecycleService,
 ) {
     @Transactional
     fun saveProbeMonitorLog(
@@ -73,10 +70,7 @@ class SaveProbeMonitor(
             return true
         }
 
-        val acknowledged =
-            result.status == ProbeMonitorLogStatus.FAILURE &&
-                alertedStatus == ProbeMonitorLogStatus.FAILURE &&
-                incidentRepository.findOpen(probe.id)?.acknowledgedAt != null
+        val acknowledged = incidentLifecycleService.isAcknowledged(probe.id, result.status, alertedStatus)
 
         val event =
             notificationService.announce(
@@ -88,26 +82,7 @@ class SaveProbeMonitor(
                 acknowledged = acknowledged,
             )
 
-        when (event) {
-            NotificationEvent.FAILURE ->
-                incidentRepository.open(
-                    probe = probe,
-                    startedAt = probe.failingSince ?: runAt,
-                    confirmedAt = runAt,
-                    message = result.message,
-                    checkTaskId = checkTaskId,
-                )
-
-            NotificationEvent.RECOVERY ->
-                incidentRepository.close(
-                    probeId = probe.id,
-                    at = runAt,
-                    reason = IncidentClosedReason.RECOVERY,
-                    checkTaskId = checkTaskId,
-                )
-
-            NotificationEvent.DEGRADED, NotificationEvent.REMINDER, NotificationEvent.NONE -> Unit
-        }
+        incidentLifecycleService.onNotificationEvent(event, probe, runAt, result.message, checkTaskId)
 
         return true
     }

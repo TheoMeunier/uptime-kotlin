@@ -22,7 +22,5 @@ class PreviewProbeLogRetentionResource(
     fun preview(
         @PathParam("probeId") probeId: UUID,
         @QueryParam("days") days: Int?,
-    ): LogRetentionPreviewDto {
-        return previewProbeLogRetentionAction.execute(probeId, days)
-    }
+    ): LogRetentionPreviewDto = previewProbeLogRetentionAction.execute(probeId, days)
 }

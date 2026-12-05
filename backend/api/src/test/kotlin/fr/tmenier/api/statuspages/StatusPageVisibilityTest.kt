@@ -6,7 +6,7 @@ import fr.tmenier.api.statuspages.actions.SaveStatusPageAction
 import fr.tmenier.api.statuspages.requests.SaveStatusPageGroupRequest
 import fr.tmenier.api.statuspages.requests.SaveStatusPageRequest
 import fr.tmenier.api.users.UserFixtures
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
 import io.quarkus.test.junit.QuarkusTest
@@ -39,7 +39,7 @@ class StatusPageVisibilityTest {
     lateinit var storePage: SaveStatusPageAction
 
     @Inject
-    lateinit var saveProbeMonitor: SaveProbeMonitor
+    lateinit var probeResultService: ProbeResultService
 
     private val createdProbes = mutableListOf<UUID>()
     private val createdPages = mutableListOf<UUID>()
@@ -142,7 +142,7 @@ class StatusPageVisibilityTest {
         probes.probe().also { id ->
             createdProbes.add(id)
             val now = Instant.now()
-            saveProbeMonitor.saveProbeMonitorLog(
+            probeResultService.saveProbeMonitorLog(
                 probeId = id,
                 runAt = now,
                 result = ProbeResult(status = ProbeMonitorLogStatus.SUCCESS, responseTime = 1, message = "success", runAt = now),

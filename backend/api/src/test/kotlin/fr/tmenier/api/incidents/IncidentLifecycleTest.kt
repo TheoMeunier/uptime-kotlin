@@ -5,7 +5,7 @@ import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
 import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
 import fr.tmenier.api.probes.actions.OnOffProbeAction
-import fr.tmenier.core.probes.service.SaveProbeMonitor
+import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.incidents.dtos.IncidentDto
 import fr.tmenier.databases.incidents.dtos.IncidentFilter
 import fr.tmenier.databases.incidents.model.IncidentClosedReason
@@ -37,7 +37,7 @@ class IncidentLifecycleTest {
     lateinit var fixtures: IncidentFixtures
 
     @Inject
-    lateinit var saveProbeMonitor: SaveProbeMonitor
+    lateinit var probeResultService: ProbeResultService
 
     @Inject
     lateinit var onOff: OnOffProbeAction
@@ -207,7 +207,7 @@ class IncidentLifecycleTest {
         at: Instant,
         message: String = status.name.lowercase(),
     ) {
-        saveProbeMonitor.saveProbeMonitorLog(
+        probeResultService.saveProbeMonitorLog(
             probeId = probeId,
             runAt = at,
             result = ProbeResult(status = status, responseTime = 1, message = message, runAt = at),
