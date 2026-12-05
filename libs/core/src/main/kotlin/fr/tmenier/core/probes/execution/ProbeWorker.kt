@@ -29,8 +29,8 @@ class ProbeWorker(
     @ConfigProperty(name = "scheduler.worker.name", defaultValue = "default")
     lateinit var region: String
 
-    @ConfigProperty(name = "scheduler.worker.concurrency", defaultValue = "4")
-    var concurrency: Int = 4
+    @ConfigProperty(name = "scheduler.worker.concurrency", defaultValue = "16")
+    var concurrency: Int = 16
 
     private val leaseDuration = Duration.ofMinutes(2)
     private val shutdownTimeout = Duration.ofSeconds(30)
