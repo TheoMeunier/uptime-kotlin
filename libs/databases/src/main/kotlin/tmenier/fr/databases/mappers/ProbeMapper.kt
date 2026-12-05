@@ -1,6 +1,9 @@
 package tmenier.fr.databases.mappers
 
 import com.fasterxml.jackson.databind.JsonNode
+import fr.tmenier.databases.maintenances.dtos.ProbeMaintenanceState
+import fr.tmenier.databases.maintenances.entities.MaintenanceOccurrenceEntity
+import fr.tmenier.databases.maintenances.mappers.MaintenanceMapper
 import fr.tmenier.platform.json.Json
 import fr.tmenier.platform.time.toHumanReadable
 import tmenier.fr.common.dtos.ProbeContent
@@ -9,7 +12,6 @@ import tmenier.fr.common.enums.monitors.ProbeProtocol
 import tmenier.fr.databases.dtos.IncidentPeriodDto
 import tmenier.fr.databases.dtos.ProbeDTO
 import tmenier.fr.databases.dtos.ProbeListDTO
-import tmenier.fr.databases.dtos.ProbeMaintenanceState
 import tmenier.fr.databases.dtos.ProbeMonitorDTO
 import tmenier.fr.databases.dtos.ProbePushDTO
 import tmenier.fr.databases.dtos.ProbeShowDTO
@@ -19,7 +21,6 @@ import tmenier.fr.databases.dtos.ProbeUptimeDTO
 import tmenier.fr.databases.dtos.ProbeWithNotificationsDTO
 import tmenier.fr.databases.dtos.ProbeWithNotificationsIdsDTO
 import tmenier.fr.databases.dtos.StoreProbeDto
-import tmenier.fr.databases.entities.MaintenanceOccurrenceEntity
 import tmenier.fr.databases.entities.ProbePushStateEntity
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.entities.ProbesMonitorsLogEntity

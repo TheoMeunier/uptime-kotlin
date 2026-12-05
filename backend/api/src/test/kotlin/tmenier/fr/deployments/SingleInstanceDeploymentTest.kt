@@ -1,5 +1,6 @@
 package tmenier.fr.deployments
 
+import fr.tmenier.core.maintenances.jobs.MaintenanceMaterialiserJob
 import io.quarkus.arc.Arc
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -12,7 +13,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tmenier.fr.common.config.SchedulerStrategy
 import tmenier.fr.notifications.jobs.NotificationRetryJob
-import tmenier.fr.schedulers.jobs.MaintenanceMaterialiserService
 import tmenier.fr.schedulers.jobs.ProbeLogRetentionService
 import tmenier.fr.schedulers.jobs.RefreshTokenPurgeService
 import java.time.Duration
@@ -84,7 +84,7 @@ class SingleInstanceDeploymentTest {
         assertEquals(1L, fixtures.heartbeatsInRegion(SingleInstanceProfile.REGION, since = startedAt))
 
         listOf(
-            MaintenanceMaterialiserService::class.java,
+            MaintenanceMaterialiserJob::class.java,
             RefreshTokenPurgeService::class.java,
             ProbeLogRetentionService::class.java,
             NotificationRetryJob::class.java,

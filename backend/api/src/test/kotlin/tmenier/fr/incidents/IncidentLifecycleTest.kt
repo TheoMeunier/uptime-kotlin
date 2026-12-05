@@ -1,6 +1,8 @@
 package tmenier.fr.incidents
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import fr.tmenier.api.maintenances.actions.StartAdHocMaintenanceAction
+import fr.tmenier.api.maintenances.requests.StartAdHocMaintenanceRequest
 import io.quarkus.narayana.jta.QuarkusTransaction
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -22,8 +24,6 @@ import tmenier.fr.databases.dtos.IncidentFilter
 import tmenier.fr.databases.entities.ProbesEntity
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.deployments.ApiOnlyProfile
-import tmenier.fr.maintenances.actions.StartAdHocMaintenanceAction
-import tmenier.fr.maintenances.requests.StartAdHocMaintenanceRequest
 import tmenier.fr.monitors.actions.OnOffProbeMonitorAction
 import tmenier.fr.schedulers.services.SaveProbeMonitor
 import java.time.Instant

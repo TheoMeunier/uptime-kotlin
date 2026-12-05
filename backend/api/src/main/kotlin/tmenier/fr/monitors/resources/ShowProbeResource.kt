@@ -1,5 +1,6 @@
 package tmenier.fr.monitors.resources
 
+import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
 import fr.tmenier.platform.logging.logger
 import io.quarkus.security.identity.SecurityIdentity
 import jakarta.annotation.security.RolesAllowed
@@ -18,7 +19,6 @@ import tmenier.fr.common.enums.users.UserRole
 import tmenier.fr.databases.dtos.ProbeUptimeDTO
 import tmenier.fr.databases.mappers.ProbeMapper
 import tmenier.fr.databases.repositories.IncidentRepository
-import tmenier.fr.databases.repositories.MaintenanceOccurrenceRepository
 import tmenier.fr.databases.repositories.ProbeLogRollupRepository
 import tmenier.fr.databases.repositories.ProbeMonitorRepository
 import tmenier.fr.databases.repositories.ProbePushStateRepository

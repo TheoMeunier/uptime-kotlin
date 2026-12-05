@@ -3,6 +3,8 @@ package tmenier.fr.demo
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import fr.tmenier.api.maintenances.actions.SaveMaintenanceAction
+import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.logging.logger
 import io.quarkus.narayana.jta.QuarkusTransaction
@@ -18,8 +20,6 @@ import tmenier.fr.databases.mappers.UserDto
 import tmenier.fr.databases.repositories.IncidentRepository
 import tmenier.fr.databases.repositories.ProbeRepository
 import tmenier.fr.databases.repositories.UserRepository
-import tmenier.fr.maintenances.actions.StoreMaintenanceAction
-import tmenier.fr.maintenances.requests.StoreMaintenanceRequest
 import tmenier.fr.monitors.actions.StoreProbeAction
 import tmenier.fr.monitors.requests.BaseStoreProbeRequest
 import tmenier.fr.notifications.actions.StoreNotificationAction
@@ -43,7 +43,7 @@ class DemoSeeder(
     private val storeNotificationAction: StoreNotificationAction,
     private val storeProbeAction: StoreProbeAction,
     private val storeStatusPageAction: StoreStatusPageAction,
-    private val storeMaintenanceAction: StoreMaintenanceAction,
+    private val saveMaintenanceAction: SaveMaintenanceAction,
     private val storeStatusAnnouncementAction: StoreStatusAnnouncementAction,
     private val objectMapper: ObjectMapper,
     private val validator: Validator,
@@ -115,7 +115,7 @@ class DemoSeeder(
                     .toString(),
             )
             node.replaceProbeNames(probeIds)
-            storeMaintenanceAction.execute(read(node, StoreMaintenanceRequest::class.java))
+            saveMaintenanceAction.execute(read(node, SaveMaintenanceRequest::class.java))
         }
 
         seedIncidents(seed.path("incidents"), probeIds)

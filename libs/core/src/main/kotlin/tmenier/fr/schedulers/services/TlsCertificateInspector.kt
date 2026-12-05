@@ -37,7 +37,7 @@ class TlsCertificateInspector(
         content: ProbeContent.Http,
         step: ProbeContent.HttpStep,
     ): TlsInspection {
-        if (!isInspectionDue(probe, content, step)) return TlsInspection.NONE
+        if (!isInspectionDue(probe, content, step, clock.instant())) return TlsInspection.NONE
 
         val checkedAt = clock.instant()
 
@@ -52,7 +52,7 @@ class TlsCertificateInspector(
         probe: ProbeDTO,
         content: ProbeContent.Http,
         step: ProbeContent.HttpStep,
-        now: Instant = clock.instant(),
+        now: Instant,
     ): Boolean {
         if (!step.url.startsWith("https://", ignoreCase = true)) return false
         if (content.ignoreCertificateErrors) return false

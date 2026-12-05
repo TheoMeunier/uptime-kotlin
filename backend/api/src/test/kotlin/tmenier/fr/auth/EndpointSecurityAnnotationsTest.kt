@@ -40,30 +40,33 @@ class EndpointSecurityAnnotationsTest {
     private fun resourceClasses(): List<Class<*>> {
         val loader = javaClass.classLoader
 
-        return loader
-            .getResources(ROOT_PACKAGE.replace('.', '/'))
-            .toList()
-            .filter { it.protocol == "file" }
-            .flatMap { url ->
-                val root = File(url.toURI())
-                root
-                    .walk()
-                    .filter { it.isFile && it.name.endsWith(".class") && !it.name.contains('$') }
-                    .map {
-                        ROOT_PACKAGE + "." +
-                            it
-                                .relativeTo(root)
-                                .path
-                                .removeSuffix(".class")
-                                .replace(File.separatorChar, '.')
-                    }.toList()
+        return ROOT_PACKAGES
+            .flatMap { rootPackage ->
+                loader
+                    .getResources(rootPackage.replace('.', '/'))
+                    .toList()
+                    .filter { it.protocol == "file" }
+                    .flatMap { url ->
+                        val root = File(url.toURI())
+                        root
+                            .walk()
+                            .filter { it.isFile && it.name.endsWith(".class") && !it.name.contains('$') }
+                            .map {
+                                rootPackage + "." +
+                                    it
+                                        .relativeTo(root)
+                                        .path
+                                        .removeSuffix(".class")
+                                        .replace(File.separatorChar, '.')
+                            }.toList()
+                    }
             }.distinct()
             .map { Class.forName(it, false, loader) }
             .filter { it.isAnnotationPresent(Path::class.java) }
     }
 
     companion object {
-        private const val ROOT_PACKAGE = "tmenier.fr"
+        private val ROOT_PACKAGES = listOf("tmenier.fr", "fr.tmenier")
 
         private val HTTP_METHODS =
             listOf(GET::class.java, POST::class.java, PUT::class.java, DELETE::class.java, PATCH::class.java, HEAD::class.java, OPTIONS::class.java)

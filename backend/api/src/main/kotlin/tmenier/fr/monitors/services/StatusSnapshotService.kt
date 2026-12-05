@@ -1,8 +1,8 @@
 package tmenier.fr.monitors.services
 
+import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
 import jakarta.enterprise.context.ApplicationScoped
 import tmenier.fr.databases.dtos.ProbeStatusDTO
-import tmenier.fr.databases.repositories.MaintenanceOccurrenceRepository
 import tmenier.fr.databases.repositories.ProbeRepository
 import java.security.MessageDigest
 import java.time.Duration

@@ -1,6 +1,9 @@
 package tmenier.fr.databases.dtos
 
 import com.fasterxml.jackson.annotation.JsonInclude
+import fr.tmenier.databases.maintenances.dtos.MaintenanceOccurrenceDto
+import fr.tmenier.databases.maintenances.dtos.ProbeMaintenanceDto
+import fr.tmenier.databases.maintenances.dtos.ProbeMaintenanceState
 import io.quarkus.runtime.annotations.RegisterForReflection
 import tmenier.fr.common.dtos.ProbeContent
 import tmenier.fr.common.enums.monitors.ProbeMonitorLogStatus
