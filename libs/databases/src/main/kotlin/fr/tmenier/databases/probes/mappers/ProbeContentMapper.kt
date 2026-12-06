@@ -101,7 +101,6 @@ object ProbeContentMapper {
             -> content
         }
 
-    // Header values, body and Basic/Bearer credentials of the monitor and of every step. Header names, URLs and the Basic username stay as they are.
     private fun mapHttpSecrets(
         content: ProbeContent.Http,
         transform: (String) -> String,

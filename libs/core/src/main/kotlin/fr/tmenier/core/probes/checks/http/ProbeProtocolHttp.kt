@@ -35,7 +35,6 @@ class ProbeProtocolHttp(
         content: ProbeContent.Http,
         isLastAttempt: Boolean,
     ): ProbeResult {
-        // Headers, body and credentials may be stored encrypted (enc:v2:…) or in plain text: never send them encrypted.
         val revealed =
             runCatching { ProbeContentMapper.revealSecrets(content, encryptionService::decryptIfEncrypted) as ProbeContent.Http }
                 .getOrElse { error ->

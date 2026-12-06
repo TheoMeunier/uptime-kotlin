@@ -13,6 +13,5 @@ class ListNotificationSettingsAction(
     fun execute(revealWebhookUrls: Boolean) =
         notificationRepository.getAll().map { NotificationMapper.toShowDto(it, revealWebhookUrls, ::revealUrl) }
 
-    // A webhook URL may be stored encrypted or in plain text. One that cannot be decrypted is sent back empty, so the admin re-enters it.
     private fun revealUrl(url: String): String = runCatching { encryptionService.decryptIfEncrypted(url) }.getOrDefault("")
 }
