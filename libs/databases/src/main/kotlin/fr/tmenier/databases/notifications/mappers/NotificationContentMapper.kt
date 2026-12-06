@@ -37,12 +37,18 @@ object NotificationContentMapper {
             else -> content
         }
 
-    fun withoutWebhookUrls(content: NotificationContent): NotificationContent =
+    fun withoutWebhookUrls(content: NotificationContent): NotificationContent = mapWebhookUrls(content) { "" }
+
+    // The URL of a Discord, Slack, Teams or Webhook channel is its secret: whoever holds it can post to the channel.
+    fun mapWebhookUrls(
+        content: NotificationContent,
+        transform: (String) -> String,
+    ): NotificationContent =
         when (content) {
-            is NotificationContent.Discord -> content.copy(webhookUrl = "")
-            is NotificationContent.Slack -> content.copy(webhookUrl = "")
-            is NotificationContent.Teams -> content.copy(webhookUrl = "")
-            is NotificationContent.Webhook -> content.copy(url = "")
+            is NotificationContent.Discord -> content.copy(webhookUrl = transform(content.webhookUrl))
+            is NotificationContent.Slack -> content.copy(webhookUrl = transform(content.webhookUrl))
+            is NotificationContent.Teams -> content.copy(webhookUrl = transform(content.webhookUrl))
+            is NotificationContent.Webhook -> content.copy(url = transform(content.url))
             else -> content
         }
 

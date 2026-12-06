@@ -10,6 +10,7 @@ import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import java.net.http.HttpRequest
 import java.time.Duration
@@ -18,6 +19,7 @@ import java.time.Instant
 @ApplicationScoped
 class WebhookNotificationService(
     private val http: NotificationHttpClient,
+    private val encryption: EncryptionService,
 ) : TypedNotificationInterfaces<NotificationContent.Webhook> {
     override fun sendSuccess(
         content: NotificationContent.Webhook,
@@ -129,6 +131,6 @@ class WebhookNotificationService(
                 HttpMethod.GET -> HttpRequest.BodyPublishers.noBody()
                 else -> HttpRequest.BodyPublishers.ofString(jsonPayload)
             }
-        http.deliver("Webhook", http.request(content.url).method(content.method.name, body).build())
+        http.deliver("Webhook", http.request(encryption.decryptIfEncrypted(content.url)).method(content.method.name, body).build())
     }
 }

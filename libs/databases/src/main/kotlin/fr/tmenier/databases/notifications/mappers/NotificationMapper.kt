@@ -37,6 +37,7 @@ object NotificationMapper {
     fun toShowDto(
         entity: NotificationsChannelEntity,
         revealWebhookUrls: Boolean = false,
+        decrypt: (String) -> String = { it },
     ): ShowNotificationsDto =
         ShowNotificationsDto(
             id = entity.id,
@@ -45,7 +46,13 @@ object NotificationMapper {
             content =
                 NotificationContentMapper
                     .withoutTokens(NotificationContentMapper.toDTO(entity, false))
-                    .let { if (revealWebhookUrls) it else NotificationContentMapper.withoutWebhookUrls(it) },
+                    .let {
+                        if (revealWebhookUrls) {
+                            NotificationContentMapper.mapWebhookUrls(it, decrypt)
+                        } else {
+                            NotificationContentMapper.withoutWebhookUrls(it)
+                        }
+                    },
             isDefault = entity.isDefault,
             createdAt = entity.createdAt,
         )

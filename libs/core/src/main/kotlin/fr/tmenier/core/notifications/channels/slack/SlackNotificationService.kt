@@ -9,6 +9,7 @@ import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
 import java.time.Duration
@@ -18,6 +19,7 @@ import java.time.Instant
 class SlackNotificationService(
     private val http: NotificationHttpClient,
     private val dates: DisplayDateFormatter,
+    private val encryption: EncryptionService,
 ) : TypedNotificationInterfaces<NotificationContent.Slack> {
     override fun sendSuccess(
         content: NotificationContent.Slack,
@@ -166,5 +168,5 @@ class SlackNotificationService(
     private fun sendSlackNotification(
         content: NotificationContent.Slack,
         jsonPayload: String,
-    ) = http.deliver("Slack", http.postJson(content.webhookUrl, jsonPayload))
+    ) = http.deliver("Slack", http.postJson(encryption.decryptIfEncrypted(content.webhookUrl), jsonPayload))
 }

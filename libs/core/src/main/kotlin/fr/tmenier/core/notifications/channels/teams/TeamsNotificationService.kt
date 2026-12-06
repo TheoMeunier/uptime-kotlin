@@ -9,6 +9,7 @@ import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import jakarta.enterprise.context.ApplicationScoped
 import java.time.Duration
@@ -18,6 +19,7 @@ import java.time.Instant
 class TeamsNotificationService(
     private val http: NotificationHttpClient,
     private val dates: DisplayDateFormatter,
+    private val encryption: EncryptionService,
 ) : TypedNotificationInterfaces<NotificationContent.Teams> {
     override fun sendSuccess(
         content: NotificationContent.Teams,
@@ -139,5 +141,5 @@ class TeamsNotificationService(
     private fun sendTeamsNotification(
         content: NotificationContent.Teams,
         jsonPayload: String,
-    ) = http.deliver("Teams", http.postJson(content.webhookUrl, jsonPayload))
+    ) = http.deliver("Teams", http.postJson(encryption.decryptIfEncrypted(content.webhookUrl), jsonPayload))
 }

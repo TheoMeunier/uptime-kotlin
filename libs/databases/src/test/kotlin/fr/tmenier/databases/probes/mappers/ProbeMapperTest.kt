@@ -336,4 +336,73 @@ class ProbeMapperTest {
         )
         assertEquals("sftp://backup@files.example.com:22/~/backups", ProbeContentMapper.toUrl(base.copy(path = "backups")))
     }
+
+    private fun encryptedHttp() =
+        ProbeContent.Http(
+            url = "https://api.example.com/health",
+            notificationCertified = false,
+            ignoreCertificateErrors = false,
+            httpCodeAllowed = listOf(HttpStatusCode.OK),
+            method = HttpMethod.POST,
+            headers = mapOf("Authorization" to "enc:v1:Bearer header-secret", "X-Plain" to "plain-value"),
+            body = "enc:v1:body-secret",
+            authentication =
+                ProbeContent.HttpAuthentication(
+                    type = HttpAuthenticationType.BASIC,
+                    username = "monitor",
+                    password = "enc:v1:basic-secret",
+                ),
+            steps =
+                listOf(
+                    ProbeContent.HttpStep(
+                        name = "login",
+                        url = "https://api.example.com/login",
+                        headers = mapOf("Cookie" to "enc:v1:step-header-secret"),
+                        body = "enc:v1:step-body-secret",
+                        authentication =
+                            ProbeContent.HttpAuthentication(
+                                type = HttpAuthenticationType.BEARER,
+                                token = "enc:v1:step-token-secret",
+                            ),
+                    ),
+                ),
+        )
+
+    @Test
+    fun `reveals HTTP header values, body and credentials of the monitor and of every step`() {
+        val revealed = ProbeContentMapper.revealSecrets(encryptedHttp()) { it.removePrefix("enc:v1:") } as ProbeContent.Http
+
+        assertEquals(mapOf("Authorization" to "Bearer header-secret", "X-Plain" to "plain-value"), revealed.headers)
+        assertEquals("body-secret", revealed.body)
+        assertEquals("basic-secret", revealed.authentication?.password)
+        val step = revealed.steps.single()
+        assertEquals(mapOf("Cookie" to "step-header-secret"), step.headers)
+        assertEquals("step-body-secret", step.body)
+        assertEquals("step-token-secret", step.authentication?.token)
+    }
+
+    @Test
+    fun `revealing HTTP secrets leaves the URL, header names and Basic username untouched`() {
+        val stored = encryptedHttp()
+        val seen = mutableListOf<String>()
+
+        val revealed =
+            ProbeContentMapper.revealSecrets(stored) {
+                seen += it
+                it.removePrefix("enc:v1:")
+            } as ProbeContent.Http
+
+        assertEquals(stored.url, revealed.url)
+        assertEquals(stored.headers.keys, revealed.headers.keys)
+        assertEquals("monitor", revealed.authentication?.username)
+        assertEquals(stored.steps.single().url, revealed.steps.single().url)
+        assertFalse(seen.any { it == "monitor" || it.startsWith("https://") }, "decrypted a non-secret field: $seen")
+    }
+
+    @Test
+    fun `revealing an HTTP monitor without secrets changes nothing`() {
+        val bare = encryptedHttp().copy(headers = emptyMap(), body = null, authentication = null, steps = emptyList())
+
+        assertEquals(bare, ProbeContentMapper.revealSecrets(bare) { error("nothing to decrypt, got $it") })
+    }
 }

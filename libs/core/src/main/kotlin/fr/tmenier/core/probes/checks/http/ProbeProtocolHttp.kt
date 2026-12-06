@@ -3,6 +3,7 @@ package fr.tmenier.core.probes.checks.http
 import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.core.probes.checks.ProbeProtocolAbstract
 import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.mappers.ProbeContentMapper
 import fr.tmenier.databases.probes.model.HttpAssertionType
 import fr.tmenier.databases.probes.model.HttpAuthenticationType
 import fr.tmenier.databases.probes.model.HttpStatusCode
@@ -10,6 +11,7 @@ import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.HttpClientFactory
 import fr.tmenier.platform.logging.describe
 import jakarta.enterprise.context.ApplicationScoped
@@ -26,8 +28,28 @@ class ProbeProtocolHttp(
     private val httpClientFactory: HttpClientFactory,
     private val tlsCertificateInspector: TlsCertificateInspector,
     private val objectMapper: ObjectMapper,
+    private val encryptionService: EncryptionService,
 ) : ProbeProtocolAbstract<ProbeContent.Http>() {
     override fun execute(
+        probe: ProbeDTO,
+        content: ProbeContent.Http,
+        isLastAttempt: Boolean,
+    ): ProbeResult {
+        // Headers, body and credentials may be stored encrypted (enc:v2:…) or in plain text: never send them encrypted.
+        val revealed =
+            runCatching { ProbeContentMapper.revealSecrets(content, encryptionService::decryptIfEncrypted) as ProbeContent.Http }
+                .getOrElse { error ->
+                    return ProbeResult(
+                        status = getStatus(false, isLastAttempt, probe),
+                        responseTime = 0,
+                        message = "HTTP check failed: cannot decrypt the stored headers or credentials (${error.message}), re-enter them",
+                        runAt = now(),
+                    )
+                }
+        return runChecks(probe, revealed, isLastAttempt)
+    }
+
+    private fun runChecks(
         probe: ProbeDTO,
         content: ProbeContent.Http,
         isLastAttempt: Boolean,
