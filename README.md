@@ -1,13 +1,13 @@
 <div align="center">
-<a href="https://github.com/TheoMeunier/uptime-kotlin">
-<img src="docs/images/logo-ui.png" alt="Logo" width="150" height="150">
+<a href="https://uptime-kotlin.com">
+<img src="docs/images/logo-ui.png" alt="Uptime Kotlin logo" width="150" height="150">
 </a>
 
-<h2 align="center">Uptime Kotlin</h2>
+<h1 align="center">Uptime Kotlin</h1>
 
 <p align="center">
-  Self-hosted uptime monitoring with public status pages.<br>
-  One Docker image, <b>~50 MB of RAM</b>, amd64 and ARM64.
+  Self-hosted uptime monitoring and public status pages, built for teams.<br>
+  An open-source alternative to Uptime Kuma and UptimeRobot. One Docker image, <b>~50 MB of RAM</b>, amd64 and ARM64.
 </p>
 
 <p align="center">
@@ -32,6 +32,10 @@
 </p>
 
 <p align="center">
+  <a href="https://uptime-kotlin.com"><b>Website</b></a>
+  ·
+  <a href="https://uptime-kotlin.com/docs">Documentation</a>
+  ·
   <a href="https://demo.uptime-kotlin.com"><b>Live demo</b></a>
   ·
   <a href="https://demo.uptime-kotlin.com/status/demo">Demo status page</a>
@@ -53,42 +57,76 @@
 
 ## Try it
 
-The **[live demo](https://demo.uptime-kotlin.com)** is read-only: the login form is filled in for you, you can
-open every page and form,
-and nothing is saved. It monitors well-known public services, with a few failures on purpose (a 404, a flaky API, an
-expired certificate) so you can see incidents and alerts.
+The **[live demo](https://demo.uptime-kotlin.com)** is read-only: the login form is filled in for you, you can open
+every
+page and form, and nothing is saved. It monitors well-known public services, with a few failures on purpose (a 404, a
+flaky API, an expired certificate) so you can see incidents and alerts.
 
 Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin.com/status/demo)**.
 
 ## Features
 
-- **Many protocols**: HTTP/HTTPS, WebSocket, TCP, DNS, ping, SMTP, PostgreSQL, MySQL/MariaDB, Microsoft SQL Server,
-  Oracle Database, Redis, MongoDB,
-  Kafka, RabbitMQ, MQTT, SNMP (v1, v2c, v3), SFTP, Docker containers and Docker Swarm services ([setup](docs/docker-swarm.md))
+### Monitoring
+
+- **HTTP and HTTPS**, with multi-step checks, assertions on the body, a JSON value or a header, and **TLS certificate
+  expiry** tracking
+- **Network**: WebSocket, TCP, DNS, ping (ICMP), SMTP
+- **Databases**: PostgreSQL, MySQL/MariaDB, Microsoft SQL Server, Oracle Database, Redis, MongoDB
+- **Messaging and containers**: Kafka, RabbitMQ, Docker containers
+- **Coming in the next release**: MQTT, SNMP (v1, v2c, v3), SFTP and Docker Swarm services
+- **Cron jobs** through heartbeat (push) URLs
 - **Real-time dashboard** with response times, uptime history and log export
-- **Incidents** opened and closed automatically, with the downtime duration, and a CSV export for monthly reports
-- **TLS certificate expiry** tracking
+
+### Alerts and incidents
+
 - **Notifications**: Email, Slack, Discord, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Webhook and native browser
   notifications (Web Push), with optional reminders while a monitor stays down
-- **Public status pages**, several per instance, in grid or list layout
+- **Incidents** opened and closed automatically, with acknowledgement, notes, the downtime duration and a CSV export for
+  monthly reports
 - **Maintenance windows**, one-off or recurring, that mute alerts
-- **Lightweight**: a native image that runs in **~50 MB of RAM**, on amd64 and ARM64
+
+### Status pages
+
+- **Public status pages**, several per instance, in grid or list layout, with custom domains
+
+### Teams and security
+
+- **Users and roles**: Admin and Read-only, so support or a client can follow without changing anything
+- **Secrets encrypted at rest** with your own key, rotated with a restart
+- **Two-factor authentication** (TOTP, works with Bitwarden and authenticator apps) and JWT authentication
+- **Backup and restore** of the configuration from the interface
+
+### Operations
+
+- **Lightweight**: a GraalVM native image that runs in **~50 MB of RAM**, on amd64 and ARM64 (Raspberry Pi included)
 - **Cluster mode**: add workers to spread the checks, with no extra service (the job queue lives in PostgreSQL)
 - **Prometheus metrics** and a ready-made Grafana dashboard to watch the monitor itself
-- **Secure by default**: JWT authentication, optional two-factor authentication (TOTP, works with Bitwarden and
-  authenticator apps), stored secrets encrypted with your own key
 - Interface in **English, French, German and Spanish**
 
 <table>
   <tr>
-    <td><img src="docs/images/status-page.webp" alt="Status page" width="440"></td>
-    <td><img src="docs/images/monitor-page.webp" alt="Monitor details" width="440"></td>
+    <td><img src="docs/images/status-page.webp" alt="Public status page of Uptime Kotlin" width="440"></td>
+    <td><img src="docs/images/monitor-page.webp" alt="Monitor details with response times and uptime history" width="440"></td>
   </tr>
   <tr>
     <td align="center">Public status page</td>
     <td align="center">Monitor details</td>
   </tr>
 </table>
+
+## Uptime Kotlin vs Uptime Kuma
+
+[Uptime Kuma](https://github.com/louislam/uptime-kuma) is the most popular self-hosted uptime monitor, and a great
+project. Uptime Kotlin is built for monitoring shared by a team and run next to the rest of your infrastructure:
+
+- several users, with **Admin and Read-only roles**;
+- **workers** to spread the checks over several machines or networks;
+- **incidents** with acknowledgement, recovery figures and CSV export;
+- **secrets encrypted at rest** and everything stored in **PostgreSQL**.
+
+Uptime Kuma still has more monitor types and notification channels, and runs as a single container with SQLite. Read
+the **[full comparison](https://uptime-kotlin.com/docs/uptime-kotlin-vs-uptime-kuma)**, checked against the source code
+of both projects.
 
 ## Quick start
 
@@ -140,23 +178,32 @@ services:
 > Behind a reverse proxy, forward every path to port `8080` and allow a 300 s read timeout for exports. Keep the
 > `Host` header, or list the proxy in `QUARKUS_HTTP_PROXY_TRUSTED_PROXIES` (see [Configuration](#configuration)).
 
+Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
+Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
+
+### Rather not run a server?
+
+[Uptime Kotlin Cloud](https://uptime-kotlin.com/cloud) hosts the same open-source code for you in Switzerland.
+Self-hosting
+stays free, with every feature.
+
 ## Configuration
 
-| Variable                                                                                        | Default    | Description                                                                                                                                                                                                                                                                                                                                |
-|-------------------------------------------------------------------------------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ENCRYPTION_MASTER_KEY`                                                                         | (required) | At least 32 bytes. Encrypts the stored secrets and the JWT signing key. To change it, see [Rotate the master key](#rotate-the-master-key).                                                                                                                                                                                                 |
-| `QUARKUS_DATASOURCE_USERNAME`<br>`QUARKUS_DATASOURCE_PASSWORD`<br>`QUARKUS_DATASOURCE_JDBC_URL` |            | PostgreSQL access.                                                                                                                                                                                                                                                                                                                         |
-| `MP_JWT_VERIFY_ISSUER`                                                                          |            | Issuer of the JWT tokens.                                                                                                                                                                                                                                                                                                                  |
-| `SCHEDULER_STRATEGY`                                                                            | `database` | `none` when workers run the checks (see [Cluster mode](#cluster-mode)).                                                                                                                                                                                                                                                                    |
-| `SCHEDULER_WORKER_CONCURRENCY`                                                                  | `16`       | Checks run in parallel.                                                                                                                                                                                                                                                                                                                    |
-| `QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING`<br>`QUARKUS_HTTP_PROXY_TRUSTED_PROXIES`           | `false`<br>`127.0.0.1,::1`| Only behind a proxy that changes the `Host` header: `true` reads `X-Forwarded-Host` and `X-Forwarded-For`, but only from the listed proxy addresses (IPs or CIDR). They choose the custom domain of a status page, so never list addresses that clients can use.                                                                           |
-| `MAINTENANCE_HORIZON_DAYS`<br>`MAINTENANCE_MAX_DURATION_HOURS`                                  | `90`, `24` | Maintenance windows. Same values on the application and the workers.                                                                                                                                                                                                                                                                       |
-| `NOTIFICATIONS_DISPLAY_TIMEZONE`                                                                | `UTC`      | Zone of the dates in Slack, Teams, Telegram, Matrix, ntfy, Gotify, Web Push and e-mail notifications (IANA name, e.g. `Europe/Paris`). Same value on the application and the workers. Webhook payloads stay in UTC (ISO-8601).                                                                                                             |
-| `NOTIFICATIONS_DATE_FORMAT`                                                                     | see right  | Format of those dates, as a [Java `DateTimeFormatter` pattern](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html#patterns) (English words). Default `dd/MM/yyyy HH:mm:ss VV`. See [Notification date format](#notification-date-format). Same value on the application and the workers. |
-| `NOTIFICATIONS_WEB_PUSH_SUBJECT`                                                                | repo URL   | Contact given to the browser push services with each Web Push notification (`mailto:you@example.com` or an `https://` URL). Same value on the application and the workers. Browser notifications need the interface served over HTTPS (or `localhost`).                                                                                    |
-| `NOTIFICATIONS_PAGERDUTY_EVENTS_URL`                                                            | PagerDuty  | PagerDuty Events API v2 endpoint (`https://events.pagerduty.com/v2/enqueue`). Accounts in the EU service region use `https://events.eu.pagerduty.com/v2/enqueue`. Same value on the application and the workers.                                                                                                                           |
-| `RESET_ADMIN_PASSWORD`                                                                          |            | E-mail of an admin locked out: on startup, its password is replaced by a temporary one printed in the logs, to change at the next sign-in. Its two-factor authentication is turned off too. Remove it once done.                                                                                                                           |
-| `TWO_FACTOR_ISSUER`                                                                             | see right  | Name of the entry created in Bitwarden or the authenticator app when a user turns on two-factor authentication (`Uptime Kotlin`).                                                                                                                                                                                                          |
+| Variable                                                                                        | Default                    | Description                                                                                                                                                                                                                                                                                                                                                                              |
+|-------------------------------------------------------------------------------------------------|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ENCRYPTION_MASTER_KEY`                                                                         | (required)                 | At least 32 bytes. Encrypts the stored secrets and the JWT signing key. To change it, see [Rotate the master key](#rotate-the-master-key).                                                                                                                                                                                                                                               |
+| `QUARKUS_DATASOURCE_USERNAME`<br>`QUARKUS_DATASOURCE_PASSWORD`<br>`QUARKUS_DATASOURCE_JDBC_URL` |                            | PostgreSQL access.                                                                                                                                                                                                                                                                                                                                                                       |
+| `MP_JWT_VERIFY_ISSUER`                                                                          |                            | Issuer of the JWT tokens.                                                                                                                                                                                                                                                                                                                                                                |
+| `SCHEDULER_STRATEGY`                                                                            | `database`                 | `none` when workers run the checks (see [Cluster mode](#cluster-mode)).                                                                                                                                                                                                                                                                                                                  |
+| `SCHEDULER_WORKER_CONCURRENCY`                                                                  | `16`                       | Checks run in parallel.                                                                                                                                                                                                                                                                                                                                                                  |
+| `QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING`<br>`QUARKUS_HTTP_PROXY_TRUSTED_PROXIES`           | `false`<br>`127.0.0.1,::1` | Only behind a proxy that changes the `Host` header: `true` reads `X-Forwarded-Host` and `X-Forwarded-For`, but only from the listed proxy addresses (IPs or CIDR). They choose the custom domain of a status page, so never list addresses that clients can use.                                                                                                                         |
+| `MAINTENANCE_HORIZON_DAYS`<br>`MAINTENANCE_MAX_DURATION_HOURS`                                  | `90`, `24`                 | Maintenance windows. Same values on the application and the workers.                                                                                                                                                                                                                                                                                                                     |
+| `NOTIFICATIONS_DISPLAY_TIMEZONE`                                                                | `UTC`                      | Zone of the dates in Slack, Teams, Telegram, Matrix, ntfy, Gotify, Web Push and e-mail notifications (IANA name, e.g. `Europe/Paris`). Same value on the application and the workers. Webhook payloads stay in UTC (ISO-8601).                                                                                                                                                           |
+| `NOTIFICATIONS_DATE_FORMAT`                                                                     | see right                  | Format of those dates, as a [Java `DateTimeFormatter` pattern](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html#patterns) (English words). Default `dd/MM/yyyy HH:mm:ss VV`. Examples in [Dates in the messages](https://uptime-kotlin.com/docs/notifications#dates-in-the-messages). Same value on the application and the workers. |
+| `NOTIFICATIONS_WEB_PUSH_SUBJECT`                                                                | repo URL                   | Contact given to the browser push services with each Web Push notification (`mailto:you@example.com` or an `https://` URL). Same value on the application and the workers. Browser notifications need the interface served over HTTPS (or `localhost`).                                                                                                                                  |
+| `NOTIFICATIONS_PAGERDUTY_EVENTS_URL`                                                            | PagerDuty                  | PagerDuty Events API v2 endpoint (`https://events.pagerduty.com/v2/enqueue`). Accounts in the EU service region use `https://events.eu.pagerduty.com/v2/enqueue`. Same value on the application and the workers.                                                                                                                                                                         |
+| `RESET_ADMIN_PASSWORD`                                                                          |                            | E-mail of an admin locked out: on startup, its password is replaced by a temporary one printed in the logs, to change at the next sign-in. Its two-factor authentication is turned off too. Remove it once done.                                                                                                                                                                         |
+| `TWO_FACTOR_ISSUER`                                                                             | see right                  | Name of the entry created in Bitwarden or the authenticator app when a user turns on two-factor authentication (`Uptime Kotlin`).                                                                                                                                                                                                                                                        |
 
 <details>
 <summary>Use your own JWT keys</summary>
@@ -169,40 +216,16 @@ Set both variables and mount the files: `MP_JWT_VERIFY_PUBLICKEY_LOCATION` (publ
 ### Cluster mode
 
 Run the `uptime-kotlin` image with `SCHEDULER_STRATEGY: none` (it can be replicated behind a load balancer) and add
-workers. The workers share a job queue stored in PostgreSQL, no extra service is needed.
+workers from the `ghcr.io/theomeunier/uptime-kotlin/worker` image. The workers share a job queue stored in PostgreSQL,
+no extra service is needed, and checks left by a stopped worker are picked up by the others after 30 seconds.
 
-```yaml
-uptime-kotlin-worker:
-  image: ghcr.io/theomeunier/uptime-kotlin/worker:latest
-  container_name: uptime_kotlin_worker
-  restart: unless-stopped
-  environment:
-    TZ: Europe/Paris
-    SCHEDULER_STRATEGY: database
-    SCHEDULER_WORKER_NAME: worker-primary
-    SCHEDULER_WORKER_CONCURRENCY: "16"
-    QUARKUS_DATASOURCE_USERNAME: uptime-kotlin
-    QUARKUS_DATASOURCE_PASSWORD: change-me
-    QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/uptime-kotlin
-    ENCRYPTION_MASTER_KEY: GENERATE_WITH_openssl_rand
-  depends_on:
-    - uptime-kotlin
-```
-
-`SCHEDULER_WORKER_NAME` must be unique per worker. Checks left by a stopped worker are picked up by the others after
-30 seconds.
+The worker configuration is in the [cluster mode guide](https://uptime-kotlin.com/docs/cluster-mode).
 
 ### Rotate the master key
 
-1. Generate a new key (`openssl rand -base64 32`).
-2. On the application **and every worker**: put the new key in `ENCRYPTION_MASTER_KEY` and the old one in
-   `ENCRYPTION_PREVIOUS_MASTER_KEYS` (comma-separated if there are several).
-3. Restart. On startup the application re-encrypts every stored secret with the new key and logs
-   `Re-encrypted N stored secret(s)`. A warning lists the secrets no key could decrypt, to be re-entered.
-4. Remove `ENCRYPTION_PREVIOUS_MASTER_KEYS` at the next deployment.
-
-A lost key cannot be recovered: the secrets it encrypted must be re-entered, and the `jwt_signing_keys` row deleted
-(this signs everyone out).
+Put the new key in `ENCRYPTION_MASTER_KEY` and the old one in `ENCRYPTION_PREVIOUS_MASTER_KEYS` on the application and
+every worker, then restart: every stored secret is re-encrypted on startup. A lost key cannot be recovered. Every step
+is in the [master key guide](https://uptime-kotlin.com/docs/master-key-rotation).
 
 ## Images
 
@@ -237,7 +260,9 @@ Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md), then:
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a pull request
 
-You can also open an issue with the `enhancement` label. If you like the project, a ⭐ helps a lot!
+Missing a monitor type or a notification
+channel? [Request it](https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=enhancement&template=feature-request---.md):
+it helps decide what comes next. If you like the project, a ⭐ helps a lot!
 
 ## Security
 
