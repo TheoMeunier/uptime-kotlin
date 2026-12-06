@@ -39,7 +39,6 @@ object NotificationContentMapper {
 
     fun withoutWebhookUrls(content: NotificationContent): NotificationContent = mapWebhookUrls(content) { "" }
 
-    // The URL of a Discord, Slack, Teams or Webhook channel is its secret: whoever holds it can post to the channel.
     fun mapWebhookUrls(
         content: NotificationContent,
         transform: (String) -> String,
