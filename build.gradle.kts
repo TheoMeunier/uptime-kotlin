@@ -40,6 +40,13 @@ subprojects {
 configure(subprojects.filter { it.path.startsWith(":backend") }) {
     apply(plugin = "io.quarkus")
 
+    configurations.configureEach {
+        listOf("oracle", "mssql", "mysql").forEach { database ->
+            exclude(group = "io.quarkus", module = "quarkus-flyway-$database")
+            exclude(group = "io.quarkus", module = "quarkus-flyway-$database-deployment")
+        }
+    }
+
     tasks.named("quarkusDependenciesBuild") {
         dependsOn(tasks.named("jandex"))
     }
