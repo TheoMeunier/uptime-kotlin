@@ -4,7 +4,6 @@ import fr.tmenier.api.auth.actions.RevokeSessionAction
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.DELETE
 import jakarta.ws.rs.Path
@@ -22,7 +21,6 @@ class RevokeSessionResource(
 ) {
     @DELETE
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun revoke(
         @PathParam("sessionId") sessionId: String,
     ): Response {

@@ -1,11 +1,9 @@
 package fr.tmenier.databases.probes.dtos
 
 import fr.tmenier.databases.probes.model.QueueJobStatus
-import io.quarkus.runtime.annotations.RegisterForReflection
 import java.time.Instant
 import java.util.UUID
 
-@RegisterForReflection
 data class ProbeCheckTaskDto(
     val id: UUID,
     val probeId: UUID,

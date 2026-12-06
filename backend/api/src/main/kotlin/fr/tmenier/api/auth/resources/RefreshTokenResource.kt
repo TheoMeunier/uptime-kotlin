@@ -3,7 +3,6 @@ package fr.tmenier.api.auth.resources
 import fr.tmenier.api.auth.actions.RefreshTokenAction
 import fr.tmenier.api.auth.requests.RefreshTokenRequest
 import jakarta.annotation.security.PermitAll
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -20,7 +19,6 @@ class RefreshTokenResource(
 ) {
     @POST
     @PermitAll
-    @Transactional
     fun login(
         @Valid payload: RefreshTokenRequest,
     ): Response {

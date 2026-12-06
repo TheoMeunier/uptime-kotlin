@@ -4,7 +4,6 @@ import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.model.NotificationChannel
 import io.quarkus.runtime.annotations.RegisterForReflection
 
-@RegisterForReflection
 data class NotificationTestingDto(
     val type: NotificationChannel,
     val content: NotificationContent,

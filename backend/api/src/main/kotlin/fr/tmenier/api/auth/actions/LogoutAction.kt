@@ -3,6 +3,7 @@ package fr.tmenier.api.auth.actions
 import fr.tmenier.api.auth.requests.RefreshTokenRequest
 import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.util.UUID
 
 /**
@@ -16,6 +17,7 @@ import java.util.UUID
 class LogoutAction(
     private val refreshTokenRepository: RefreshTokenRepository,
 ) {
+    @Transactional
     fun execute(payload: RefreshTokenRequest) {
         val token = runCatching { UUID.fromString(payload.refreshToken) }.getOrNull() ?: return
 

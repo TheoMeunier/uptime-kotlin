@@ -7,6 +7,7 @@ import fr.tmenier.databases.auth.repositories.MfaChallengeRepository
 import fr.tmenier.platform.crypto.SecureRandomService
 import fr.tmenier.platform.crypto.Sha256
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -16,6 +17,7 @@ class MfaChallengeService(
     private val repository: MfaChallengeRepository,
     private val randomService: SecureRandomService,
 ) {
+    @Transactional
     fun issue(
         userId: UUID,
         now: Instant = Instant.now(),

@@ -44,4 +44,26 @@ class ErrorDescriptionTest {
 
         assertEquals("IOException", first.describe())
     }
+
+    @Test
+    fun `adds the root cause hidden behind a generic message`() {
+        val error = IllegalStateException("Failed to create new KafkaAdminClient", IOException("No resolvable bootstrap urls"))
+
+        assertEquals(
+            "Failed to create new KafkaAdminClient (IOException: No resolvable bootstrap urls)",
+            error.describeWithRootCause(),
+        )
+    }
+
+    @Test
+    fun `does not repeat a root cause already in the description`() {
+        val error = ConnectException().apply { initCause(IOException("No route to host")) }
+
+        assertEquals("ConnectException (No route to host)", error.describeWithRootCause())
+    }
+
+    @Test
+    fun `keeps the plain description without cause`() {
+        assertEquals("Connection refused", ConnectException("Connection refused").describeWithRootCause())
+    }
 }

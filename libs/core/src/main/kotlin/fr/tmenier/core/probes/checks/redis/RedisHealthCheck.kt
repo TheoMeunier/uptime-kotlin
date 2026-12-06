@@ -2,7 +2,6 @@ package fr.tmenier.core.probes.checks.redis
 
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.platform.crypto.EncryptionService
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
@@ -225,7 +224,6 @@ class SocketRedisHealthCheck(
     }
 }
 
-@RegisterForReflection
 data class RedisConnection(
     val host: String,
     val port: Int,

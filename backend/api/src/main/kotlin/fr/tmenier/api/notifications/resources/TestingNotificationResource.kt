@@ -5,7 +5,6 @@ import fr.tmenier.api.notifications.requests.BaseSaveNotificationRequest
 import fr.tmenier.core.notifications.service.NotificationTestResult
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -24,7 +23,6 @@ class TestingNotificationResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE)
-    @Transactional
     fun store(
         @Valid payload: BaseSaveNotificationRequest,
         @QueryParam("notificationId") notificationId: UUID?,

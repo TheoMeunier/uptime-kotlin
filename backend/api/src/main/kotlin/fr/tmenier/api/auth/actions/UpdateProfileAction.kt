@@ -6,6 +6,7 @@ import fr.tmenier.databases.users.mappers.UserMapper
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.web.ApiException
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.jwt.JsonWebToken
 import java.util.UUID
@@ -15,6 +16,7 @@ class UpdateProfileAction(
     private val jwt: JsonWebToken,
     private val userRepository: UserRepository,
 ) {
+    @Transactional
     fun execute(payload: UpdateProfileRequest) {
         val userId = UUID.fromString(jwt.name)
         val userDto = UserMapper.fromEntity(userRepository.findById(userId))

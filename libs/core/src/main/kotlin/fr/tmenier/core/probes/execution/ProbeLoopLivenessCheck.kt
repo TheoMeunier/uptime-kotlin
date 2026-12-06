@@ -1,7 +1,6 @@
 package fr.tmenier.core.probes.execution
 
 import jakarta.enterprise.context.ApplicationScoped
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.eclipse.microprofile.health.HealthCheck
 import org.eclipse.microprofile.health.HealthCheckResponse
 import org.eclipse.microprofile.health.Liveness
@@ -12,9 +11,9 @@ import java.time.Instant
 @ApplicationScoped
 class ProbeLoopLivenessCheck(
     private val probeLoopHeartbeat: ProbeLoopHeartbeat,
+    config: WorkerHealthConfig,
 ) : HealthCheck {
-    @ConfigProperty(name = "worker.health.max-tick-lag", defaultValue = "PT1M")
-    lateinit var maxTickLag: Duration
+    private val maxTickLag: Duration = config.maxTickLag()
 
     override fun call(): HealthCheckResponse {
         val lag = Duration.between(probeLoopHeartbeat.lastActivityAt(), Instant.now())

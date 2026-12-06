@@ -8,6 +8,7 @@ import fr.tmenier.api.auth.responses.RecoveryCodesResponse
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.util.UUID
 
 @ApplicationScoped
@@ -15,6 +16,7 @@ class RegenerateRecoveryCodesAction(
     private val userRepository: UserRepository,
     private val verifier: TwoFactorVerifier,
 ) {
+    @Transactional
     fun execute(
         userId: UUID,
         payload: RegenerateRecoveryCodesRequest,

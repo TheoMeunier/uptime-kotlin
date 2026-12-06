@@ -6,7 +6,6 @@ import fr.tmenier.api.auth.requests.RegenerateRecoveryCodesRequest
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.noStore
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -25,7 +24,6 @@ class RegenerateRecoveryCodesResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun regenerate(
         @Valid payload: RegenerateRecoveryCodesRequest,
     ): Response = Response.ok(regenerateRecoveryCodesAction.execute(jwt.userId(), payload)).noStore().build()

@@ -9,7 +9,9 @@ import fr.tmenier.api.auth.services.SessionIssuer
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.mappers.UserMapper
 import fr.tmenier.databases.users.repositories.UserRepository
+import fr.tmenier.platform.web.ApiException
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.time.Instant
 
 @ApplicationScoped
@@ -19,6 +21,7 @@ class LoginTotpAction(
     private val verifier: TwoFactorVerifier,
     private val sessionIssuer: SessionIssuer,
 ) {
+    @Transactional(dontRollbackOn = [ApiException::class])
     fun execute(
         payload: LoginTotpRequest,
         now: Instant = Instant.now(),

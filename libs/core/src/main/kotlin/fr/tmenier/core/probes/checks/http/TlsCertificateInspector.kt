@@ -3,13 +3,11 @@ package fr.tmenier.core.probes.checks.http
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.SslCertificateInfo
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 
-@RegisterForReflection
 data class TlsInspection(
     val expiresAt: Instant? = null,
     val checkedAt: Instant? = null,

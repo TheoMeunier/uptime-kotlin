@@ -5,15 +5,14 @@ import fr.tmenier.platform.logging.logger
 import io.quarkus.scheduler.Scheduled
 import jakarta.annotation.PostConstruct
 import jakarta.enterprise.context.ApplicationScoped
-import org.eclipse.microprofile.config.inject.ConfigProperty
 
 @ApplicationScoped
 class ProbeSchedulerService(
     private val probeCheckTaskRepository: ProbeCheckTaskRepository,
     private val schedulerStrategy: SchedulerStrategy,
+    config: SchedulerConfig,
 ) {
-    @ConfigProperty(name = "scheduler.worker.name", defaultValue = "default")
-    lateinit var region: String
+    private val region: String = config.worker().name()
 
     @PostConstruct
     fun started() {

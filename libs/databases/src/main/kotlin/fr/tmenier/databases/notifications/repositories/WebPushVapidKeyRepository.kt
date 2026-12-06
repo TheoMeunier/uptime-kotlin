@@ -1,11 +1,9 @@
 package fr.tmenier.databases.notifications.repositories
 
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
 
-@RegisterForReflection
 data class StoredVapidKey(
     val publicKey: String,
     val privateKey: String,

@@ -30,13 +30,11 @@ fun interface SftpHealthCheck {
     ): SftpCheckResult
 }
 
-@RegisterForReflection
 data class SftpCheckResult(
     val hostKeyFingerprint: String,
     val path: SftpPathInfo? = null,
 )
 
-@RegisterForReflection
 data class SftpPathInfo(
     val path: String,
     val directory: Boolean,

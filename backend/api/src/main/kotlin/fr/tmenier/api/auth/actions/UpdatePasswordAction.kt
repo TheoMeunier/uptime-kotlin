@@ -7,6 +7,7 @@ import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import org.eclipse.microprofile.jwt.JsonWebToken
 import java.util.UUID
 
@@ -17,6 +18,7 @@ class UpdatePasswordAction(
     private val userRepository: UserRepository,
     private val refreshTokenRepository: RefreshTokenRepository,
 ) {
+    @Transactional
     fun execute(payload: UpdatePasswordRequest) {
         val userId = UUID.fromString(jwt.name)
 

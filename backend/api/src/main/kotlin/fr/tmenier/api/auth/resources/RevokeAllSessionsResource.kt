@@ -3,7 +3,6 @@ package fr.tmenier.api.auth.resources
 import fr.tmenier.api.auth.actions.RevokeAllSessionsAction
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
@@ -19,7 +18,6 @@ class RevokeAllSessionsResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun revokeAll(): Response {
         val revoked = revokeAllSessionsAction.execute()
 

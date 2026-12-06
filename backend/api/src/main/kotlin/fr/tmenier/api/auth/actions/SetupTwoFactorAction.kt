@@ -6,6 +6,7 @@ import fr.tmenier.api.auth.services.TotpService
 import fr.tmenier.api.auth.services.TwoFactorVerifier
 import fr.tmenier.databases.users.repositories.UserRepository
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.util.UUID
 
@@ -16,6 +17,7 @@ class SetupTwoFactorAction(
     private val verifier: TwoFactorVerifier,
     private val totpService: TotpService,
 ) {
+    @Transactional
     fun execute(userId: UUID): TwoFactorSetupResponse {
         val user = userRepository.findById(userId)
         if (user.totpEnabledAt != null) throw TwoFactorAlreadyEnabledException()

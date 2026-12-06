@@ -6,7 +6,8 @@ import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.probes.model.ProbeResult
-import fr.tmenier.platform.logging.describe
+import fr.tmenier.platform.logging.describeWithRootCause
+import fr.tmenier.platform.logging.logger
 import jakarta.enterprise.context.ApplicationScoped
 
 @ApplicationScoped
@@ -30,10 +31,11 @@ class ProbeProtocolKafka(
                 runAt = start,
             )
         } catch (error: Exception) {
+            logger.debug(error) { "Kafka check failed for probe ${probe.id}" }
             ProbeResult(
                 status = failureStatus(isLastAttempt, probe),
                 responseTime = getResponseTime(start),
-                message = "Kafka producer failed: ${error.describe()}",
+                message = "Kafka producer failed: ${error.describeWithRootCause()}",
                 runAt = start,
             )
         }

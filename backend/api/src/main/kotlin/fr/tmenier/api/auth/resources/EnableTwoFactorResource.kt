@@ -7,7 +7,6 @@ import fr.tmenier.api.auth.requests.EnableTwoFactorRequest
 import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.platform.web.noStore
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -26,7 +25,6 @@ class EnableTwoFactorResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun enable(
         @Valid payload: EnableTwoFactorRequest,
     ): Response = Response.ok(enableTwoFactorAction.execute(jwt.userId(), jwt.sessionId(), payload)).noStore().build()

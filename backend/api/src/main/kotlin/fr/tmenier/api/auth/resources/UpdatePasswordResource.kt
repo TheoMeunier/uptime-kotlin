@@ -4,7 +4,6 @@ import fr.tmenier.api.auth.actions.UpdatePasswordAction
 import fr.tmenier.api.auth.requests.UpdatePasswordRequest
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -21,7 +20,6 @@ class UpdatePasswordResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE, UserRole.PASSWORD_CHANGE_REQUIRED_ROLE)
-    @Transactional
     fun updatePassword(
         @Valid payload: UpdatePasswordRequest,
     ): Response {

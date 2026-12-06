@@ -4,7 +4,6 @@ import fr.tmenier.api.probes.actions.OnOffProbeAction
 import fr.tmenier.api.probes.requests.OnOffRequest
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -23,7 +22,6 @@ class OnOffProbeResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE)
-    @Transactional
     fun onOffProbeMonitor(
         @PathParam("probeId") probeId: UUID,
         @Valid payload: OnOffRequest,

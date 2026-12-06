@@ -2,7 +2,6 @@ package fr.tmenier.core.probes.checks.oracle
 
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.platform.crypto.EncryptionService
-import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.enterprise.context.ApplicationScoped
 import java.net.URI
 import java.net.URLDecoder
@@ -95,7 +94,6 @@ class JdbcOracleHealthCheck(
     }
 }
 
-@RegisterForReflection
 data class OracleConnection(
     val jdbcUrl: String,
     val username: String?,

@@ -4,7 +4,6 @@ import fr.tmenier.api.auth.actions.UpdateProfileAction
 import fr.tmenier.api.auth.requests.UpdateProfileRequest
 import fr.tmenier.databases.users.model.UserRole
 import jakarta.annotation.security.RolesAllowed
-import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
@@ -21,7 +20,6 @@ class UpdateProfileResource(
 ) {
     @POST
     @RolesAllowed(UserRole.ADMIN_ROLE, UserRole.VIEWER_ROLE)
-    @Transactional
     fun update(
         @Valid payload: UpdateProfileRequest,
     ): Response {

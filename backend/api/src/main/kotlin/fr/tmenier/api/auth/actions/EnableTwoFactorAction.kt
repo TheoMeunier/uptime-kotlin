@@ -11,6 +11,7 @@ import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.transaction.Transactional
 import java.time.Instant
 import java.util.UUID
 
@@ -21,6 +22,7 @@ class EnableTwoFactorAction(
     private val passwordService: BcryptService,
     private val verifier: TwoFactorVerifier,
 ) {
+    @Transactional
     fun execute(
         userId: UUID,
         currentSessionId: UUID?,

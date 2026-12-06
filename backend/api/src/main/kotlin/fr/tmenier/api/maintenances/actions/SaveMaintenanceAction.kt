@@ -1,13 +1,13 @@
 package fr.tmenier.api.maintenances.actions
 
 import fr.tmenier.api.maintenances.requests.SaveMaintenanceRequest
+import fr.tmenier.core.maintenances.service.MaintenanceConfig
 import fr.tmenier.core.maintenances.service.MaintenanceMaterialiser
 import fr.tmenier.databases.maintenances.dtos.SaveMaintenanceWindowDto
 import fr.tmenier.databases.maintenances.repositories.MaintenanceWindowRepository
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Clock
 import java.time.ZoneId
 import java.util.UUID
@@ -17,9 +17,9 @@ class SaveMaintenanceAction(
     private val maintenanceWindowRepository: MaintenanceWindowRepository,
     private val maintenanceMaterialiser: MaintenanceMaterialiser,
     private val clock: Clock,
+    config: MaintenanceConfig,
 ) {
-    @ConfigProperty(name = "maintenance.max-duration-hours", defaultValue = "24")
-    var maxDurationHours: Int = 24
+    private val maxDurationHours: Int = config.maxDurationHours()
 
     @Transactional
     fun execute(
