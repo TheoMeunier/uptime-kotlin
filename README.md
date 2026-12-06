@@ -188,6 +188,15 @@ Follow their guides. The full [installation guide](https://uptime-kotlin.com/doc
 Self-hosting
 stays free, with every feature.
 
+Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
+Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
+
+### Rather not run a server?
+
+[Uptime Kotlin Cloud](https://uptime-kotlin.com/cloud) hosts the same open-source code for you in Switzerland.
+Self-hosting
+stays free, with every feature.
+
 ## Configuration
 
 These variables are enough to start. Every other option (cluster mode, reverse proxy, notifications, maintenance
@@ -199,6 +208,7 @@ the [configuration guide](https://uptime-kotlin.com/docs/configuration).
 | `ENCRYPTION_MASTER_KEY`                                                                         | (required) | At least 32 bytes. Encrypts the stored secrets and the JWT signing key. To change it, see [Rotate the master key](#rotate-the-master-key). |
 | `QUARKUS_DATASOURCE_USERNAME`<br>`QUARKUS_DATASOURCE_PASSWORD`<br>`QUARKUS_DATASOURCE_JDBC_URL` |            | PostgreSQL access.                                                                                                                         |
 | `MP_JWT_VERIFY_ISSUER`                                                                          |            | Issuer of the JWT tokens.                                                                                                                  |
+
 
 ### Cluster mode
 
