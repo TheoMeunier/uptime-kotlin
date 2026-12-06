@@ -10,8 +10,7 @@ class ListNotificationSettingsAction(
     private val notificationRepository: NotificationRepository,
     private val encryptionService: EncryptionService,
 ) {
-    fun execute(revealWebhookUrls: Boolean) =
-        notificationRepository.getAll().map { NotificationMapper.toShowDto(it, revealWebhookUrls, ::revealUrl) }
+    fun execute(revealWebhookUrls: Boolean) = notificationRepository.getAll().map { NotificationMapper.toShowDto(it, revealWebhookUrls, ::revealUrl) }
 
     private fun revealUrl(url: String): String = runCatching { encryptionService.decryptIfEncrypted(url) }.getOrDefault("")
 }
