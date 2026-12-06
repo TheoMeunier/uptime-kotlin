@@ -88,7 +88,7 @@ object ProbeContentMapper {
                     authPassword = content.authPassword?.let(decrypt),
                     privPassword = content.privPassword?.let(decrypt),
                 )
-            is ProbeContent.Http,
+            is ProbeContent.Http -> mapHttpSecrets(content, decrypt)
             is ProbeContent.Dns,
             is ProbeContent.Tcp,
             is ProbeContent.Ping,
@@ -100,6 +100,34 @@ object ProbeContentMapper {
             is ProbeContent.Push,
             -> content
         }
+
+    // Header values, body and Basic/Bearer credentials of the monitor and of every step. Header names, URLs and the Basic username stay as they are.
+    private fun mapHttpSecrets(
+        content: ProbeContent.Http,
+        transform: (String) -> String,
+    ): ProbeContent.Http =
+        content.copy(
+            headers = content.headers.mapValues { (_, value) -> transform(value) },
+            body = content.body?.let(transform),
+            authentication = content.authentication?.let { mapAuthentication(it, transform) },
+            steps =
+                content.steps.map { step ->
+                    step.copy(
+                        headers = step.headers.mapValues { (_, value) -> transform(value) },
+                        body = step.body?.let(transform),
+                        authentication = step.authentication?.let { mapAuthentication(it, transform) },
+                    )
+                },
+        )
+
+    private fun mapAuthentication(
+        authentication: ProbeContent.HttpAuthentication,
+        transform: (String) -> String,
+    ): ProbeContent.HttpAuthentication =
+        authentication.copy(
+            password = authentication.password?.let(transform),
+            token = authentication.token?.let(transform),
+        )
 
     fun toUrl(content: ProbeContent): String =
         when (content) {

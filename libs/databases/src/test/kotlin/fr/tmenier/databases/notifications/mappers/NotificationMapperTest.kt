@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
 import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.model.HttpMethod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
@@ -110,5 +111,34 @@ class NotificationMapperTest {
 
         assertEquals("https://discord.com/api/webhooks/1/secret", discord.webhookUrl)
         assertEquals("https://example.com/hook?token=secret", webhook.url)
+    }
+
+    @Test
+    fun `show dto decrypts webhook urls for the admin`() {
+        val encrypted =
+            channel(NotificationChannel.SLACK, """{"webhookUrl":"enc:v2:hooks.slack.com/services/T/B/secret","username":null}""")
+
+        val content =
+            NotificationMapper
+                .toShowDto(encrypted, revealWebhookUrls = true) { "https://" + it.removePrefix("enc:v2:") }
+                .content as NotificationContent.Slack
+
+        assertEquals("https://hooks.slack.com/services/T/B/secret", content.webhookUrl)
+    }
+
+    @Test
+    fun `show dto never decrypts webhook urls it hides`() {
+        webhookChannels.forEach { entity ->
+            NotificationMapper.toShowDto(entity) { error("must not decrypt a hidden URL, got $it") }
+        }
+    }
+
+    @Test
+    fun `mapWebhookUrls only touches the webhook url of webhook channels`() {
+        val webhook = NotificationContent.Webhook(HttpMethod.POST, "https://example.com/hook")
+        val telegram = NotificationContent.Telegram("enc:v2:token", "42")
+
+        assertEquals(webhook.copy(url = "X"), NotificationContentMapper.mapWebhookUrls(webhook) { "X" })
+        assertEquals(telegram, NotificationContentMapper.mapWebhookUrls(telegram) { "X" })
     }
 }

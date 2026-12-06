@@ -66,18 +66,18 @@ class NotificationHttpTimeoutTest {
 
     @Test
     fun `discord gives up on a receiver that never answers`() =
-        assertTimesOut { DiscordNotificationService(http).sendTest(NotificationContent.Discord(url, null)) }
+        assertTimesOut { DiscordNotificationService(http, encryption).sendTest(NotificationContent.Discord(url, null)) }
 
     @Test
     fun `slack gives up on a receiver that never answers`() =
         assertTimesOut {
-            SlackNotificationService(http, DisplayDateFormatter("UTC")).sendTest(NotificationContent.Slack(url, null))
+            SlackNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Slack(url, null))
         }
 
     @Test
     fun `teams gives up on a receiver that never answers`() =
         assertTimesOut {
-            TeamsNotificationService(http, DisplayDateFormatter("UTC")).sendTest(NotificationContent.Teams(url, null))
+            TeamsNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Teams(url, null))
         }
 
     @Test
@@ -139,7 +139,7 @@ class NotificationHttpTimeoutTest {
     @Test
     fun `generic webhook gives up on a receiver that never answers`() =
         assertTimesOut {
-            WebhookNotificationService(http).sendTest(NotificationContent.Webhook(HttpMethod.POST, url))
+            WebhookNotificationService(http, encryption).sendTest(NotificationContent.Webhook(HttpMethod.POST, url))
         }
 
     @Test

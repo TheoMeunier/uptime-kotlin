@@ -10,6 +10,7 @@ import fr.tmenier.databases.probes.model.HttpStatusCode
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import fr.tmenier.platform.http.HttpClientFactory
 import org.junit.jupiter.api.AfterEach
@@ -29,6 +30,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 class ProbeProtocolHttpTest {
     private var server: HttpServer? = null
+    private val encryption = EncryptionService("0123456789abcdef0123456789abcdef")
 
     @AfterEach
     fun stopServer() {
@@ -120,6 +122,94 @@ class ProbeProtocolHttpTest {
         val encoded = Base64.getEncoder().encodeToString("monitor:secret".toByteArray(StandardCharsets.UTF_8))
         assertEquals(ProbeMonitorLogStatus.SUCCESS, result.status)
         assertEquals("Basic $encoded", authorization)
+    }
+
+    @Test
+    fun `decrypts stored headers, body and credentials before sending them`() {
+        var authorization: String? = null
+        var stepHeader: String? = null
+        var stepBody: String? = null
+        var stepToken: String? = null
+        server =
+            HttpServer.create(InetSocketAddress(0), 0).apply {
+                createContext("/encrypted") { exchange ->
+                    authorization = exchange.requestHeaders.getFirst("Authorization")
+                    stepHeader = exchange.requestHeaders.getFirst("X-Api-Key")
+                    exchange.requestBody.readBytes()
+                    exchange.sendResponseHeaders(204, -1)
+                    exchange.close()
+                }
+                createContext("/step") { exchange ->
+                    stepToken = exchange.requestHeaders.getFirst("Authorization")
+                    stepBody = exchange.requestBody.readBytes().decodeToString()
+                    exchange.sendResponseHeaders(204, -1)
+                    exchange.close()
+                }
+                start()
+            }
+        val content =
+            defaultContent().copy(
+                url = url("/encrypted"),
+                httpCodeAllowed = listOf(HttpStatusCode.NO_CONTENT),
+                headers = mapOf("X-Api-Key" to encryption.encrypt("key-secret")),
+                authentication =
+                    ProbeContent.HttpAuthentication(
+                        type = HttpAuthenticationType.BASIC,
+                        username = "monitor",
+                        password = encryption.encrypt("secret"),
+                    ),
+                steps =
+                    listOf(
+                        ProbeContent.HttpStep(
+                            name = "first",
+                            url = url("/encrypted"),
+                            httpCodeAllowed = listOf(HttpStatusCode.NO_CONTENT),
+                        ),
+                        ProbeContent.HttpStep(
+                            name = "second",
+                            url = url("/step"),
+                            method = HttpMethod.POST,
+                            body = encryption.encrypt("body-secret"),
+                            httpCodeAllowed = listOf(HttpStatusCode.NO_CONTENT),
+                            authentication =
+                                ProbeContent.HttpAuthentication(
+                                    type = HttpAuthenticationType.BEARER,
+                                    token = encryption.encrypt("token-secret"),
+                                ),
+                        ),
+                    ),
+            )
+
+        val result = executor().execute(probe(content), content, true)
+
+        val encoded = Base64.getEncoder().encodeToString("monitor:secret".toByteArray(StandardCharsets.UTF_8))
+        assertEquals(ProbeMonitorLogStatus.SUCCESS, result.status, result.message)
+        assertEquals("Basic $encoded", authorization)
+        assertEquals("key-secret", stepHeader)
+        assertEquals("body-secret", stepBody)
+        assertEquals("Bearer token-secret", stepToken)
+    }
+
+    @Test
+    fun `fails without calling the target when a stored secret cannot be decrypted`() {
+        val calls = AtomicInteger()
+        server =
+            HttpServer.create(InetSocketAddress(0), 0).apply {
+                createContext("/") { exchange ->
+                    calls.incrementAndGet()
+                    exchange.sendResponseHeaders(200, -1)
+                    exchange.close()
+                }
+                start()
+            }
+        val otherKey = EncryptionService("fedcba9876543210fedcba9876543210")
+        val content = defaultContent().copy(headers = mapOf("X-Api-Key" to otherKey.encrypt("key-secret")))
+
+        val result = executor().execute(probe(content), content, true)
+
+        assertEquals(ProbeMonitorLogStatus.FAILURE, result.status)
+        assertTrue(result.message.contains("cannot decrypt"), result.message)
+        assertEquals(0, calls.get())
     }
 
     @Test
@@ -441,6 +531,7 @@ class ProbeProtocolHttpTest {
             httpClientFactory = httpClientFactory,
             tlsCertificateInspector = TlsCertificateInspector(sslCertificateService, Clock.systemUTC()),
             objectMapper = jacksonObjectMapper(),
+            encryptionService = encryption,
         )
     }
 

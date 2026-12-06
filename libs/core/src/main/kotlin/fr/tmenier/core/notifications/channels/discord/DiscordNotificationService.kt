@@ -9,6 +9,7 @@ import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.enterprise.context.ApplicationScoped
 import java.time.Duration
 import java.time.Instant
@@ -16,6 +17,7 @@ import java.time.Instant
 @ApplicationScoped
 class DiscordNotificationService(
     private val http: NotificationHttpClient,
+    private val encryption: EncryptionService,
 ) : TypedNotificationInterfaces<NotificationContent.Discord> {
     override fun sendSuccess(
         content: NotificationContent.Discord,
@@ -106,5 +108,5 @@ class DiscordNotificationService(
     private fun sendDiscordEmbed(
         content: NotificationContent.Discord,
         jsonPayload: String,
-    ) = http.deliver("Discord", http.postJson(content.webhookUrl, jsonPayload))
+    ) = http.deliver("Discord", http.postJson(encryption.decryptIfEncrypted(content.webhookUrl), jsonPayload))
 }

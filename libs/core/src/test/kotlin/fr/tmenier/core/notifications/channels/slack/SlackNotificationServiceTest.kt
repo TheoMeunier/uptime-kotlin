@@ -2,6 +2,7 @@ package fr.tmenier.core.notifications.channels.slack
 
 import fr.tmenier.core.notifications.service.NotificationHttpClient
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
+import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.http.DefaultHttpClientFactory
 import fr.tmenier.platform.time.DisplayDateFormatter
 import org.junit.jupiter.api.AfterEach
@@ -12,7 +13,7 @@ import java.time.Instant
 
 class SlackNotificationServiceTest {
     private val http = NotificationHttpClient(Duration.ofSeconds(2), Duration.ofSeconds(2), DefaultHttpClientFactory())
-    private val service = SlackNotificationService(http, DisplayDateFormatter("UTC"))
+    private val service = SlackNotificationService(http, DisplayDateFormatter("UTC"), EncryptionService("0123456789abcdef0123456789abcdef"))
 
     @AfterEach
     fun stop() {
