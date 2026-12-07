@@ -14,7 +14,6 @@ import fr.tmenier.api.probes.actions.SaveProbeAction
 import fr.tmenier.api.probes.requests.BaseSaveProbeRequest
 import fr.tmenier.api.probes.requests.OnCreate
 import fr.tmenier.api.probes.services.ResolveProbeContentService
-import fr.tmenier.databases.notifications.repositories.NotificationRepository
 import fr.tmenier.databases.probes.entities.ProbeEntity
 import fr.tmenier.databases.probes.mappers.ProbeContentMapper
 import fr.tmenier.databases.probes.model.ProbeProtocol
@@ -26,7 +25,6 @@ import java.util.UUID
 class ProbeBackupSection(
     override val requestReader: RequestReader,
     private val probeRepository: ProbeRepository,
-    private val notificationRepository: NotificationRepository,
     private val saveProbeAction: SaveProbeAction,
     private val contentService: ResolveProbeContentService,
     private val objectMapper: ObjectMapper,
@@ -43,20 +41,12 @@ class ProbeBackupSection(
     override fun rules(
         request: BaseSaveProbeRequest,
         context: RestoreContext,
-    ): List<String> =
-        listOfNotNull(
-            NOTIFICATION_REQUIRED.takeIf { request.notifications.isEmpty() && !hasDefaultNotification(context) },
-            violationOf { contentService.resolve(request) },
-        )
+    ): List<String> = listOfNotNull(violationOf { contentService.resolve(request) })
 
     override fun notes(request: BaseSaveProbeRequest): List<RestoreIssue> =
         if (request.protocol == ProbeProtocol.PUSH) listOf(RestoreIssue(RestoreIssueCode.PUSH_URL_REGENERATED)) else emptyList()
 
     override fun store(request: BaseSaveProbeRequest): UUID = saveProbeAction.execute(request)
-
-    private fun hasDefaultNotification(context: RestoreContext): Boolean =
-        notificationRepository.hasDefault() ||
-            context.accepted(BackupItemKind.NOTIFICATION).any { it.path("is_default").asBoolean(false) }
 
     private fun toItem(probe: ProbeEntity): ObjectNode {
         val item = JsonTrees.factory.objectNode()
@@ -93,8 +83,6 @@ class ProbeBackupSection(
     }
 
     private companion object {
-        const val NOTIFICATION_REQUIRED = "At least one notification is required: link a channel, or mark one as default"
-
         val DERIVED_FIELDS = listOf("host")
 
         val RENAMED_FIELDS = mapOf("notification_certified" to "notification_certificate")
