@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.4.21"
-quarkus = "3.35.3"
+quarkus = "4.0.1"
 restassured = "7.0.0"
 junit = "6.1.3"
 coroutines = "1.11.0"
