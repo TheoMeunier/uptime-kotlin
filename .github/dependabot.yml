@@ -13,6 +13,11 @@ updates:
     labels: [ "dependencies", "backend" ]
     commit-message:
       prefix: "chore(deps-back)"
+    ignore:
+      - dependency-name: "io.quarkus*"
+        versions: [ ">=3.41" ]
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [ ">=2.5" ]
     groups:
       gradle-minor-patch:
         update-types: [ "minor", "patch" ]

@@ -33,7 +33,7 @@ class ProbeRepository(
         find(
             "SELECT p FROM ProbeEntity p LEFT JOIN FETCH p.notifications WHERE p.id = ?1",
             id,
-        ).firstResult()
+        ).list().firstOrNull()
 
     fun findByIdForUpdate(id: UUID): ProbeEntity? = em.find(ProbeEntity::class.java, id, LockModeType.PESSIMISTIC_WRITE)
 
