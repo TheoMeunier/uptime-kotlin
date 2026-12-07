@@ -74,7 +74,7 @@ Use the **Feature Request** issue template when available.
 ### Prerequisites
 
 - Node.js (LTS)
-- Java 21
+- Java 25
 - Docker & Docker Compose
 - PostgreSQL
 
