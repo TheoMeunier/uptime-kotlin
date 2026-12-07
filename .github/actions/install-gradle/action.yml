@@ -4,7 +4,7 @@ description: Set up GraalVM and the Gradle wrapper
 inputs:
   java-version:
     description: "GraalVM Java version"
-    default: '21'
+    default: '25'
 
 runs:
   using: 'composite'

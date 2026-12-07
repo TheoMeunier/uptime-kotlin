@@ -22,14 +22,11 @@ subprojects {
         implementation(rootProject.libs.kotlin.logging)
     }
 
-    java {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
     kotlin {
+        // Compiles for Java 25 with a JDK 25 toolchain. gradle/gradle-daemon-jvm.properties
+        // makes the Gradle daemon itself (and so quarkusDev) run on a JDK 25 too.
+        jvmToolchain(25)
         compilerOptions {
-            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
             javaParameters = true
         }
     }
