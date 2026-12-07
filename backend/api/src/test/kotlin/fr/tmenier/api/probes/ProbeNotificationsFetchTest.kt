@@ -59,7 +59,11 @@ class ProbeNotificationsFetchTest {
 
         val loaded =
             QuarkusTransaction.requiringNew().call {
-                probeRepository.findByIdWithNotificationsOrNull(probe)!!.notifications.map { it.id }.toSet()
+                probeRepository
+                    .findByIdWithNotificationsOrNull(probe)!!
+                    .notifications
+                    .map { it.id }
+                    .toSet()
             }
 
         assertEquals(linked.toSet(), loaded)
