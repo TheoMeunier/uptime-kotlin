@@ -23,8 +23,6 @@ subprojects {
     }
 
     kotlin {
-        // Compiles for Java 25 with a JDK 25 toolchain. gradle/gradle-daemon-jvm.properties
-        // makes the Gradle daemon itself (and so quarkusDev) run on a JDK 25 too.
         jvmToolchain(25)
         compilerOptions {
             javaParameters = true
