@@ -5,14 +5,12 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolPushRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolPushRequest.Companion.PUSH_EVALUATION_INTERVAL_SECONDS
 import fr.tmenier.api.probes.services.ProbeLifecycleService
 import fr.tmenier.api.probes.services.ResolveProbeContentService
-import fr.tmenier.databases.notifications.repositories.NotificationRepository
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.dtos.StoreProbeDto
 import fr.tmenier.databases.probes.mappers.ProbeMapper
 import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
-import fr.tmenier.platform.web.BadRequestException
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
@@ -22,7 +20,6 @@ import java.util.UUID
 class SaveProbeAction(
     private val probeRepository: ProbeRepository,
     private val getProbeContentService: ResolveProbeContentService,
-    private val notificationRepository: NotificationRepository,
     private val probePushStateRepository: ProbePushStateRepository,
     private val probeLifecycleService: ProbeLifecycleService,
 ) {
@@ -31,12 +28,6 @@ class SaveProbeAction(
         payload: BaseSaveProbeRequest,
         probeId: UUID? = null,
     ): UUID {
-        if (payload.notifications.isEmpty() && !notificationRepository.hasDefault()) {
-            throw BadRequestException(
-                "At least one notification is required: select a channel, or mark one as default.",
-            )
-        }
-
         val isUpdate = probeId != null
         val existingProbe =
             probeId?.let {
