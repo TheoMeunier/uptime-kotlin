@@ -1,7 +1,9 @@
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { invalidateCurrentUser } from '@/features/auth/hooks/useCurrentUser.ts';
+import { invalidateUsers } from '@/features/users/hooks/useUsers.ts';
 import profileService from '@/features/profile/services/profileService.tsx';
 import { toast } from 'sonner';
 import authService from '@/features/auth/services/authServices.ts';
@@ -17,6 +19,7 @@ export type StoreUpdateProfileSchemaType = z.infer<typeof storeUpdateProfileSche
 
 export default function useUpdateProfile() {
 	const { t } = useTranslation();
+	const queryClient = useQueryClient();
 	const user = authService.getUser();
 
 	const form = useForm<StoreUpdateProfileSchemaType>({
@@ -33,6 +36,8 @@ export default function useUpdateProfile() {
 		},
 		onSuccess: (_, data) => {
 			authServices.saveUser(data.email, data.name);
+			void invalidateCurrentUser(queryClient);
+			void invalidateUsers(queryClient);
 			toast.success(t('profile.alerts.update_profile'));
 		},
 	});

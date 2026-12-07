@@ -31,6 +31,7 @@ import { Avatar, AvatarFallback } from '@/components/atoms/avatar.tsx';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { Suspense, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import useCurrentUser from '@/features/auth/hooks/useCurrentUser.ts';
 import probeService from '@/features/probes/services/probeService.ts';
 import type { ProbeListItem } from '@/features/probes/schemas/probe-response.schema.ts';
 import {
@@ -67,7 +68,7 @@ import UserRoleBadge from '@/features/users/components/listing/user-role-badge.t
 export default function Layout() {
 	const { t } = useTranslation();
 	const isMobile = useIsMobile();
-	const user = authServices.getUser();
+	const user = useCurrentUser();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 	const { pathname } = useLocation();
