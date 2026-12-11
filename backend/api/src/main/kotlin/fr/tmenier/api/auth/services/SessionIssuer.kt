@@ -5,12 +5,14 @@ import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import fr.tmenier.databases.users.dtos.UserDto
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
+import java.time.Clock
 
 @ApplicationScoped
 class SessionIssuer(
     private val refreshTokenRepository: RefreshTokenRepository,
     private val jwtService: JwtService,
     private val sessionContextService: SessionContextService,
+    private val clock: Clock,
 ) {
     @Transactional
     fun open(user: UserDto): LoginResponse {
@@ -19,6 +21,7 @@ class SessionIssuer(
             refreshTokenRepository.storeRefreshToken(
                 jwtService.hashRefreshToken(refreshToken),
                 user,
+                clock.instant(),
                 sessionContextService.userAgent(),
                 sessionContextService.ipAddress(),
             )
