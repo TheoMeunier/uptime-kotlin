@@ -24,7 +24,7 @@ export default function DisableTwoFactorUserDialogue({ user }: { user: User }) {
 			icon={ShieldOff}
 			title={t('two_factor.admin.disable_title')}
 			description={t('two_factor.admin.disable_description', { name: user.name })}
-			confirmLabel={t('two_factor.admin.disable')}
+			confirmLabel={t('two_factor.admin.disable_confirm')}
 			onConfirm={() => disable(user.id)}
 			isPending={isLoading}
 		/>

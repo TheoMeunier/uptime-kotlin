@@ -1437,6 +1437,7 @@ const fr: typeof en = {
 			badge: '2FA',
 			badge_hint: 'Double authentification activée',
 			disable: 'Désactiver la double authentification',
+			disable_confirm: 'Désactiver',
 			disable_title: 'Désactiver la double authentification ?',
 			disable_description:
 				"{{name}} se connectera avec son seul mot de passe, puis pourra la réactiver depuis son profil. À utiliser quand l'application et les codes de secours sont perdus.",
