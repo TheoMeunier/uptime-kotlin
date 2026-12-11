@@ -23,22 +23,26 @@ class RefreshTokenAction(
             runCatching { UUID.fromString(payload.refreshToken) }
                 .getOrElse { throw InvalidCredentialsException() }
 
-        val rt = refreshTokenRepository.findByRefreshToken(submittedToken) ?: throw InvalidCredentialsException()
+        val rt = refreshTokenRepository.findByTokenHash(jwtService.hashRefreshToken(submittedToken)) ?: throw InvalidCredentialsException()
 
         if (rt.expiredAt.isBefore(Instant.now())) {
-            refreshTokenRepository.revokeByRefreshToken(rt.token)
+            refreshTokenRepository.revokeById(rt.id)
             throw InvalidCredentialsException()
         }
 
         val newRefreshToken = jwtService.generateRefreshToken()
         val token = jwtService.generateJwt(rt.user.id, rt.user.name, rt.user.email, rt.user.role, rt.user.mustChangePassword, rt.id)
 
-        refreshTokenRepository.rotateRefreshToken(
-            rt.id,
-            newRefreshToken,
-            sessionContextService.userAgent() ?: rt.userAgent,
-            sessionContextService.ipAddress() ?: rt.ipAddress,
-        )
+        val rotated =
+            refreshTokenRepository.rotateRefreshToken(
+                rt.id,
+                rt.tokenHash,
+                jwtService.hashRefreshToken(newRefreshToken),
+                sessionContextService.userAgent() ?: rt.userAgent,
+                sessionContextService.ipAddress() ?: rt.ipAddress,
+            )
+
+        if (!rotated) throw InvalidCredentialsException()
 
         return LoginResponse(
             token,

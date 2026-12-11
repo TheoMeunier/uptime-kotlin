@@ -1,6 +1,7 @@
 package fr.tmenier.api.auth.services
 
 import fr.tmenier.databases.users.model.UserRole
+import fr.tmenier.platform.crypto.Sha256
 import io.smallrye.jwt.build.Jwt
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -45,6 +46,8 @@ class JwtService {
     }
 
     fun generateRefreshToken(): UUID = UUID.randomUUID()
+
+    fun hashRefreshToken(refreshToken: UUID): String = Sha256.hex(refreshToken.toString())
 
     companion object {
         val ACCESS_TOKEN_LIFETIME: Duration = Duration.ofMinutes(15)
