@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.time.Clock
 import java.time.Instant
 import java.util.Date
 import java.util.Locale
@@ -195,7 +196,7 @@ class LoginActionTest {
     ) = LoginAction(
         userRepository = FakeUserRepository(mapOf(KNOWN_EMAIL to knownUser, TWO_FACTOR_EMAIL to twoFactorUser)),
         passwordService = bcrypt,
-        sessionIssuer = SessionIssuer(refreshTokens, FakeJwtService(), SessionContextService(FakeHttpHeaders(headers))),
+        sessionIssuer = SessionIssuer(refreshTokens, FakeJwtService(), SessionContextService(FakeHttpHeaders(headers)), Clock.systemUTC()),
         mfaChallengeService = challenges,
     )
 
@@ -243,6 +244,7 @@ private class RecordingRefreshTokenRepository : RefreshTokenRepository() {
     override fun storeRefreshToken(
         tokenHash: String,
         userDto: UserDto,
+        now: Instant,
         userAgent: String?,
         ipAddress: String?,
     ): UUID {

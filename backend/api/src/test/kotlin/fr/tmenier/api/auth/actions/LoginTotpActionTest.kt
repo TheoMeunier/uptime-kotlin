@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.lang.reflect.Proxy
+import java.time.Clock
 import java.time.Instant
 import java.util.UUID
 
@@ -198,7 +199,7 @@ private class FakeVerifier :
     ): Boolean = code == "123456"
 }
 
-private class RecordingSessionIssuer : SessionIssuer(RefreshTokenRepository(), JwtService(), SessionContextService(noHeaders())) {
+private class RecordingSessionIssuer : SessionIssuer(RefreshTokenRepository(), JwtService(), SessionContextService(noHeaders()), Clock.systemUTC()) {
     val openedFor = mutableListOf<UUID>()
 
     override fun open(user: UserDto): LoginResponse {

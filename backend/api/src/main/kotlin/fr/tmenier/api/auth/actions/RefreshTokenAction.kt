@@ -8,7 +8,7 @@ import fr.tmenier.api.auth.services.SessionContextService
 import fr.tmenier.databases.auth.repositories.RefreshTokenRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import java.time.Instant
+import java.time.Clock
 import java.util.UUID
 
 @ApplicationScoped
@@ -16,6 +16,7 @@ class RefreshTokenAction(
     private val refreshTokenRepository: RefreshTokenRepository,
     private val jwtService: JwtService,
     private val sessionContextService: SessionContextService,
+    private val clock: Clock,
 ) {
     @Transactional
     fun execute(payload: RefreshTokenRequest): LoginResponse {
@@ -25,7 +26,9 @@ class RefreshTokenAction(
 
         val rt = refreshTokenRepository.findByTokenHash(jwtService.hashRefreshToken(submittedToken)) ?: throw InvalidCredentialsException()
 
-        if (rt.expiredAt.isBefore(Instant.now())) {
+        val now = clock.instant()
+
+        if (rt.expiredAt.isBefore(now)) {
             refreshTokenRepository.revokeById(rt.id)
             throw InvalidCredentialsException()
         }
@@ -38,6 +41,7 @@ class RefreshTokenAction(
                 rt.id,
                 rt.tokenHash,
                 jwtService.hashRefreshToken(newRefreshToken),
+                now,
                 sessionContextService.userAgent() ?: rt.userAgent,
                 sessionContextService.ipAddress() ?: rt.ipAddress,
             )
