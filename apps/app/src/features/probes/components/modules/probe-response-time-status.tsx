@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Metric, { MetricRow } from '@/components/molecules/metric.tsx';
 import type { Monitor } from '@/features/probes/schemas/probe-monitor.schema.ts';
+import type { ProbeResponseTimes } from '@/features/probes/schemas/probe-response.schema.ts';
 
 const statsItems = [
 	{ labelKey: 'monitors.latency.current', key: 'current' as const },
@@ -10,10 +11,25 @@ const statsItems = [
 	{ labelKey: 'monitors.latency.min', key: 'min' as const },
 ];
 
-export default function ResponseTimeStats({ monitors }: { monitors: Monitor[] }) {
+export default function ResponseTimeStats({
+	monitors,
+	responseTimes,
+}: {
+	monitors: Monitor[];
+	responseTimes?: ProbeResponseTimes | null;
+}) {
 	const { t } = useTranslation();
 
 	const stats = useMemo(() => {
+		if (responseTimes) {
+			return {
+				current: responseTimes.current ?? 0,
+				average: responseTimes.average ?? 0,
+				max: responseTimes.max ?? 0,
+				min: responseTimes.min ?? 0,
+			};
+		}
+
 		const times = monitors.map((m) => m.response_time);
 		if (times.length === 0) return { current: 0, average: 0, max: 0, min: 0 };
 
@@ -23,7 +39,7 @@ export default function ResponseTimeStats({ monitors }: { monitors: Monitor[] })
 			max: Math.max(...times),
 			min: Math.min(...times),
 		};
-	}, [monitors]);
+	}, [monitors, responseTimes]);
 
 	return (
 		<div className="mt-5">

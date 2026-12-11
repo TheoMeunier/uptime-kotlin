@@ -8,6 +8,7 @@ import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.dtos.ProbeListDTO
 import fr.tmenier.databases.probes.dtos.ProbeMonitorDTO
 import fr.tmenier.databases.probes.dtos.ProbePushDTO
+import fr.tmenier.databases.probes.dtos.ProbeResponseTimesDTO
 import fr.tmenier.databases.probes.dtos.ProbeShowDTO
 import fr.tmenier.databases.probes.dtos.ProbeStatusDTO
 import fr.tmenier.databases.probes.dtos.ProbeStatusMetrics
@@ -115,6 +116,7 @@ object ProbeMapper {
         incidentPeriods: List<IncidentPeriodDto> = emptyList(),
         push: ProbePushStateEntity? = null,
         revealPushToken: Boolean = false,
+        responseTimes: ProbeResponseTimesDTO? = null,
     ): ProbeShowDTO {
         val content = ProbeContentMapper.toDto(entity)
 
@@ -168,6 +170,7 @@ object ProbeMapper {
                         pushCount = it.pushCount,
                     )
                 },
+            responseTimes = responseTimes,
         )
     }
 

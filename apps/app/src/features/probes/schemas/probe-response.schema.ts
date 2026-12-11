@@ -63,6 +63,24 @@ export type ProbePush = z.infer<typeof ProbePushSchema>;
 
 export const RegeneratePushTokenResponseSchema = z.object({ token: z.string() });
 
+export const ProbeResponseTimesSchema = z.object({
+	bucket_seconds: z.number(),
+	points: z.array(
+		z.object({
+			at: z.string(),
+			average: z.number(),
+			min: z.number(),
+			max: z.number(),
+		})
+	),
+	current: z.number().nullable().optional(),
+	average: z.number().nullable().optional(),
+	min: z.number().nullable().optional(),
+	max: z.number().nullable().optional(),
+});
+
+export type ProbeResponseTimes = z.infer<typeof ProbeResponseTimesSchema>;
+
 export const ProbeShowSchema = z.object({
 	probe: ProbeResponseSchema,
 	monitors: ProbeMonitorsSchema,
@@ -72,6 +90,7 @@ export const ProbeShowSchema = z.object({
 	maintenance_periods: z.array(MaintenanceOccurrenceSchema).optional().default([]),
 	incident_periods: z.array(IncidentSpanSchema).optional().default([]),
 	push: ProbePushSchema.nullable().optional(),
+	response_times: ProbeResponseTimesSchema.nullable().optional(),
 });
 
 export type ProbeShow = z.infer<typeof ProbeShowSchema>;
