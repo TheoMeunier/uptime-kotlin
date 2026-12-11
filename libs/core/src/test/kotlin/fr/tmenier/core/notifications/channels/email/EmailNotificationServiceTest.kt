@@ -170,6 +170,24 @@ class EmailNotificationServiceTest {
     }
 
     @Test
+    fun `a refused recipient does not abort the mail for the others`() {
+        val config = service.mailConfig(mail(), "secret")
+
+        assertTrue(config.isAllowRcptErrors)
+    }
+
+    @Test
+    fun `rejected recipients are those the server did not accept`() {
+        val rejected =
+            service.rejectedRecipients(
+                requested = listOf("ops@example.com", "Dev@Example.com", "typo@exmaple.com"),
+                accepted = listOf("ops@example.com", "dev@example.com"),
+            )
+
+        assertEquals(listOf("typo@exmaple.com"), rejected)
+    }
+
+    @Test
     fun `ignore tls sends in clear`() {
         val config = service.mailConfig(mail(SmtpSecurity.IGNORE_TLS), "secret")
 
