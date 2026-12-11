@@ -44,10 +44,9 @@ class ShowProbeAction(
                     throw NotFoundException("Probe not found")
                 }
 
-        val validHours = setOf(1L, 3L, 6L, 24L, 168L)
-        if (hours !in validHours) {
-            throw BadRequestException("hours must be one of: 1, 3, 6, 24, 168")
-        }
+        val bucket =
+            RESPONSE_TIME_BUCKETS[hours]
+                ?: throw BadRequestException("hours must be one of: 1, 3, 6, 24, 168")
 
         val now = clock.instant()
         val from = now.minus(hours, ChronoUnit.HOURS)
@@ -63,7 +62,7 @@ class ShowProbeAction(
                 probeId = probeId,
                 from = from,
                 to = now,
-                hours = hours,
+                bucket = bucket,
                 watermark = watermark,
                 current = monitors.lastOrNull()?.responseTime,
             )
@@ -123,11 +122,10 @@ class ShowProbeAction(
         probeId: UUID,
         from: Instant,
         to: Instant,
-        hours: Long,
+        bucket: Duration,
         watermark: Instant?,
         current: Long?,
     ): ProbeResponseTimesDTO {
-        val bucket = responseTimeBucket(hours)
         val buckets = rollupRepository.responseTimeSeries(probeId, from, to, bucket, watermark)
         val count = buckets.sumOf { it.count }
         return ProbeResponseTimesDTO(
@@ -152,9 +150,19 @@ class ShowProbeAction(
         private const val MAINTENANCE_LOOKAHEAD_DAYS = 30L
 
         /**
-         * About 360 points whatever the range; seven days lands on the hourly rollups so the
-         * series still holds once raw logs are purged.
+         * The ranges the page offers, and the response-time bucket of each: about 360 points
+         * whatever the range; seven days lands on the hourly rollups so the series still holds
+         * once raw logs are purged. A lookup, not arithmetic on the requested value.
          */
-        fun responseTimeBucket(hours: Long): Duration = if (hours >= 168L) Duration.ofHours(1) else Duration.ofSeconds(hours * 10)
+        private val RESPONSE_TIME_BUCKETS: Map<Long, Duration> =
+            mapOf(
+                1L to Duration.ofSeconds(10),
+                3L to Duration.ofSeconds(30),
+                6L to Duration.ofMinutes(1),
+                24L to Duration.ofMinutes(4),
+                168L to Duration.ofHours(1),
+            )
+
+        fun responseTimeBucket(hours: Long): Duration = RESPONSE_TIME_BUCKETS[hours] ?: throw IllegalArgumentException("Unsupported range: $hours hours")
     }
 }
