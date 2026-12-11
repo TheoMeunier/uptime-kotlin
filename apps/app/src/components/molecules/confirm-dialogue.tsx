@@ -50,13 +50,13 @@ export default function ConfirmDialogue({
 
 				<DialogFooter className="mt-4 grid grid-cols-2 gap-2">
 					<DialogClose asChild>
-						<Button variant="outline" className="w-full" disabled={isPending}>
+						<Button variant="outline" className="h-auto min-h-9 w-full whitespace-normal" disabled={isPending}>
 							{t('button.cancel')}
 						</Button>
 					</DialogClose>
 					<Button
 						variant="destructive"
-						className="w-full"
+						className="h-auto min-h-9 w-full whitespace-normal"
 						disabled={isPending}
 						onClick={() => {
 							onConfirm();

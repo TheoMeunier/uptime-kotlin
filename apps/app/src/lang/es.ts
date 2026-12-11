@@ -1429,6 +1429,7 @@ const es: typeof en = {
 			badge: '2FA',
 			badge_hint: 'Autenticación en dos pasos activada',
 			disable: 'Desactivar la autenticación en dos pasos',
+			disable_confirm: 'Desactivar',
 			disable_title: '¿Desactivar la autenticación en dos pasos?',
 			disable_description:
 				'{{name}} iniciará sesión solo con su contraseña y podrá volver a activarla desde su perfil. Úsalo cuando se hayan perdido la app y los códigos de recuperación.',

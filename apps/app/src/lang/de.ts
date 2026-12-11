@@ -1439,6 +1439,7 @@ const de: typeof en = {
 			badge: '2FA',
 			badge_hint: 'Zwei-Faktor-Authentifizierung aktiv',
 			disable: 'Zwei-Faktor-Authentifizierung deaktivieren',
+			disable_confirm: 'Deaktivieren',
 			disable_title: 'Zwei-Faktor-Authentifizierung deaktivieren?',
 			disable_description:
 				'{{name}} meldet sich dann nur mit dem Passwort an und kann sie im Profil wieder aktivieren. Für den Fall, dass App und Wiederherstellungscodes verloren sind.',

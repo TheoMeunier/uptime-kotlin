@@ -1413,6 +1413,7 @@ const en = {
 			badge: '2FA',
 			badge_hint: 'Two-factor authentication on',
 			disable: 'Turn off two-factor authentication',
+			disable_confirm: 'Turn off',
 			disable_title: 'Turn off two-factor authentication?',
 			disable_description:
 				'{{name}} will sign in with their password only, then can turn it on again from their profile. Use it when the authenticator and the recovery codes are lost.',
