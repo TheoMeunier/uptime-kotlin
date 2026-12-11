@@ -13,6 +13,7 @@ import fr.tmenier.databases.users.model.UserRole
 import fr.tmenier.databases.users.repositories.UserRepository
 import fr.tmenier.platform.crypto.BcryptService
 import fr.tmenier.platform.crypto.SecureRandomService
+import fr.tmenier.platform.crypto.Sha256
 import jakarta.ws.rs.core.Cookie
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
@@ -129,7 +130,7 @@ class LoginActionTest {
 
         assertEquals("jwt-for-$KNOWN_EMAIL", response.token)
         assertEquals(1, refreshTokens.storedCount)
-        assertEquals(refreshTokens.lastRefreshToken.toString(), response.refreshToken)
+        assertEquals(Sha256.hex(response.refreshToken!!), refreshTokens.lastTokenHash)
         assertEquals(refreshTokens.lastSessionId.toString(), response.sessionId)
         assertEquals("Firefox/128.0", refreshTokens.lastUserAgent)
         assertEquals("203.0.113.7", refreshTokens.lastIpAddress)
@@ -230,7 +231,7 @@ private class FakeUserRepository(
 private class RecordingRefreshTokenRepository : RefreshTokenRepository() {
     final var storedCount = 0
         private set
-    final var lastRefreshToken: UUID? = null
+    final var lastTokenHash: String? = null
         private set
     final var lastSessionId: UUID? = null
         private set
@@ -240,13 +241,13 @@ private class RecordingRefreshTokenRepository : RefreshTokenRepository() {
         private set
 
     override fun storeRefreshToken(
-        refreshToken: UUID,
+        tokenHash: String,
         userDto: UserDto,
         userAgent: String?,
         ipAddress: String?,
     ): UUID {
         storedCount++
-        lastRefreshToken = refreshToken
+        lastTokenHash = tokenHash
         lastUserAgent = userAgent
         lastIpAddress = ipAddress
         lastSessionId = UUID.randomUUID()

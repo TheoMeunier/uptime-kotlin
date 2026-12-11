@@ -23,8 +23,8 @@ class RefreshTokenEntity : PanacheEntityBase {
     @JoinColumn(name = "user_id", nullable = false)
     lateinit var user: UserEntity
 
-    @Column(name = "refresh_token", nullable = false)
-    lateinit var refreshToken: UUID
+    @Column(name = "refresh_token_hash", nullable = false, length = 64)
+    lateinit var refreshTokenHash: String
 
     @Column(name = "expired_at", nullable = false)
     lateinit var expiredAt: Instant

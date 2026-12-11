@@ -17,7 +17,7 @@ class SessionIssuer(
         val refreshToken = jwtService.generateRefreshToken()
         val sessionId =
             refreshTokenRepository.storeRefreshToken(
-                refreshToken,
+                jwtService.hashRefreshToken(refreshToken),
                 user,
                 sessionContextService.userAgent(),
                 sessionContextService.ipAddress(),

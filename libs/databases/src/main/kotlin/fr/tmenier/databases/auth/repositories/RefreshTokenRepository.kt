@@ -14,8 +14,8 @@ import java.util.UUID
 
 @ApplicationScoped
 class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
-    fun findByRefreshToken(refreshToken: UUID): RefreshTokenDto? {
-        val rt = find("refreshToken = ?1", refreshToken).firstResult() ?: return null
+    fun findByTokenHash(tokenHash: String): RefreshTokenDto? {
+        val rt = find("refreshTokenHash = ?1", tokenHash).firstResult() ?: return null
 
         return RefreshTokenMapper.fromEntity(rt)
     }
@@ -29,7 +29,7 @@ class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
         ).list().map(RefreshTokenMapper::fromEntity)
 
     fun storeRefreshToken(
-        refreshToken: UUID,
+        tokenHash: String,
         userDto: UserDto,
         userAgent: String? = null,
         ipAddress: String? = null,
@@ -40,7 +40,7 @@ class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
             .apply {
                 this.id = id
                 this.user = UserMapper.toEntity(userDto)
-                this.refreshToken = refreshToken
+                this.refreshTokenHash = tokenHash
                 createdAt = Instant.now()
                 expiredAt = Instant.now().plus(REFRESH_TOKEN_LIFETIME_DAYS, ChronoUnit.DAYS)
                 this.userAgent = userAgent?.take(USER_AGENT_MAX_LENGTH)
@@ -52,24 +52,27 @@ class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
 
     fun rotateRefreshToken(
         id: UUID,
-        newRefreshToken: UUID,
+        currentTokenHash: String,
+        newTokenHash: String,
         userAgent: String? = null,
         ipAddress: String? = null,
     ): Boolean {
         val now = Instant.now()
 
         return update(
-            "refreshToken = ?1, lastUsedAt = ?2, expiredAt = ?3, userAgent = ?4, ipAddress = ?5 where id = ?6",
-            newRefreshToken,
+            "refreshTokenHash = ?1, lastUsedAt = ?2, expiredAt = ?3, userAgent = ?4, ipAddress = ?5 " +
+                "where id = ?6 and refreshTokenHash = ?7",
+            newTokenHash,
             now,
             now.plus(REFRESH_TOKEN_LIFETIME_DAYS, ChronoUnit.DAYS),
             userAgent?.take(USER_AGENT_MAX_LENGTH),
             ipAddress?.take(IP_ADDRESS_MAX_LENGTH),
             id,
+            currentTokenHash,
         ) > 0
     }
 
-    fun revokeByRefreshToken(refreshToken: UUID): Boolean = delete("refreshToken = ?1", refreshToken) > 0
+    fun revokeByTokenHash(tokenHash: String): Boolean = delete("refreshTokenHash = ?1", tokenHash) > 0
 
     fun revokeByIdForUser(
         id: UUID,
@@ -87,6 +90,8 @@ class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
         } else {
             delete("user.id = ?1 and id <> ?2", userId, keptSessionId)
         }
+
+    fun revokeById(id: UUID): Boolean = delete("id = ?1", id) > 0
 
     fun purgeExpired(now: Instant = Instant.now()): Long = delete("expiredAt <= ?1", now)
 

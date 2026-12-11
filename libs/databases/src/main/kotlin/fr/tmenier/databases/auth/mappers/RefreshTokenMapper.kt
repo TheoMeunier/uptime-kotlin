@@ -8,7 +8,7 @@ object RefreshTokenMapper {
     fun fromEntity(refreshTokenEntity: RefreshTokenEntity): RefreshTokenDto =
         RefreshTokenDto(
             id = refreshTokenEntity.id,
-            token = refreshTokenEntity.refreshToken,
+            tokenHash = refreshTokenEntity.refreshTokenHash,
             expiredAt = refreshTokenEntity.expiredAt,
             user = refreshTokenEntity.user.let { UserMapper.fromEntity(it) },
             createdAt = refreshTokenEntity.createdAt,
@@ -20,7 +20,7 @@ object RefreshTokenMapper {
     fun toEntity(refreshTokenDto: RefreshTokenDto): RefreshTokenEntity =
         RefreshTokenEntity().apply {
             id = refreshTokenDto.id
-            refreshToken = refreshTokenDto.token
+            refreshTokenHash = refreshTokenDto.tokenHash
             expiredAt = refreshTokenDto.expiredAt
             user = refreshTokenDto.user.let { UserMapper.toEntity(it) }
             createdAt = refreshTokenDto.createdAt

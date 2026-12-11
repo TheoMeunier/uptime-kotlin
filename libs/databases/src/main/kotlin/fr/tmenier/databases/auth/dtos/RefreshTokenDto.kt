@@ -6,7 +6,7 @@ import java.util.UUID
 
 data class RefreshTokenDto(
     val id: UUID,
-    val token: UUID,
+    val tokenHash: String,
     val expiredAt: Instant,
     val user: UserDto,
     val createdAt: Instant,
