@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import type { Monitor } from '@/features/probes/schemas/probe-monitor.schema.ts';
 import type { MaintenanceOccurrence } from '@/features/maintenances/schemas/maintenance.schema.ts';
 import type { IncidentSpan } from '@/features/incidents/schemas/incident.schema.ts';
+import type { ProbeResponseTimes } from '@/features/probes/schemas/probe-response.schema.ts';
 import { formatDayShort, formatTime } from '@/lib/datetime.ts';
 
 const seriesColor = 'var(--primary)';
@@ -67,11 +68,13 @@ function IncidentGradient({
 
 export default function ProbeChart({
 	monitors,
+	responseTimes,
 	lastHour,
 	maintenancePeriods = [],
 	incidentPeriods = [],
 }: {
 	monitors: Monitor[];
+	responseTimes?: ProbeResponseTimes | null;
 	lastHour: number;
 	maintenancePeriods?: MaintenanceOccurrence[];
 	incidentPeriods?: IncidentSpan[];
@@ -90,17 +93,21 @@ export default function ProbeChart({
 		const now = Date.now();
 		const startTime = now - lastHour * 60 * 60 * 1000;
 
-		const gapThreshold = lastHour <= 6 ? 10 * 60 * 1000 : 60 * 60 * 1000;
+		const bucketMs = (responseTimes?.bucket_seconds ?? 0) * 1000;
+		const gapThreshold = Math.max(lastHour <= 6 ? 10 * 60 * 1000 : 60 * 60 * 1000, bucketMs * 3);
 
-		const filteredMonitors = monitors
-			.filter((monitor) => {
-				const monitorTime = new Date(monitor.run_at).getTime();
-				return monitorTime >= startTime && monitorTime <= now && monitor.response_time != null;
-			})
-			.map((monitor) => ({
-				timestamp: new Date(monitor.run_at).getTime(),
-				response_time: monitor.response_time,
-			}))
+		const series = responseTimes
+			? responseTimes.points.map((point) => ({
+					timestamp: Math.max(new Date(point.at).getTime(), startTime),
+					response_time: point.average,
+				}))
+			: monitors.map((monitor) => ({
+					timestamp: new Date(monitor.run_at).getTime(),
+					response_time: monitor.response_time,
+				}));
+
+		const filteredMonitors = series
+			.filter((point) => point.timestamp >= startTime && point.timestamp <= now && point.response_time != null)
 			.sort((a, b) => a.timestamp - b.timestamp);
 
 		const dataWithGaps: Array<{ timestamp: number; response_time: number | null }> = [];
@@ -118,7 +125,7 @@ export default function ProbeChart({
 		}
 
 		return { chartData: dataWithGaps, xAxisDomain: [startTime, now] };
-	}, [monitors, lastHour]);
+	}, [monitors, responseTimes, lastHour]);
 
 	const { average, lastPoint } = useMemo(() => {
 		const values = chartData.filter((d) => d.response_time !== null) as {

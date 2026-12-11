@@ -148,6 +148,7 @@ export function ShowProbe() {
 			>
 				<ProbeResponseTime
 					monitors={data.monitors}
+					responseTimes={data.response_times}
 					lastHour={hours}
 					setLastHour={setHours}
 					maintenancePeriods={data.maintenance_periods}

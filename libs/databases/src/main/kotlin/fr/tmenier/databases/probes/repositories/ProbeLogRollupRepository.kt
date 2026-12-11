@@ -223,6 +223,74 @@ class ProbeLogRollupRepository(
         }
     }
 
+    fun responseTimeSeries(
+        probeId: UUID,
+        from: Instant,
+        to: Instant,
+        bucket: Duration,
+        watermark: Instant? = watermark(),
+    ): List<ResponseTimeBucket> {
+        val split =
+            if (bucket >= Duration.ofHours(1)) {
+                RollupSplit.of(from, to, watermark)
+            } else {
+                RollupSplit(from = from, to = to, rollupStart = from, rollupEnd = from)
+            }
+
+        @Suppress("UNCHECKED_CAST")
+        val rows =
+            em
+                .createNativeQuery(
+                    """
+                    SELECT date_bin(make_interval(secs => :bucketSeconds), s.at,
+                                    TIMESTAMPTZ '2000-01-01 00:00:00+00') AS bucket,
+                           SUM(s.rt_sum), SUM(s.rt_count), MIN(s.rt_min), MAX(s.rt_max)
+                    FROM (
+                        SELECT h.bucket_start                  AS at,
+                               h.response_time_sum::bigint     AS rt_sum,
+                               h.response_time_count::bigint   AS rt_count,
+                               h.response_time_min::bigint     AS rt_min,
+                               h.response_time_max::bigint     AS rt_max
+                        FROM probe_logs_hourly h
+                        WHERE h.probe_id = :probeId
+                          AND h.response_time_count > 0
+                          AND h.bucket_start >= CAST(:rollupStart AS timestamptz)
+                          AND h.bucket_start < CAST(:rollupEnd AS timestamptz)
+                        UNION ALL
+                        SELECT l.run_at,
+                               l.response_time::bigint,
+                               1::bigint,
+                               l.response_time::bigint,
+                               l.response_time::bigint
+                        FROM probes_monitors_logs l
+                        WHERE l.probe_id = :probeId
+                          AND l.status IN (:success, :warning, :degraded)
+                          AND l.run_at >= CAST(:from AS timestamptz)
+                          AND l.run_at <= CAST(:to AS timestamptz)
+                          AND (l.run_at < CAST(:rollupStart AS timestamptz) OR l.run_at >= CAST(:rollupEnd AS timestamptz))
+                    ) s
+                    GROUP BY 1
+                    ORDER BY 1
+                    """.trimIndent(),
+                ).setParameter("bucketSeconds", bucket.seconds.toDouble())
+                .setParameter("probeId", probeId)
+                .withSplit(split)
+                .setParameter("success", ProbeMonitorLogStatus.SUCCESS.ordinal)
+                .setParameter("warning", ProbeMonitorLogStatus.WARNING.ordinal)
+                .setParameter("degraded", ProbeMonitorLogStatus.DEGRADED.ordinal)
+                .resultList as List<Array<Any?>>
+
+        return rows.map { row ->
+            ResponseTimeBucket(
+                start = toInstant(row[0]!!),
+                sum = (row[1] as Number).toLong(),
+                count = (row[2] as Number).toLong(),
+                min = (row[3] as Number).toLong(),
+                max = (row[4] as Number).toLong(),
+            )
+        }
+    }
+
     private fun Query.withSplit(split: RollupSplit): Query =
         setParameter("from", split.from)
             .setParameter("to", split.to)
@@ -244,3 +312,11 @@ class ProbeLogRollupRepository(
             else -> error("Unexpected timestamp type ${value.javaClass}")
         }
 }
+
+data class ResponseTimeBucket(
+    val start: Instant,
+    val sum: Long,
+    val count: Long,
+    val min: Long,
+    val max: Long,
+)

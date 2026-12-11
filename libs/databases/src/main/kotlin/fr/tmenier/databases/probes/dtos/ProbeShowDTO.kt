@@ -15,4 +15,5 @@ data class ProbeShowDTO(
     val maintenancePeriods: List<MaintenanceOccurrenceDto> = emptyList(),
     val incidentPeriods: List<IncidentPeriodDto> = emptyList(),
     val push: ProbePushDTO? = null,
+    val responseTimes: ProbeResponseTimesDTO? = null,
 )

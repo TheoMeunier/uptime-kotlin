@@ -2,6 +2,8 @@ package fr.tmenier.api.probes.actions
 
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.databases.maintenances.repositories.MaintenanceOccurrenceRepository
+import fr.tmenier.databases.probes.dtos.ProbeResponseTimePointDTO
+import fr.tmenier.databases.probes.dtos.ProbeResponseTimesDTO
 import fr.tmenier.databases.probes.dtos.ProbeShowDTO
 import fr.tmenier.databases.probes.dtos.ProbeUptimeDTO
 import fr.tmenier.databases.probes.mappers.ProbeMapper
@@ -54,7 +56,17 @@ class ShowProbeAction(
                 probeId = probeId,
                 after = from,
             )
-        val uptimes = computeUptimes(probeId)
+        val watermark = rollupRepository.watermark()
+        val uptimes = computeUptimes(probeId, now, watermark)
+        val responseTimes =
+            computeResponseTimes(
+                probeId = probeId,
+                from = from,
+                to = now,
+                hours = hours,
+                watermark = watermark,
+                current = monitors.lastOrNull()?.responseTime,
+            )
 
         val maintenance =
             maintenanceOccurrenceRepository
@@ -82,18 +94,20 @@ class ShowProbeAction(
                     .takeIf { probeEntity.protocol == ProbeProtocol.PUSH }
                     ?.findByProbeId(probeId),
             revealPushToken = revealPushToken,
+            responseTimes = responseTimes,
         )
     }
 
-    private fun computeUptimes(probeId: UUID): ProbeUptimeDTO {
-        val now = clock.instant()
-        val watermark = rollupRepository.watermark()
-        return ProbeUptimeDTO(
+    private fun computeUptimes(
+        probeId: UUID,
+        now: Instant,
+        watermark: Instant?,
+    ): ProbeUptimeDTO =
+        ProbeUptimeDTO(
             h24 = computeUptime(probeId, now.minus(24, ChronoUnit.HOURS), now, watermark),
             d7 = computeUptime(probeId, now.minus(7, ChronoUnit.DAYS), now, watermark),
             d30 = computeUptime(probeId, now.minus(30, ChronoUnit.DAYS), now, watermark),
         )
-    }
 
     private fun computeUptime(
         probeId: UUID,
@@ -105,7 +119,42 @@ class ShowProbeAction(
             .uptimeCounts(listOf(probeId), from, to, watermark)[probeId]
             ?.percent ?: 100.0
 
+    private fun computeResponseTimes(
+        probeId: UUID,
+        from: Instant,
+        to: Instant,
+        hours: Long,
+        watermark: Instant?,
+        current: Long?,
+    ): ProbeResponseTimesDTO {
+        val bucket = responseTimeBucket(hours)
+        val buckets = rollupRepository.responseTimeSeries(probeId, from, to, bucket, watermark)
+        val count = buckets.sumOf { it.count }
+        return ProbeResponseTimesDTO(
+            bucketSeconds = bucket.seconds,
+            points =
+                buckets.map {
+                    ProbeResponseTimePointDTO(
+                        at = it.start,
+                        average = Math.round(it.sum.toDouble() / it.count),
+                        min = it.min,
+                        max = it.max,
+                    )
+                },
+            current = current,
+            average = if (count > 0) Math.round(buckets.sumOf { it.sum }.toDouble() / count) else null,
+            min = buckets.minOfOrNull { it.min },
+            max = buckets.maxOfOrNull { it.max },
+        )
+    }
+
     companion object {
         private const val MAINTENANCE_LOOKAHEAD_DAYS = 30L
+
+        /**
+         * About 360 points whatever the range; seven days lands on the hourly rollups so the
+         * series still holds once raw logs are purged.
+         */
+        fun responseTimeBucket(hours: Long): Duration = if (hours >= 168L) Duration.ofHours(1) else Duration.ofSeconds(hours * 10)
     }
 }

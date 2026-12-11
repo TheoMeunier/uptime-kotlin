@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Monitor } from '@/features/probes/schemas/probe-monitor.schema.ts';
 import type { MaintenanceOccurrence } from '@/features/maintenances/schemas/maintenance.schema.ts';
 import type { IncidentSpan } from '@/features/incidents/schemas/incident.schema.ts';
+import type { ProbeResponseTimes } from '@/features/probes/schemas/probe-response.schema.ts';
 import ResponseTimeStats from '@/features/probes/components/modules/probe-response-time-status.tsx';
 import { lazy, Suspense } from 'react';
 
@@ -11,6 +12,7 @@ const ProbeChart = lazy(() => import('@/features/probes/components/modules/probe
 
 interface ProbeResponseTimeProps {
 	monitors: Monitor[];
+	responseTimes?: ProbeResponseTimes | null;
 	lastHour: number;
 	setLastHour: (value: number) => void;
 	maintenancePeriods?: MaintenanceOccurrence[];
@@ -19,6 +21,7 @@ interface ProbeResponseTimeProps {
 
 export default function ProbeResponseTime({
 	monitors,
+	responseTimes,
 	lastHour,
 	setLastHour,
 	maintenancePeriods,
@@ -78,7 +81,7 @@ export default function ProbeResponseTime({
 					</Select>
 				</div>
 				<div className="space-y-8">
-					<ResponseTimeStats monitors={monitors} />
+					<ResponseTimeStats monitors={monitors} responseTimes={responseTimes} />
 					<Suspense
 						fallback={
 							<div className="text-muted-foreground flex h-[250px] w-full items-center justify-center">
@@ -88,6 +91,7 @@ export default function ProbeResponseTime({
 					>
 						<ProbeChart
 							monitors={monitors}
+							responseTimes={responseTimes}
 							lastHour={lastHour}
 							maintenancePeriods={maintenancePeriods}
 							incidentPeriods={incidentPeriods}
