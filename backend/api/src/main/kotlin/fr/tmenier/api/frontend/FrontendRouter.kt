@@ -32,6 +32,7 @@ class FrontendRouter {
             headers.set("X-Content-Type-Options", "nosniff")
             headers.set("X-Frame-Options", "SAMEORIGIN")
             headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
+            headers.set("Content-Security-Policy", CONTENT_SECURITY_POLICY)
             headers.set("Cache-Control", if (path.startsWith(ASSETS_PREFIX)) IMMUTABLE_CACHE else NO_CACHE)
         }
 
@@ -52,5 +53,21 @@ class FrontendRouter {
         private const val IMMUTABLE_CACHE = "public, max-age=31536000, immutable"
         private const val NO_CACHE = "no-cache"
         private val BACKEND_PREFIXES = listOf("/api", "/q")
+
+        val CONTENT_SECURITY_POLICY =
+            listOf(
+                "default-src 'self'",
+                "script-src 'self'",
+                "style-src 'self' 'unsafe-inline'",
+                "img-src 'self' data:",
+                "font-src 'self'",
+                "connect-src 'self'",
+                "worker-src 'self'",
+                "manifest-src 'self'",
+                "object-src 'none'",
+                "base-uri 'self'",
+                "form-action 'self'",
+                "frame-ancestors 'self'",
+            ).joinToString("; ")
     }
 }
