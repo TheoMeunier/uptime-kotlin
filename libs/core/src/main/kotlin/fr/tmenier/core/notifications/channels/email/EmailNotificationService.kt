@@ -202,23 +202,37 @@ class EmailNotificationService(
         content: NotificationContent.Mail,
         email: EmailBody,
     ) {
+        val to = EmailListValidator.parse(content.to)
+        val cc =
+            content.cc
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                .orEmpty()
         val message =
             MailMessage()
                 .setFrom("$SENDER_NAME <${content.from}>")
-                .setTo(EmailListValidator.parse(content.to))
+                .setTo(to)
                 .setSubject(email.subject)
                 .setText(email.text)
                 .setHtml(email.html)
-        content.cc
-            ?.filter { it.isNotBlank() }
-            ?.takeIf { it.isNotEmpty() }
-            ?.let { message.setCc(it) }
+        if (cc.isNotEmpty()) message.setCc(cc)
 
-        getMailClient(content)
-            .sendMail(message)
-            .toCompletionStage()
-            .toCompletableFuture()
-            .join()
+        val client = createMailClient(content)
+        val result =
+            try {
+                client
+                    .sendMail(message)
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .join()
+            } finally {
+                client.close()
+            }
+
+        val rejected = rejectedRecipients(to + cc, result.recipients)
+        if (rejected.isNotEmpty()) {
+            logger.warn("SMTP server ${cleanHostname(content.hostname)} rejected recipients $rejected; mail delivered to ${result.recipients}")
+        }
     }
 
     private companion object {
@@ -227,9 +241,17 @@ class EmailNotificationService(
 
     private fun cleanHostname(hostname: String) = hostname.removePrefix("https://").removePrefix("http://")
 
-    private fun getMailClient(credential: NotificationContent.Mail): MailClient {
+    private fun createMailClient(credential: NotificationContent.Mail): MailClient {
         val password = encryptionService.decryptIfEncrypted(credential.password!!)
-        return MailClient.createShared(vertx, mailConfig(credential, password))
+        return MailClient.create(vertx, mailConfig(credential, password))
+    }
+
+    internal fun rejectedRecipients(
+        requested: List<String>,
+        accepted: List<String>,
+    ): List<String> {
+        val acceptedLower = accepted.map { it.lowercase() }.toSet()
+        return requested.filter { it.lowercase() !in acceptedLower }
     }
 
     internal fun mailConfig(
@@ -246,6 +268,7 @@ class EmailNotificationService(
             username = credential.username
             this.password = password
             authMethods = "LOGIN PLAIN"
+            isAllowRcptErrors = true
         }
     }
 }
