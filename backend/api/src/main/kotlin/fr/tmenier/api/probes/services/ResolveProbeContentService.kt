@@ -23,6 +23,7 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolTcpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolWebSocketUpgradeRequest
 import fr.tmenier.core.probes.checks.mqtt.MqttUrl
 import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.mappers.ProbeContentMapper
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.SftpAuthMethod
 import fr.tmenier.databases.probes.model.SnmpAuthProtocol
@@ -44,20 +45,23 @@ class ResolveProbeContentService(
     ): ProbeContent =
         when (request) {
             is ValidProbeProtocolHttpRequest ->
-                ProbeContent.Http(
-                    url = request.url,
-                    notificationCertified = request.notificationCertificate,
-                    ignoreCertificateErrors = request.ignoreCertificateErrors,
-                    httpCodeAllowed = request.httpCodeAllowed,
-                    method = request.method,
-                    headers = request.headers,
-                    body = request.body,
-                    authentication = request.authentication,
-                    assertions = request.assertions,
-                    followRedirects = request.followRedirects,
-                    maxLatencyMs = request.maxLatencyMs,
-                    tlsExpiryWarningDays = request.tlsExpiryWarningDays,
-                    steps = request.steps,
+                ProbeContentMapper.encryptSecrets(
+                    ProbeContent.Http(
+                        url = request.url,
+                        notificationCertified = request.notificationCertificate,
+                        ignoreCertificateErrors = request.ignoreCertificateErrors,
+                        httpCodeAllowed = request.httpCodeAllowed,
+                        method = request.method,
+                        headers = request.headers,
+                        body = request.body,
+                        authentication = request.authentication,
+                        assertions = request.assertions,
+                        followRedirects = request.followRedirects,
+                        maxLatencyMs = request.maxLatencyMs,
+                        tlsExpiryWarningDays = request.tlsExpiryWarningDays,
+                        steps = request.steps,
+                    ),
+                    ::encryptSecret,
                 )
 
             is ValidProbeProtocolWebSocketUpgradeRequest ->
@@ -378,6 +382,10 @@ class ResolveProbeContentService(
             requiredMessage = "MQTT password is required",
         ).encrypted
     }
+
+    private fun encryptSecret(value: String): String =
+        runCatching { encryptionService.ensureEncrypted(value) }
+            .getOrElse { throw BadRequestException("A secret was encrypted with an unknown key, type it again") }
 
     private fun resolveEncryptedValue(
         incoming: String?,

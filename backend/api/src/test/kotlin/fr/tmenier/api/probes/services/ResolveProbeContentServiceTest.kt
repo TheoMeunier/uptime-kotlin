@@ -5,6 +5,7 @@ import fr.tmenier.api.probes.requests.OnCreate
 import fr.tmenier.api.probes.requests.OnUpdate
 import fr.tmenier.api.probes.requests.ValidProbeProtocolDockerContainerRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolDockerServiceRequest
+import fr.tmenier.api.probes.requests.ValidProbeProtocolHttpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolMongoDbRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolMqttRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolMySqlRequest
@@ -19,6 +20,7 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolSqlServerRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolTcpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolWebSocketUpgradeRequest
 import fr.tmenier.databases.probes.dtos.ProbeDTO
+import fr.tmenier.databases.probes.model.HttpAuthenticationType
 import fr.tmenier.databases.probes.model.ProbeContent
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeProtocol
@@ -873,6 +875,84 @@ class ResolveProbeContentServiceTest {
         createdAt = Instant.now(),
         updatedAt = Instant.now(),
     )
+
+    private fun httpRequest(
+        headers: Map<String, String> = mapOf("Authorization" to "Bearer abc", "Accept" to "application/json"),
+        body: String? = "{\"query\":\"secret\"}",
+        authentication: ProbeContent.HttpAuthentication? =
+            ProbeContent.HttpAuthentication(HttpAuthenticationType.BASIC, username = "monitor", password = "p4ss"),
+        steps: List<ProbeContent.HttpStep> = emptyList(),
+    ) = ValidProbeProtocolHttpRequest(
+        url = "https://example.com/health?x=1",
+        notificationCertificate = false,
+        ignoreCertificateErrors = false,
+        headers = headers,
+        body = body,
+        authentication = authentication,
+        steps = steps,
+    )
+
+    private fun assertEncrypted(
+        expected: String,
+        stored: String?,
+    ) {
+        assertTrue(encryptionService.isEncryptedWithCurrentKey(stored!!), stored)
+        assertEquals(expected, encryptionService.decrypt(stored))
+    }
+
+    @Test
+    fun `encrypts the header values and credentials of an HTTP monitor but not its body`() {
+        val content = service.resolve(httpRequest()) as ProbeContent.Http
+
+        assertEquals(setOf("Authorization", "Accept"), content.headers.keys)
+        assertEncrypted("Bearer abc", content.headers["Authorization"])
+        assertEncrypted("application/json", content.headers["Accept"])
+        assertEquals("{\"query\":\"secret\"}", content.body)
+        assertEncrypted("p4ss", content.authentication?.password)
+        assertEquals("monitor", content.authentication?.username)
+        assertEquals("https://example.com/health?x=1", content.url)
+    }
+
+    @Test
+    fun `encrypts the secrets of each HTTP step`() {
+        val step =
+            ProbeContent.HttpStep(
+                name = "login",
+                url = "https://example.com/login",
+                headers = mapOf("X-Api-Key" to "key"),
+                body = "user=me",
+                authentication = ProbeContent.HttpAuthentication(HttpAuthenticationType.BEARER, token = "tok"),
+            )
+
+        val content = service.resolve(httpRequest(steps = listOf(step))) as ProbeContent.Http
+
+        val stored = content.steps.single()
+        assertEncrypted("key", stored.headers["X-Api-Key"])
+        assertEquals("user=me", stored.body)
+        assertEncrypted("tok", stored.authentication?.token)
+        assertEquals("https://example.com/login", stored.url)
+    }
+
+    @Test
+    fun `keeps HTTP secrets already encrypted with the current key and leaves empty values alone`() {
+        val header = encryptionService.encrypt("Bearer abc")
+
+        val content =
+            service.resolve(httpRequest(headers = mapOf("Authorization" to header, "X-Empty" to ""), body = null, authentication = null))
+                as ProbeContent.Http
+
+        assertEquals(header, content.headers["Authorization"])
+        assertEquals("", content.headers["X-Empty"])
+        assertNull(content.body)
+        assertNull(content.authentication)
+    }
+
+    @Test
+    fun `refuses an HTTP secret encrypted with an unknown key`() {
+        val foreign = EncryptionService("another-master-key-of-at-least-32-bytes").encrypt("Bearer abc")
+
+        assertThrows<BadRequestException> { service.resolve(httpRequest(headers = mapOf("Authorization" to foreign))) }
+    }
 
     private companion object {
         const val PRIVATE_KEY = "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----"

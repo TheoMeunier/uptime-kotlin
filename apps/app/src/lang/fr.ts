@@ -1197,7 +1197,7 @@ const fr: typeof en = {
 			plain_label: 'Secrets en clair',
 			secrets: {
 				encrypted:
-					'Mots de passe, jetons et chaînes de connexion restent chiffrés avec la clé maître : le fichier ne se restaure que sur une instance qui a la même ENCRYPTION_MASTER_KEY. Les URLs de webhook, ainsi que les en-têtes, corps de requête et identifiants des sondes HTTP, restent en clair dans le fichier.',
+					'Mots de passe, jetons et chaînes de connexion restent chiffrés avec la clé maître : le fichier ne se restaure que sur une instance qui a la même ENCRYPTION_MASTER_KEY. Cela vaut aussi pour les en-têtes et les identifiants (mot de passe, jeton) des sondes HTTP. Les URLs de webhook, le corps des requêtes HTTP et le nom d’utilisateur Basic restent en clair.',
 				plain:
 					'Les secrets sont écrits en clair : le fichier fonctionne sur n’importe quelle instance, mais quiconque le lit obtient tous les mots de passe et jetons. Conservez-le comme un mot de passe.',
 			},

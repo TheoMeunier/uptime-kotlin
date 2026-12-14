@@ -89,6 +89,14 @@ class EncryptionService
             value.startsWith(PREFIX_V2) &&
                 runCatching { decryptWith(secretKey, value.removePrefix(PREFIX_V2)) }.isSuccess
 
+        fun ensureEncrypted(value: String): String =
+            when {
+                value.isEmpty() -> value
+                isEncryptedWithCurrentKey(value) -> value
+                hasEncryptionMarker(value) -> encrypt(decrypt(value))
+                else -> encrypt(value)
+            }
+
         fun reEncrypt(value: String): String? {
             require(hasEncryptionMarker(value)) { "Not an encrypted value" }
             if (isEncryptedWithCurrentKey(value)) return null

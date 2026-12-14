@@ -1200,7 +1200,7 @@ const de: typeof en = {
 			plain_label: 'Geheimnisse im Klartext',
 			secrets: {
 				encrypted:
-					'Passwörter, Tokens und Verbindungszeichenfolgen bleiben mit dem Hauptschlüssel verschlüsselt: Die Datei lässt sich nur auf einer Instanz mit demselben ENCRYPTION_MASTER_KEY wiederherstellen.',
+					'Passwörter, Tokens und Verbindungszeichenfolgen bleiben mit dem Hauptschlüssel verschlüsselt: Die Datei lässt sich nur auf einer Instanz mit demselben ENCRYPTION_MASTER_KEY wiederherstellen. Das gilt auch für Header und Zugangsdaten (Passwort, Token) von HTTP-Monitoren. Webhook-URLs, HTTP-Anfragekörper und der Basic-Benutzername bleiben im Klartext.',
 				plain:
 					'Geheimnisse werden im Klartext geschrieben: Die Datei funktioniert auf jeder Instanz, aber wer sie liest, erhält alle Passwörter und Tokens. Bewahren Sie sie wie ein Passwort auf.',
 			},
