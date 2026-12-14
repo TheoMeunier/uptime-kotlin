@@ -40,4 +40,7 @@ class RefreshTokenEntity : PanacheEntityBase {
 
     @Column(name = "ip_address", length = 45)
     var ipAddress: String? = null
+
+    @Column(name = "password_confirmed_at")
+    var passwordConfirmedAt: Instant? = null
 }

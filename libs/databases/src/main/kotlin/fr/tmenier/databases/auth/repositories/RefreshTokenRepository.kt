@@ -71,6 +71,17 @@ class RefreshTokenRepository : PanacheRepositoryBase<RefreshTokenEntity, UUID> {
             currentTokenHash,
         ) > 0
 
+    fun confirmPassword(
+        id: UUID,
+        userId: UUID,
+        now: Instant,
+    ): Boolean = update("passwordConfirmedAt = ?1 where id = ?2 and user.id = ?3", now, id, userId) > 0
+
+    fun passwordConfirmedAt(
+        id: UUID,
+        userId: UUID,
+    ): Instant? = find("id = ?1 and user.id = ?2", id, userId).firstResult()?.passwordConfirmedAt
+
     fun revokeByTokenHash(tokenHash: String): Boolean = delete("refreshTokenHash = ?1", tokenHash) > 0
 
     fun revokeByIdForUser(

@@ -1,0 +1,12 @@
+package fr.tmenier.api.auth.requests
+
+import io.quarkus.runtime.annotations.RegisterForReflection
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Size
+
+@RegisterForReflection
+data class ConfirmPasswordRequest(
+    @field:NotBlank(message = "Current password is required")
+    @field:Size(max = 72, message = "Current password must be at most 72 characters long")
+    val password: String,
+)

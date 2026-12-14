@@ -1358,6 +1358,14 @@ const fr: typeof en = {
 			description: 'Vous voyez tout ; demandez à un admin pour toute modification.',
 		},
 	},
+	password_confirmation: {
+		title: 'Confirmer votre mot de passe',
+		description:
+			'Cette action est sensible : saisissez votre mot de passe pour continuer. Il ne sera plus demandé pendant 15 minutes sur cet appareil.',
+		confirm: 'Confirmer',
+		confirming: 'Vérification…',
+		required: 'Confirmez votre mot de passe pour continuer.',
+	},
 	two_factor: {
 		tab: 'Authentification 2FA',
 		title: 'Double authentification',
