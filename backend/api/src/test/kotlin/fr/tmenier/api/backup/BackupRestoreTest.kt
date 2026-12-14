@@ -30,8 +30,13 @@ class BackupRestoreTest {
 
     private val prefix = "it-backup-${UUID.randomUUID().toString().take(8)}"
 
+    private val createdUsers = mutableListOf<UUID>()
+
     @AfterEach
-    fun cleanUp() = fixtures.deleteByPrefix(prefix)
+    fun cleanUp() {
+        fixtures.deleteByPrefix(prefix)
+        createdUsers.forEach(users::delete)
+    }
 
     @Test
     fun `a dry run reports what would be created and writes nothing`() {
@@ -79,7 +84,7 @@ class BackupRestoreTest {
         restore(file(), dryRun = false)
 
         val encrypted = download("encrypted").getString("notifications.find { it.name == '$prefix channel' }.app_token")
-        val plain = download("plain").getString("notifications.find { it.name == '$prefix channel' }.app_token")
+        val plain = downloadPlain().getString("notifications.find { it.name == '$prefix channel' }.app_token")
 
         assertTrue(encrypted.startsWith("enc:v2:"), encrypted)
         assertEquals("gotify-secret-token", plain)
@@ -102,10 +107,20 @@ class BackupRestoreTest {
     }
 
     @Test
+    fun `a plain-text backup is no longer served by the generic endpoint`() {
+        admin()
+            .queryParam("secrets", "plain")
+            .get("/api/backup")
+            .then()
+            .statusCode(400)
+    }
+
+    @Test
     fun `a viewer can neither back up nor restore`() {
         val viewer = given().auth().oauth2(users.token(UserRole.VIEWER))
 
         viewer.get("/api/backup").then().statusCode(403)
+        viewer.get("/api/backup/plain").then().statusCode(403)
         viewer
             .contentType(ContentType.JSON)
             .body(file())
@@ -192,7 +207,43 @@ class BackupRestoreTest {
             .extract()
             .jsonPath()
 
+    private fun downloadPlain(): JsonPath {
+        val admin = users.user(UserRole.ADMIN, PASSWORD).also { createdUsers += it.id }
+        val token =
+            given()
+                .contentType(ContentType.JSON)
+                .body(mapOf("email" to admin.email, "password" to PASSWORD))
+                .post("/api/auth/login")
+                .then()
+                .statusCode(200)
+                .extract()
+                .path<String>("token")
+
+        given()
+            .auth()
+            .oauth2(token)
+            .contentType(ContentType.JSON)
+            .body(mapOf("password" to PASSWORD))
+            .post("/api/auth/confirm-password")
+            .then()
+            .statusCode(204)
+
+        return given()
+            .auth()
+            .oauth2(token)
+            .get("/api/backup/plain")
+            .then()
+            .statusCode(200)
+            .header("Cache-Control", "no-store")
+            .extract()
+            .jsonPath()
+    }
+
     private fun admin(): RequestSpecification = given().auth().oauth2(users.token())
+
+    private companion object {
+        const val PASSWORD = "correct horse battery staple"
+    }
 }
 
 @ApplicationScoped

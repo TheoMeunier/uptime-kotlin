@@ -1361,6 +1361,14 @@ const de: typeof en = {
 			description: 'Sie sehen alles; für Änderungen wenden Sie sich an einen Admin.',
 		},
 	},
+	password_confirmation: {
+		title: 'Passwort bestätigen',
+		description:
+			'Dies ist eine sensible Aktion: Geben Sie Ihr Passwort ein, um fortzufahren. Auf diesem Gerät wird es 15 Minuten lang nicht erneut abgefragt.',
+		confirm: 'Bestätigen',
+		confirming: 'Wird geprüft…',
+		required: 'Bestätigen Sie Ihr Passwort, um fortzufahren.',
+	},
 	two_factor: {
 		tab: '2FA',
 		title: 'Zwei-Faktor-Authentifizierung',

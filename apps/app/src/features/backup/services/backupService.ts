@@ -17,7 +17,8 @@ export type RestoreBackupParams = {
 
 const backupService = {
 	async downloadBackup(secrets: SecretsMode) {
-		const response = await api.get('backup', { searchParams: { secrets } });
+		const response =
+			secrets === 'plain' ? await api.get('backup/plain') : await api.get('backup', { searchParams: { secrets } });
 		const blob = await response.blob();
 		const fileName = getFileNameFromContentDisposition(response.headers.get('Content-Disposition'));
 

@@ -14,6 +14,8 @@ import LoaderPage from '@/features/setup/components/loader-page.tsx';
 import StatusBoardFallback from '@/features/status-pages/components/board/status-board-fallback.tsx';
 import { toast } from 'sonner';
 import { getApiErrorMessage } from '@/api/api-error.ts';
+import { PasswordConfirmationCancelledError } from '@/features/auth/lib/password-confirmation.ts';
+import PasswordConfirmationDialogue from '@/features/auth/components/password-confirmation-dialogue.tsx';
 import { Toaster } from '@/components/atoms/sonner.tsx';
 import { ThemeProvider } from 'next-themes';
 import AppErrorBoundary from '@/components/molecules/app-error-boundary.tsx';
@@ -54,12 +56,13 @@ const queryClient = new QueryClient({
 	},
 	queryCache: new QueryCache({
 		onError: (error, query) => {
-			if (query.meta?.silentError === true) return;
+			if (query.meta?.silentError === true || error instanceof PasswordConfirmationCancelledError) return;
 			toast.error(getApiErrorMessage(error));
 		},
 	}),
 	mutationCache: new MutationCache({
 		onError: (error) => {
+			if (error instanceof PasswordConfirmationCancelledError) return;
 			toast.error(getApiErrorMessage(error));
 		},
 	}),
@@ -146,6 +149,7 @@ void resolveCustomDomainSlug().then((customDomainSlug) => {
 								<Suspense fallback={<LoaderPage />}>
 									<RouterProvider router={router} />
 								</Suspense>
+								<PasswordConfirmationDialogue />
 								<Toaster />
 							</SetupProvider>
 						)}

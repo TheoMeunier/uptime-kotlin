@@ -1336,6 +1336,14 @@ const en = {
 			description: 'You see everything; ask an admin to make changes.',
 		},
 	},
+	password_confirmation: {
+		title: 'Confirm your password',
+		description:
+			'This is a sensitive action: enter your password to continue. You won’t be asked again for 15 minutes on this device.',
+		confirm: 'Confirm',
+		confirming: 'Checking…',
+		required: 'Confirm your password to continue.',
+	},
 	two_factor: {
 		tab: 'Two-factor auth',
 		title: 'Two-factor authentication',

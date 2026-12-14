@@ -1351,6 +1351,14 @@ const es: typeof en = {
 			description: 'Lo ves todo; para cualquier cambio, pídeselo a un admin.',
 		},
 	},
+	password_confirmation: {
+		title: 'Confirme su contraseña',
+		description:
+			'Esta es una acción sensible: introduzca su contraseña para continuar. No se le volverá a pedir durante 15 minutos en este dispositivo.',
+		confirm: 'Confirmar',
+		confirming: 'Comprobando…',
+		required: 'Confirme su contraseña para continuar.',
+	},
 	two_factor: {
 		tab: 'Autenticación 2FA',
 		title: 'Autenticación en dos pasos',
