@@ -23,6 +23,7 @@ import jakarta.transaction.Transactional
 data class ReEncryptionReport(
     val reEncrypted: Int,
     val unreadable: List<String>,
+    val encryptedPlain: Int = 0,
 )
 
 @ApplicationScoped
@@ -34,11 +35,13 @@ class SecretReEncryptionService(
     private val userRepository: UserRepository,
     private val advisoryLockRepository: AdvisoryLockRepository,
     private val objectMapper: ObjectMapper,
+    private val plainSecretEncryption: PlainSecretEncryption,
 ) {
     @Transactional
     fun reEncryptAll(): ReEncryptionReport? {
         if (!advisoryLockRepository.tryLock(AdvisoryLockRepository.SECRET_RE_ENCRYPTION)) return null
 
+        val encryptedPlain = plainSecretEncryption.encryptAll()
         var reEncrypted = 0
         val unreadable = mutableListOf<String>()
 
@@ -67,7 +70,7 @@ class SecretReEncryptionService(
             if (replacement != null && userRepository.replaceTotpSecret(userId, stored, replacement)) reEncrypted++
         }
 
-        return ReEncryptionReport(reEncrypted = reEncrypted, unreadable = unreadable)
+        return ReEncryptionReport(reEncrypted = reEncrypted, unreadable = unreadable, encryptedPlain = encryptedPlain)
     }
 
     private fun reEncryptValues(
@@ -132,6 +135,11 @@ class SecretReEncryptionStartup(
                 return
             } ?: return
 
+        if (report.encryptedPlain > 0) {
+            logger.info {
+                "Encrypted ${report.encryptedPlain} HTTP monitor header value(s) and credential(s) that were stored in plain text"
+            }
+        }
         if (report.reEncrypted > 0) {
             logger.info { "Re-encrypted ${report.reEncrypted} stored secret(s) with ENCRYPTION_MASTER_KEY" }
         }

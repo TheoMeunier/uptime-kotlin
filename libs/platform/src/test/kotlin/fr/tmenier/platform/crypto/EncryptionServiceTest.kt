@@ -93,6 +93,19 @@ class EncryptionServiceTest {
     }
 
     @Test
+    fun `ensureEncrypted encrypts plain text, keeps current values and upgrades older ones`() {
+        val rotated = EncryptionService(NEW_MASTER_KEY, Optional.of(MASTER_KEY), Optional.of(listOf(MASTER_KEY)))
+        val current = rotated.encrypt("token")
+
+        assertEquals("token", rotated.decrypt(rotated.ensureEncrypted("token")))
+        assertEquals(current, rotated.ensureEncrypted(current))
+        val upgraded = rotated.ensureEncrypted(service.encrypt("token"))
+        assertTrue(rotated.isEncryptedWithCurrentKey(upgraded))
+        assertEquals("token", rotated.decrypt(upgraded))
+        assertEquals("", rotated.ensureEncrypted(""))
+    }
+
+    @Test
     fun `fails clearly when no configured key decrypts a v2 value`() {
         val rotated = EncryptionService(NEW_MASTER_KEY)
 

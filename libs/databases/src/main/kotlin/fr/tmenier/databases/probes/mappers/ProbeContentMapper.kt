@@ -101,6 +101,26 @@ object ProbeContentMapper {
             -> content
         }
 
+    fun encryptSecrets(
+        content: ProbeContent,
+        encrypt: (String) -> String,
+    ): ProbeContent =
+        when (content) {
+            is ProbeContent.Http ->
+                content.copy(
+                    headers = content.headers.mapValues { (_, value) -> encrypt(value) },
+                    authentication = content.authentication?.let { mapAuthentication(it, encrypt) },
+                    steps =
+                        content.steps.map { step ->
+                            step.copy(
+                                headers = step.headers.mapValues { (_, value) -> encrypt(value) },
+                                authentication = step.authentication?.let { mapAuthentication(it, encrypt) },
+                            )
+                        },
+                )
+            else -> content
+        }
+
     private fun mapHttpSecrets(
         content: ProbeContent.Http,
         transform: (String) -> String,

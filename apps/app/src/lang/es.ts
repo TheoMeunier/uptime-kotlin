@@ -1190,7 +1190,7 @@ const es: typeof en = {
 			plain_label: 'Secretos en texto plano',
 			secrets: {
 				encrypted:
-					'Las contraseñas, tokens y cadenas de conexión siguen cifrados con la clave maestra: el archivo solo se puede restaurar en una instancia con la misma ENCRYPTION_MASTER_KEY.',
+					'Las contraseñas, tokens y cadenas de conexión siguen cifrados con la clave maestra: el archivo solo se puede restaurar en una instancia con la misma ENCRYPTION_MASTER_KEY. Lo mismo ocurre con las cabeceras y credenciales (contraseña, token) de los monitores HTTP. Las URLs de webhook, los cuerpos de petición HTTP y el usuario Basic quedan en texto plano.',
 				plain:
 					'Los secretos se escriben en claro: el archivo funciona en cualquier instancia, pero quien lo lea obtiene todas las contraseñas y tokens. Guárdelo como una contraseña.',
 			},

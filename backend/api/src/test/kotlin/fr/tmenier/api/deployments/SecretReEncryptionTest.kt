@@ -1,6 +1,9 @@
 package fr.tmenier.api.deployments
 
+import com.fasterxml.jackson.databind.ObjectMapper
 import fr.tmenier.api.encryption.SecretReEncryptionService
+import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.platform.crypto.EncryptionService
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
@@ -12,6 +15,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
 import java.util.UUID
 
 class KeyRotationProfile :
@@ -35,11 +39,52 @@ class SecretReEncryptionTest {
     @Inject
     lateinit var fixtures: NotificationChannelFixtures
 
+    @Inject
+    lateinit var plainFixtures: PlainSecretFixtures
+
     private val created = mutableListOf<UUID>()
+    private val createdProbes = mutableListOf<UUID>()
 
     @AfterEach
     fun cleanUp() {
         created.forEach(fixtures::delete)
+        createdProbes.forEach(plainFixtures::deleteProbe)
+    }
+
+    private fun assertEncrypted(
+        expected: String,
+        stored: String?,
+    ) {
+        assertTrue(encryptionService.isEncryptedWithCurrentKey(stored!!), stored)
+        assertEquals(expected, encryptionService.decrypt(stored))
+    }
+
+    @Test
+    fun `HTTP monitor headers and credentials stored in plain text are encrypted once`() {
+        val probe =
+            plainFixtures
+                .createHttpProbe(
+                    """{"url":"https://example.com/health","headers":{"Authorization":"Bearer abc"},"body":"payload",""" +
+                        """"authentication":{"type":"BASIC","username":"monitor","password":"p4ss"},""" +
+                        """"steps":[{"name":"login","url":"https://example.com/login","headers":{"X-Api-Key":"key"},""" +
+                        """"authentication":{"type":"BEARER","token":"tok"}}]}""",
+                ).also(createdProbes::add)
+
+        val report = service.reEncryptAll()!!
+
+        assertTrue(report.encryptedPlain >= 4, report.toString())
+        assertEncrypted("Bearer abc", plainFixtures.probeField(probe, "headers", "Authorization"))
+        assertEquals("payload", plainFixtures.probeField(probe, "body"))
+        assertEncrypted("p4ss", plainFixtures.probeField(probe, "authentication", "password"))
+        assertEquals("monitor", plainFixtures.probeField(probe, "authentication", "username"))
+        assertEquals("https://example.com/health", plainFixtures.probeField(probe, "url"))
+        assertEncrypted("key", plainFixtures.probeField(probe, "steps", "0", "headers", "X-Api-Key"))
+        assertEncrypted("tok", plainFixtures.probeField(probe, "steps", "0", "authentication", "token"))
+
+        val storedHeader = plainFixtures.probeField(probe, "headers", "Authorization")
+        service.reEncryptAll()
+
+        assertEquals(storedHeader, plainFixtures.probeField(probe, "headers", "Authorization"))
     }
 
     @Test
@@ -101,5 +146,56 @@ class NotificationChannelFixtures {
     @Transactional
     fun delete(id: UUID) {
         em.createNativeQuery("DELETE FROM notifications_channels WHERE id = :id").setParameter("id", id).executeUpdate()
+    }
+}
+
+@ApplicationScoped
+class PlainSecretFixtures {
+    @Inject
+    lateinit var em: EntityManager
+
+    @Inject
+    lateinit var objectMapper: ObjectMapper
+
+    @Transactional
+    fun createHttpProbe(content: String): UUID {
+        val probe =
+            ProbeEntity().apply {
+                id = UUID.randomUUID()
+                name = "it-plain-secrets-$id"
+                interval = 3_600
+                timeout = 5
+                retry = 0
+                intervalRetry = 60
+                enabled = false
+                protocol = ProbeProtocol.HTTP
+                this.content = objectMapper.readTree(content)
+                regionsOrder = objectMapper.valueToTree(emptyList<String>())
+                nextCheckAt = Instant.now()
+            }
+        em.persist(probe)
+        return probe.id
+    }
+
+    @Transactional
+    fun probeField(
+        id: UUID,
+        vararg path: String,
+    ): String? = field("probes", id, path)
+
+    private fun field(
+        table: String,
+        id: UUID,
+        path: Array<out String>,
+    ): String? =
+        em
+            .createNativeQuery("SELECT content #>> CAST(:path AS text[]) FROM $table WHERE id = :id")
+            .setParameter("path", path.joinToString(",", "{", "}"))
+            .setParameter("id", id)
+            .singleResult as String?
+
+    @Transactional
+    fun deleteProbe(id: UUID) {
+        em.createNativeQuery("DELETE FROM probes WHERE id = :id").setParameter("id", id).executeUpdate()
     }
 }
