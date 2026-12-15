@@ -1173,6 +1173,12 @@ const de: typeof en = {
 			minutes_other: 'Vor {{count}} Min. aktualisiert',
 		},
 		sidebar: {
+			groups: {
+				monitoring: 'Überwachung',
+				configuration: 'Konfiguration',
+			},
+			ongoing_incidents_one: '{{count}} laufender Vorfall',
+			ongoing_incidents_other: '{{count}} laufende Vorfälle',
 			monitors: 'Monitore',
 			search: {
 				placeholder: 'Monitore filtern',

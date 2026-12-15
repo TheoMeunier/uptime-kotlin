@@ -1163,6 +1163,12 @@ const es: typeof en = {
 			minutes_other: 'Actualizado hace {{count}} min',
 		},
 		sidebar: {
+			groups: {
+				monitoring: 'Supervisión',
+				configuration: 'Configuración',
+			},
+			ongoing_incidents_one: '{{count}} incidente en curso',
+			ongoing_incidents_other: '{{count}} incidentes en curso',
 			monitors: 'Monitores',
 			search: {
 				placeholder: 'Filtrar monitores',

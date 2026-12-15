@@ -2,7 +2,8 @@ import {
 	Sidebar,
 	SidebarContent,
 	SidebarFooter,
-	SidebarGroupContent,
+	SidebarGroup,
+	SidebarGroupLabel,
 	SidebarHeader,
 	SidebarInset,
 	SidebarMenu,
@@ -11,8 +12,8 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from '@/components/atoms/sidebar.tsx';
-import { Button } from '@/components/atoms/button.tsx';
 import { Activity, Bell, BookOpen, Home, Megaphone, Plus, Siren, Wrench } from 'lucide-react';
+import { Button } from '@/components/atoms/button.tsx';
 import { Link, Outlet, useLocation } from 'react-router';
 import { Suspense, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -36,6 +37,7 @@ import { DemoBanner } from '@/features/demo/slots.ts';
 import { usePermissions } from '@/features/auth/lib/role.ts';
 import { DOCUMENTATION_URL } from '@/lib/links.ts';
 import ReadOnlyBanner from '@/features/users/components/read-only-banner.tsx';
+import { useOngoingIncidents } from '@/features/incidents/hooks/useIncidents.ts';
 
 export default function Layout() {
 	const { t } = useTranslation();
@@ -55,6 +57,8 @@ export default function Layout() {
 		refetchIntervalInBackground: true,
 	});
 
+	const ongoingIncidents = useOngoingIncidents().data?.total ?? 0;
+
 	const attention = useMemo(() => summarizeAttention(data?.map((probe: ProbeListItem) => probe.status)), [data]);
 	const page = currentPageLabel(
 		buildCrumbs(pathname, (id) => {
@@ -72,54 +76,86 @@ export default function Layout() {
 				<SidebarHeader>
 					<Link to="/dashboard" className="flex items-center gap-2 px-2 py-1.5">
 						<img src="/img/logo-ui.png" alt="" className="size-6 shrink-0" />
-						<span className="text-sm font-semibold tracking-tight">Uptime Kotlin</span>
+						<span className="text-xl leading-none font-semibold tracking-tight">Uptime Kotlin</span>
 					</Link>
 				</SidebarHeader>
 
 				<SidebarContent className="flex min-h-0 flex-col gap-4 overflow-hidden p-2">
-					<SidebarGroupContent className="shrink-0">
-						{can('probes.create') && (
-							<Button asChild className="mb-6 flex w-full items-center gap-2 p-3 font-medium" data-tour="new-monitor">
-								<Link to={'/monitors/new'}>
-									<Plus size={18} /> {t('layout.sidebar.new_monitor')}
-								</Link>
-							</Button>
-						)}
-						<SidebarMenuItem className="space-y-2">
-							<SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard')} data-tour="dashboard">
-								<Link to={'/dashboard'}>
-									<Home size={18} /> {t('layout.sidebar.dashboard')}
-								</Link>
-							</SidebarMenuButton>
-							<SidebarMenuButton asChild isActive={pathname.startsWith('/incidents')} data-tour="incidents">
-								<Link to={'/incidents'}>
-									<Siren size={18} /> {t('layout.sidebar.incidents')}
-								</Link>
-							</SidebarMenuButton>
-							<SidebarMenuButton asChild isActive={pathname.startsWith('/maintenances')} data-tour="maintenances">
-								<Link to={'/maintenances'}>
-									<Wrench size={18} /> {t('layout.sidebar.maintenances')}
-								</Link>
-							</SidebarMenuButton>
-							<SidebarMenuButton asChild isActive={pathname.startsWith('/status-pages')} data-tour="status-page">
-								<Link to={'/status-pages'}>
-									<Activity size={18} /> {t('layout.sidebar.status_page')}
-								</Link>
-							</SidebarMenuButton>
-							<SidebarMenuButton asChild isActive={pathname.startsWith('/announcements')} data-tour="announcements">
-								<Link to={'/announcements'}>
-									<Megaphone size={18} /> {t('layout.sidebar.announcements')}
-								</Link>
-							</SidebarMenuButton>
-							{can('notifications.manage') && (
-								<SidebarMenuButton asChild isActive={pathname.startsWith('/notifications')} data-tour="notifications">
-									<Link to={'/notifications'}>
-										<Bell size={18} /> {t('layout.sidebar.notifications')}
+					{can('probes.create') && (
+						<Button asChild className="flex w-full items-center gap-2 p-3 font-medium" data-tour="new-monitor">
+							<Link to={'/monitors/new'}>
+								<Plus size={18} /> {t('layout.sidebar.new_monitor')}
+							</Link>
+						</Button>
+					)}
+					<SidebarGroup className="shrink-0 p-0">
+						<SidebarGroupLabel className="text-muted-foreground px-2 py-1 text-xs font-semibold">
+							{t('layout.sidebar.groups.monitoring')}
+						</SidebarGroupLabel>
+						<SidebarMenu>
+							<SidebarMenuItem>
+								<SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard')} data-tour="dashboard">
+									<Link to={'/dashboard'}>
+										<Home size={18} /> {t('layout.sidebar.dashboard')}
 									</Link>
 								</SidebarMenuButton>
+							</SidebarMenuItem>
+							<SidebarMenuItem>
+								<SidebarMenuButton asChild isActive={pathname.startsWith('/incidents')} data-tour="incidents">
+									<Link to={'/incidents'}>
+										<Siren size={18} /> {t('layout.sidebar.incidents')}
+										{ongoingIncidents > 0 && (
+											<span className="bg-status-down ml-auto flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold text-white tabular-nums">
+												{ongoingIncidents}
+												<span className="sr-only">
+													{' '}
+													{t('layout.sidebar.ongoing_incidents', { count: ongoingIncidents })}
+												</span>
+											</span>
+										)}
+									</Link>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+						</SidebarMenu>
+					</SidebarGroup>
+
+					<SidebarGroup className="shrink-0 p-0">
+						<SidebarGroupLabel className="text-muted-foreground px-2 py-1 text-xs font-semibold">
+							{t('layout.sidebar.groups.configuration')}
+						</SidebarGroupLabel>
+						<SidebarMenu>
+							<SidebarMenuItem>
+								<SidebarMenuButton asChild isActive={pathname.startsWith('/maintenances')} data-tour="maintenances">
+									<Link to={'/maintenances'}>
+										<Wrench size={18} /> {t('layout.sidebar.maintenances')}
+									</Link>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+							<SidebarMenuItem>
+								<SidebarMenuButton asChild isActive={pathname.startsWith('/status-pages')} data-tour="status-page">
+									<Link to={'/status-pages'}>
+										<Activity size={18} /> {t('layout.sidebar.status_page')}
+									</Link>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+							<SidebarMenuItem>
+								<SidebarMenuButton asChild isActive={pathname.startsWith('/announcements')} data-tour="announcements">
+									<Link to={'/announcements'}>
+										<Megaphone size={18} /> {t('layout.sidebar.announcements')}
+									</Link>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+							{can('notifications.manage') && (
+								<SidebarMenuItem>
+									<SidebarMenuButton asChild isActive={pathname.startsWith('/notifications')} data-tour="notifications">
+										<Link to={'/notifications'}>
+											<Bell size={18} /> {t('layout.sidebar.notifications')}
+										</Link>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
 							)}
-						</SidebarMenuItem>
-					</SidebarGroupContent>
+						</SidebarMenu>
+					</SidebarGroup>
 
 					<SidebarMonitors probes={data} isLoading={isLoading} />
 				</SidebarContent>

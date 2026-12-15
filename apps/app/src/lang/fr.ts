@@ -1170,6 +1170,12 @@ const fr: typeof en = {
 			minutes_other: 'Mis à jour il y a {{count}} min',
 		},
 		sidebar: {
+			groups: {
+				monitoring: 'Supervision',
+				configuration: 'Configuration',
+			},
+			ongoing_incidents_one: '{{count}} incident en cours',
+			ongoing_incidents_other: '{{count}} incidents en cours',
 			monitors: 'Sondes',
 			search: {
 				placeholder: 'Filtrer les sondes',
