@@ -302,6 +302,12 @@ const en = {
 	},
 
 	notifications: {
+		table: {
+			name: 'Name',
+			type: 'Type',
+			created_at: 'Created',
+			actions: 'Actions',
+		},
 		title: {
 			create: 'Create notification',
 			update: 'Update notification',

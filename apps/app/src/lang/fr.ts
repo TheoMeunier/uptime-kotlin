@@ -309,6 +309,12 @@ const fr: typeof en = {
 	},
 
 	notifications: {
+		table: {
+			name: 'Nom',
+			type: 'Type',
+			created_at: 'Créée le',
+			actions: 'Actions',
+		},
 		title: {
 			create: 'Créer une notification',
 			update: 'Modifier la notification',
