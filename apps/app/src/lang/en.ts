@@ -1149,6 +1149,12 @@ const en = {
 			minutes_other: 'Updated {{count}} min ago',
 		},
 		sidebar: {
+			groups: {
+				monitoring: 'Monitoring',
+				configuration: 'Configuration',
+			},
+			ongoing_incidents_one: '{{count}} ongoing incident',
+			ongoing_incidents_other: '{{count}} ongoing incidents',
 			monitors: 'Monitors',
 			search: {
 				placeholder: 'Filter monitors',
