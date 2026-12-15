@@ -24,7 +24,7 @@ export default function StatusPageSettingsCard({ form, isSaving, canSave, showUn
 	const { values, errors, showErrors } = form;
 
 	return (
-		<Card className="lg:sticky lg:top-4">
+		<Card className="lg:sticky lg:top-18">
 			<CardHeader>
 				<CardTitle>{t('status_pages.form.settings')}</CardTitle>
 			</CardHeader>
