@@ -18,9 +18,11 @@ data class BackupDocument(
     val maintenances: List<ObjectNode> = emptyList(),
     val statusPages: List<ObjectNode> = emptyList(),
     val announcements: List<ObjectNode> = emptyList(),
+    val tags: List<ObjectNode> = emptyList(),
 ) {
     fun items(kind: BackupItemKind): List<ObjectNode> =
         when (kind) {
+            BackupItemKind.TAG -> tags
             BackupItemKind.NOTIFICATION -> notifications
             BackupItemKind.PROBE -> probes
             BackupItemKind.MAINTENANCE -> maintenances
@@ -48,6 +50,7 @@ data class BackupDocument(
             maintenances = items[BackupItemKind.MAINTENANCE].orEmpty(),
             statusPages = items[BackupItemKind.STATUS_PAGE].orEmpty(),
             announcements = items[BackupItemKind.ANNOUNCEMENT].orEmpty(),
+            tags = items[BackupItemKind.TAG].orEmpty(),
         )
     }
 }

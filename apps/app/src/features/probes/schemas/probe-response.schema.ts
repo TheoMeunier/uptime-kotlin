@@ -15,6 +15,7 @@ const ProbeListSidebarSchema = z.array(
 		status: z.enum(ProbeStatusEnum),
 		description: z.string().nullable(),
 		log_retention_days: z.number().nullable().optional(),
+		tag_ids: z.array(z.uuid()).optional().default([]),
 	})
 );
 
@@ -121,6 +122,7 @@ export type ProbeStatusShowResponse = z.infer<typeof ProbeStatusShowSchema>;
 export const GetProbeUpdateResponseSchema = z.object({
 	probe: ProbeResponseSchema,
 	notifications: z.array(z.uuid()),
+	tag_ids: z.array(z.uuid()).optional().default([]),
 });
 
 export type ProbeGetUpdateResponse = z.infer<typeof GetProbeUpdateResponseSchema>;

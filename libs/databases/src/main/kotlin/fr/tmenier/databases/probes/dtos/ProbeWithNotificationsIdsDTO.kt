@@ -7,4 +7,5 @@ import java.util.UUID
 data class ProbeWithNotificationsIdsDTO(
     val probe: ProbeDTO,
     val notifications: List<UUID>,
+    val tagIds: List<UUID> = emptyList(),
 )

@@ -11,6 +11,7 @@ import fr.tmenier.databases.probes.mappers.ProbeMapper
 import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
+import fr.tmenier.databases.tags.repositories.TagRepository
 import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
@@ -22,6 +23,7 @@ class SaveProbeAction(
     private val getProbeContentService: ResolveProbeContentService,
     private val probePushStateRepository: ProbePushStateRepository,
     private val probeLifecycleService: ProbeLifecycleService,
+    private val tagRepository: TagRepository,
 ) {
     @Transactional
     fun execute(
@@ -56,6 +58,7 @@ class SaveProbeAction(
         } else {
             probeRepository.save(dto, payload.notifications)
         }
+        payload.tagIds?.let { tagRepository.assignToProbe(dto.id, it) }
 
         syncPushState(dto, existingProbe)
 

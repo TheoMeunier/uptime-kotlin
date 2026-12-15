@@ -18,6 +18,21 @@ class NotificationRepository : PanacheRepositoryBase<NotificationsChannelEntity,
 
     fun findDefaults(): List<NotificationsChannelEntity> = find("isDefault", true).list()
 
+    fun findForProbe(probeId: UUID): List<NotificationsChannelEntity> =
+        find(
+            """
+            SELECT c FROM NotificationsChannelEntity c
+            WHERE c.id IN (SELECT n.id FROM ProbeEntity p JOIN p.notifications n WHERE p.id = ?1)
+               OR c.id IN (
+                   SELECT tagged.id
+                   FROM NotificationsChannelEntity tagged
+                   JOIN tagged.tags channelTag
+                   WHERE channelTag.id IN (SELECT probeTag.id FROM ProbeEntity q JOIN q.tags probeTag WHERE q.id = ?1)
+               )
+            """.trimIndent(),
+            probeId,
+        ).list()
+
     fun hasDefault(): Boolean = count("isDefault", true) > 0
 
     fun getAll(): List<NotificationsChannelEntity> = findAll().list()

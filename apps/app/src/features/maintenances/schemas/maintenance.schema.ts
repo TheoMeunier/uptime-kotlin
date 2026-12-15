@@ -39,6 +39,7 @@ export const MaintenanceListItemSchema = z.object({
 	active: z.boolean(),
 	is_public: z.boolean(),
 	probe_count: z.number(),
+	tag_ids: z.array(z.uuid()).optional().default([]),
 	current_occurrence: MaintenanceOccurrenceSchema.nullable().optional(),
 	next_occurrence: MaintenanceOccurrenceSchema.nullable().optional(),
 });
@@ -60,6 +61,7 @@ export const MaintenanceDetailSchema = z.object({
 	is_public: z.boolean(),
 	probes: z.array(MaintenanceProbeSchema),
 	probe_ids: z.array(z.uuid()),
+	tag_ids: z.array(z.uuid()).optional().default([]),
 	current_occurrence: MaintenanceOccurrenceSchema.nullable().optional(),
 	next_occurrence: MaintenanceOccurrenceSchema.nullable().optional(),
 	upcoming_occurrences: z.array(MaintenanceOccurrenceSchema).default([]),

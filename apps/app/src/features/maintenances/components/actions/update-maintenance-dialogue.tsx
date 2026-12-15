@@ -27,7 +27,7 @@ export default function UpdateMaintenanceDialogue({ maintenanceId }: { maintenan
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="sm:max-w-2xl">
+			<DialogContent className="flex max-h-[calc(100dvh-3rem)] flex-col sm:max-w-2xl">
 				{isFetching || !data ? (
 					<div className="space-y-4 p-1">
 						<Skeleton className="h-6 w-48" />
@@ -53,6 +53,7 @@ export default function UpdateMaintenanceDialogue({ maintenanceId }: { maintenan
 							active: data.active,
 							is_public: data.is_public,
 							probe_ids: data.probe_ids,
+							tag_ids: data.tag_ids,
 						}}
 					/>
 				)}

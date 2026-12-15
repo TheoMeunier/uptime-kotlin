@@ -23,6 +23,7 @@ import MaintenanceBanner from '@/features/maintenances/components/maintenance-ba
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/atoms/tabs.tsx';
 import ProbeIncidents from '@/features/incidents/components/probe-incidents.tsx';
 import ProbePushUrl from '@/features/probes/components/modules/probe-push-url.tsx';
+import ProbeTags from '@/features/tags/components/probe-tags.tsx';
 import ProbeProtocol from '@/features/probes/enums/probe-enum.ts';
 
 const POLL_MIN_MS = 15_000;
@@ -77,6 +78,7 @@ export function ShowProbe() {
 				<div className="min-w-0">
 					<h1 className="truncate text-2xl font-semibold tracking-tight">{data.probe.name}</h1>
 					<p className="text-muted-foreground mt-1 truncate text-sm">{data.probe.url}</p>
+					<ProbeTags probeId={data.probe.id} />
 				</div>
 
 				<div className="shrink-0">

@@ -13,6 +13,7 @@ import { Input } from '@/components/atoms/input.tsx';
 import { buildNotificationFieldsConfig } from '@/features/notifications/components/config/notification-type.ts';
 import FormFieldNotification from '@/features/notifications/components/forms/form-field-notification.tsx';
 import FormSwitch from '@/components/molecules/forms/form-switch.tsx';
+import TargetSelect from '@/features/tags/components/target-select.tsx';
 import { Button } from '@/components/atoms/button.tsx';
 import type { FieldConfig } from '@/features/notifications/types/notification.type.ts';
 import useNotificationTesting from '@/features/notifications/hooks/useNotificationTesting.ts';
@@ -144,7 +145,7 @@ export default function FormNotification({
 				</DialogTitle>
 			</DialogHeader>
 
-			<div className="-mx-1 mt-4 min-h-0 flex-1 space-y-6 overflow-y-auto px-1 pb-1">
+			<div className="-mx-1 mt-4 min-h-0 flex-1 space-y-4 overflow-y-auto [&_[data-slot=field-description]]:text-xs px-1 pb-1">
 				<div className="grid gap-4 sm:grid-cols-2">
 					<Field>
 						<FieldLabel htmlFor="notification_type">{t('notifications.label.type_notification')}</FieldLabel>
@@ -171,7 +172,7 @@ export default function FormNotification({
 				{notificationType &&
 					fieldSections.map((section, index) =>
 						section.title ? (
-							<section key={section.title} className="space-y-3">
+							<section key={section.title} className="space-y-2.5">
 								<h3 className="text-muted-foreground border-b pb-1 text-xs font-semibold tracking-wide uppercase">
 									{section.title}
 								</h3>
@@ -184,7 +185,7 @@ export default function FormNotification({
 								</div>
 							</section>
 						) : (
-							<FieldGroup key={`fields-${index}`}>
+							<FieldGroup key={`fields-${index}`} className="gap-4">
 								{section.fields.map((field) => (
 									<FormFieldNotification key={field.name} field={field} form={form} />
 								))}
@@ -192,12 +193,19 @@ export default function FormNotification({
 						)
 					)}
 
-				<FieldGroup>
-					<div className="flex items-center space-x-2">
+				<div className="grid items-end gap-4 border-t pt-4 sm:grid-cols-2">
+					<TargetSelect
+						label={t('tags.title.index')}
+						hint={t('tags.form.notification_description')}
+						tagIds={form.watch('tag_ids') ?? []}
+						onChange={(tagIds) => form.setValue('tag_ids', tagIds, { shouldDirty: true })}
+						showCount
+					/>
+					<div className="flex min-h-10 items-center">
 						<FormSwitch form={form} name={'is_default'} label={t('notifications.label.set_as_default')} />
 						<FieldError>{errors.is_default?.message}</FieldError>
 					</div>
-				</FieldGroup>
+				</div>
 			</div>
 
 			<DialogFooter className="mt-4 flex w-full shrink-0 items-center justify-between gap-4 border-t pt-4">

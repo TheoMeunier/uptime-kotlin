@@ -20,6 +20,7 @@ data class MaintenanceWindowDto(
     val isPublic: Boolean,
     val probes: List<ProbeListDTO>,
     val probeIds: List<UUID>,
+    val tagIds: List<UUID>,
     val currentOccurrence: MaintenanceOccurrenceDto? = null,
     val nextOccurrence: MaintenanceOccurrenceDto? = null,
     val upcomingOccurrences: List<MaintenanceOccurrenceDto> = emptyList(),

@@ -17,6 +17,7 @@ export const storeMaintenanceSchema = z
 		active: z.boolean(),
 		is_public: z.boolean(),
 		probe_ids: z.array(z.uuid()),
+		tag_ids: z.array(z.uuid()),
 	})
 	.refine((data) => data.recurrence === 'ONCE' || !data.recurrence_until || data.recurrence_until > data.starts_at, {
 		error: () => i18n.t('validation.recurrence_until_after_start'),
@@ -39,6 +40,7 @@ export default function useMaintenanceForm(defaultValues: Partial<StoreMaintenan
 			active: true,
 			is_public: true,
 			probe_ids: [],
+			tag_ids: [],
 			...defaultValues,
 		},
 	});

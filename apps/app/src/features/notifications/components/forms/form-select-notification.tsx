@@ -2,16 +2,22 @@ import useNotifications from '@/features/notifications/hooks/useNotifications.ts
 import { Controller, type FieldValues, type Path, type UseFormReturn } from 'react-hook-form';
 import { Switch } from '@/components/atoms/switch.tsx';
 import { Label } from '@/components/atoms/label';
+import { Badge } from '@/components/atoms/badge.tsx';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
 
 interface FormSelectNotificationProps<TFieldValues extends FieldValues> {
 	form: UseFormReturn<TFieldValues>;
 	name: Path<TFieldValues>;
+	tagIds?: string[];
 }
+
 export default function FormSelectNotification<TFieldValues extends FieldValues>({
 	form,
 	name = 'notifications' as Path<TFieldValues>,
+	tagIds = [],
 }: FormSelectNotificationProps<TFieldValues>) {
+	const { t } = useTranslation();
 	const { data, isLoading } = useNotifications();
 
 	if (isLoading) return <FormSelectNotificationSkeleton />;
@@ -24,14 +30,16 @@ export default function FormSelectNotification<TFieldValues extends FieldValues>
 					control={form.control}
 					name={name}
 					render={({ field }) => {
-						const isChecked = notification.is_default || field.value?.includes(notification.id) || false;
+						const isTagged = notification.tag_ids.some((id) => tagIds.includes(id));
+						const isForced = notification.is_default || isTagged;
+						const isChecked = isForced || field.value?.includes(notification.id) || false;
 
 						return (
 							<div className="flex items-center gap-4">
 								<Switch
 									id={notification.id}
 									checked={isChecked}
-									disabled={notification.is_default}
+									disabled={isForced}
 									onCheckedChange={(checked) => {
 										const currentValue = field.value || [];
 										if (checked) {
@@ -44,6 +52,11 @@ export default function FormSelectNotification<TFieldValues extends FieldValues>
 								<Label htmlFor={notification.id} className="cursor-pointer">
 									{notification.name}
 								</Label>
+								{isTagged && (
+									<Badge variant="secondary" className="font-normal">
+										{t('tags.via_tag')}
+									</Badge>
+								)}
 							</div>
 						);
 					}}

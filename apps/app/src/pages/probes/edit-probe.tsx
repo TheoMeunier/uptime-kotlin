@@ -29,7 +29,12 @@ export default function EditProbe() {
 	if (isLoading) return <EditProbeSkeleton />;
 	if (isError || !data) return <ErrorState onRetry={() => refetch()} />;
 
-	const flattenedData = { notifications: data.notifications, ...data.probe, ...data.probe?.content };
+	const flattenedData = {
+		notifications: data.notifications,
+		tag_ids: data.tag_ids,
+		...data.probe,
+		...data.probe?.content,
+	};
 
 	return (
 		<>

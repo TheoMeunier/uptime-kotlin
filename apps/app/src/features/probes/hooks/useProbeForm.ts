@@ -34,6 +34,7 @@ const baseStoreProbeSchema = z.object({
 		.transform((val) => (val === '' ? null : val))
 		.nullish(),
 	notifications: z.array(z.uuid()).optional(),
+	tag_ids: z.array(z.uuid()).optional(),
 });
 
 const httpProbeSchema = baseStoreProbeSchema.extend({

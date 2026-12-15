@@ -64,6 +64,7 @@ const es: typeof en = {
 
 	form: {
 		label: {
+			help: 'Ayuda',
 			full_name: 'Nombre completo',
 			email: 'Correo electrónico',
 			password: 'Contraseña',
@@ -766,7 +767,6 @@ const es: typeof en = {
 		form: {
 			title_placeholder: 'Migración de base de datos',
 			probes: 'Monitores cubiertos',
-			probes_description: 'Una ventana sin monitores no silencia nada.',
 			starts_at: 'Inicio',
 			duration: 'Duración (minutos)',
 			duration_description: 'Una ventana que nadie cierra es una supervisión desarmada en silencio.',
@@ -792,6 +792,81 @@ const es: typeof en = {
 		empty: {
 			title: 'Todavía no hay ninguna ventana de mantenimiento',
 			description: 'Programe una antes de su próximo despliegue y las alertas permanecerán en silencio.',
+		},
+	},
+
+	tags: {
+		title: {
+			index: 'Etiquetas',
+			create: 'Nueva etiqueta',
+			update: 'Editar la etiqueta',
+			remove: '¿Eliminar esta etiqueta?',
+		},
+		description: {
+			index:
+				'Agrupe sus monitores y luego filtre la lista o asigne un mantenimiento o un canal de notificación de una sola vez.',
+			form: 'Todo lo que apunta a esta etiqueta la sigue: un monitor añadido aquí queda cubierto de inmediato.',
+			remove_one: '«{{name}}» se quitará de {{count}} monitor. El monitor se conserva.',
+			remove_other: '«{{name}}» se quitará de {{count}} monitores. Los monitores se conservan.',
+			in_use:
+				'Esta etiqueta todavía se usa en: {{names}}. Quítela primero de ahí; de lo contrario, dejarían de cubrir sus monitores sin avisar.',
+		},
+		actions: {
+			create: 'Crear',
+			save: 'Guardar',
+			remove: 'Eliminar',
+		},
+		table: {
+			name: 'Etiqueta',
+			probes: 'Monitores',
+			maintenances: 'Mantenimientos',
+			notifications: 'Canales de notificación',
+			actions: 'Acciones',
+		},
+		form: {
+			name: 'Nombre',
+			color: 'Color',
+			probes: 'Monitores',
+			probes_description: 'Monitores que llevan esta etiqueta.',
+			none: 'Aún no hay etiquetas. Créelas en la página Etiquetas.',
+			probe_tags_description:
+				'Los mantenimientos y canales que apuntan a una de estas etiquetas también cubren este monitor.',
+			targets: 'Etiquetas o monitores',
+			maintenance_description:
+				'Una etiqueta cubre todos los monitores que la llevan, incluidos los que se etiqueten más adelante. Una ventana sin monitores no silencia nada.',
+			notification_description:
+				'Este canal también recibe alertas de todos los monitores con al menos una de estas etiquetas.',
+		},
+		color: {
+			GRAY: 'Gris',
+			RED: 'Rojo',
+			ORANGE: 'Naranja',
+			YELLOW: 'Amarillo',
+			GREEN: 'Verde',
+			TEAL: 'Turquesa',
+			BLUE: 'Azul',
+			PURPLE: 'Morado',
+			PINK: 'Rosa',
+		},
+		filter: {
+			label: 'Filtrar los monitores por etiqueta',
+			empty: 'Ningún monitor coincide con este filtro.',
+		},
+		preview_one: '{{count}} monitor afectado',
+		preview_other: '{{count}} monitores afectados',
+		via_tag: 'por una etiqueta',
+		alerts: {
+			created: 'Etiqueta «{{name}}» creada',
+			updated: 'Etiqueta «{{name}}» actualizada',
+			removed: 'Etiqueta eliminada',
+		},
+		errors: {
+			name_already_used: 'Ya existe una etiqueta con este nombre.',
+			in_use: 'Esta etiqueta todavía se usa en un mantenimiento o un canal de notificación.',
+		},
+		empty: {
+			title: 'Aún no hay etiquetas',
+			description: 'Cree una, por ejemplo «prod», y elija sus monitores.',
 		},
 	},
 
@@ -1188,6 +1263,7 @@ const es: typeof en = {
 			status_page: 'Páginas de estado',
 			announcements: 'Anuncios',
 			notifications: 'Notificaciones',
+			tags: 'Etiquetas',
 			administration: 'Administración',
 			incidents: 'Incidencias',
 			maintenances: 'Mantenimiento',
@@ -1205,7 +1281,7 @@ const es: typeof en = {
 		download: {
 			title: 'Descargar una copia de seguridad',
 			description:
-				'Monitores, canales de notificación, mantenimientos, páginas de estado y anuncios, en un archivo JSON. No se incluyen el historial de comprobaciones, los incidentes, los usuarios ni los ajustes.',
+				'Etiquetas, monitores, canales de notificación, mantenimientos, páginas de estado y anuncios, en un archivo JSON. No se incluyen el historial de comprobaciones, los incidentes, los usuarios ni los ajustes.',
 			plain_label: 'Secretos en texto plano',
 			secrets: {
 				encrypted:
@@ -1251,6 +1327,7 @@ const es: typeof en = {
 			result: 'Resultado',
 		},
 		kind: {
+			TAG: 'Etiqueta',
 			NOTIFICATION: 'Canal de notificación',
 			PROBE: 'Monitor',
 			MAINTENANCE: 'Mantenimiento',

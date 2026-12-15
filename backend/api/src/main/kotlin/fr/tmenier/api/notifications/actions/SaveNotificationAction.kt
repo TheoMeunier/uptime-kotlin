@@ -5,6 +5,7 @@ import fr.tmenier.api.notifications.services.ResolveNotificationContentService
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.mappers.NotificationMapper
 import fr.tmenier.databases.notifications.repositories.NotificationRepository
+import fr.tmenier.databases.tags.repositories.TagRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
 import java.util.UUID
@@ -13,6 +14,7 @@ import java.util.UUID
 class SaveNotificationAction(
     private val notificationChanelRepository: NotificationRepository,
     private val getNotificationContentService: ResolveNotificationContentService,
+    private val tagRepository: TagRepository,
 ) {
     @Transactional
     fun execute(
@@ -41,6 +43,7 @@ class SaveNotificationAction(
         } else {
             notificationChanelRepository.save(dto)
         }
+        payload.tagIds?.let { tagRepository.assignToNotification(dto.id, it) }
 
         return dto.id
     }

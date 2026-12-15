@@ -18,6 +18,7 @@ import fr.tmenier.databases.probes.entities.ProbeEntity
 import fr.tmenier.databases.probes.mappers.ProbeContentMapper
 import fr.tmenier.databases.probes.model.ProbeProtocol
 import fr.tmenier.databases.probes.repositories.ProbeRepository
+import fr.tmenier.databases.tags.repositories.TagRepository
 import jakarta.enterprise.context.ApplicationScoped
 import java.util.UUID
 
@@ -25,6 +26,7 @@ import java.util.UUID
 class ProbeBackupSection(
     override val requestReader: RequestReader,
     private val probeRepository: ProbeRepository,
+    private val tagRepository: TagRepository,
     private val saveProbeAction: SaveProbeAction,
     private val contentService: ResolveProbeContentService,
     private val objectMapper: ObjectMapper,
@@ -32,9 +34,17 @@ class ProbeBackupSection(
     override val kind = BackupItemKind.PROBE
     override val requestType = BaseSaveProbeRequest::class.java
     override val validationGroups: Array<Class<*>> = arrayOf(OnCreate::class.java)
-    override val references = listOf(ReferenceField("notifications", "notifications", BackupItemKind.NOTIFICATION))
+    override val references =
+        listOf(
+            ReferenceField("notifications", "notifications", BackupItemKind.NOTIFICATION),
+            ReferenceField("tags", "tag_ids", BackupItemKind.TAG),
+        )
 
-    override fun backup(): List<ObjectNode> = probeRepository.getAll().map(::toItem)
+    override fun backup(): List<ObjectNode> {
+        val tagIds = tagRepository.tagIdsByProbe()
+
+        return probeRepository.getAll().map { toItem(it, tagIds[it.id].orEmpty()) }
+    }
 
     override fun existingKeys(): Map<String, UUID> = probeRepository.getAll().associate { it.name to it.id }
 
@@ -48,7 +58,10 @@ class ProbeBackupSection(
 
     override fun store(request: BaseSaveProbeRequest): UUID = saveProbeAction.execute(request)
 
-    private fun toItem(probe: ProbeEntity): ObjectNode {
+    private fun toItem(
+        probe: ProbeEntity,
+        tagIds: List<UUID>,
+    ): ObjectNode {
         val item = JsonTrees.factory.objectNode()
         item.put(BackupSection.REF, probe.id.toString())
         item.put("name", probe.name)
@@ -64,6 +77,7 @@ class ProbeBackupSection(
         item.put("alert_repeat_seconds", probe.alertRepeatSeconds)
         item.put("log_retention_days", probe.logRetentionDays)
         item.set<JsonNode>("notifications", JsonTrees.array(probe.notifications.map { it.id.toString() }.sorted()))
+        item.set<JsonNode>("tags", JsonTrees.array(tagIds.map(UUID::toString).sorted()))
 
         JsonTrees.mergeMissing(item, requestContent(probe))
         return item

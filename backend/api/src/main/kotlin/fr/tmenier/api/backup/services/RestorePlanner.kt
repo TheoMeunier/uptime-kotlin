@@ -43,6 +43,7 @@ class RestorePlanner(
         if (step.key == null) return step.report(RestoreIssueCode.MISSING_KEY)
 
         plan.conflictOf(step)?.let { holder ->
+            if (section.kind.reusedOnConflict) return plan.skip(step, holder)
             when (plan.strategy) {
                 ConflictStrategy.SKIP -> return plan.skip(step, holder)
                 ConflictStrategy.RENAME -> plan.rename(step)

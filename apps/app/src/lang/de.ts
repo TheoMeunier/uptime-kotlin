@@ -66,6 +66,7 @@ const de: typeof en = {
 
 	form: {
 		label: {
+			help: 'Hilfe',
 			full_name: 'Vollständiger Name',
 			email: 'E-Mail-Adresse',
 			password: 'Passwort',
@@ -774,7 +775,6 @@ const de: typeof en = {
 		form: {
 			title_placeholder: 'Datenbankmigration',
 			probes: 'Abgedeckte Monitore',
-			probes_description: 'Ein Fenster ohne Monitor bringt nichts zum Schweigen.',
 			starts_at: 'Beginn',
 			duration: 'Dauer (Minuten)',
 			duration_description: 'Ein Fenster, das niemand schließt, ist eine stillschweigend abgeschaltete Überwachung.',
@@ -800,6 +800,81 @@ const de: typeof en = {
 		empty: {
 			title: 'Noch kein Wartungsfenster',
 			description: 'Planen Sie eines vor Ihrem nächsten Deployment, dann bleiben die Alarme stumm.',
+		},
+	},
+
+	tags: {
+		title: {
+			index: 'Tags',
+			create: 'Neuer Tag',
+			update: 'Tag bearbeiten',
+			remove: 'Diesen Tag löschen?',
+		},
+		description: {
+			index:
+				'Gruppieren Sie Ihre Monitore, filtern Sie die Liste oder wählen Sie sie für ein Wartungsfenster oder einen Benachrichtigungskanal auf einmal aus.',
+			form: 'Alles, was auf diesen Tag verweist, folgt ihm: Ein hier hinzugefügter Monitor ist sofort abgedeckt.',
+			remove_one: '„{{name}}“ wird von {{count}} Monitor entfernt. Der Monitor selbst bleibt erhalten.',
+			remove_other: '„{{name}}“ wird von {{count}} Monitoren entfernt. Die Monitore selbst bleiben erhalten.',
+			in_use:
+				'Dieser Tag wird noch verwendet von: {{names}}. Entfernen Sie ihn zuerst dort, sonst würden dessen Monitore unbemerkt nicht mehr abgedeckt.',
+		},
+		actions: {
+			create: 'Erstellen',
+			save: 'Speichern',
+			remove: 'Löschen',
+		},
+		table: {
+			name: 'Tag',
+			probes: 'Monitore',
+			maintenances: 'Wartungsfenster',
+			notifications: 'Benachrichtigungskanäle',
+			actions: 'Aktionen',
+		},
+		form: {
+			name: 'Name',
+			color: 'Farbe',
+			probes: 'Monitore',
+			probes_description: 'Monitore mit diesem Tag.',
+			none: 'Noch keine Tags. Erstellen Sie sie auf der Seite „Tags“.',
+			probe_tags_description:
+				'Wartungsfenster und Kanäle, die auf einen dieser Tags verweisen, decken auch diesen Monitor ab.',
+			targets: 'Tags oder Monitore',
+			maintenance_description:
+				'Ein Tag deckt alle Monitore ab, die ihn tragen, auch später hinzugefügte. Ein Fenster ohne Monitor bringt nichts zum Schweigen.',
+			notification_description:
+				'Dieser Kanal wird auch für alle Monitore mit mindestens einem dieser Tags benachrichtigt.',
+		},
+		color: {
+			GRAY: 'Grau',
+			RED: 'Rot',
+			ORANGE: 'Orange',
+			YELLOW: 'Gelb',
+			GREEN: 'Grün',
+			TEAL: 'Türkis',
+			BLUE: 'Blau',
+			PURPLE: 'Violett',
+			PINK: 'Rosa',
+		},
+		filter: {
+			label: 'Monitore nach Tag filtern',
+			empty: 'Kein Monitor entspricht diesem Filter.',
+		},
+		preview_one: '{{count}} Monitor betroffen',
+		preview_other: '{{count}} Monitore betroffen',
+		via_tag: 'über einen Tag',
+		alerts: {
+			created: 'Tag „{{name}}“ erstellt',
+			updated: 'Tag „{{name}}“ aktualisiert',
+			removed: 'Tag gelöscht',
+		},
+		errors: {
+			name_already_used: 'Ein Tag mit diesem Namen existiert bereits.',
+			in_use: 'Dieser Tag wird noch von einem Wartungsfenster oder einem Benachrichtigungskanal verwendet.',
+		},
+		empty: {
+			title: 'Noch keine Tags',
+			description: 'Erstellen Sie einen, zum Beispiel „prod“, und wählen Sie seine Monitore aus.',
 		},
 	},
 
@@ -1198,6 +1273,7 @@ const de: typeof en = {
 			status_page: 'Statusseiten',
 			announcements: 'Ankündigungen',
 			notifications: 'Benachrichtigungen',
+			tags: 'Tags',
 			administration: 'Administration',
 			incidents: 'Störungen',
 			maintenances: 'Wartung',
@@ -1215,7 +1291,7 @@ const de: typeof en = {
 		download: {
 			title: 'Sicherung herunterladen',
 			description:
-				'Monitore, Benachrichtigungskanäle, Wartungen, Statusseiten und Ankündigungen als JSON-Datei. Prüfverlauf, Vorfälle, Benutzer und Einstellungen sind nicht enthalten.',
+				'Tags, Monitore, Benachrichtigungskanäle, Wartungen, Statusseiten und Ankündigungen als JSON-Datei. Prüfverlauf, Vorfälle, Benutzer und Einstellungen sind nicht enthalten.',
 			plain_label: 'Geheimnisse im Klartext',
 			secrets: {
 				encrypted:
@@ -1262,6 +1338,7 @@ const de: typeof en = {
 			result: 'Ergebnis',
 		},
 		kind: {
+			TAG: 'Tag',
 			NOTIFICATION: 'Benachrichtigungskanal',
 			PROBE: 'Monitor',
 			MAINTENANCE: 'Wartung',

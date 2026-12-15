@@ -6,8 +6,10 @@ import fr.tmenier.databases.maintenances.dtos.MaintenanceWindowListDto
 import fr.tmenier.databases.maintenances.dtos.SaveMaintenanceWindowDto
 import fr.tmenier.databases.maintenances.entities.MaintenanceOccurrenceEntity
 import fr.tmenier.databases.maintenances.entities.MaintenanceWindowEntity
+import fr.tmenier.databases.probes.entities.ProbeEntity
 import fr.tmenier.databases.probes.mappers.ProbeMapper
 import fr.tmenier.databases.probes.repositories.ProbeNameOrder
+import java.util.UUID
 
 object MaintenanceMapper {
     fun toEntity(dto: SaveMaintenanceWindowDto): MaintenanceWindowEntity =
@@ -34,6 +36,8 @@ object MaintenanceMapper {
 
     fun toDto(
         entity: MaintenanceWindowEntity,
+        targets: List<ProbeEntity>,
+        tagIds: List<UUID>,
         occurrences: List<MaintenanceOccurrenceEntity> = emptyList(),
         current: MaintenanceOccurrenceEntity? = null,
         next: MaintenanceOccurrenceEntity? = null,
@@ -49,8 +53,9 @@ object MaintenanceMapper {
             timezone = entity.timezone,
             active = entity.active,
             isPublic = entity.isPublic,
-            probes = entity.probes.map(ProbeMapper::toProbeListDto).sortedWith(ProbeNameOrder.by { it.name }),
+            probes = targets.map { ProbeMapper.toProbeListDto(it) }.sortedWith(ProbeNameOrder.by { it.name }),
             probeIds = entity.probes.map { it.id },
+            tagIds = tagIds,
             currentOccurrence = current?.let(::toOccurrenceDto),
             nextOccurrence = next?.let(::toOccurrenceDto),
             upcomingOccurrences = occurrences.map(::toOccurrenceDto),
@@ -60,6 +65,8 @@ object MaintenanceMapper {
 
     fun toListDto(
         entity: MaintenanceWindowEntity,
+        probeCount: Int,
+        tagIds: List<UUID>,
         current: MaintenanceOccurrenceEntity? = null,
         next: MaintenanceOccurrenceEntity? = null,
     ): MaintenanceWindowListDto =
@@ -71,7 +78,8 @@ object MaintenanceMapper {
             timezone = entity.timezone,
             active = entity.active,
             isPublic = entity.isPublic,
-            probeCount = entity.probes.size,
+            probeCount = probeCount,
+            tagIds = tagIds,
             currentOccurrence = current?.let(::toOccurrenceDto),
             nextOccurrence = next?.let(::toOccurrenceDto),
         )

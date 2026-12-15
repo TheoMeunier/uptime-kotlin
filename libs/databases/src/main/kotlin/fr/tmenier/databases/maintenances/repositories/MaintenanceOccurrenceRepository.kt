@@ -28,8 +28,8 @@ class MaintenanceOccurrenceRepository(
                 SELECT o.id
                 FROM MaintenanceOccurrenceEntity o
                 JOIN o.window w
-                JOIN w.probes p
-                WHERE p.id = :probeId
+                JOIN MaintenanceTargetEntity target ON target.link.windowId = w.id
+                WHERE target.link.probeId = :probeId
                   AND w.active = true
                   AND o.cancelled = false
                   AND o.startsAt <= :at
@@ -53,10 +53,10 @@ class MaintenanceOccurrenceRepository(
             em
                 .createQuery(
                     """
-                    SELECT p.id, o.id, o.startsAt, o.endsAt, w.title, w.id
+                    SELECT target.link.probeId, o.id, o.startsAt, o.endsAt, w.title, w.id
                     FROM MaintenanceOccurrenceEntity o
                     JOIN o.window w
-                    JOIN w.probes p
+                    JOIN MaintenanceTargetEntity target ON target.link.windowId = w.id
                     WHERE w.active = true
                       AND o.cancelled = false
                       AND o.endsAt > :at
@@ -101,8 +101,8 @@ class MaintenanceOccurrenceRepository(
                 SELECT o
                 FROM MaintenanceOccurrenceEntity o
                 JOIN o.window w
-                JOIN w.probes p
-                WHERE p.id = :probeId
+                JOIN MaintenanceTargetEntity target ON target.link.windowId = w.id
+                WHERE target.link.probeId = :probeId
                   AND w.active = true
                   AND o.cancelled = false
                   AND o.endsAt > :from
@@ -189,7 +189,7 @@ class MaintenanceOccurrenceRepository(
                       MAX(w.updatedAt)
                     FROM MaintenanceOccurrenceEntity o
                     JOIN o.window w
-                    JOIN w.probes p
+                    JOIN MaintenanceTargetEntity target ON target.link.windowId = w.id
                     WHERE w.active = true
                       AND o.cancelled = false
                       AND o.endsAt > :from
@@ -219,10 +219,10 @@ class MaintenanceOccurrenceRepository(
             em
                 .createQuery(
                     """
-                    SELECT p.id, o.startsAt, o.endsAt
+                    SELECT target.link.probeId, o.startsAt, o.endsAt
                     FROM MaintenanceOccurrenceEntity o
                     JOIN o.window w
-                    JOIN w.probes p
+                    JOIN MaintenanceTargetEntity target ON target.link.windowId = w.id
                     WHERE w.active = true
                       AND o.cancelled = false
                       AND o.endsAt > :from

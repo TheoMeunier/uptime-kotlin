@@ -17,7 +17,7 @@ export default function MaintenanceDialogue() {
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="sm:max-w-2xl">
+			<DialogContent className="flex max-h-[calc(100dvh-3rem)] flex-col sm:max-w-2xl">
 				<MaintenanceForm mode="create" onSubmit={onSubmit} isLoading={isLoading} />
 			</DialogContent>
 		</Dialog>

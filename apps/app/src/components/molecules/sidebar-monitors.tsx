@@ -16,6 +16,9 @@ import type { ProbeListItem } from '@/features/probes/schemas/probe-response.sch
 import ProbeStatusEnum from '@/features/probes/enums/probe-status.enum.ts';
 import { getStatusTokens } from '@/lib/status.ts';
 import { createSearchMatcher } from '@/lib/search.ts';
+import TagFilter, { ActiveTags } from '@/features/tags/components/tag-filter.tsx';
+import useTags from '@/features/tags/hooks/useTags.ts';
+import { hasEveryTag } from '@/features/tags/lib/targets.ts';
 
 const FILTER_THRESHOLD = 8;
 const LIST_ID = 'sidebar-monitor-list';
@@ -34,19 +37,33 @@ interface SidebarMonitorsProps {
 export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsProps) {
 	const { t } = useTranslation();
 	const [query, setQuery] = useState('');
+	const [selectedTags, setSelectedTags] = useState<string[]>([]);
+	const { data: tags } = useTags();
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	const total = probes?.length ?? 0;
 	const showFilter = total >= FILTER_THRESHOLD;
 
+	const usedTags = useMemo(
+		() => (tags ?? []).filter((tag) => probes?.some((probe) => probe.tag_ids.includes(tag.id))),
+		[tags, probes]
+	);
+
+	const activeTags = useMemo(
+		() => selectedTags.filter((id) => usedTags.some((tag) => tag.id === id)),
+		[selectedTags, usedTags]
+	);
+
 	const matches = useMemo(() => createSearchMatcher(query), [query]);
 	const visible = useMemo(
-		() => (probes ?? []).filter((probe) => matches(probe.name, probe.description)),
-		[probes, matches]
+		() => (probes ?? []).filter((probe) => matches(probe.name, probe.description) && hasEveryTag(probe, activeTags)),
+		[probes, matches, activeTags]
 	);
 
 	useEffect(() => {
-		if (!showFilter) setQuery('');
+		if (showFilter) return;
+		setQuery('');
+		setSelectedTags([]);
 	}, [showFilter]);
 
 	useEffect(() => {
@@ -64,7 +81,8 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 		return () => window.removeEventListener('keydown', onKeyDown);
 	}, [showFilter]);
 
-	const isFiltering = query.trim().length > 0;
+	const isSearching = query.trim().length > 0;
+	const isFiltering = isSearching || activeTags.length > 0;
 
 	return (
 		<SidebarGroup className="flex min-h-0 flex-1 flex-col" data-tour="monitors">
@@ -78,8 +96,8 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 			</SidebarGroupLabel>
 
 			{showFilter && (
-				<div role="search" className="px-1 pb-2">
-					<div className="relative">
+				<div role="search" className="flex items-center gap-1.5 px-1 pb-2">
+					<div className="relative flex-1">
 						<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
 						<SidebarInput
 							ref={inputRef}
@@ -96,9 +114,9 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 							placeholder={t('layout.sidebar.search.placeholder')}
 							aria-label={t('layout.sidebar.search.label')}
 							aria-controls={LIST_ID}
-							className="h-8 pr-8 pl-8"
+							className={isSearching ? 'h-8 pr-8 pl-8' : 'h-8 pr-1 pl-8'}
 						/>
-						{isFiltering && (
+						{isSearching && (
 							<button
 								type="button"
 								onClick={() => {
@@ -112,8 +130,11 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 							</button>
 						)}
 					</div>
+					{usedTags.length > 0 && <TagFilter tags={usedTags} selected={activeTags} onChange={setSelectedTags} />}
 				</div>
 			)}
+
+			<ActiveTags tags={usedTags} selected={activeTags} onChange={setSelectedTags} />
 
 			<ScrollArea className="min-h-0 flex-1 px-1 py-1">
 				<SidebarMenu id={LIST_ID} className="gap-1">
@@ -152,7 +173,7 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 
 				{!isLoading && isFiltering && visible.length === 0 && (
 					<p className="text-muted-foreground px-3 py-4 text-xs">
-						{t('layout.sidebar.search.empty', { query: query.trim() })}
+						{activeTags.length > 0 ? t('tags.filter.empty') : t('layout.sidebar.search.empty', { query: query.trim() })}
 					</p>
 				)}
 			</ScrollArea>
