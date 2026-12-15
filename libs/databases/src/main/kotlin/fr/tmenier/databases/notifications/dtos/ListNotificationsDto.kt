@@ -8,4 +8,5 @@ data class ListNotificationsDto(
     val id: UUID,
     val name: String,
     val isDefault: Boolean,
+    val tagIds: List<UUID> = emptyList(),
 )

@@ -8,6 +8,7 @@ import { isValidEmailList } from '@/lib/email-list.ts';
 const baseStoreNotificationSchema = z.object({
 	name: z.string().min(3).max(255),
 	is_default: z.boolean().optional(),
+	tag_ids: z.array(z.uuid()).optional(),
 });
 
 function chatWebhookSchema<T extends 'DISCORD' | 'TEAMS' | 'SLACK'>(type: T) {

@@ -12,6 +12,7 @@ export async function invalidateMaintenance(
 ): Promise<void> {
 	await Promise.all([
 		client.invalidateQueries({ queryKey: ['maintenances'] }),
+		client.invalidateQueries({ queryKey: ['maintenance'] }),
 		client.invalidateQueries({ queryKey: ['probes-status'] }),
 		probeId
 			? client.invalidateQueries({ queryKey: ['probe-maintenances', probeId] })

@@ -97,6 +97,8 @@ sealed class BaseSaveProbeRequest {
 
     val notifications: List<UUID> = emptyList()
 
+    var tagIds: List<UUID>? = null
+
     @field:Min(value = 0, message = "Alert repeat must be 0 or a positive number of seconds")
     @field:Max(value = 86_400, message = "Alert repeat must be at most 86400 seconds")
     var alertRepeatSeconds: Int = 0

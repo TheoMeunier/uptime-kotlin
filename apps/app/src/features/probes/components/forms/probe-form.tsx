@@ -14,6 +14,7 @@ import FormFieldNotification from '@/features/notifications/components/forms/for
 import FormSwitch from '@/components/molecules/forms/form-switch.tsx';
 import { Textarea } from '@/components/atoms/textarea.tsx';
 import { Activity, Bell, Clock, Settings2 } from 'lucide-react';
+import TargetSelect from '@/features/tags/components/target-select.tsx';
 import FormSelectNotification from '@/features/notifications/components/forms/form-select-notification.tsx';
 import CreateNotificationDialogue from '@/features/notifications/components/actions/create-notification-dialogue.tsx';
 import { Button } from '@/components/atoms/button.tsx';
@@ -45,7 +46,6 @@ interface ProbeFormProps {
 	serverError?: unknown;
 }
 
-/** Sub-block of the schedule section: a titled pair of related fields, separated from the next by a rule. */
 function ScheduleGroup({ title, description, children }: { title: string; description: string; children: ReactNode }) {
 	return (
 		<div className="flex flex-col gap-4 py-5 first:pt-0 last:pb-0">
@@ -58,7 +58,6 @@ function ScheduleGroup({ title, description, children }: { title: string; descri
 	);
 }
 
-/** Number input with its unit shown inside the field, so labels stay short. */
 function InputWithUnit({ unit, className, ...props }: ComponentProps<typeof Input> & { unit: string }) {
 	return (
 		<div className="relative">
@@ -364,7 +363,7 @@ export default function ProbeForm({
 						description={t('monitors.section.notifications_description')}
 						icon={Bell}
 					>
-						<FormSelectNotification form={form} name="notifications" />
+						<FormSelectNotification form={form} name="notifications" tagIds={form.watch('tag_ids')} />
 						<FieldError>{errors.notifications?.message}</FieldError>
 						<CreateNotificationDialogue
 							onCreated={(notificationId) => {
@@ -407,6 +406,13 @@ export default function ProbeForm({
 							<FieldDescription>{t('monitors.description.enabled')}</FieldDescription>
 							<FieldError>{errors.enabled?.message}</FieldError>
 						</Field>
+
+						<TargetSelect
+							label={t('tags.title.index')}
+							hint={t('tags.form.probe_tags_description')}
+							tagIds={form.watch('tag_ids') ?? []}
+							onChange={(tagIds) => form.setValue('tag_ids', tagIds, { shouldDirty: true })}
+						/>
 
 						{protocol &&
 							hasAdvancedFields &&

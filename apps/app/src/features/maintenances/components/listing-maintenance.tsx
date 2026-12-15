@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { MaintenanceListItem } from '@/features/maintenances/schemas/maintenance.schema.ts';
 import DeleteMaintenanceDialogue from '@/features/maintenances/components/actions/delete-maintenance-dialogue.tsx';
 import UpdateMaintenanceDialogue from '@/features/maintenances/components/actions/update-maintenance-dialogue.tsx';
+import TagList from '@/features/tags/components/tag-list.tsx';
 import Can from '@/features/auth/components/can.tsx';
 import { useEndMaintenance } from '@/features/maintenances/hooks/useMaintenanceActions.ts';
 import { formatDateTime, formatDuration, formatRelativeDuration } from '@/lib/datetime.ts';
@@ -65,7 +66,10 @@ export default function ListingMaintenance({ maintenances }: { maintenances: Mai
 
 							<TableCell className="tabular">{formatDuration(maintenance.duration_seconds)}</TableCell>
 
-							<TableCell className="tabular">{maintenance.probe_count}</TableCell>
+							<TableCell>
+								<div className="tabular">{maintenance.probe_count}</div>
+								<TagList tagIds={maintenance.tag_ids} />
+							</TableCell>
 
 							<TableCell>
 								<Can permission="maintenances.manage">

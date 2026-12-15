@@ -5,6 +5,7 @@ import fr.tmenier.core.maintenances.service.MaintenanceConfig
 import fr.tmenier.core.maintenances.service.MaintenanceMaterialiser
 import fr.tmenier.databases.maintenances.dtos.SaveMaintenanceWindowDto
 import fr.tmenier.databases.maintenances.repositories.MaintenanceWindowRepository
+import fr.tmenier.databases.tags.repositories.TagRepository
 import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
@@ -16,6 +17,7 @@ import java.util.UUID
 class SaveMaintenanceAction(
     private val maintenanceWindowRepository: MaintenanceWindowRepository,
     private val maintenanceMaterialiser: MaintenanceMaterialiser,
+    private val tagRepository: TagRepository,
     private val clock: Clock,
     config: MaintenanceConfig,
 ) {
@@ -50,6 +52,7 @@ class SaveMaintenanceAction(
             maintenanceWindowRepository.save(dto, payload.probeIds)
             maintenanceMaterialiser.materialiseWindow(dto.id, clock.instant())
         }
+        payload.tagIds?.let { tagRepository.assignToMaintenance(dto.id, it) }
 
         return dto.id
     }

@@ -28,19 +28,20 @@ class NotificationService(
 
         if (event != NotificationEvent.NONE) {
             val downtime = if (event == NotificationEvent.RECOVERY) OutageWindow.downtime(outageStart, at) else null
-            notificationTaskRepository.enqueueDeliveries(
-                probe = probe,
-                checkTaskId = checkTaskId,
-                result = result,
-                event = event,
-                downtime = downtime,
-            )
+            val channels =
+                notificationTaskRepository.enqueueDeliveries(
+                    probe = probe,
+                    checkTaskId = checkTaskId,
+                    result = result,
+                    event = event,
+                    downtime = downtime,
+                )
             applyAnnouncedStatus(probe, result.status, at)
 
             logger.info {
                 "Resolved notification transition for Probe Check $checkTaskId: " +
                     "$announcedStatus -> ${result.status}, event=$event, downtime=${downtime?.seconds}s, " +
-                    "channels=${probe.notifications.size}, " +
+                    "channels=$channels, " +
                     "nextAlertAt=${probe.nextAlertAt}"
             }
             return event
@@ -58,19 +59,20 @@ class NotificationService(
         if (!due) return NotificationEvent.NONE
 
         val reminderIndex = probe.alertRepeatCount + 1
-        notificationTaskRepository.enqueueDeliveries(
-            probe = probe,
-            checkTaskId = checkTaskId,
-            result = result,
-            event = NotificationEvent.REMINDER,
-            reminderIndex = reminderIndex,
-        )
+        val channels =
+            notificationTaskRepository.enqueueDeliveries(
+                probe = probe,
+                checkTaskId = checkTaskId,
+                result = result,
+                event = NotificationEvent.REMINDER,
+                reminderIndex = reminderIndex,
+            )
         probe.alertRepeatCount = reminderIndex
         probe.nextAlertAt = AlertRepeatPolicy.deadlineAfter(at, probe.alertRepeatSeconds)
 
         logger.info {
             "Resent alert for Probe Check $checkTaskId: probe=${probe.id} still FAILURE, " +
-                "reminder=#$reminderIndex, channels=${probe.notifications.size}, nextAlertAt=${probe.nextAlertAt}"
+                "reminder=#$reminderIndex, channels=$channels, nextAlertAt=${probe.nextAlertAt}"
         }
         return NotificationEvent.REMINDER
     }

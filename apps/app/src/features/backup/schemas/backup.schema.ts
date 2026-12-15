@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-export const BACKUP_ITEM_KINDS = ['NOTIFICATION', 'PROBE', 'MAINTENANCE', 'STATUS_PAGE', 'ANNOUNCEMENT'] as const;
+export const BACKUP_ITEM_KINDS = [
+	'TAG',
+	'NOTIFICATION',
+	'PROBE',
+	'MAINTENANCE',
+	'STATUS_PAGE',
+	'ANNOUNCEMENT',
+] as const;
 export const RESTORE_OUTCOMES = ['CREATE', 'RENAME', 'SKIP', 'ERROR'] as const;
 export const RESTORE_ISSUE_CODES = [
 	'MISSING_KEY',

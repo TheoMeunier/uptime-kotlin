@@ -15,6 +15,7 @@ export type Permission =
 	| 'announcements.manage'
 	| 'status_pages.manage'
 	| 'notifications.manage'
+	| 'tags.manage'
 	| 'retention.manage'
 	| 'backup.manage'
 	| 'users.manage';

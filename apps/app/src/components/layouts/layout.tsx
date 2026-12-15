@@ -12,7 +12,7 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from '@/components/atoms/sidebar.tsx';
-import { Activity, Bell, BookOpen, Home, Megaphone, Plus, Siren, Wrench } from 'lucide-react';
+import { Activity, Bell, BookOpen, Home, Megaphone, Plus, Siren, Tags, Wrench } from 'lucide-react';
 import { Button } from '@/components/atoms/button.tsx';
 import { Link, Outlet, useLocation } from 'react-router';
 import { Suspense, useMemo } from 'react';
@@ -150,6 +150,15 @@ export default function Layout() {
 									<SidebarMenuButton asChild isActive={pathname.startsWith('/notifications')} data-tour="notifications">
 										<Link to={'/notifications'}>
 											<Bell size={18} /> {t('layout.sidebar.notifications')}
+										</Link>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+							)}
+							{can('tags.manage') && (
+								<SidebarMenuItem>
+									<SidebarMenuButton asChild isActive={pathname.startsWith('/tags')}>
+										<Link to={'/tags'}>
+											<Tags size={18} /> {t('layout.sidebar.tags')}
 										</Link>
 									</SidebarMenuButton>
 								</SidebarMenuItem>

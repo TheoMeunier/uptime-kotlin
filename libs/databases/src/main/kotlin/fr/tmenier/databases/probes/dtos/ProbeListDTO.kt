@@ -14,4 +14,6 @@ data class ProbeListDTO(
     val status: ProbeMonitorLogStatus,
     @field:JsonInclude(JsonInclude.Include.NON_NULL)
     val logRetentionDays: Int? = null,
+    @field:JsonInclude(JsonInclude.Include.NON_NULL)
+    val tagIds: List<UUID>? = null,
 )

@@ -71,6 +71,35 @@ class BackupRestoreTest {
     }
 
     @Test
+    fun `tags are restored with their links, and reused rather than copied`() {
+        val tagged =
+            file() +
+                mapOf(
+                    "tags" to listOf(mapOf("ref" to "tag-1", "name" to "$prefix-prod", "color" to "RED")),
+                    "maintenances" to
+                        listOf(
+                            mapOf(
+                                "title" to "$prefix window",
+                                "starts_at" to "2030-01-01T00:00:00Z",
+                                "duration_seconds" to 3_600,
+                                "recurrence" to "ONCE",
+                                "timezone" to "UTC",
+                                "tags" to listOf("tag-1"),
+                            ),
+                        ),
+                )
+        restore(tagged, dryRun = false)
+
+        val renamed = restore(tagged, dryRun = false, onConflict = "rename")
+        assertEquals("SKIP", renamed.getString("items.find { it.kind == 'TAG' }.outcome"))
+
+        val backup = download("encrypted")
+        val tag = backup.getString("tags.find { it.name == '$prefix-prod' }.ref")
+        assertEquals(listOf(tag), backup.getList<String>("maintenances.find { it.title == '$prefix window (2)' }.tags"))
+        assertEquals("RED", backup.getString("tags.find { it.name == '$prefix-prod' }.color"))
+    }
+
+    @Test
     fun `an invalid item is reported and left out, the others are restored`() {
         val report = restore(file(probeUrl = "not a url"), dryRun = false)
 
@@ -280,6 +309,8 @@ class BackupFixtures(
     fun deleteByPrefix(prefix: String) {
         val like = "$prefix%"
         em.createNativeQuery("DELETE FROM status_pages WHERE slug LIKE :like").setParameter("like", like).executeUpdate()
+        em.createNativeQuery("DELETE FROM maintenance_windows WHERE title LIKE :like").setParameter("like", like).executeUpdate()
+        em.createNativeQuery("DELETE FROM tags WHERE name LIKE :like").setParameter("like", like).executeUpdate()
         em
             .createNativeQuery(
                 """

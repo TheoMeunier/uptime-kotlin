@@ -761,16 +761,9 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 									<div
 										className={cn(
 											'flex items-center gap-1',
-											singleLine ? 'overflow-x-auto multiselect-singleline-scroll' : 'flex-wrap',
+											singleLine ? 'min-w-0 overflow-x-auto [scrollbar-width:none]' : 'flex-wrap',
 											responsiveSettings.compactMode && 'gap-0.5'
 										)}
-										style={
-											singleLine
-												? {
-														paddingBottom: '4px',
-													}
-												: {}
-										}
 									>
 										{selectedValues
 											.slice(0, responsiveSettings.maxCount)
@@ -874,7 +867,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 											</Badge>
 										)}
 									</div>
-									<div className="flex items-center justify-between">
+									<div className="flex shrink-0 items-center justify-between">
 										<div
 											role="button"
 											tabIndex={0}

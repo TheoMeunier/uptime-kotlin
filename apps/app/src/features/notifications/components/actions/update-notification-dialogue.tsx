@@ -16,7 +16,10 @@ export default function UpdateNotificationDialogue({ notification }: { notificat
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="flex flex-col sm:max-w-xl" onInteractOutside={(event) => event.preventDefault()}>
+			<DialogContent
+				className="flex max-h-[calc(100dvh-3rem)] flex-col sm:max-w-2xl"
+				onInteractOutside={(event) => event.preventDefault()}
+			>
 				<FormNotification
 					mode="update"
 					onSubmit={onSubmit}

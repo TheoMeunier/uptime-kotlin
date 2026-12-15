@@ -5,6 +5,7 @@ const notificationsItems = z.object({
 	id: z.uuid(),
 	name: z.string().min(1, 'Name is required'),
 	is_default: z.boolean(),
+	tag_ids: z.array(z.uuid()).optional().default([]),
 });
 
 export const apiNotificationListingResponseSchema = z.array(notificationsItems);
@@ -18,6 +19,7 @@ const notificationDetail = z.object({
 	notification_type: z.enum(NotificationTypeEnum),
 	content: z.any().nullable(),
 	is_default: z.boolean(),
+	tag_ids: z.array(z.uuid()).optional().default([]),
 	created_at: z.coerce.date(),
 });
 

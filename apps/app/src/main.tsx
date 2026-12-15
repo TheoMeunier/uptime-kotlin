@@ -42,6 +42,7 @@ import {
 	ShowProbe,
 	StatusPageEditor,
 	StatusPages,
+	Tags,
 } from '@/pages/lazy-pages.ts';
 
 window.addEventListener('vite:preloadError', (event) => {
@@ -107,6 +108,10 @@ const router = createBrowserRouter(
 
 							<Route element={<RequirePermission permission="notifications.manage" />}>
 								<Route path="notifications" element={<Notifications />} />
+							</Route>
+
+							<Route element={<RequirePermission permission="tags.manage" />}>
+								<Route path="tags" element={<Tags />} />
 							</Route>
 
 							<Route path="admin" element={<Admin />} />

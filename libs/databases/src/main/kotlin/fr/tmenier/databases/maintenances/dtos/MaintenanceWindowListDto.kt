@@ -14,6 +14,7 @@ data class MaintenanceWindowListDto(
     val active: Boolean,
     val isPublic: Boolean,
     val probeCount: Int,
+    val tagIds: List<UUID>,
     val currentOccurrence: MaintenanceOccurrenceDto? = null,
     val nextOccurrence: MaintenanceOccurrenceDto? = null,
 )

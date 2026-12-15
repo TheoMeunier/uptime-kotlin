@@ -23,6 +23,7 @@ import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.platform.time.toHumanReadable
 import java.time.Duration
 import java.time.Instant
+import java.util.UUID
 
 object ProbeMapper {
     fun toEntity(dto: StoreProbeDto): ProbeEntity =
@@ -65,7 +66,10 @@ object ProbeMapper {
             updatedAt = entity.updatedAt,
         )
 
-    fun toProbeListDto(entity: ProbeEntity): ProbeListDTO {
+    fun toProbeListDto(
+        entity: ProbeEntity,
+        tagIds: List<UUID>? = null,
+    ): ProbeListDTO {
         val content = ProbeContentMapper.toDto(entity)
 
         return ProbeListDTO(
@@ -75,11 +79,13 @@ object ProbeMapper {
             description = entity.description,
             status = entity.status,
             logRetentionDays = entity.logRetentionDays,
+            tagIds = tagIds,
         )
     }
 
     fun toProbeWithNotificationsIdsDto(
         entity: ProbeEntity,
+        tagIds: List<UUID> = emptyList(),
         contentMapper: (ProbeContent) -> ProbeContent = ProbeContentMapper::redactSecrets,
     ): ProbeWithNotificationsIdsDTO =
         ProbeWithNotificationsIdsDTO(
@@ -105,6 +111,7 @@ object ProbeMapper {
                     content = contentMapper(ProbeContentMapper.toDto(entity)),
                 ),
             notifications = entity.notifications.map { it.id },
+            tagIds = tagIds,
         )
 
     fun toShowDto(

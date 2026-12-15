@@ -19,6 +19,7 @@ import java.util.UUID
 @ApplicationScoped
 class NotificationTaskRepository(
     private val em: EntityManager,
+    private val notificationRepository: NotificationRepository,
 ) : PanacheRepositoryBase<NotificationTaskEntity, UUID> {
     fun enqueueDeliveries(
         probe: ProbeEntity,
@@ -27,10 +28,11 @@ class NotificationTaskRepository(
         event: NotificationEvent,
         reminderIndex: Int = 0,
         downtime: Duration? = null,
-    ) {
-        if (event == NotificationEvent.NONE) return
+    ): Int {
+        if (event == NotificationEvent.NONE) return 0
 
-        probe.notifications.forEach { notification ->
+        val channels = notificationRepository.findForProbe(probe.id)
+        channels.forEach { notification ->
             val delivery =
                 NotificationTaskEntity().apply {
                     id = UUID.randomUUID()
@@ -47,6 +49,7 @@ class NotificationTaskRepository(
             em.persist(delivery)
         }
         bringForwardWaitingRetries(probe)
+        return channels.size
     }
 
     private fun bringForwardWaitingRetries(probe: ProbeEntity) {

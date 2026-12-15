@@ -18,6 +18,7 @@ import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import jakarta.validation.groups.Default
 import org.hibernate.validator.constraints.URL
+import java.util.UUID
 
 interface OnCreate : Default
 
@@ -47,6 +48,8 @@ abstract class BaseSaveNotificationRequest {
 
     @field:NotNull(message = "Is default is required")
     var isDefault: Boolean? = false
+
+    var tagIds: List<UUID>? = null
 }
 
 @RegisterForReflection

@@ -22,6 +22,7 @@ const DEFAULT_VALUES = {
 	alert_repeat_seconds: 0,
 	enabled: true,
 	notifications: [],
+	tag_ids: [],
 	method: 'GET' as const,
 	headers: {},
 	assertions: [],
@@ -64,6 +65,7 @@ function DuplicateProbe({ sourceId }: { sourceId: string }) {
 	const sourceName = data.probe.name;
 	const defaultValues = {
 		notifications: data.notifications,
+		tag_ids: data.tag_ids,
 		...data.probe,
 		...data.probe?.content,
 		name: t('monitors.duplicate.copy_name', { name: sourceName }),

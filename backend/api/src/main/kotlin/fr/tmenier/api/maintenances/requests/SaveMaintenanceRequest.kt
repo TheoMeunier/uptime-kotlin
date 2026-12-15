@@ -36,4 +36,6 @@ class SaveMaintenanceRequest {
     var isPublic: Boolean = true
 
     var probeIds: List<UUID> = emptyList()
+
+    var tagIds: List<UUID>? = null
 }

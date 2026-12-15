@@ -6,6 +6,7 @@ import { Badge } from '@/components/atoms/badge.tsx';
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
 import { formatShortDateTime } from '@/lib/datetime.ts';
+import TagList from '@/features/tags/components/tag-list.tsx';
 import UpdateNotificationDialogue from '@/features/notifications/components/actions/update-notification-dialogue.tsx';
 import DeleteNotificationDialogue from '@/features/notifications/components/actions/delete-notification-dialogue.tsx';
 import useNotificationsSetting from '@/features/notifications/hooks/useNotificationsSetting.ts';
@@ -37,6 +38,7 @@ export default function ListingNotification() {
 							<TableRow>
 								<TableHead>{t('notifications.table.name')}</TableHead>
 								<TableHead>{t('notifications.table.type')}</TableHead>
+								<TableHead>{t('tags.title.index')}</TableHead>
 								<TableHead>{t('notifications.table.created_at')}</TableHead>
 								<TableHead className="text-right">{t('notifications.table.actions')}</TableHead>
 							</TableRow>
@@ -60,6 +62,10 @@ export default function ListingNotification() {
 										<Badge variant="outline" className="font-normal">
 											{NOTIFICATION_TYPE_LABELS[notification.notification_type]}
 										</Badge>
+									</TableCell>
+
+									<TableCell className="whitespace-normal">
+										<TagList tagIds={notification.tag_ids} />
 									</TableCell>
 
 									<TableCell className="text-muted-foreground tabular text-xs">

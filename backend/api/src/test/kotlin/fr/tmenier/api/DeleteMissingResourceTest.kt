@@ -39,6 +39,7 @@ class DeleteMissingResourceTest {
             "/api/status-pages/$id/remove",
             "/api/announcements/$id/remove",
             "/api/users/$id/remove",
+            "/api/tags/$id/remove",
         ).forEach { path ->
             given()
                 .auth()

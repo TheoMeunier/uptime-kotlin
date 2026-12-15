@@ -2,6 +2,7 @@ package fr.tmenier.databases.maintenances.entities
 
 import fr.tmenier.databases.maintenances.model.MaintenanceRecurrence
 import fr.tmenier.databases.probes.entities.ProbeEntity
+import fr.tmenier.databases.tags.entities.TagEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column
@@ -62,6 +63,14 @@ class MaintenanceWindowEntity : PanacheEntityBase {
         inverseJoinColumns = [JoinColumn("probe_id")],
     )
     var probes: MutableSet<ProbeEntity> = mutableSetOf()
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "maintenance_window_tags",
+        joinColumns = [JoinColumn("maintenance_window_id")],
+        inverseJoinColumns = [JoinColumn("tag_id")],
+    )
+    var tags: MutableSet<TagEntity> = mutableSetOf()
 
     @OneToMany(mappedBy = "window", cascade = [CascadeType.REMOVE], fetch = FetchType.LAZY)
     var occurrences: MutableList<MaintenanceOccurrenceEntity> = mutableListOf()

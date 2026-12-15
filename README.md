@@ -84,6 +84,7 @@ Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin
 - **Incidents** opened and closed automatically, with acknowledgement, notes, the downtime duration and a CSV export for
   monthly reports
 - **Maintenance windows**, one-off or recurring, that mute alerts
+- **Tags** on monitors, to filter the list and target a maintenance window or a notification channel in one go
 
 ### Status pages
 

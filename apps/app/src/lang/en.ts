@@ -61,6 +61,7 @@ const en = {
 
 	form: {
 		label: {
+			help: 'Help',
 			full_name: 'Full Name',
 			email: 'Email',
 			password: 'Password',
@@ -756,7 +757,6 @@ const en = {
 		form: {
 			title_placeholder: 'Database migration',
 			probes: 'Monitors covered',
-			probes_description: 'A window with no monitor silences nothing.',
 			starts_at: 'Starts at',
 			duration: 'Duration (minutes)',
 			duration_description: 'A window nobody closes is a monitoring system silently disarmed.',
@@ -781,6 +781,79 @@ const en = {
 		empty: {
 			title: 'No maintenance window yet',
 			description: 'Schedule one before your next deployment, and the alerts will stay quiet.',
+		},
+	},
+
+	tags: {
+		title: {
+			index: 'Tags',
+			create: 'New tag',
+			update: 'Edit the tag',
+			remove: 'Delete this tag?',
+		},
+		description: {
+			index:
+				'Group your monitors, then filter the list or target a maintenance window or a notification channel in one go.',
+			form: 'Everything that targets this tag follows it: adding a monitor here covers it right away.',
+			remove_one: '“{{name}}” will be removed from {{count}} monitor. The monitor itself is kept.',
+			remove_other: '“{{name}}” will be removed from {{count}} monitors. The monitors themselves are kept.',
+			in_use:
+				'This tag is still targeted by: {{names}}. Remove it there first, otherwise they would silently stop covering its monitors.',
+		},
+		actions: {
+			create: 'Create',
+			save: 'Save',
+			remove: 'Delete',
+		},
+		table: {
+			name: 'Tag',
+			probes: 'Monitors',
+			maintenances: 'Maintenance windows',
+			notifications: 'Notification channels',
+			actions: 'Actions',
+		},
+		form: {
+			name: 'Name',
+			color: 'Color',
+			probes: 'Monitors',
+			probes_description: 'Monitors carrying this tag.',
+			none: 'No tag yet. Create them on the Tags page.',
+			probe_tags_description: 'Maintenance windows and channels that target one of these tags also cover this monitor.',
+			targets: 'Tags or monitors',
+			maintenance_description:
+				'A tag covers every monitor carrying it, including the ones tagged later. A window with no monitor silences nothing.',
+			notification_description: 'This channel is also alerted for every monitor carrying at least one of these tags.',
+		},
+		color: {
+			GRAY: 'Gray',
+			RED: 'Red',
+			ORANGE: 'Orange',
+			YELLOW: 'Yellow',
+			GREEN: 'Green',
+			TEAL: 'Teal',
+			BLUE: 'Blue',
+			PURPLE: 'Purple',
+			PINK: 'Pink',
+		},
+		filter: {
+			label: 'Filter monitors by tag',
+			empty: 'No monitor matches this filter.',
+		},
+		preview_one: '{{count}} monitor covered',
+		preview_other: '{{count}} monitors covered',
+		via_tag: 'via a tag',
+		alerts: {
+			created: 'Tag “{{name}}” created',
+			updated: 'Tag “{{name}}” updated',
+			removed: 'Tag deleted',
+		},
+		errors: {
+			name_already_used: 'A tag already has this name.',
+			in_use: 'This tag is still targeted by a maintenance window or a notification channel.',
+		},
+		empty: {
+			title: 'No tags yet',
+			description: 'Create one, such as “prod”, and pick its monitors.',
 		},
 	},
 
@@ -1174,6 +1247,7 @@ const en = {
 			status_page: 'Status pages',
 			announcements: 'Announcements',
 			notifications: 'Notifications',
+			tags: 'Tags',
 			administration: 'Administration',
 			incidents: 'Incidents',
 			maintenances: 'Maintenance',
@@ -1191,7 +1265,7 @@ const en = {
 		download: {
 			title: 'Download a backup',
 			description:
-				'Monitors, notification channels, maintenances, status pages and announcements, in a JSON file. Check history, incidents, users and settings are not included.',
+				'Tags, monitors, notification channels, maintenances, status pages and announcements, in a JSON file. Check history, incidents, users and settings are not included.',
 			plain_label: 'Plain-text secrets',
 			secrets: {
 				encrypted:
@@ -1237,6 +1311,7 @@ const en = {
 			result: 'Result',
 		},
 		kind: {
+			TAG: 'Tag',
 			NOTIFICATION: 'Notification channel',
 			PROBE: 'Monitor',
 			MAINTENANCE: 'Maintenance',

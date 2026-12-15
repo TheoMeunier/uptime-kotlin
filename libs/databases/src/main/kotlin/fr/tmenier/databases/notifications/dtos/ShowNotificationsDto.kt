@@ -13,4 +13,5 @@ data class ShowNotificationsDto(
     val isDefault: Boolean,
     val content: NotificationContent,
     val createdAt: Instant,
+    val tagIds: List<UUID> = emptyList(),
 )

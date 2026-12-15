@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeProtocol
+import fr.tmenier.databases.tags.entities.TagEntity
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column
@@ -102,6 +103,14 @@ class ProbeEntity : PanacheEntityBase {
         inverseJoinColumns = [JoinColumn("notification_channel_id")],
     )
     var notifications: MutableSet<NotificationsChannelEntity> = mutableSetOf()
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "probe_tags",
+        joinColumns = [JoinColumn("probe_id")],
+        inverseJoinColumns = [JoinColumn("tag_id")],
+    )
+    var tags: MutableSet<TagEntity> = mutableSetOf()
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

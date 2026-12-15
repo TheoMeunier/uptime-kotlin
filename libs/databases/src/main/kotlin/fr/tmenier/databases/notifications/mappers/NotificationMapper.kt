@@ -4,6 +4,7 @@ import fr.tmenier.databases.notifications.dtos.ListNotificationsDto
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.dtos.ShowNotificationsDto
 import fr.tmenier.databases.notifications.entities.NotificationsChannelEntity
+import java.util.UUID
 
 object NotificationMapper {
     fun toEntity(dto: NotificationDto): NotificationsChannelEntity =
@@ -27,15 +28,20 @@ object NotificationMapper {
             content = NotificationContentMapper.toDTO(entity, isPassword = !withSecrets),
         )
 
-    fun toSmallDto(entity: NotificationsChannelEntity): ListNotificationsDto =
+    fun toSmallDto(
+        entity: NotificationsChannelEntity,
+        tagIds: List<UUID> = emptyList(),
+    ): ListNotificationsDto =
         ListNotificationsDto(
             id = entity.id,
             name = entity.name,
             isDefault = entity.isDefault,
+            tagIds = tagIds,
         )
 
     fun toShowDto(
         entity: NotificationsChannelEntity,
+        tagIds: List<UUID> = emptyList(),
         revealWebhookUrls: Boolean = false,
         decrypt: (String) -> String = { it },
     ): ShowNotificationsDto =
@@ -55,5 +61,6 @@ object NotificationMapper {
                     },
             isDefault = entity.isDefault,
             createdAt = entity.createdAt,
+            tagIds = tagIds,
         )
 }

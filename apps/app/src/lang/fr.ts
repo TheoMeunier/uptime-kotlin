@@ -65,6 +65,7 @@ const fr: typeof en = {
 
 	form: {
 		label: {
+			help: 'Aide',
 			full_name: 'Nom complet',
 			email: 'Adresse e-mail',
 			password: 'Mot de passe',
@@ -770,7 +771,6 @@ const fr: typeof en = {
 		form: {
 			title_placeholder: 'Migration de base de données',
 			probes: 'Sondes couvertes',
-			probes_description: 'Une fenêtre sans sonde ne fait taire personne.',
 			starts_at: 'Début',
 			duration: 'Durée (minutes)',
 			duration_description: 'Une fenêtre que personne ne referme est une supervision silencieusement désarmée.',
@@ -796,6 +796,81 @@ const fr: typeof en = {
 		empty: {
 			title: 'Aucune fenêtre de maintenance pour l’instant',
 			description: 'Planifiez-en une avant votre prochain déploiement, et les alertes resteront silencieuses.',
+		},
+	},
+
+	tags: {
+		title: {
+			index: 'Étiquettes',
+			create: 'Nouvelle étiquette',
+			update: 'Modifier l’étiquette',
+			remove: 'Supprimer cette étiquette ?',
+		},
+		description: {
+			index:
+				'Regroupez vos sondes, puis filtrez la liste ou ciblez une maintenance ou un canal de notification en une fois.',
+			form: 'Tout ce qui cible cette étiquette la suit : une sonde ajoutée ici est couverte aussitôt.',
+			remove_one: '« {{name}} » sera retirée de {{count}} sonde. La sonde elle-même est conservée.',
+			remove_other: '« {{name}} » sera retirée de {{count}} sondes. Les sondes elles-mêmes sont conservées.',
+			in_use:
+				'Cette étiquette est encore ciblée par : {{names}}. Retirez-la d’abord de ces éléments, sinon ils cesseraient de couvrir ses sondes sans prévenir.',
+		},
+		actions: {
+			create: 'Créer',
+			save: 'Enregistrer',
+			remove: 'Supprimer',
+		},
+		table: {
+			name: 'Étiquette',
+			probes: 'Sondes',
+			maintenances: 'Maintenances',
+			notifications: 'Canaux de notification',
+			actions: 'Actions',
+		},
+		form: {
+			name: 'Nom',
+			color: 'Couleur',
+			probes: 'Sondes',
+			probes_description: 'Les sondes qui portent cette étiquette.',
+			none: 'Aucune étiquette. Créez-les depuis la page Étiquettes.',
+			probe_tags_description:
+				'Les maintenances et les canaux qui ciblent une de ces étiquettes couvrent aussi cette sonde.',
+			targets: 'Étiquettes ou sondes',
+			maintenance_description:
+				'Une étiquette couvre toutes les sondes qui la portent, y compris celles étiquetées plus tard. Une fenêtre sans sonde ne fait taire personne.',
+			notification_description:
+				'Ce canal est aussi alerté pour toutes les sondes qui portent au moins une de ces étiquettes.',
+		},
+		color: {
+			GRAY: 'Gris',
+			RED: 'Rouge',
+			ORANGE: 'Orange',
+			YELLOW: 'Jaune',
+			GREEN: 'Vert',
+			TEAL: 'Turquoise',
+			BLUE: 'Bleu',
+			PURPLE: 'Violet',
+			PINK: 'Rose',
+		},
+		filter: {
+			label: 'Filtrer les sondes par étiquette',
+			empty: 'Aucune sonde ne correspond à ce filtre.',
+		},
+		preview_one: '{{count}} sonde concernée',
+		preview_other: '{{count}} sondes concernées',
+		via_tag: 'via une étiquette',
+		alerts: {
+			created: 'Étiquette « {{name}} » créée',
+			updated: 'Étiquette « {{name}} » mise à jour',
+			removed: 'Étiquette supprimée',
+		},
+		errors: {
+			name_already_used: 'Une étiquette porte déjà ce nom.',
+			in_use: 'Cette étiquette est encore ciblée par une maintenance ou un canal de notification.',
+		},
+		empty: {
+			title: 'Aucune étiquette pour l’instant',
+			description: 'Créez-en une, par exemple « prod », et choisissez ses sondes.',
 		},
 	},
 
@@ -1195,6 +1270,7 @@ const fr: typeof en = {
 			status_page: 'Pages de statut',
 			announcements: 'Annonces',
 			notifications: 'Notifications',
+			tags: 'Étiquettes',
 			administration: 'Administration',
 			incidents: 'Incidents',
 			maintenances: 'Maintenance',
@@ -1212,7 +1288,7 @@ const fr: typeof en = {
 		download: {
 			title: 'Télécharger une sauvegarde',
 			description:
-				'Sondes, canaux de notification, maintenances, status pages et annonces, dans un fichier JSON. L’historique des checks, les incidents, les utilisateurs et les réglages ne sont pas inclus.',
+				'Étiquettes, sondes, canaux de notification, maintenances, status pages et annonces, dans un fichier JSON. L’historique des checks, les incidents, les utilisateurs et les réglages ne sont pas inclus.',
 			plain_label: 'Secrets en clair',
 			secrets: {
 				encrypted:
@@ -1258,6 +1334,7 @@ const fr: typeof en = {
 			result: 'Résultat',
 		},
 		kind: {
+			TAG: 'Étiquette',
 			NOTIFICATION: 'Canal de notification',
 			PROBE: 'Sonde',
 			MAINTENANCE: 'Maintenance',

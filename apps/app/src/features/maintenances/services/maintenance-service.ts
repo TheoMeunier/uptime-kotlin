@@ -24,6 +24,7 @@ function toPayload(data: StoreMaintenanceSchema) {
 		active: data.active,
 		is_public: data.is_public,
 		probe_ids: data.probe_ids,
+		tag_ids: data.tag_ids,
 	};
 }
 
