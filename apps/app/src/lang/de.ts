@@ -936,6 +936,11 @@ const de: typeof en = {
 				description:
 					'Öffentliche Seiten ohne Anmeldung. /status zeigt alle Monitore; erstellen Sie beliebig viele eigene Seiten unter /status/<name>, mit eigenen Gruppen und eigener Reihenfolge.',
 			},
+			notifications: {
+				title: 'Benachrichtigungen',
+				description:
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Browser, E-Mail oder Webhook: Legen Sie hier die Kanäle an, die Sie sofort über einen Ausfall informieren.',
+			},
 			header: {
 				title: 'Aktualität und Design',
 				description:
@@ -944,7 +949,7 @@ const de: typeof en = {
 			settings: {
 				title: 'Einstellungen',
 				description:
-					'Ihr Konto, Ihr Passwort und vor allem Benachrichtigungen – Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Browser, E-Mail oder Webhook –, um sofort von einem Ausfall zu erfahren. Sprache, Log-Aufbewahrung und diese Anleitung finden Sie dort ebenfalls.',
+					'Ihr Konto, Ihr Passwort, die Zwei-Faktor-Authentifizierung und die Sprache. Administratoren finden in diesem Menü auch die Administration (Benutzer, Aufbewahrung, Sicherung) sowie diese Anleitung.',
 			},
 			done: {
 				title: 'Alles bereit',
@@ -1180,6 +1185,8 @@ const de: typeof en = {
 			dashboard: 'Übersicht',
 			status_page: 'Statusseiten',
 			announcements: 'Ankündigungen',
+			notifications: 'Benachrichtigungen',
+			administration: 'Administration',
 			incidents: 'Störungen',
 			maintenances: 'Wartung',
 			new_monitor: 'Neuer Monitor',

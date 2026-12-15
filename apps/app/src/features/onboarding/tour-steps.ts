@@ -14,7 +14,8 @@ export const TOUR_STEPS: readonly TourStep[] = [
 	{ id: 'incidents', target: 'incidents', side: 'right' },
 	{ id: 'maintenances', target: 'maintenances', side: 'right' },
 	{ id: 'status_page', target: 'status-page', side: 'right' },
+	{ id: 'notifications', target: 'notifications', side: 'right' },
 	{ id: 'header', target: 'header-tools', side: 'bottom' },
-	{ id: 'settings', target: 'user-menu', side: 'right' },
+	{ id: 'settings', target: 'user-menu', side: 'bottom' },
 	{ id: 'done' },
 ];

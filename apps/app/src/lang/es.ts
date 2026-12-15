@@ -927,6 +927,11 @@ const es: typeof en = {
 				description:
 					'Páginas públicas, sin inicio de sesión. /status muestra todos los monitores; cree tantas páginas como quiera en /status/<nombre>, con sus propios grupos y orden.',
 			},
+			notifications: {
+				title: 'Notificaciones',
+				description:
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navegador, correo o webhook: cree aquí los canales que le avisan de una caída al momento.',
+			},
 			header: {
 				title: 'Actualización y tema',
 				description:
@@ -935,7 +940,7 @@ const es: typeof en = {
 			settings: {
 				title: 'Ajustes',
 				description:
-					'Su cuenta, su contraseña y sobre todo las notificaciones — Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navegador, correo o webhook — para enterarse de una caída al momento. El idioma, la retención de registros y esta guía también están aquí.',
+					'Su cuenta, su contraseña, la autenticación en dos pasos y el idioma. Los administradores también encuentran aquí la administración (usuarios, retención, copia de seguridad), así como esta guía.',
 			},
 			done: {
 				title: 'Todo listo',
@@ -1170,6 +1175,8 @@ const es: typeof en = {
 			dashboard: 'Panel',
 			status_page: 'Páginas de estado',
 			announcements: 'Anuncios',
+			notifications: 'Notificaciones',
+			administration: 'Administración',
 			incidents: 'Incidencias',
 			maintenances: 'Mantenimiento',
 			new_monitor: 'Nuevo monitor',

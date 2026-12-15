@@ -933,6 +933,11 @@ const fr: typeof en = {
 				description:
 					'Des pages publiques, sans connexion. /status montre toutes les sondes ; créez autant de pages que vous voulez sur /status/<nom>, avec vos propres groupes et votre ordre.',
 			},
+			notifications: {
+				title: 'Notifications',
+				description:
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navigateur, e-mail ou webhook : créez ici les canaux qui vous préviennent dès qu’un service tombe.',
+			},
 			header: {
 				title: 'Fraîcheur et thème',
 				description:
@@ -941,7 +946,7 @@ const fr: typeof en = {
 			settings: {
 				title: 'Paramètres',
 				description:
-					'Votre compte, votre mot de passe et surtout les notifications — Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navigateur, e-mail ou webhook — pour être prévenu dès qu’un service tombe. La langue, la rétention des journaux et ce guide s’y trouvent aussi.',
+					'Votre compte, votre mot de passe, la double authentification et la langue. Si vous êtes administrateur, l’administration (utilisateurs, rétention, sauvegarde) se trouve aussi dans ce menu, tout comme ce guide.',
 			},
 			done: {
 				title: 'Vous êtes prêt',
@@ -1177,6 +1182,8 @@ const fr: typeof en = {
 			dashboard: 'Tableau de bord',
 			status_page: 'Pages de statut',
 			announcements: 'Annonces',
+			notifications: 'Notifications',
+			administration: 'Administration',
 			incidents: 'Incidents',
 			maintenances: 'Maintenance',
 			new_monitor: 'Nouvelle sonde',
