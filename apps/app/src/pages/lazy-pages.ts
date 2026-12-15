@@ -9,6 +9,8 @@ export const ShowProbe = lazy(() =>
 	import('@/pages/probes/show-probe.tsx').then((module) => ({ default: module.ShowProbe }))
 );
 export const Profile = lazy(() => import('@/pages/profile/profile.tsx'));
+export const Admin = lazy(() => import('@/pages/admin/admin.tsx'));
+export const Notifications = lazy(() => import('@/pages/notifications/notifications.tsx'));
 export const ProbesStatus = lazy(() => import('@/pages/probes/probes-status.tsx'));
 export const Maintenances = lazy(() => import('@/pages/maintenances/maintenances.tsx'));
 export const Incidents = lazy(() => import('@/pages/incidents/incidents.tsx'));

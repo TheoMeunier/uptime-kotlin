@@ -25,6 +25,7 @@ import { reloadOnce } from '@/lib/chunk-error.ts';
 import CustomDomainApp from '@/features/status-pages/components/custom-domain-app.tsx';
 import { resolveCustomDomainSlug } from '@/features/status-pages/lib/custom-domain.ts';
 import {
+	Admin,
 	Announcements,
 	ChangePassword,
 	CreateProbe,
@@ -33,6 +34,7 @@ import {
 	Incidents,
 	Login,
 	Maintenances,
+	Notifications,
 	ProbesStatus,
 	Profile,
 	PublicStatusPage,
@@ -102,6 +104,12 @@ const router = createBrowserRouter(
 							<Route path="status-pages" element={<StatusPages />} />
 
 							<Route path="announcements" element={<Announcements />} />
+
+							<Route element={<RequirePermission permission="notifications.manage" />}>
+								<Route path="notifications" element={<Notifications />} />
+							</Route>
+
+							<Route path="admin" element={<Admin />} />
 
 							<Route path="profile" element={<Profile />} />
 						</Route>

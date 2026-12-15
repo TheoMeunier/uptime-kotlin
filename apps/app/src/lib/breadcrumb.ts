@@ -23,6 +23,8 @@ export function buildCrumbs(pathname: string, resolveProbe: (id: string) => Part
 
 		return [HOME, index, { key: 'status_pages.title.update' }];
 	}
+	if (first === 'notifications') return [HOME, { key: 'layout.sidebar.notifications' }];
+	if (first === 'admin') return [HOME, { key: 'layout.sidebar.administration' }];
 	if (first === 'profile') return [HOME, { key: 'layout.sidebar.settings' }];
 
 	if (first === 'monitors') {

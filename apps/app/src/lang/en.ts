@@ -915,6 +915,11 @@ const en = {
 				description:
 					'Public pages, no sign-in required. /status shows every monitor; create as many curated pages as you like at /status/<name>, with your own groups and order.',
 			},
+			notifications: {
+				title: 'Notifications',
+				description:
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, browser, email or webhook: create the channels that tell you about an outage right away.',
+			},
 			header: {
 				title: 'Freshness and theme',
 				description:
@@ -923,7 +928,7 @@ const en = {
 			settings: {
 				title: 'Settings',
 				description:
-					'Your account, your password and above all notifications — Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, browser, email or webhook — to hear about an outage right away. Language, log retention and this guide live here too.',
+					'Your account, your password, two-factor authentication and language. Admins also find the administration here (users, retention, backup), as well as this guide.',
 			},
 			done: {
 				title: "You're all set",
@@ -1156,6 +1161,8 @@ const en = {
 			dashboard: 'Dashboard',
 			status_page: 'Status pages',
 			announcements: 'Announcements',
+			notifications: 'Notifications',
+			administration: 'Administration',
 			incidents: 'Incidents',
 			maintenances: 'Maintenance',
 			new_monitor: 'New monitor',

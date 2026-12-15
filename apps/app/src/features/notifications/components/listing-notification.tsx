@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { BellOff } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/atoms/card.tsx';
+import { Card, CardContent } from '@/components/atoms/card.tsx';
 import { Badge } from '@/components/atoms/badge.tsx';
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import UpdateNotificationDialogue from '@/features/notifications/components/actions/update-notification-dialogue.tsx';
 import DeleteNotificationDialogue from '@/features/notifications/components/actions/delete-notification-dialogue.tsx';
-import CreateNotificationDialogue from '@/features/notifications/components/actions/create-notification-dialogue.tsx';
 import useNotificationsSetting from '@/features/notifications/hooks/useNotificationsSetting.ts';
 import type { NotificationDetail } from '@/features/notifications/schemas/notifications-reponse.schema.ts';
 import { NOTIFICATION_TYPE_LABELS } from '@/features/notifications/enums/notification-type-enum.ts';
@@ -16,14 +15,6 @@ export default function ListingNotification() {
 
 	return (
 		<Card>
-			<CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
-				<div>
-					<CardTitle>{t('notifications.title.notifications')}</CardTitle>
-					<CardDescription className="mt-1.5">{t('notifications.description.settings')}</CardDescription>
-				</div>
-				<CreateNotificationDialogue />
-			</CardHeader>
-
 			<CardContent>
 				{isLoading ? (
 					<ListingSkeleton />

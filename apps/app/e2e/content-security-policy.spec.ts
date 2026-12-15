@@ -8,7 +8,16 @@ const ADMIN = {
 
 const ONBOARDING_KEY = `uptime-kotlin.onboarding.completed.${ADMIN.email}`;
 
-const SIGNED_IN_PAGES = ['/dashboard', '/incidents', '/maintenances', '/status-pages', '/announcements', '/profile'];
+const SIGNED_IN_PAGES = [
+	'/dashboard',
+	'/incidents',
+	'/maintenances',
+	'/status-pages',
+	'/announcements',
+	'/notifications',
+	'/admin',
+	'/profile',
+];
 
 async function collectViolations(page: Page): Promise<string[]> {
 	const violations: string[] = [];
