@@ -101,6 +101,40 @@ test('duplicate a monitor, adjust the target and create the copy', async ({ page
 	await expect(page.getByRole('link', { name: copyName })).toBeVisible();
 });
 
+test('editing or duplicating an HTTP monitor keeps its certificate expiry notification', async ({ page }) => {
+	const probeName = `E2E certificate ${Date.now()}`;
+	const certificateSwitch = page.getByRole('switch', { name: 'Certificate expiry notification' });
+
+	await completeSetupIfNeeded(page);
+	await login(page);
+
+	await page.getByRole('link', { name: 'New monitor' }).click();
+	await page.getByLabel('Monitor name').fill(probeName);
+	await page.getByPlaceholder('https://').fill('https://example.com');
+	await certificateSwitch.click();
+	await expect(certificateSwitch).toBeChecked();
+	await page.getByRole('button', { name: 'Create monitor' }).click();
+	await page.waitForURL(/\/dashboard/);
+
+	await page.getByRole('link', { name: probeName }).click();
+	await page.waitForURL(/\/monitors\/[0-9a-f-]+$/);
+	const monitorUrl = page.url();
+	const probeId = monitorUrl.split('/').pop();
+
+	await page.goto(`/monitors/new?from=${probeId}`);
+	await expect(page.getByLabel('Monitor name')).toHaveValue(`${probeName} (copy)`);
+	await expect(certificateSwitch).toBeChecked();
+
+	await page.goto(`${monitorUrl}/edit`);
+	await expect(certificateSwitch).toBeChecked();
+
+	await page.getByLabel('Check interval (s)').fill('120');
+	const updateRequest = page.waitForRequest(/\/probes\/[0-9a-f-]+\/update$/);
+	await page.getByRole('button', { name: 'Update monitor' }).click();
+	expect((await updateRequest).postDataJSON()).toMatchObject({ interval: 120, notification_certificate: true });
+	await page.waitForURL(monitorUrl);
+});
+
 test('leaving a monitor form with unsaved changes asks for confirmation', async ({ page }) => {
 	await completeSetupIfNeeded(page);
 	await login(page);
