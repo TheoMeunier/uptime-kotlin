@@ -206,6 +206,7 @@ const en = {
 		hostname: 'Invalid hostname or IP address (e.g. smtp.gmail.com)',
 		mqtt_topic: 'Wildcards (+, #) and topics starting with $ are not allowed',
 		mqtt_url: 'Use the format [mqtt,mqtts,ws,wss]://hostname',
+		udp_hex: 'Enter complete hexadecimal bytes, e.g. 1b 00 ff',
 		snmp_oid: 'Enter a numeric OID, e.g. 1.3.6.1.2.1.1.3.0',
 		snmp_expected_value: 'Expected value required for this condition',
 		snmp_expected_number: 'This condition needs a number',
@@ -430,6 +431,12 @@ const en = {
 			scenario_steps_json: 'Scenario steps (JSON array, optional)',
 			tcp_host: 'TCP host',
 			tcp_port: 'TCP port',
+			udp_hostname: 'Host / IP address',
+			udp_port: 'UDP port',
+			udp_format: 'Data format',
+			udp_payload: 'Data to send (optional)',
+			udp_require_response: 'Require a response',
+			udp_expected_response: 'Expected response (optional)',
 			dns_server: 'DNS server',
 			dns_port: 'DNS port',
 			notification_certificate: 'Certificate expiry notification',
@@ -583,6 +590,13 @@ const en = {
 				'Leave empty to use a random ID for each check. A fixed ID disconnects any other client using it.',
 			snmp_password: 'At least 8 characters, as required by SNMPv3.',
 			snmp_priv_protocol: 'Encryption requires an authentication protocol.',
+			udp_format:
+				'Applies to the data sent and to the expected response. Hexadecimal bytes may be separated by spaces or colons.',
+			udp_payload:
+				'Sent in a single datagram. Most services only answer a valid request of their own protocol. Leave empty to send a single null byte.',
+			udp_require_response:
+				'Recommended. When off, silence counts as a success: the monitor only fails if the host reports the port as closed, so an unreachable host or a firewall may go unnoticed.',
+			udp_expected_response: 'The monitor fails if the response does not contain this value (case-sensitive in text).',
 			snmp_oid: 'Numeric OID of the value to read, e.g. 1.3.6.1.2.1.1.3.0 (sysUpTime). Scalar values end in .0.',
 			snmp_expected_value: 'Numbers are compared as numbers, everything else as text (case-sensitive).',
 			sftp_private_key:
@@ -604,6 +618,8 @@ const en = {
 		option: {
 			smtp_ignore_tls: 'Ignore TLS',
 			snmp_none: 'None',
+			udp_text: 'Text',
+			udp_hex: 'Hexadecimal',
 			snmp_any: 'Any value (the agent answers)',
 			snmp_contains: 'Contains',
 			sftp_auth_password: 'Password',

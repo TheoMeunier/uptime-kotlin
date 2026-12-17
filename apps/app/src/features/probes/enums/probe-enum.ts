@@ -1,6 +1,7 @@
 enum ProbeProtocol {
 	HTTP = 'HTTP',
 	TCP = 'TCP',
+	UDP = 'UDP',
 	WEBSOCKET = 'WEBSOCKET UPGRADE',
 	PING = 'PING',
 	DNS = 'DNS',
@@ -24,6 +25,7 @@ enum ProbeProtocol {
 export const PROTOCOL_LABELS: Record<ProbeProtocol, string> = {
 	[ProbeProtocol.HTTP]: 'HTTP',
 	[ProbeProtocol.TCP]: 'TCP',
+	[ProbeProtocol.UDP]: 'UDP',
 	[ProbeProtocol.WEBSOCKET]: 'WebSocket Upgrade',
 	[ProbeProtocol.PING]: 'Ping',
 	[ProbeProtocol.DNS]: 'DNS',
@@ -51,6 +53,7 @@ export const PROTOCOL_GROUPS: { labelKey: string; protocols: ProbeProtocol[] }[]
 			ProbeProtocol.HTTP,
 			ProbeProtocol.WEBSOCKET,
 			ProbeProtocol.TCP,
+			ProbeProtocol.UDP,
 			ProbeProtocol.PING,
 			ProbeProtocol.DNS,
 			ProbeProtocol.SNMP,

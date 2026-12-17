@@ -3,6 +3,7 @@ package fr.tmenier.api.probes.requests
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import fr.tmenier.core.probes.checks.udp.UdpPayload
 import fr.tmenier.databases.probes.model.DnsRecordType
 import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.databases.probes.model.HttpStatusCode
@@ -14,6 +15,7 @@ import fr.tmenier.databases.probes.model.SnmpAuthProtocol
 import fr.tmenier.databases.probes.model.SnmpCondition
 import fr.tmenier.databases.probes.model.SnmpPrivProtocol
 import fr.tmenier.databases.probes.model.SnmpVersion
+import fr.tmenier.databases.probes.model.UdpDataFormat
 import fr.tmenier.databases.settings.model.LogRetention
 import fr.tmenier.platform.validation.HostnameOrIp
 import fr.tmenier.platform.validation.UrlOrIp
@@ -38,6 +40,7 @@ interface OnUpdate : Default
 @JsonSubTypes(
     JsonSubTypes.Type(value = ValidProbeProtocolHttpRequest::class, name = "HTTP"),
     JsonSubTypes.Type(value = ValidProbeProtocolTcpRequest::class, name = "TCP"),
+    JsonSubTypes.Type(value = ValidProbeProtocolUdpRequest::class, name = "UDP"),
     JsonSubTypes.Type(value = ValidProbeProtocolDnsRequest::class, name = "DNS"),
     JsonSubTypes.Type(value = ValidProbeProtocolPingRequest::class, name = "PING"),
     JsonSubTypes.Type(value = ValidProbeProtocolPostgreSqlRequest::class, name = "POSTGRESQL"),
@@ -168,6 +171,30 @@ data class ValidProbeProtocolTcpRequest(
     @field:Max(65535)
     val tcpPort: Int,
 ) : BaseSaveProbeRequest()
+
+@RegisterForReflection
+data class ValidProbeProtocolUdpRequest(
+    @field:NotBlank(message = "UDP hostname is required")
+    @field:HostnameOrIp(message = "Invalid hostname or IP address")
+    val hostname: String = "",
+    @field:Min(value = 1, message = "UDP port must be at least 1")
+    @field:Max(value = 65535, message = "UDP port must be at most 65535")
+    val port: Int,
+    val format: UdpDataFormat = UdpDataFormat.TEXT,
+    @field:Size(max = 4096, message = "UDP payload must be at most 4096 characters")
+    val payload: String? = null,
+    val requireResponse: Boolean = true,
+    @field:Size(max = 1024, message = "Expected response must be at most 1024 characters")
+    val expectedResponse: String? = null,
+) : BaseSaveProbeRequest() {
+    @AssertTrue(message = "Hexadecimal payload must be made of complete bytes, e.g. 1b 00 ff")
+    @JsonIgnore
+    fun isPayloadValid(): Boolean = UdpPayload.isValid(payload.orEmpty(), format)
+
+    @AssertTrue(message = "Hexadecimal expected response must be made of complete bytes, e.g. 1b 00 ff")
+    @JsonIgnore
+    fun isExpectedResponseValid(): Boolean = !requireResponse || UdpPayload.isValid(expectedResponse.orEmpty(), format)
+}
 
 @RegisterForReflection
 data class ValidProbeProtocolDnsRequest(

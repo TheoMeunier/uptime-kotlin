@@ -88,6 +88,18 @@ const tcpProbeSchema = baseStoreProbeSchema.extend({
 	tcp_port: z.number().int().min(1).max(65535),
 });
 
+const isHexBytes = (value: string) => /^(?:[0-9a-f]{2})*$/i.test(value.replace(/[\s:]+/g, ''));
+
+const udpProbeSchema = baseStoreProbeSchema.extend({
+	protocol: z.literal('UDP'),
+	hostname: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
+	port: z.number().int().min(1).max(65535),
+	format: z.enum(['TEXT', 'HEX']),
+	payload: z.string().max(4096).nullish(),
+	require_response: z.boolean(),
+	expected_response: z.string().max(1024).nullish(),
+});
+
 const pingProbeSchema = baseStoreProbeSchema.extend({
 	protocol: z.literal('PING'),
 	ip: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
@@ -289,6 +301,7 @@ export const storeProbeSchema = z
 		httpProbeSchema,
 		webSocketProbeSchema,
 		tcpProbeSchema,
+		udpProbeSchema,
 		pingProbeSchema,
 		dnsProbeSchema,
 		postgreSqlProbeSchema,
@@ -313,6 +326,12 @@ export const storeProbeSchema = z
 	})
 	.superRefine((probe, context) => {
 		if (probe.protocol === 'SNMP') validateSnmp(probe, context);
+		if (probe.protocol === 'UDP' && probe.format === 'HEX') {
+			const fields = probe.require_response ? (['payload', 'expected_response'] as const) : (['payload'] as const);
+			fields
+				.filter((field) => !isHexBytes(probe[field] ?? ''))
+				.forEach((field) => context.addIssue({ code: 'custom', path: [field], message: i18n.t('validation.udp_hex') }));
+		}
 		if (probe.protocol === 'SFTP') {
 			if (probe.auth_method === 'PASSWORD' && !probe.password) {
 				context.addIssue({ code: 'custom', path: ['password'], message: i18n.t('validation.sftp_password_required') });

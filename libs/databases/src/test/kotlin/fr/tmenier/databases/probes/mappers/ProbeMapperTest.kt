@@ -197,6 +197,16 @@ class ProbeMapperTest {
     }
 
     @Test
+    fun `hides the UDP payload and describes the target`() {
+        val udp = ProbeContent.Udp(hostname = "192.0.2.10", port = 27015, payload = "token=secret")
+
+        assertEquals("", (ProbeContentMapper.redactSecrets(udp) as ProbeContent.Udp).payload)
+        assertEquals(null, (ProbeContentMapper.redactSecrets(udp.copy(payload = null)) as ProbeContent.Udp).payload)
+        assertEquals("udp://192.0.2.10:27015", ProbeContentMapper.toUrl(udp))
+        assertEquals("udp://[2001:db8::1]:27015", ProbeContentMapper.toUrl(udp.copy(hostname = "2001:db8::1")))
+    }
+
+    @Test
     fun `redacts HTTP headers, body and credentials from probe responses`() {
         val content =
             ProbeContentMapper.redactSecrets(

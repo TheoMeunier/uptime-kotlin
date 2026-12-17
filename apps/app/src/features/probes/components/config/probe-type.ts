@@ -111,6 +111,55 @@ export function buildProbeFieldsConfig(t: TFunction) {
 			],
 			advanced_fields: [],
 		},
+		[ProbeProtocol.UDP]: {
+			fields: [
+				{
+					name: 'hostname',
+					label: t('monitors.label.udp_hostname'),
+					input_type: 'text',
+					placeholder: 'game.example.com',
+				},
+				{
+					name: 'port',
+					label: t('monitors.label.udp_port'),
+					input_type: 'number',
+					min: 1,
+					max: 65535,
+				},
+				{
+					name: 'format',
+					label: t('monitors.label.udp_format'),
+					input_type: 'select',
+					default_value: 'TEXT',
+					options: [
+						{ value: 'TEXT', label: t('monitors.option.udp_text') },
+						{ value: 'HEX', label: t('monitors.option.udp_hex') },
+					],
+					description: t('monitors.description.udp_format'),
+				},
+				{
+					name: 'payload',
+					label: t('monitors.label.udp_payload'),
+					input_type: 'textarea',
+					description: t('monitors.description.udp_payload'),
+				},
+				{
+					name: 'require_response',
+					label: t('monitors.label.udp_require_response'),
+					input_type: 'switch',
+					default_value: true,
+					description: t('monitors.description.udp_require_response'),
+				},
+				{
+					name: 'expected_response',
+					label: t('monitors.label.udp_expected_response'),
+					input_type: 'text',
+					description: t('monitors.description.udp_expected_response'),
+					visible_when: { field: 'require_response', values: ['true'] },
+				},
+			],
+			advanced_fields: [],
+		},
 		[ProbeProtocol.DNS]: {
 			fields: [
 				{

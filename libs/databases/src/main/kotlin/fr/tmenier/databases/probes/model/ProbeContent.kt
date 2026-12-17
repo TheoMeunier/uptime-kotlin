@@ -82,6 +82,16 @@ sealed interface ProbeContent {
     ) : ProbeContent
 
     @RegisterForReflection
+    data class Udp(
+        val hostname: String,
+        val port: Int,
+        val format: UdpDataFormat = UdpDataFormat.TEXT,
+        val payload: String? = null,
+        val requireResponse: Boolean = true,
+        val expectedResponse: String? = null,
+    ) : ProbeContent
+
+    @RegisterForReflection
     data class PostgreSql(
         val connectionString: String,
         val host: String,

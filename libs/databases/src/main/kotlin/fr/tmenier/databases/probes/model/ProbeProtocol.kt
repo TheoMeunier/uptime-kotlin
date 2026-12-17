@@ -27,6 +27,7 @@ enum class ProbeProtocol(
     MQTT("MQTT", ProbeContent.Mqtt::class.java),
     SNMP("SNMP", ProbeContent.Snmp::class.java),
     SFTP("SFTP", ProbeContent.Sftp::class.java),
+    UDP("UDP", ProbeContent.Udp::class.java),
     ;
 
     companion object {
