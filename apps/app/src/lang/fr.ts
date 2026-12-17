@@ -213,6 +213,7 @@ const fr: typeof en = {
 		hostname: 'Nom d’hôte ou adresse IP invalide (ex. smtp.gmail.com)',
 		mqtt_topic: 'Les jokers (+, #) et les topics commençant par $ ne sont pas autorisés',
 		mqtt_url: 'Utilisez le format [mqtt,mqtts,ws,wss]://hôte',
+		udp_hex: 'Saisissez des octets hexadécimaux complets, par exemple 1b 00 ff',
 		snmp_oid: 'Saisissez un OID numérique, par exemple 1.3.6.1.2.1.1.3.0',
 		snmp_expected_value: 'Valeur attendue requise pour cette condition',
 		snmp_expected_number: 'Cette condition nécessite un nombre',
@@ -441,6 +442,12 @@ const fr: typeof en = {
 			scenario_steps_json: 'Étapes du scénario (tableau JSON, facultatif)',
 			tcp_host: 'Hôte TCP',
 			tcp_port: 'Port TCP',
+			udp_hostname: 'Hôte / adresse IP',
+			udp_port: 'Port UDP',
+			udp_format: 'Format des données',
+			udp_payload: 'Données à envoyer (facultatif)',
+			udp_require_response: 'Exiger une réponse',
+			udp_expected_response: 'Réponse attendue (facultatif)',
 			dns_server: 'Serveur DNS',
 			dns_port: 'Port DNS',
 			notification_certificate: 'Notification d’expiration du certificat',
@@ -594,6 +601,14 @@ const fr: typeof en = {
 				'Laissez vide pour un identifiant aléatoire à chaque vérification. Un identifiant fixe déconnecte tout autre client qui l’utilise.',
 			snmp_password: 'Au moins 8 caractères, comme l’exige SNMPv3.',
 			snmp_priv_protocol: 'Le chiffrement nécessite un protocole d’authentification.',
+			udp_format:
+				'S’applique aux données envoyées et à la réponse attendue. Les octets hexadécimaux peuvent être séparés par des espaces ou des deux-points.',
+			udp_payload:
+				'Envoyées en un seul datagramme. La plupart des services ne répondent qu’à une requête valide de leur propre protocole. Laissez vide pour envoyer un seul octet nul.',
+			udp_require_response:
+				'Recommandé. Si désactivé, l’absence de réponse compte comme un succès : la sonde n’échoue que si l’hôte signale le port comme fermé, donc un hôte injoignable ou un pare-feu peut passer inaperçu.',
+			udp_expected_response:
+				'La sonde échoue si la réponse ne contient pas cette valeur (sensible à la casse en texte).',
 			snmp_oid:
 				'OID numérique de la valeur à lire, par exemple 1.3.6.1.2.1.1.3.0 (sysUpTime). Les valeurs simples se terminent par .0.',
 			snmp_expected_value:
@@ -617,6 +632,8 @@ const fr: typeof en = {
 		option: {
 			smtp_ignore_tls: 'Ignorer TLS',
 			snmp_none: 'Aucun',
+			udp_text: 'Texte',
+			udp_hex: 'Hexadécimal',
 			snmp_any: 'N’importe quelle valeur (l’agent répond)',
 			snmp_contains: 'Contient',
 			sftp_auth_password: 'Mot de passe',

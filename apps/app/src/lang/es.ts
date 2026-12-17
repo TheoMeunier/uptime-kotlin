@@ -210,6 +210,7 @@ const es: typeof en = {
 		hostname: 'Nombre de host o dirección IP no válidos (p. ej. smtp.gmail.com)',
 		mqtt_topic: 'No se permiten comodines (+, #) ni topics que empiecen por $',
 		mqtt_url: 'Use el formato [mqtt,mqtts,ws,wss]://host',
+		udp_hex: 'Introduzca bytes hexadecimales completos, p. ej. 1b 00 ff',
 		snmp_oid: 'Introduzca un OID numérico, p. ej. 1.3.6.1.2.1.1.3.0',
 		snmp_expected_value: 'Se requiere un valor esperado para esta condición',
 		snmp_expected_number: 'Esta condición requiere un número',
@@ -437,6 +438,12 @@ const es: typeof en = {
 			scenario_steps_json: 'Pasos del escenario (array JSON, opcional)',
 			tcp_host: 'Host TCP',
 			tcp_port: 'Puerto TCP',
+			udp_hostname: 'Host / dirección IP',
+			udp_port: 'Puerto UDP',
+			udp_format: 'Formato de los datos',
+			udp_payload: 'Datos a enviar (opcional)',
+			udp_require_response: 'Exigir una respuesta',
+			udp_expected_response: 'Respuesta esperada (opcional)',
 			dns_server: 'Servidor DNS',
 			dns_port: 'Puerto DNS',
 			notification_certificate: 'Aviso de caducidad del certificado',
@@ -590,6 +597,13 @@ const es: typeof en = {
 				'Déjelo vacío para usar un ID aleatorio en cada comprobación. Un ID fijo desconecta a cualquier otro cliente que lo use.',
 			snmp_password: 'Al menos 8 caracteres, como exige SNMPv3.',
 			snmp_priv_protocol: 'El cifrado requiere un protocolo de autenticación.',
+			udp_format:
+				'Se aplica a los datos enviados y a la respuesta esperada. Los bytes hexadecimales pueden separarse con espacios o dos puntos.',
+			udp_payload:
+				'Se envían en un solo datagrama. La mayoría de los servicios solo responden a una solicitud válida de su propio protocolo. Déjelo vacío para enviar un solo byte nulo.',
+			udp_require_response:
+				'Recomendado. Si se desactiva, la ausencia de respuesta cuenta como éxito: el monitor solo falla si el host indica que el puerto está cerrado, por lo que un host inaccesible o un cortafuegos puede pasar desapercibido.',
+			udp_expected_response: 'El monitor falla si la respuesta no contiene este valor (distingue mayúsculas en texto).',
 			snmp_oid:
 				'OID numérico del valor a leer, p. ej. 1.3.6.1.2.1.1.3.0 (sysUpTime). Los valores simples terminan en .0.',
 			snmp_expected_value: 'Los números se comparan como números; el resto, como texto (distingue mayúsculas).',
@@ -613,6 +627,8 @@ const es: typeof en = {
 		option: {
 			smtp_ignore_tls: 'Ignorar TLS',
 			snmp_none: 'Ninguno',
+			udp_text: 'Texto',
+			udp_hex: 'Hexadecimal',
 			snmp_any: 'Cualquier valor (el agente responde)',
 			snmp_contains: 'Contiene',
 			sftp_auth_password: 'Contraseña',

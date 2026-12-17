@@ -216,6 +216,7 @@ const de: typeof en = {
 		hostname: 'Ungültiger Hostname oder ungültige IP-Adresse (z. B. smtp.gmail.com)',
 		mqtt_topic: 'Platzhalter (+, #) und Topics, die mit $ beginnen, sind nicht erlaubt',
 		mqtt_url: 'Verwenden Sie das Format [mqtt,mqtts,ws,wss]://hostname',
+		udp_hex: 'Geben Sie vollständige Hexadezimalbytes ein, z. B. 1b 00 ff',
 		snmp_oid: 'Geben Sie eine numerische OID ein, z. B. 1.3.6.1.2.1.1.3.0',
 		snmp_expected_value: 'Für diese Bedingung ist ein erwarteter Wert erforderlich',
 		snmp_expected_number: 'Diese Bedingung erfordert eine Zahl',
@@ -444,6 +445,12 @@ const de: typeof en = {
 			scenario_steps_json: 'Szenario-Schritte (JSON-Array, optional)',
 			tcp_host: 'TCP-Host',
 			tcp_port: 'TCP-Port',
+			udp_hostname: 'Host / IP-Adresse',
+			udp_port: 'UDP-Port',
+			udp_format: 'Datenformat',
+			udp_payload: 'Zu sendende Daten (optional)',
+			udp_require_response: 'Antwort erforderlich',
+			udp_expected_response: 'Erwartete Antwort (optional)',
 			dns_server: 'DNS-Server',
 			dns_port: 'DNS-Port',
 			notification_certificate: 'Benachrichtigung bei Zertifikatsablauf',
@@ -598,6 +605,14 @@ const de: typeof en = {
 				'Leer lassen, um bei jeder Prüfung eine zufällige ID zu verwenden. Eine feste ID trennt jeden anderen Client, der sie nutzt.',
 			snmp_password: 'Mindestens 8 Zeichen, wie von SNMPv3 verlangt.',
 			snmp_priv_protocol: 'Verschlüsselung erfordert ein Authentifizierungsprotokoll.',
+			udp_format:
+				'Gilt für die gesendeten Daten und die erwartete Antwort. Hexadezimalbytes dürfen durch Leerzeichen oder Doppelpunkte getrennt sein.',
+			udp_payload:
+				'Wird in einem einzigen Datagramm gesendet. Die meisten Dienste antworten nur auf eine gültige Anfrage ihres eigenen Protokolls. Leer lassen, um ein einzelnes Nullbyte zu senden.',
+			udp_require_response:
+				'Empfohlen. Wenn deaktiviert, gilt eine ausbleibende Antwort als Erfolg: Der Monitor schlägt nur fehl, wenn der Host den Port als geschlossen meldet. Ein nicht erreichbarer Host oder eine Firewall kann daher unbemerkt bleiben.',
+			udp_expected_response:
+				'Der Monitor schlägt fehl, wenn die Antwort diesen Wert nicht enthält (bei Text wird Groß-/Kleinschreibung beachtet).',
 			snmp_oid:
 				'Numerische OID des zu lesenden Werts, z. B. 1.3.6.1.2.1.1.3.0 (sysUpTime). Einfache Werte enden auf .0.',
 			snmp_expected_value:
@@ -621,6 +636,8 @@ const de: typeof en = {
 		option: {
 			smtp_ignore_tls: 'TLS ignorieren',
 			snmp_none: 'Keins',
+			udp_text: 'Text',
+			udp_hex: 'Hexadezimal',
 			snmp_any: 'Beliebiger Wert (der Agent antwortet)',
 			snmp_contains: 'Enthält',
 			sftp_auth_password: 'Passwort',

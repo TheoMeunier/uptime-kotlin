@@ -30,6 +30,7 @@ object ProbeContentMapper {
                     authPassword = content.authPassword?.let { "" },
                     privPassword = content.privPassword?.let { "" },
                 )
+            is ProbeContent.Udp -> content.copy(payload = content.payload?.let { "" })
             is ProbeContent.Http ->
                 content.copy(
                     headers = redactHeaders(content.headers),
@@ -91,6 +92,7 @@ object ProbeContentMapper {
             is ProbeContent.Http -> mapHttpSecrets(content, decrypt)
             is ProbeContent.Dns,
             is ProbeContent.Tcp,
+            is ProbeContent.Udp,
             is ProbeContent.Ping,
             is ProbeContent.WebSocketUpgrade,
             is ProbeContent.DockerContainer,
@@ -156,6 +158,10 @@ object ProbeContentMapper {
             is ProbeContent.DockerService -> "${content.serviceName} (${content.dockerHost})"
             is ProbeContent.Dns -> content.hostname
             is ProbeContent.Tcp -> "${content.url}:${content.tcpPort}"
+            is ProbeContent.Udp -> {
+                val host = if (':' in content.hostname) "[${content.hostname}]" else content.hostname
+                "udp://$host:${content.port}"
+            }
             is ProbeContent.Ping -> content.ip
             is ProbeContent.PostgreSql -> content.host
             is ProbeContent.SqlServer -> content.host

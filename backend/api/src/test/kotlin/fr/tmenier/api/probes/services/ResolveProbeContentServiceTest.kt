@@ -18,6 +18,7 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolSmtpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolSnmpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolSqlServerRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolTcpRequest
+import fr.tmenier.api.probes.requests.ValidProbeProtocolUdpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolWebSocketUpgradeRequest
 import fr.tmenier.databases.probes.dtos.ProbeDTO
 import fr.tmenier.databases.probes.model.HttpAuthenticationType
@@ -30,6 +31,7 @@ import fr.tmenier.databases.probes.model.SnmpAuthProtocol
 import fr.tmenier.databases.probes.model.SnmpCondition
 import fr.tmenier.databases.probes.model.SnmpPrivProtocol
 import fr.tmenier.databases.probes.model.SnmpVersion
+import fr.tmenier.databases.probes.model.UdpDataFormat
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.validation.Validation
 import jakarta.ws.rs.BadRequestException
@@ -424,6 +426,37 @@ class ResolveProbeContentServiceTest {
         }
         val badPort = validator.validate(ValidProbeProtocolTcpRequest(url = "example.com", tcpPort = 70000))
         assertTrue(badPort.any { it.propertyPath.toString() == "tcpPort" })
+    }
+
+    @Test
+    fun `resolves UDP settings and drops an expected response that is not checked`() {
+        val request = ValidProbeProtocolUdpRequest(hostname = " [2001:db8::1] ", port = 27015, payload = "ping\n", expectedResponse = "pong")
+
+        val content = service.resolve(request) as ProbeContent.Udp
+        val silent = service.resolve(request.copy(payload = "", requireResponse = false)) as ProbeContent.Udp
+
+        assertEquals("2001:db8::1", content.hostname)
+        assertEquals(27015, content.port)
+        assertEquals("ping\n", content.payload)
+        assertEquals("pong", content.expectedResponse)
+        assertEquals(null, silent.payload)
+        assertEquals(null, silent.expectedResponse)
+    }
+
+    @Test
+    fun `validates UDP host, port and hexadecimal data`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+        val valid = ValidProbeProtocolUdpRequest(hostname = "example.com", port = 53, format = UdpDataFormat.HEX, payload = "1b 00:FF")
+
+        fun invalidFields(request: ValidProbeProtocolUdpRequest) = validator.validate(request).map { it.propertyPath.toString() }
+
+        val udpFields = setOf("hostname", "port", "payload", "payloadValid", "expectedResponse", "expectedResponseValid")
+        assertTrue(invalidFields(valid).none { it in udpFields })
+        assertTrue("hostname" in invalidFields(valid.copy(hostname = "not a host")))
+        assertTrue("port" in invalidFields(valid.copy(port = 0)))
+        assertTrue("payloadValid" in invalidFields(valid.copy(payload = "1b0")))
+        assertTrue("expectedResponseValid" in invalidFields(valid.copy(expectedResponse = "xy")))
+        assertTrue("payloadValid" !in invalidFields(valid.copy(format = UdpDataFormat.TEXT, payload = "1b0")))
     }
 
     @Test

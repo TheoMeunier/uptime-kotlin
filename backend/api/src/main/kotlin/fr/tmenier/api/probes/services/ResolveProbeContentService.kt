@@ -20,6 +20,7 @@ import fr.tmenier.api.probes.requests.ValidProbeProtocolSmtpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolSnmpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolSqlServerRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolTcpRequest
+import fr.tmenier.api.probes.requests.ValidProbeProtocolUdpRequest
 import fr.tmenier.api.probes.requests.ValidProbeProtocolWebSocketUpgradeRequest
 import fr.tmenier.core.probes.checks.mqtt.MqttUrl
 import fr.tmenier.databases.probes.dtos.ProbeDTO
@@ -75,6 +76,21 @@ class ResolveProbeContentService(
                 ProbeContent.Tcp(
                     url = request.url.trim().replaceFirst(LEGACY_SCHEME, ""),
                     tcpPort = request.tcpPort,
+                )
+
+            is ValidProbeProtocolUdpRequest ->
+                ProbeContent.Udp(
+                    hostname =
+                        request.hostname
+                            .trim()
+                            .replaceFirst(LEGACY_SCHEME, "")
+                            .removePrefix("[")
+                            .removeSuffix("]"),
+                    port = request.port,
+                    format = request.format,
+                    payload = request.payload?.takeIf { it.isNotEmpty() },
+                    requireResponse = request.requireResponse,
+                    expectedResponse = request.expectedResponse?.takeIf { it.isNotBlank() && request.requireResponse },
                 )
 
             is ValidProbeProtocolDnsRequest ->
