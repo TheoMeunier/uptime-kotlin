@@ -42,7 +42,7 @@
   ·
   <a href="#quick-start">Quick start</a>
   ·
-  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug_report.md">Report Bug</a>
   ·
   <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
 </p>
@@ -179,15 +179,6 @@ services:
 > Behind a reverse proxy, forward every path to port `8080` and allow a 300 s read timeout for exports. Keep the
 > `Host` header, or list the proxy in `QUARKUS_HTTP_PROXY_TRUSTED_PROXIES` (see the
 > [configuration guide](https://uptime-kotlin.com/docs/configuration#behind-a-reverse-proxy)).
-
-Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
-Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
-
-### Rather not run a server?
-
-[Uptime Kotlin Cloud](https://uptime-kotlin.com/cloud) hosts the same open-source code for you in Switzerland.
-Self-hosting
-stays free, with every feature.
 
 Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
 Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
