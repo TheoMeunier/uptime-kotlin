@@ -45,6 +45,8 @@ export const ProbeResponseSchema = z.object({
 	updated_at: z.string(),
 });
 
+type ProbeResponse = z.infer<typeof ProbeResponseSchema>;
+
 export const ProbeUptimeSchema = z.object({
 	h24: z.number(),
 	d7: z.number(),
@@ -119,8 +121,15 @@ export const ProbeStatusShowSchema = z.array(
 
 export type ProbeStatusShowResponse = z.infer<typeof ProbeStatusShowSchema>;
 
+function toFormContent(content: ProbeResponse['content']) {
+	if (content?.notification_certified === undefined) return content;
+
+	const { notification_certified, ...rest } = content;
+	return { ...rest, notification_certificate: notification_certified };
+}
+
 export const GetProbeUpdateResponseSchema = z.object({
-	probe: ProbeResponseSchema,
+	probe: ProbeResponseSchema.transform((probe) => ({ ...probe, content: toFormContent(probe.content) })),
 	notifications: z.array(z.uuid()),
 	tag_ids: z.array(z.uuid()).optional().default([]),
 });
