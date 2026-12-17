@@ -88,7 +88,7 @@ class ProbeBackupSection(
             runCatching { objectMapper.valueToTree<ObjectNode>(ProbeContentMapper.toDto(probe)) }
                 .getOrElse { JsonTrees.toSnakeCase(probe.content ?: JsonTrees.factory.objectNode()) as ObjectNode }
 
-        DERIVED_FIELDS.forEach { content.remove(it) }
+        if (content.has(CONNECTION_STRING)) content.remove(DERIVED_HOST)
         RENAMED_FIELDS.forEach { (stored, requested) -> content.remove(stored)?.let { content.set<JsonNode>(requested, it) } }
         DEFAULTS[probe.protocol].orEmpty().forEach { (field, value) ->
             if (content.isAbsent(field)) content.set<JsonNode>(field, objectMapper.valueToTree(value))
@@ -97,7 +97,8 @@ class ProbeBackupSection(
     }
 
     private companion object {
-        val DERIVED_FIELDS = listOf("host")
+        const val CONNECTION_STRING = "connection_string"
+        const val DERIVED_HOST = "host"
 
         val RENAMED_FIELDS = mapOf("notification_certified" to "notification_certificate")
 

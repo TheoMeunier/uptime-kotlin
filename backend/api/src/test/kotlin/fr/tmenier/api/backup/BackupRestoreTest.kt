@@ -15,6 +15,7 @@ import jakarta.persistence.EntityManager
 import jakarta.transaction.Transactional
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.UUID
@@ -136,6 +137,36 @@ class BackupRestoreTest {
     }
 
     @Test
+    fun `a backed-up SNMP monitor keeps its host and restores as is`() {
+        val backedUp =
+            backUpAndRestore(
+                mapOf(
+                    "protocol" to "SNMP",
+                    "host" to "192.0.2.10",
+                    "version" to "V2C",
+                    "community" to "public",
+                    "oid" to "1.3.6.1.2.1.1.3.0",
+                ),
+            )
+
+        assertEquals("192.0.2.10", backedUp["host"])
+    }
+
+    @Test
+    fun `a backed-up database monitor leaves out the host derived from its connection string`() {
+        val backedUp =
+            backUpAndRestore(
+                mapOf(
+                    "protocol" to "POSTGRESQL",
+                    "connection_string" to "postgres://user:secret@db.example.com:5432/app",
+                    "query" to "SELECT 1",
+                ),
+            )
+
+        assertFalse("host" in backedUp, "$backedUp")
+    }
+
+    @Test
     fun `a plain-text backup is no longer served by the generic endpoint`() {
         admin()
             .queryParam("secrets", "plain")
@@ -166,6 +197,31 @@ class BackupRestoreTest {
             .post("/api/backup/restore")
             .then()
             .statusCode(400)
+    }
+
+    /** Creates the monitor, backs it up, checks that the backup restores, and returns the backed-up monitor. */
+    private fun backUpAndRestore(content: Map<String, Any?>): Map<String, Any?> {
+        val name = "$prefix monitor"
+        val probe =
+            mapOf(
+                "ref" to "probe-1",
+                "name" to name,
+                "interval" to 600,
+                "interval_retry" to 60,
+                "retry" to 1,
+                "timeout" to 5,
+                "enabled" to false,
+            ) + content
+        val created = restore(mapOf("format" to 1, "probes" to listOf(probe)), dryRun = false)
+        assertEquals(listOf("CREATE"), created.getList<String>("items.outcome"), created.prettify())
+
+        val backedUp = download("encrypted").getMap<String, Any?>("probes.find { it.name == '$name' }")
+        val report =
+            restore(mapOf("format" to 1, "probes" to listOf(backedUp)), dryRun = false, onConflict = "rename")
+        assertEquals(listOf("RENAME"), report.getList<String>("items.outcome"), report.prettify())
+        assertEquals(2, fixtures.probeCount(prefix))
+
+        return backedUp
     }
 
     private fun file(probeUrl: String = "https://example.com/health"): Map<String, Any?> =
