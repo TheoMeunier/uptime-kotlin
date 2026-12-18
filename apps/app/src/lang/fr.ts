@@ -783,6 +783,7 @@ const fr: typeof en = {
 			duration: 'Durée',
 			monitors: 'Sondes',
 			actions: 'Actions',
+			in_progress: 'En cours, {{duration}} restantes',
 			no_occurrence: 'Rien de planifié',
 			inactive: 'Désactivée',
 		},
@@ -1056,6 +1057,16 @@ const fr: typeof en = {
 	},
 
 	status_pages: {
+		table: {
+			page: 'Page',
+			address: 'Adresse',
+			groups: 'Groupes',
+			probes: 'Sondes',
+			access: 'Accès',
+			actions: 'Actions',
+			all_probes: 'Toutes',
+			public: 'Publique',
+		},
 		private: 'Privée',
 		uptime_period: {
 			H1: 'Dernière heure, check par check',
@@ -1090,12 +1101,6 @@ const fr: typeof en = {
 				private: 'La page « Toutes les sondes » est maintenant privée.',
 				public: 'La page « Toutes les sondes » est maintenant publique.',
 			},
-		},
-		count: {
-			groups_one: '{{count}} groupe',
-			groups_other: '{{count}} groupes',
-			probes_one: '{{count}} sonde',
-			probes_other: '{{count}} sondes',
 		},
 		empty: {
 			title: 'Aucune page personnalisée',
@@ -1174,12 +1179,6 @@ const fr: typeof en = {
 			ACTIVE: 'Affichée',
 			ENDED: 'Terminée',
 		},
-		state_detail: {
-			starts: 'À partir du {{date}}',
-			until: 'Jusqu’au {{date}}',
-			ended: 'Terminée le {{date}}',
-			no_end: 'Jusqu’à ce que vous la terminiez',
-		},
 		actions: {
 			create: 'Nouvelle annonce',
 			publish: 'Publier',
@@ -1217,6 +1216,10 @@ const fr: typeof en = {
 			state: 'État',
 			pages: 'Pages',
 			actions: 'Actions',
+			severity: 'Gravité',
+			starts: 'Début',
+			ends: 'Fin',
+			no_end: 'Jusqu’à ce que vous la terminiez',
 			no_target: 'Plus aucune page',
 		},
 		empty: {
@@ -1418,7 +1421,8 @@ const fr: typeof en = {
 	},
 	users: {
 		table: {
-			user: 'Utilisateur',
+			user: 'Nom',
+			email: 'E-mail',
 			role: 'Rôle',
 			actions: 'Actions',
 		},

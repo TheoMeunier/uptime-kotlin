@@ -25,10 +25,11 @@ export default function ListingUsers() {
 				{isLoading || !data ? (
 					<TableSkeleton rows={2} />
 				) : (
-					<Table>
+					<Table centered>
 						<TableHeader>
 							<TableRow>
 								<TableHead>{t('users.table.user')}</TableHead>
+								<TableHead className="text-left!">{t('users.table.email')}</TableHead>
 								<TableHead>{t('users.table.role')}</TableHead>
 								<TableHead className="w-px text-right">{t('users.table.actions')}</TableHead>
 							</TableRow>

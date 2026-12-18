@@ -8,11 +8,14 @@ export default function ListingAnnouncements({ announcements }: { announcements:
 	const { t } = useTranslation();
 
 	return (
-		<Table>
+		<Table centered>
 			<TableHeader>
 				<TableRow>
 					<TableHead>{t('announcements.table.title')}</TableHead>
+					<TableHead>{t('announcements.table.severity')}</TableHead>
 					<TableHead>{t('announcements.table.state')}</TableHead>
+					<TableHead>{t('announcements.table.starts')}</TableHead>
+					<TableHead>{t('announcements.table.ends')}</TableHead>
 					<TableHead>{t('announcements.table.pages')}</TableHead>
 					<Can permission="announcements.manage">
 						<TableHead className="w-px text-right">{t('announcements.table.actions')}</TableHead>

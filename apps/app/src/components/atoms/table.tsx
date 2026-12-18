@@ -2,10 +2,18 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
-function Table({ className, ...props }: React.ComponentProps<'table'>) {
+/** Centers the columns between the first one (name) and the right-aligned actions. */
+const CENTERED_COLUMNS =
+	'[&_:is(th,td):not(:first-child):not(.text-right)]:text-center [&_td:not(:first-child)>.flex-wrap]:justify-center';
+
+function Table({ className, centered = false, ...props }: React.ComponentProps<'table'> & { centered?: boolean }) {
 	return (
 		<div data-slot="table-container" className="relative w-full overflow-x-auto">
-			<table data-slot="table" className={cn('w-full caption-bottom text-sm', className)} {...props} />
+			<table
+				data-slot="table"
+				className={cn('w-full caption-bottom text-sm', centered && CENTERED_COLUMNS, className)}
+				{...props}
+			/>
 		</div>
 	);
 }
@@ -29,13 +37,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
-	return (
-		<tr
-			data-slot="table-row"
-			className={cn('hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors', className)}
-			{...props}
-		/>
-	);
+	return <tr data-slot="table-row" className={cn('data-[state=selected]:bg-muted border-b', className)} {...props} />;
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<'th'>) {

@@ -787,6 +787,7 @@ const de: typeof en = {
 			duration: 'Dauer',
 			monitors: 'Monitore',
 			actions: 'Aktionen',
+			in_progress: 'Läuft, noch {{duration}}',
 			no_occurrence: 'Nichts geplant',
 			inactive: 'Deaktiviert',
 		},
@@ -1059,6 +1060,16 @@ const de: typeof en = {
 	},
 
 	status_pages: {
+		table: {
+			page: 'Seite',
+			address: 'Adresse',
+			groups: 'Gruppen',
+			probes: 'Monitore',
+			access: 'Zugriff',
+			actions: 'Aktionen',
+			all_probes: 'Alle',
+			public: 'Öffentlich',
+		},
 		private: 'Privat',
 		uptime_period: {
 			H1: 'Letzte Stunde, Prüfung für Prüfung',
@@ -1093,12 +1104,6 @@ const de: typeof en = {
 				private: 'Die Seite „Alle Monitore“ ist jetzt privat.',
 				public: 'Die Seite „Alle Monitore“ ist jetzt öffentlich.',
 			},
-		},
-		count: {
-			groups_one: '{{count}} Gruppe',
-			groups_other: '{{count}} Gruppen',
-			probes_one: '{{count}} Monitor',
-			probes_other: '{{count}} Monitore',
 		},
 		empty: {
 			title: 'Noch keine eigene Statusseite',
@@ -1177,12 +1182,6 @@ const de: typeof en = {
 			ACTIVE: 'Angezeigt',
 			ENDED: 'Beendet',
 		},
-		state_detail: {
-			starts: 'Ab {{date}}',
-			until: 'Bis {{date}}',
-			ended: 'Beendet am {{date}}',
-			no_end: 'Bis Sie sie beenden',
-		},
 		actions: {
 			create: 'Neue Ankündigung',
 			publish: 'Veröffentlichen',
@@ -1220,6 +1219,10 @@ const de: typeof en = {
 			state: 'Status',
 			pages: 'Seiten',
 			actions: 'Aktionen',
+			severity: 'Schweregrad',
+			starts: 'Beginn',
+			ends: 'Ende',
+			no_end: 'Bis Sie sie beenden',
 			no_target: 'Keine Seite mehr',
 		},
 		empty: {
@@ -1422,7 +1425,8 @@ const de: typeof en = {
 	},
 	users: {
 		table: {
-			user: 'Benutzer',
+			user: 'Name',
+			email: 'E-Mail',
 			role: 'Rolle',
 			actions: 'Aktionen',
 		},

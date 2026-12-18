@@ -1,43 +1,56 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, type LucideIcon } from 'lucide-react';
+import { TableCell, TableRow } from '@/components/atoms/table.tsx';
 import RowActions from '@/components/molecules/row-actions.tsx';
+import RowTitleCell from '@/components/molecules/row-title-cell.tsx';
+import Can from '@/features/auth/components/can.tsx';
 
 interface StatusPageLinkRowProps {
-	icon: React.ReactNode;
+	icon: LucideIcon;
 	title: string;
-	badge?: React.ReactNode;
+	hint?: string;
 	href: string;
-	meta: string;
+	groups: React.ReactNode;
+	probes: React.ReactNode;
+	access: React.ReactNode;
 	actions?: React.ReactNode;
 }
 
-export default function StatusPageLinkRow({ icon, title, badge, href, meta, actions }: StatusPageLinkRowProps) {
+export default function StatusPageLinkRow({
+	icon,
+	title,
+	hint,
+	href,
+	groups,
+	probes,
+	access,
+	actions,
+}: StatusPageLinkRowProps) {
 	return (
-		<div className="flex items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6">
-			<span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
-				{icon}
-			</span>
+		<TableRow className="h-13">
+			<RowTitleCell icon={icon} title={title} hint={hint} iconClassName="bg-primary/10 text-primary" />
 
-			<div className="min-w-0 flex-1">
-				<p className="flex min-w-0 items-center gap-2 font-medium">
-					<span className="truncate">{title}</span>
-					{badge}
-				</p>
-				<p className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
-					<a
-						href={href}
-						target="_blank"
-						rel="noreferrer"
-						className="hover:text-foreground inline-flex min-w-0 items-center gap-1 underline-offset-4 hover:underline"
-					>
-						<span className="truncate">{href}</span>
-						<ExternalLink className="size-3 shrink-0" />
-					</a>
-					<span aria-hidden>·</span>
-					<span className="truncate">{meta}</span>
-				</p>
-			</div>
+			<TableCell>
+				<a
+					href={href}
+					target="_blank"
+					rel="noreferrer"
+					title={href}
+					className="text-muted-foreground hover:text-foreground inline-flex max-w-64 items-center gap-1.5 underline-offset-4 hover:underline"
+				>
+					<span className="truncate">{href}</span>
+					<ExternalLink className="size-3 shrink-0" />
+				</a>
+			</TableCell>
 
-			{actions && <RowActions>{actions}</RowActions>}
-		</div>
+			<TableCell className="tabular">{groups}</TableCell>
+			<TableCell className="tabular">{probes}</TableCell>
+			<TableCell>{access}</TableCell>
+
+			<Can permission="status_pages.manage">
+				<TableCell>
+					<RowActions>{actions}</RowActions>
+				</TableCell>
+			</Can>
+		</TableRow>
 	);
 }

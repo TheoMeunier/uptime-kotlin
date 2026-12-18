@@ -6,6 +6,7 @@ import { Badge } from '@/components/atoms/badge.tsx';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
 import EmptyState from '@/components/molecules/empty-state.tsx';
 import RowActions from '@/components/molecules/row-actions.tsx';
+import RowTitleCell from '@/components/molecules/row-title-cell.tsx';
 import TableSkeleton from '@/components/molecules/table-skeleton.tsx';
 import { formatShortDateTime } from '@/lib/datetime.ts';
 import TagList from '@/features/tags/components/tag-list.tsx';
@@ -13,6 +14,7 @@ import UpdateNotificationDialogue from '@/features/notifications/components/acti
 import DeleteNotificationDialogue from '@/features/notifications/components/actions/delete-notification-dialogue.tsx';
 import useNotificationsSetting from '@/features/notifications/hooks/useNotificationsSetting.ts';
 import { NOTIFICATION_TYPE_LABELS } from '@/features/notifications/enums/notification-type-enum.ts';
+import { NOTIFICATION_TYPE_ICONS } from '@/features/notifications/lib/notification-type-icons.ts';
 
 export default function ListingNotification() {
 	const { t, i18n } = useTranslation();
@@ -38,7 +40,7 @@ export default function ListingNotification() {
 						description={t('notifications.empty.description')}
 					/>
 				) : (
-					<Table>
+					<Table centered>
 						<TableHeader>
 							<TableRow>
 								<TableHead>{t('notifications.table.name')}</TableHead>
@@ -52,16 +54,16 @@ export default function ListingNotification() {
 						<TableBody>
 							{notifications.map((notification) => (
 								<TableRow key={notification.id}>
-									<TableCell>
-										<div className="flex min-w-0 items-center gap-2">
-											<span className="truncate font-medium">{notification.name}</span>
-											{notification.is_default && (
-												<Badge variant="secondary" className="shrink-0 font-normal">
-													{t('notifications.label.is_default')}
-												</Badge>
-											)}
-										</div>
-									</TableCell>
+									<RowTitleCell
+										icon={NOTIFICATION_TYPE_ICONS[notification.notification_type]}
+										title={notification.name}
+									>
+										{notification.is_default && (
+											<Badge variant="secondary" className="shrink-0 font-normal">
+												{t('notifications.label.is_default')}
+											</Badge>
+										)}
+									</RowTitleCell>
 
 									<TableCell>
 										<Badge variant="outline" className="font-normal">
@@ -70,10 +72,14 @@ export default function ListingNotification() {
 									</TableCell>
 
 									<TableCell className="whitespace-normal">
-										<TagList tagIds={notification.tag_ids} />
+										{notification.tag_ids.length > 0 ? (
+											<TagList tagIds={notification.tag_ids} />
+										) : (
+											<span className="text-muted-foreground">—</span>
+										)}
 									</TableCell>
 
-									<TableCell className="text-muted-foreground tabular text-xs">
+									<TableCell className="text-muted-foreground tabular">
 										{formatShortDateTime(notification.created_at, i18n.language)}
 									</TableCell>
 

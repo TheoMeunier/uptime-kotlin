@@ -24,12 +24,16 @@ export default function RowActionButton({
 }: RowActionButtonProps) {
 	return (
 		<Button
-			variant="outline"
+			variant="ghost"
 			size="icon-sm"
 			aria-label={label}
 			title={label}
 			asChild={to !== undefined}
-			className={cn(destructive && 'text-status-down-fg hover:bg-status-down-bg hover:text-status-down-fg', className)}
+			className={cn(
+				'text-muted-foreground cursor-pointer',
+				destructive && 'hover:bg-status-down-bg hover:text-status-down-fg dark:hover:bg-status-down-bg',
+				className
+			)}
 			{...props}
 		>
 			{to !== undefined ? (

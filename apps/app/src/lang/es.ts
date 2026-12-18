@@ -778,6 +778,7 @@ const es: typeof en = {
 			duration: 'Duración',
 			monitors: 'Monitores',
 			actions: 'Acciones',
+			in_progress: 'En curso, quedan {{duration}}',
 			no_occurrence: 'Nada programado',
 			inactive: 'Desactivada',
 		},
@@ -1048,6 +1049,16 @@ const es: typeof en = {
 	},
 
 	status_pages: {
+		table: {
+			page: 'Página',
+			address: 'Dirección',
+			groups: 'Grupos',
+			probes: 'Monitores',
+			access: 'Acceso',
+			actions: 'Acciones',
+			all_probes: 'Todos',
+			public: 'Pública',
+		},
 		private: 'Privada',
 		uptime_period: {
 			H1: 'Última hora, comprobación a comprobación',
@@ -1082,12 +1093,6 @@ const es: typeof en = {
 				private: 'La página «Todos los monitores» ahora es privada.',
 				public: 'La página «Todos los monitores» ahora es pública.',
 			},
-		},
-		count: {
-			groups_one: '{{count}} grupo',
-			groups_other: '{{count}} grupos',
-			probes_one: '{{count}} monitor',
-			probes_other: '{{count}} monitores',
 		},
 		empty: {
 			title: 'Todavía no hay páginas personalizadas',
@@ -1166,12 +1171,6 @@ const es: typeof en = {
 			ACTIVE: 'Visible',
 			ENDED: 'Finalizado',
 		},
-		state_detail: {
-			starts: 'A partir del {{date}}',
-			until: 'Hasta el {{date}}',
-			ended: 'Finalizado el {{date}}',
-			no_end: 'Hasta que lo finalice',
-		},
 		actions: {
 			create: 'Nuevo anuncio',
 			publish: 'Publicar',
@@ -1209,6 +1208,10 @@ const es: typeof en = {
 			state: 'Estado',
 			pages: 'Páginas',
 			actions: 'Acciones',
+			severity: 'Gravedad',
+			starts: 'Inicio',
+			ends: 'Fin',
+			no_end: 'Hasta que lo finalice',
 			no_target: 'Ya no tiene páginas',
 		},
 		empty: {
@@ -1410,7 +1413,8 @@ const es: typeof en = {
 	},
 	users: {
 		table: {
-			user: 'Usuario',
+			user: 'Nombre',
+			email: 'Correo',
 			role: 'Rol',
 			actions: 'Acciones',
 		},

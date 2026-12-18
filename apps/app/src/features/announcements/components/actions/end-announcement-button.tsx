@@ -7,7 +7,13 @@ export default function EndAnnouncementButton({ announcementId }: { announcement
 	const { end, isLoading } = useEndAnnouncement();
 
 	return (
-		<Button variant="outline" size="sm" disabled={isLoading} onClick={() => end(announcementId)}>
+		<Button
+			variant="secondary"
+			size="sm"
+			className="mr-1 h-7 cursor-pointer text-xs"
+			disabled={isLoading}
+			onClick={() => end(announcementId)}
+		>
 			{t('announcements.actions.end')}
 		</Button>
 	);
