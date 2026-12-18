@@ -42,7 +42,12 @@ export default function MaintenanceBanner({
 				</div>
 			</div>
 
-			<Button variant="outline" size="sm" disabled={isLoading} onClick={() => end(current.window_id)}>
+			<Button
+				size="sm"
+				className="bg-status-maintenance-fg text-status-maintenance-bg hover:bg-status-maintenance-fg/85 cursor-pointer self-start sm:self-auto"
+				disabled={isLoading}
+				onClick={() => end(current.window_id)}
+			>
 				{t('maintenances.actions.end')}
 			</Button>
 		</div>
