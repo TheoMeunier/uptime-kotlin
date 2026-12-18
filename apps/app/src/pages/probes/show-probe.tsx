@@ -160,10 +160,8 @@ export function ShowProbe() {
 
 			<Tabs value={tab} onValueChange={selectTab} className="gap-3">
 				<TabsList>
-					<TabsTrigger value="logs" className="px-3">
-						{t('monitors.tabs.logs')}
-					</TabsTrigger>
-					<TabsTrigger value="incidents" className="px-3">
+					<TabsTrigger value="logs">{t('monitors.tabs.logs')}</TabsTrigger>
+					<TabsTrigger value="incidents">
 						{t('monitors.tabs.incidents')}
 						{hasOngoingIncident && (
 							<>
