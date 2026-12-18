@@ -30,11 +30,13 @@ export default function ListingTags({ tags }: { tags: Tag[] }) {
 						<TableCell className="w-1/4">
 							<TagBadge tag={tag} />
 						</TableCell>
-						<TableCell className="tabular">{tag.probe_ids.length}</TableCell>
-						<TableCell className="whitespace-normal">
+						<TableCell label={t('tags.table.probes')} className="tabular">
+							{tag.probe_ids.length}
+						</TableCell>
+						<TableCell label={t('tags.table.maintenances')} className="whitespace-normal">
 							<Names names={tag.maintenances} />
 						</TableCell>
-						<TableCell className="whitespace-normal">
+						<TableCell label={t('tags.table.notifications')} className="whitespace-normal">
 							<Names names={tag.notifications} />
 						</TableCell>
 						<TableCell>

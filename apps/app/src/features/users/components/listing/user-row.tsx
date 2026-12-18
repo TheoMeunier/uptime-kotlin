@@ -43,11 +43,15 @@ export default function UserRow({ user, isLastAdmin }: { user: User; isLastAdmin
 				)}
 			</RowTitleCell>
 
-			<TableCell className="text-muted-foreground w-[30%] max-w-0 min-w-44 truncate text-left!" title={user.email}>
+			<TableCell
+				label={t('users.table.email')}
+				className="text-muted-foreground w-[30%] max-w-0 min-w-44 truncate text-left!"
+				title={user.email}
+			>
 				{user.email}
 			</TableCell>
 
-			<TableCell>
+			<TableCell label={t('users.table.role')}>
 				<UserRoleBadge role={user.role} />
 			</TableCell>
 

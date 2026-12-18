@@ -65,13 +65,13 @@ export default function ListingNotification() {
 										)}
 									</RowTitleCell>
 
-									<TableCell>
+									<TableCell label={t('notifications.table.type')}>
 										<Badge variant="outline" className="font-normal">
 											{NOTIFICATION_TYPE_LABELS[notification.notification_type]}
 										</Badge>
 									</TableCell>
 
-									<TableCell className="whitespace-normal">
+									<TableCell label={t('tags.title.index')} className="whitespace-normal">
 										{notification.tag_ids.length > 0 ? (
 											<TagList tagIds={notification.tag_ids} />
 										) : (
@@ -79,7 +79,7 @@ export default function ListingNotification() {
 										)}
 									</TableCell>
 
-									<TableCell className="text-muted-foreground tabular">
+									<TableCell label={t('notifications.table.created_at')} className="text-muted-foreground tabular">
 										{formatShortDateTime(notification.created_at, i18n.language)}
 									</TableCell>
 

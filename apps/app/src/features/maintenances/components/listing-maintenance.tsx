@@ -51,7 +51,7 @@ export default function ListingMaintenance({ maintenances }: { maintenances: Mai
 							}
 						/>
 
-						<TableCell>
+						<TableCell label={t('maintenances.table.state')}>
 							{maintenance.current_occurrence ? (
 								<span className="bg-status-maintenance-bg text-status-maintenance-fg rounded-full px-2.5 py-1 text-xs font-medium">
 									{t('maintenances.table.in_progress', {
@@ -70,14 +70,18 @@ export default function ListingMaintenance({ maintenances }: { maintenances: Mai
 							)}
 						</TableCell>
 
-						<TableCell>
+						<TableCell label={t('maintenances.table.recurrence')}>
 							<Badge variant="outline">{t(`maintenances.recurrence.${maintenance.recurrence}`)}</Badge>
 						</TableCell>
 
-						<TableCell className="tabular">{formatDuration(maintenance.duration_seconds)}</TableCell>
+						<TableCell label={t('maintenances.table.duration')} className="tabular">
+							{formatDuration(maintenance.duration_seconds)}
+						</TableCell>
 
-						<TableCell className="tabular">{maintenance.probe_count}</TableCell>
-						<TableCell>
+						<TableCell label={t('maintenances.table.monitors')} className="tabular">
+							{maintenance.probe_count}
+						</TableCell>
+						<TableCell label={t('tags.title.index')}>
 							{maintenance.tag_ids.length > 0 ? (
 								<TagList tagIds={maintenance.tag_ids} />
 							) : (
