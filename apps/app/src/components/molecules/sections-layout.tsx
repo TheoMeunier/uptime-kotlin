@@ -24,9 +24,9 @@ export default function SectionsLayout({ sections, renderSection }: SectionsLayo
 	const active = sections.find((section) => section.id === requested)?.id ?? sections[0]?.id;
 
 	return (
-		<div className="flex flex-col gap-8 md:flex-row md:gap-10">
-			<aside className="md:w-52 md:shrink-0">
-				<nav className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0 md:pb-0">
+		<div className="flex flex-col gap-8 md:flex-row md:gap-8">
+			<aside className="md:w-60 md:shrink-0">
+				<nav className="flex overflow-x-auto border-b md:flex-col md:overflow-visible md:border-b-0 md:border-l">
 					{sections.map(({ id, labelKey, icon: Icon }) => {
 						const isActive = active === id;
 
@@ -37,15 +37,15 @@ export default function SectionsLayout({ sections, renderSection }: SectionsLayo
 								aria-current={isActive ? 'page' : undefined}
 								onClick={() => setSearchParams({ tab: id }, { replace: true })}
 								className={cn(
-									'flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors',
-									'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
-									'text-left md:w-full md:justify-start',
+									'flex shrink-0 cursor-pointer items-center gap-2.5 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors',
+									'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+									'text-left md:-ml-px md:rounded-r-md md:border-b-0 md:border-l-2 md:px-4',
 									isActive
-										? 'bg-muted text-foreground font-medium'
-										: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+										? 'border-primary text-foreground dark:border-status-up md:bg-primary/8 dark:md:bg-status-up/10'
+										: 'text-muted-foreground hover:text-foreground md:hover:bg-foreground/5 border-transparent'
 								)}
 							>
-								<Icon className="size-4 shrink-0" />
+								<Icon className={cn('size-4 shrink-0', isActive && 'text-primary dark:text-status-up')} />
 								{t(labelKey)}
 							</button>
 						);
