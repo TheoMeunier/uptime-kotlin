@@ -111,6 +111,7 @@ test('editing or duplicating an HTTP monitor keeps its certificate expiry notifi
 	await page.getByRole('link', { name: 'New monitor' }).click();
 	await page.getByLabel('Monitor name').fill(probeName);
 	await page.getByPlaceholder('https://').fill('https://example.com');
+	await page.getByRole('button', { name: 'Advanced options' }).click();
 	await certificateSwitch.click();
 	await expect(certificateSwitch).toBeChecked();
 	await page.getByRole('button', { name: 'Create monitor' }).click();

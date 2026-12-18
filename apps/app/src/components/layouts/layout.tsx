@@ -28,6 +28,7 @@ import useTabStatus from '@/hooks/use-tab-status.ts';
 import ThemeToggle from '@/components/molecules/theme-toggle.tsx';
 import LastUpdated from '@/components/molecules/last-updated.tsx';
 import SidebarMonitors from '@/components/molecules/sidebar-monitors.tsx';
+import SidebarCollapsibleGroup from '@/components/molecules/sidebar-collapsible-group.tsx';
 import SidebarVersion from '@/components/molecules/sidebar-version.tsx';
 import UserMenu from '@/components/molecules/user-menu.tsx';
 import PageBreadcrumb from '@/components/molecules/page-breadcrumb.tsx';
@@ -80,7 +81,7 @@ export default function Layout() {
 					</Link>
 				</SidebarHeader>
 
-				<SidebarContent className="flex min-h-0 flex-col gap-4 overflow-hidden p-2">
+				<SidebarContent className="flex min-h-0 flex-col gap-2 overflow-x-hidden overflow-y-auto p-2">
 					{can('probes.create') && (
 						<Button asChild className="flex w-full items-center gap-2 p-3 font-medium" data-tour="new-monitor">
 							<Link to={'/monitors/new'}>
@@ -119,10 +120,11 @@ export default function Layout() {
 						</SidebarMenu>
 					</SidebarGroup>
 
-					<SidebarGroup className="shrink-0 p-0">
-						<SidebarGroupLabel className="text-muted-foreground px-2 py-1 text-xs font-semibold">
-							{t('layout.sidebar.groups.configuration')}
-						</SidebarGroupLabel>
+					<SidebarCollapsibleGroup
+						label={t('layout.sidebar.groups.configuration')}
+						storageKey="sidebar-configuration-collapsed"
+						forceOpen={tour.open}
+					>
 						<SidebarMenu>
 							<SidebarMenuItem>
 								<SidebarMenuButton asChild isActive={pathname.startsWith('/maintenances')} data-tour="maintenances">
@@ -164,7 +166,7 @@ export default function Layout() {
 								</SidebarMenuItem>
 							)}
 						</SidebarMenu>
-					</SidebarGroup>
+					</SidebarCollapsibleGroup>
 
 					<SidebarMonitors probes={data} isLoading={isLoading} />
 				</SidebarContent>

@@ -388,6 +388,8 @@ const en = {
 
 		section: {
 			target: 'What to monitor',
+			advanced: 'Advanced options',
+			advanced_description: 'The defaults suit most monitors. Open this to fine-tune the check.',
 			schedule: 'Schedule',
 			schedule_description: 'How often the probe runs, and how it retries before raising an alert.',
 			schedule_check: 'Check',
@@ -629,6 +631,7 @@ const en = {
 			bearer_token: 'Bearer token',
 		},
 		placeholder: {
+			search_protocol: 'Search a protocol…',
 			name_monitor: 'Production API',
 			alert_repeat_seconds: '0 — disabled',
 			username: 'Username',

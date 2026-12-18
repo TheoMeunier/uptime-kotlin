@@ -393,6 +393,9 @@ const es: typeof en = {
 
 		section: {
 			target: 'Qué supervisar',
+			advanced: 'Opciones avanzadas',
+			advanced_description:
+				'Los valores predeterminados sirven para la mayoría de los monitores. Abra para ajustar la comprobación.',
 			schedule: 'Planificación',
 			schedule_description:
 				'Con qué frecuencia se ejecuta la comprobación y cómo reintenta antes de lanzar una alerta.',
@@ -638,6 +641,7 @@ const es: typeof en = {
 			bearer_token: 'Token Bearer',
 		},
 		placeholder: {
+			search_protocol: 'Buscar un protocolo…',
 			name_monitor: 'API de producción',
 			alert_repeat_seconds: '0 — desactivado',
 			username: 'Nombre de usuario',
