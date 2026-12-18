@@ -103,7 +103,7 @@ export function ShowProbe() {
 			<section>
 				<Card>
 					<CardContent>
-						<div className="flex items-center justify-between">
+						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 							<div>
 								<CardTitle className="text-xl">{t('monitors.title.final_hour')}</CardTitle>
 								<CardDescription className="mt-1">
@@ -114,7 +114,7 @@ export function ShowProbe() {
 											})}
 								</CardDescription>
 							</div>
-							<div className="flex items-center gap-2">
+							<div className="flex flex-wrap items-center gap-2 sm:shrink-0">
 								<ProbeTlsBadge
 									expiresAt={data.probe.tls_expires_at}
 									checkedAt={data.probe.tls_checked_at}

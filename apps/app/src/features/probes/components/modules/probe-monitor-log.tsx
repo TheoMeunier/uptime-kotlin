@@ -59,12 +59,12 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 	return (
 		<Card className="space-y-0">
 			<div className="px-4">
-				<div className="flex items-center justify-between gap-3">
+				<div className="flex flex-wrap items-center justify-between gap-3">
 					<div>
 						<CardTitle className="text-base font-medium">{t('monitors.logs.title')}</CardTitle>
 						<CardDescription>{t('monitors.logs.description')}</CardDescription>
 					</div>
-					<div className="flex items-center gap-3">
+					<div className="flex flex-wrap items-center gap-3">
 						<ExportProbeLogsButton probeId={probeId} />
 						<Can permission="probes.purge_logs">
 							<PurgeProbeLogsDialogue probeId={probeId} disabled={sorted.length === 0} />
@@ -73,7 +73,7 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 				</div>
 			</div>
 
-			<div className="border-border flex items-center gap-2 border-b px-4 pb-2.5">
+			<div className="border-border flex flex-wrap items-center gap-2 border-b px-4 pb-2.5">
 				{filters.map(({ key, labelKey }) => {
 					const count = key === 'all' ? sorted.length : countByStatus(key);
 					return (

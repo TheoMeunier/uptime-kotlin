@@ -47,7 +47,7 @@ export default function IncidentHistory({
 
 	return (
 		<div className={isFetching ? 'opacity-70 transition-opacity' : 'transition-opacity'}>
-			<Table>
+			<Table stacked>
 				<TableHeader>
 					<TableRow>
 						{showProbe && <TableHead>{t('incidents.table.probe')}</TableHead>}
@@ -70,10 +70,13 @@ export default function IncidentHistory({
 									</Link>
 								</TableCell>
 							)}
-							<TableCell className="tabular text-muted-foreground whitespace-nowrap">
+							<TableCell
+								label={t('incidents.table.started')}
+								className="tabular text-muted-foreground whitespace-nowrap"
+							>
 								{formatDateTime(incident.started_at, i18n.language)}
 							</TableCell>
-							<TableCell className="tabular text-muted-foreground whitespace-nowrap">
+							<TableCell label={t('incidents.table.ended')} className="tabular text-muted-foreground whitespace-nowrap">
 								{incident.ended_at ? formatDateTime(incident.ended_at, i18n.language) : '—'}
 								{incident.closed_reason === 'PROBE_DISABLED' && (
 									<Badge variant="outline" className="ml-2">
@@ -81,7 +84,7 @@ export default function IncidentHistory({
 									</Badge>
 								)}
 							</TableCell>
-							<TableCell className="tabular font-medium whitespace-nowrap">
+							<TableCell label={t('incidents.table.duration')} className="tabular font-medium whitespace-nowrap">
 								{formatOutageDuration(incident.duration_seconds ?? 0)}
 								{incident.acknowledged_at && (
 									<span
@@ -94,18 +97,23 @@ export default function IncidentHistory({
 									</span>
 								)}
 							</TableCell>
-							<TableCell className="text-muted-foreground w-full max-w-0 min-w-48 text-xs">
-								<p className="truncate" title={incident.opening_message}>
-									{incident.opening_message || '—'}
-								</p>
-								{incident.note && (
-									<p
-										className="text-foreground/80 mt-1 line-clamp-2 break-words whitespace-pre-line"
-										title={incident.note}
-									>
-										{incident.note}
+							<TableCell
+								label={t('incidents.table.cause')}
+								className="text-muted-foreground w-full max-w-0 min-w-48 text-xs"
+							>
+								<div className="min-w-0">
+									<p className="truncate" title={incident.opening_message}>
+										{incident.opening_message || '—'}
 									</p>
-								)}
+									{incident.note && (
+										<p
+											className="text-foreground/80 mt-1 line-clamp-2 break-words whitespace-pre-line"
+											title={incident.note}
+										>
+											{incident.note}
+										</p>
+									)}
+								</div>
 							</TableCell>
 							<Can permission="incidents.annotate">
 								<TableCell>

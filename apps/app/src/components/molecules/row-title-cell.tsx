@@ -26,7 +26,7 @@ export default function RowTitleCell({
 			<div className="flex items-center gap-3">
 				<span
 					className={cn(
-						'bg-muted text-muted-foreground hidden size-8 shrink-0 items-center justify-center rounded-md min-[1400px]:flex',
+						'bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-md md:hidden min-[1400px]:flex',
 						iconClassName
 					)}
 				>

@@ -20,20 +20,22 @@ export default function AnnouncementRow({ announcement }: { announcement: Announ
 	return (
 		<TableRow>
 			<RowTitleCell icon={style.icon} title={announcement.title} iconClassName={style.panel} />
-			<TableCell>
+			<TableCell label={t('announcements.table.severity')}>
 				<AnnouncementSeverityLabel severity={announcement.severity} />
 			</TableCell>
 
-			<TableCell>
+			<TableCell label={t('announcements.table.state')}>
 				<AnnouncementStateBadge state={announcement.state} />
 			</TableCell>
 			<TableCell
+				label={t('announcements.table.starts')}
 				className="text-muted-foreground tabular"
 				title={formatDateTime(announcement.starts_at, i18n.language)}
 			>
 				{formatShortDateTime(announcement.starts_at, i18n.language)}
 			</TableCell>
 			<TableCell
+				label={t('announcements.table.ends')}
 				className="text-muted-foreground tabular"
 				title={
 					announcement.ends_at ? formatDateTime(announcement.ends_at, i18n.language) : t('announcements.table.no_end')
@@ -42,7 +44,7 @@ export default function AnnouncementRow({ announcement }: { announcement: Announ
 				{announcement.ends_at ? formatShortDateTime(announcement.ends_at, i18n.language) : '—'}
 			</TableCell>
 
-			<TableCell>
+			<TableCell label={t('announcements.table.pages')}>
 				<AnnouncementTargets announcement={announcement} />
 			</TableCell>
 

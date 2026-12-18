@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ExternalLink, type LucideIcon } from 'lucide-react';
 import { TableCell, TableRow } from '@/components/atoms/table.tsx';
 import RowActions from '@/components/molecules/row-actions.tsx';
@@ -25,11 +26,13 @@ export default function StatusPageLinkRow({
 	access,
 	actions,
 }: StatusPageLinkRowProps) {
+	const { t } = useTranslation();
+
 	return (
 		<TableRow className="h-13">
 			<RowTitleCell icon={icon} title={title} hint={hint} iconClassName="bg-primary/10 text-primary" />
 
-			<TableCell>
+			<TableCell label={t('status_pages.table.address')}>
 				<a
 					href={href}
 					target="_blank"
@@ -42,9 +45,13 @@ export default function StatusPageLinkRow({
 				</a>
 			</TableCell>
 
-			<TableCell className="tabular">{groups}</TableCell>
-			<TableCell className="tabular">{probes}</TableCell>
-			<TableCell>{access}</TableCell>
+			<TableCell label={t('status_pages.table.groups')} className="tabular">
+				{groups}
+			</TableCell>
+			<TableCell label={t('status_pages.table.probes')} className="tabular">
+				{probes}
+			</TableCell>
+			<TableCell label={t('status_pages.table.access')}>{access}</TableCell>
 
 			<Can permission="status_pages.manage">
 				<TableCell>
