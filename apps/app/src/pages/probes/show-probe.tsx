@@ -105,7 +105,7 @@ export function ShowProbe() {
 					<CardContent>
 						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 							<div>
-								<CardTitle className="text-xl">{t('monitors.title.final_hour')}</CardTitle>
+								<CardTitle>{t('monitors.title.final_hour')}</CardTitle>
 								<CardDescription className="mt-1">
 									{data.probe.protocol === ProbeProtocol.PUSH
 										? t('monitors.push.check_description')

@@ -33,7 +33,7 @@ export default function StartMaintenanceDialogue({
 			{!isControlled && (
 				<DialogTrigger asChild>
 					<Button variant="outline">
-						<Wrench className="mr-2 size-4" />
+						<Wrench />
 						{t('maintenances.actions.start')}
 					</Button>
 				</DialogTrigger>

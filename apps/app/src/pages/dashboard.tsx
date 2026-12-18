@@ -70,7 +70,7 @@ export default function Dashboard() {
 						icon={Timer}
 					>
 						<Suspense fallback={SPARKLINE_FALLBACK}>
-							<Sparkline color="var(--primary)" type="line" data={data.latency_spark_line ?? []} />
+							<Sparkline color="var(--status-up)" type="line" data={data.latency_spark_line ?? []} />
 						</Suspense>
 					</Metric>
 

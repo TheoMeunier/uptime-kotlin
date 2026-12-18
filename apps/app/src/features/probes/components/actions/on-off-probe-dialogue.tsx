@@ -45,7 +45,7 @@ export default function OnOffMonitorProbeDialogue({
 			{!isControlled && (
 				<DialogTrigger asChild>
 					<Button variant="outline">
-						<Icon className="mr-2 h-4 w-4" />
+						<Icon />
 						{t(enabled ? 'button.actions.pause' : 'button.actions.resume')}
 					</Button>
 				</DialogTrigger>

@@ -543,7 +543,6 @@ const en = {
 
 		chart: {
 			title: 'Response time',
-			description: 'Showing probe response times for {{range}}',
 			response_time: 'Response time (ms)',
 			average_reference: 'avg {{value}} ms',
 			select_range: 'Select time range',
@@ -551,6 +550,12 @@ const en = {
 			empty: 'No data available for the selected time range',
 		},
 		logs: {
+			column: {
+				date: 'Date',
+				status: 'Status',
+				response_time: 'Response time',
+				message: 'Message',
+			},
 			title: 'Monitoring logs',
 			description: 'Recent monitor activity',
 			filter_all: 'All',

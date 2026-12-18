@@ -46,7 +46,7 @@ export default function CheckProbeNowButton({ probeId, enabled }: { probeId: str
 			disabled={!enabled || mutation.isPending}
 			title={enabled ? undefined : t('monitors.description.check_now_disabled')}
 		>
-			<RefreshCw className={`mr-2 h-4 w-4 ${mutation.isPending ? 'animate-spin' : ''}`} />
+			<RefreshCw className={mutation.isPending ? 'animate-spin' : undefined} />
 			{t('button.actions.check_now')}
 		</Button>
 	);

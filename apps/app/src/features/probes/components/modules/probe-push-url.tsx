@@ -122,7 +122,7 @@ export default function ProbePushUrl({ probeId, push, periodSeconds, graceSecond
 			<CardHeader>
 				<div className="flex items-start justify-between gap-4">
 					<div className="min-w-0">
-						<CardTitle className="text-xl">{t('monitors.push.title')}</CardTitle>
+						<CardTitle>{t('monitors.push.title')}</CardTitle>
 						<CardDescription className="mt-1">
 							{url ? t('monitors.push.description') : t('monitors.push.token_hidden')}
 						</CardDescription>

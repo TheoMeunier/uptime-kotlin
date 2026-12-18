@@ -551,7 +551,6 @@ const es: typeof en = {
 
 		chart: {
 			title: 'Tiempo de respuesta',
-			description: 'Tiempos de respuesta de las comprobaciones en {{range}}',
 			response_time: 'Tiempo de respuesta (ms)',
 			average_reference: 'media {{value}} ms',
 			select_range: 'Elegir el periodo',
@@ -559,6 +558,12 @@ const es: typeof en = {
 			empty: 'No hay datos en el periodo seleccionado',
 		},
 		logs: {
+			column: {
+				date: 'Fecha',
+				status: 'Estado',
+				response_time: 'Tiempo de respuesta',
+				message: 'Mensaje',
+			},
 			title: 'Registros de supervisión',
 			description: 'Actividad reciente del monitor',
 			filter_all: 'Todos',

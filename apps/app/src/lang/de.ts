@@ -558,7 +558,6 @@ const de: typeof en = {
 
 		chart: {
 			title: 'Antwortzeit',
-			description: 'Antwortzeiten der Prüfungen über {{range}}',
 			response_time: 'Antwortzeit (ms)',
 			average_reference: 'Ø {{value}} ms',
 			select_range: 'Zeitraum wählen',
@@ -566,6 +565,12 @@ const de: typeof en = {
 			empty: 'Keine Daten im gewählten Zeitraum',
 		},
 		logs: {
+			column: {
+				date: 'Datum',
+				status: 'Status',
+				response_time: 'Antwortzeit',
+				message: 'Meldung',
+			},
 			title: 'Überwachungsprotokolle',
 			description: 'Jüngste Aktivität des Monitors',
 			filter_all: 'Alle',

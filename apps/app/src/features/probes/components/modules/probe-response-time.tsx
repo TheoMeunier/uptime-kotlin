@@ -49,34 +49,21 @@ export default function ProbeResponseTime({
 	return (
 		<Card>
 			<CardContent>
-				<div className="flex items-center gap-2 space-y-0 sm:flex-row">
-					<div className="grid flex-1 gap-1">
+				<div className="flex items-center justify-between gap-3">
+					<div className="grid min-w-0 gap-1">
 						<CardTitle>{t('monitors.chart.title')}</CardTitle>
-						<CardDescription>{t('monitors.chart.description', { range: getTimeRangeLabel() })}</CardDescription>
+						<CardDescription>{getTimeRangeLabel()}</CardDescription>
 					</div>
 					<Select value={lastHour.toString()} onValueChange={(value) => setLastHour(Number(value))}>
-						<SelectTrigger
-							className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
-							aria-label={t('monitors.chart.select_range')}
-						>
+						<SelectTrigger className="w-40 shrink-0" aria-label={t('monitors.chart.select_range')}>
 							<SelectValue placeholder={t('monitors.chart.select_range')} />
 						</SelectTrigger>
-						<SelectContent className="rounded-xl">
-							<SelectItem value="1" className="rounded-lg">
-								{t('timeRanger.last_1_hour')}
-							</SelectItem>
-							<SelectItem value="3" className="rounded-lg">
-								{t('timeRanger.last_3_hours')}
-							</SelectItem>
-							<SelectItem value="6" className="rounded-lg">
-								{t('timeRanger.last_6_hours')}
-							</SelectItem>
-							<SelectItem value="24" className="rounded-lg">
-								{t('timeRanger.last_24_hours')}
-							</SelectItem>
-							<SelectItem value="168" className="rounded-lg">
-								{t('timeRanger.last_7_days')}
-							</SelectItem>
+						<SelectContent>
+							<SelectItem value="1">{t('timeRanger.last_1_hour')}</SelectItem>
+							<SelectItem value="3">{t('timeRanger.last_3_hours')}</SelectItem>
+							<SelectItem value="6">{t('timeRanger.last_6_hours')}</SelectItem>
+							<SelectItem value="24">{t('timeRanger.last_24_hours')}</SelectItem>
+							<SelectItem value="168">{t('timeRanger.last_7_days')}</SelectItem>
 						</SelectContent>
 					</Select>
 				</div>
