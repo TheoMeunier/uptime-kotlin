@@ -692,6 +692,7 @@ const en = {
 			ended: 'Resolved',
 			duration: 'Duration',
 			cause: 'Cause',
+			actions: 'Actions',
 		},
 		acknowledge: {
 			action: 'Acknowledge',
@@ -748,7 +749,7 @@ const en = {
 		actions: {
 			schedule: 'Schedule a window',
 			start: 'Maintenance',
-			end: 'End now',
+			end: 'End',
 		},
 		badge: {
 			in_progress: 'Maintenance, {{duration}} left',
@@ -1160,7 +1161,7 @@ const en = {
 			create: 'New announcement',
 			publish: 'Publish',
 			save: 'Save',
-			end: 'End now',
+			end: 'End',
 		},
 		form: {
 			title: 'Title',
@@ -1391,6 +1392,11 @@ const en = {
 		},
 	},
 	users: {
+		table: {
+			user: 'User',
+			role: 'Role',
+			actions: 'Actions',
+		},
 		tab: 'Users',
 		title: {
 			reset_password: 'Reset this password?',

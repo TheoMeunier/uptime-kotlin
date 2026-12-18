@@ -1,4 +1,5 @@
 import { TableCell, TableRow } from '@/components/atoms/table.tsx';
+import RowActions from '@/components/molecules/row-actions.tsx';
 import AnnouncementSeverityLabel from '@/features/announcements/components/listing/announcement-severity-label.tsx';
 import AnnouncementStateBadge from '@/features/announcements/components/listing/announcement-state-badge.tsx';
 import AnnouncementTargets from '@/features/announcements/components/listing/announcement-targets.tsx';
@@ -26,15 +27,15 @@ export default function AnnouncementRow({ announcement }: { announcement: Announ
 				<AnnouncementTargets announcement={announcement} />
 			</TableCell>
 
-			<TableCell>
-				<Can permission="announcements.manage">
-					<div className="flex justify-end gap-2">
+			<Can permission="announcements.manage">
+				<TableCell>
+					<RowActions>
 						{announcement.state === 'ACTIVE' && <EndAnnouncementButton announcementId={announcement.id} />}
 						<UpdateAnnouncementDialogue announcementId={announcement.id} />
 						<DeleteAnnouncementDialogue announcementId={announcement.id} title={announcement.title} />
-					</div>
-				</Can>
-			</TableCell>
+					</RowActions>
+				</TableCell>
+			</Can>
 		</TableRow>
 	);
 }

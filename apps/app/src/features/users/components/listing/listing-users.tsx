@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/atoms/card.tsx';
-import { Skeleton } from '@/components/atoms/skeleton.tsx';
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
+import TableSkeleton from '@/components/molecules/table-skeleton.tsx';
 import CreateUserDialogue from '@/features/users/components/actions/create-user-dialogue.tsx';
 import UserRow from '@/features/users/components/listing/user-row.tsx';
 import useUsers from '@/features/users/hooks/useUsers.ts';
@@ -22,34 +23,24 @@ export default function ListingUsers() {
 
 			<CardContent>
 				{isLoading || !data ? (
-					<ListingSkeleton />
+					<TableSkeleton rows={2} />
 				) : (
-					<ul className="divide-border divide-y">
-						{data.map((user) => (
-							<UserRow key={user.id} user={user} isLastAdmin={user.role === 'ADMIN' && adminCount <= 1} />
-						))}
-					</ul>
+					<Table>
+						<TableHeader>
+							<TableRow>
+								<TableHead>{t('users.table.user')}</TableHead>
+								<TableHead>{t('users.table.role')}</TableHead>
+								<TableHead className="w-px text-right">{t('users.table.actions')}</TableHead>
+							</TableRow>
+						</TableHeader>
+						<TableBody>
+							{data.map((user) => (
+								<UserRow key={user.id} user={user} isLastAdmin={user.role === 'ADMIN' && adminCount <= 1} />
+							))}
+						</TableBody>
+					</Table>
 				)}
 			</CardContent>
 		</Card>
-	);
-}
-
-function ListingSkeleton() {
-	return (
-		<ul className="divide-border divide-y">
-			{Array.from({ length: 2 }).map((_, i) => (
-				<li key={i} className="flex items-center justify-between gap-4 py-3">
-					<div className="flex items-center gap-3">
-						<Skeleton className="size-8 rounded-lg" />
-						<div className="space-y-1.5">
-							<Skeleton className="h-4 w-32" />
-							<Skeleton className="h-3 w-44" />
-						</div>
-					</div>
-					<Skeleton className="h-8 w-40 rounded-md" />
-				</li>
-			))}
-		</ul>
 	);
 }

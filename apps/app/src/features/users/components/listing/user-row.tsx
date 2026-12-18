@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Avatar, AvatarFallback } from '@/components/atoms/avatar.tsx';
 import { Badge } from '@/components/atoms/badge.tsx';
+import { TableCell, TableRow } from '@/components/atoms/table.tsx';
+import RowActions from '@/components/molecules/row-actions.tsx';
 import { getInitials } from '@/lib/utils.ts';
 import RemoveUserDialogue from '@/features/users/components/actions/remove-user-dialogue.tsx';
 import ResetPasswordDialogue from '@/features/users/components/actions/reset-password-dialogue.tsx';
@@ -12,40 +14,51 @@ export default function UserRow({ user, isLastAdmin }: { user: User; isLastAdmin
 	const { t } = useTranslation();
 
 	return (
-		<li className="flex items-center justify-between gap-4 py-3">
-			<div className="flex min-w-0 items-center gap-3">
-				<Avatar className="size-8 rounded-lg">
-					<AvatarFallback className="rounded-lg text-xs">{getInitials(user.name)}</AvatarFallback>
-				</Avatar>
-				<div className="min-w-0">
-					<p className="flex items-center gap-2 text-sm font-medium">
-						<span className="truncate">{user.name}</span>
-						{user.current && (
-							<Badge variant="outline" className="font-normal">
-								{t('users.you')}
-							</Badge>
-						)}
-						{user.two_factor_enabled && (
-							<Badge variant="outline" className="font-normal" title={t('two_factor.admin.badge_hint')}>
-								{t('two_factor.admin.badge')}
-							</Badge>
-						)}
-						{user.must_change_password && (
-							<Badge variant="outline" className="font-normal" title={t('users.reset_pending_hint')}>
-								{t('users.reset_pending')}
-							</Badge>
-						)}
-					</p>
-					<p className="text-muted-foreground truncate text-xs">{user.email}</p>
+		<TableRow>
+			<TableCell>
+				<div className="flex items-center gap-3">
+					<Avatar className="size-8 rounded-lg">
+						<AvatarFallback className="rounded-lg text-xs">{getInitials(user.name)}</AvatarFallback>
+					</Avatar>
+					<div>
+						<div className="flex items-center gap-2 font-medium">
+							<span className="max-w-60 truncate" title={user.name}>
+								{user.name}
+							</span>
+							{user.current && (
+								<Badge variant="outline" className="font-normal">
+									{t('users.you')}
+								</Badge>
+							)}
+							{user.two_factor_enabled && (
+								<Badge variant="outline" className="font-normal" title={t('two_factor.admin.badge_hint')}>
+									{t('two_factor.admin.badge')}
+								</Badge>
+							)}
+							{user.must_change_password && (
+								<Badge variant="outline" className="font-normal" title={t('users.reset_pending_hint')}>
+									{t('users.reset_pending')}
+								</Badge>
+							)}
+						</div>
+						<div className="text-muted-foreground max-w-72 truncate text-xs" title={user.email}>
+							{user.email}
+						</div>
+					</div>
 				</div>
-			</div>
+			</TableCell>
 
-			<div className="flex shrink-0 items-center gap-2">
+			<TableCell>
 				<UserRoleBadge role={user.role} />
-				{user.two_factor_enabled && !user.current && <DisableTwoFactorUserDialogue user={user} />}
-				<ResetPasswordDialogue user={user} disabled={user.current} />
-				<RemoveUserDialogue user={user} disabled={user.current || isLastAdmin} />
-			</div>
-		</li>
+			</TableCell>
+
+			<TableCell>
+				<RowActions>
+					{user.two_factor_enabled && !user.current && <DisableTwoFactorUserDialogue user={user} />}
+					<ResetPasswordDialogue user={user} disabled={user.current} />
+					<RemoveUserDialogue user={user} disabled={user.current || isLastAdmin} />
+				</RowActions>
+			</TableCell>
+		</TableRow>
 	);
 }

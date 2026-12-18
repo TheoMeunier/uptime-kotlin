@@ -711,6 +711,7 @@ const de: typeof en = {
 			ended: 'Behoben',
 			duration: 'Dauer',
 			cause: 'Ursache',
+			actions: 'Aktionen',
 		},
 		acknowledge: {
 			action: 'Bestätigen',
@@ -767,7 +768,7 @@ const de: typeof en = {
 		actions: {
 			schedule: 'Fenster planen',
 			start: 'Wartung',
-			end: 'Jetzt beenden',
+			end: 'Beenden',
 		},
 		badge: {
 			in_progress: 'Wartung, noch {{duration}}',
@@ -1186,7 +1187,7 @@ const de: typeof en = {
 			create: 'Neue Ankündigung',
 			publish: 'Veröffentlichen',
 			save: 'Speichern',
-			end: 'Jetzt beenden',
+			end: 'Beenden',
 		},
 		form: {
 			title: 'Titel',
@@ -1420,6 +1421,11 @@ const de: typeof en = {
 		},
 	},
 	users: {
+		table: {
+			user: 'Benutzer',
+			role: 'Rolle',
+			actions: 'Aktionen',
+		},
 		tab: 'Benutzer',
 		title: {
 			reset_password: 'Dieses Passwort zurücksetzen?',

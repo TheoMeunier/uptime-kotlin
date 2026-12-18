@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Trash2 } from 'lucide-react';
-import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import ConfirmDialogue from '@/components/molecules/confirm-dialogue.tsx';
 import { useDeleteStatusPage } from '@/features/status-pages/hooks/useStatusPages.ts';
 import type { StatusPageListItem } from '@/features/status-pages/schemas/status-page.schema.ts';
@@ -17,16 +17,7 @@ export default function DeleteStatusPageDialogue({ page }: { page: StatusPageLis
 			confirmLabel={t('button.actions.remove')}
 			isPending={remove.isPending}
 			onConfirm={() => remove.mutate(page.id)}
-			trigger={
-				<Button
-					variant="outline"
-					size="sm"
-					aria-label={t('status_pages.title.remove')}
-					className="text-status-down-fg hover:bg-status-down-bg hover:text-status-down-fg"
-				>
-					<Trash2 className="size-4" />
-				</Button>
-			}
+			trigger={<RowActionButton icon={Trash2} label={t('button.actions.remove')} destructive />}
 		/>
 	);
 }

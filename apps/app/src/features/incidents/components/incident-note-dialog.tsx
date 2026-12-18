@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NotebookPen } from 'lucide-react';
 import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import {
 	Dialog,
 	DialogClose,
@@ -39,15 +40,7 @@ export default function IncidentNoteDialog({ incident }: { incident: Incident })
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogTrigger asChild>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					className="text-muted-foreground size-7 shrink-0"
-					aria-label={label}
-					title={label}
-				>
-					<NotebookPen className="size-3.5" />
-				</Button>
+				<RowActionButton icon={NotebookPen} label={label} />
 			</DialogTrigger>
 
 			<DialogContent className="sm:max-w-lg">

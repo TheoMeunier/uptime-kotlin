@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import RowActions from '@/components/molecules/row-actions.tsx';
 
 interface StatusPageLinkRowProps {
 	icon: React.ReactNode;
@@ -36,7 +37,7 @@ export default function StatusPageLinkRow({ icon, title, badge, href, meta, acti
 				</p>
 			</div>
 
-			{actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+			{actions && <RowActions>{actions}</RowActions>}
 		</div>
 	);
 }

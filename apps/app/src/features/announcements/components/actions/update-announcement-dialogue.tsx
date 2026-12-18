@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Pencil } from 'lucide-react';
-import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/atoms/dialog.tsx';
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import AnnouncementForm from '@/features/announcements/components/forms/announcement-form.tsx';
@@ -16,9 +16,7 @@ export default function UpdateAnnouncementDialogue({ announcementId }: { announc
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="sm" aria-label={t('button.actions.edit')}>
-					<Pencil className="size-4" />
-				</Button>
+				<RowActionButton icon={Pencil} label={t('button.actions.edit')} />
 			</DialogTrigger>
 
 			<DialogContent className="sm:max-w-2xl">
