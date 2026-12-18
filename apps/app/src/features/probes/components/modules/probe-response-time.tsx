@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/atoms/card.tsx';
+import { Card, CardContent, CardTitle } from '@/components/atoms/card.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/atoms/select.tsx';
 import { useTranslation } from 'react-i18next';
 import type { Monitor } from '@/features/probes/schemas/probe-monitor.schema.ts';
@@ -29,31 +29,11 @@ export default function ProbeResponseTime({
 }: ProbeResponseTimeProps) {
 	const { t } = useTranslation();
 
-	const getTimeRangeLabel = () => {
-		switch (lastHour) {
-			case 1:
-				return t('timeRanger.last_1_hour');
-			case 3:
-				return t('timeRanger.last_3_hours');
-			case 6:
-				return t('timeRanger.last_6_hours');
-			case 24:
-				return t('timeRanger.last_24_hours');
-			case 168:
-				return t('timeRanger.last_7_days');
-			default:
-				return '';
-		}
-	};
-
 	return (
 		<Card>
 			<CardContent>
 				<div className="flex items-center justify-between gap-3">
-					<div className="grid min-w-0 gap-1">
-						<CardTitle>{t('monitors.chart.title')}</CardTitle>
-						<CardDescription>{getTimeRangeLabel()}</CardDescription>
-					</div>
+					<CardTitle>{t('monitors.chart.title')}</CardTitle>
 					<Select value={lastHour.toString()} onValueChange={(value) => setLastHour(Number(value))}>
 						<SelectTrigger className="w-40 shrink-0" aria-label={t('monitors.chart.select_range')}>
 							<SelectValue placeholder={t('monitors.chart.select_range')} />
