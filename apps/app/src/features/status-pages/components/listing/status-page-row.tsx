@@ -1,8 +1,7 @@
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LayoutGrid, LayoutList, Lock, Pencil } from 'lucide-react';
 import { Badge } from '@/components/atoms/badge.tsx';
-import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import DeleteStatusPageDialogue from '@/features/status-pages/components/actions/delete-status-page-dialogue.tsx';
 import Can from '@/features/auth/components/can.tsx';
 import StatusPageLinkRow from '@/features/status-pages/components/listing/status-page-link-row.tsx';
@@ -31,12 +30,7 @@ export default function StatusPageRow({ page }: { page: StatusPageListItem }) {
 			].join(' · ')}
 			actions={
 				<Can permission="status_pages.manage">
-					<Button variant="outline" size="sm" asChild>
-						<Link to={`/status-pages/${page.id}`}>
-							<Pencil className="size-4" />
-							<span className="hidden sm:inline">{t('button.actions.edit')}</span>
-						</Link>
-					</Button>
+					<RowActionButton icon={Pencil} label={t('button.actions.edit')} to={`/status-pages/${page.id}`} />
 					<DeleteStatusPageDialogue page={page} />
 				</Can>
 			}

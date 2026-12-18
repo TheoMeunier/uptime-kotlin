@@ -706,6 +706,7 @@ const fr: typeof en = {
 			ended: 'Rétablissement',
 			duration: 'Durée',
 			cause: 'Cause',
+			actions: 'Actions',
 		},
 		acknowledge: {
 			action: 'Acquitter',
@@ -763,7 +764,7 @@ const fr: typeof en = {
 		actions: {
 			schedule: 'Planifier une fenêtre',
 			start: 'Maintenance',
-			end: 'Terminer maintenant',
+			end: 'Terminer',
 		},
 		badge: {
 			in_progress: 'Maintenance, {{duration}} restantes',
@@ -1416,6 +1417,11 @@ const fr: typeof en = {
 		},
 	},
 	users: {
+		table: {
+			user: 'Utilisateur',
+			role: 'Rôle',
+			actions: 'Actions',
+		},
 		tab: 'Utilisateurs',
 		title: {
 			reset_password: 'Réinitialiser ce mot de passe ?',

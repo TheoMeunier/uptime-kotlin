@@ -3,8 +3,10 @@ import { Link } from 'react-router';
 import { CheckCheck, ShieldCheck } from 'lucide-react';
 import { Badge } from '@/components/atoms/badge.tsx';
 import { Button } from '@/components/atoms/button.tsx';
-import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
+import EmptyState from '@/components/molecules/empty-state.tsx';
+import RowActions from '@/components/molecules/row-actions.tsx';
+import TableSkeleton from '@/components/molecules/table-skeleton.tsx';
 import type { IncidentPage } from '@/features/incidents/schemas/incident.schema.ts';
 import IncidentNoteDialog from '@/features/incidents/components/incident-note-dialog.tsx';
 import Can from '@/features/auth/components/can.tsx';
@@ -26,24 +28,16 @@ export default function IncidentHistory({
 	const { t, i18n } = useTranslation();
 
 	if (isLoading) {
-		return (
-			<div className="space-y-3">
-				{Array.from({ length: 5 }).map((_, index) => (
-					<Skeleton key={index} className="h-6 w-full" />
-				))}
-			</div>
-		);
+		return <TableSkeleton rows={5} />;
 	}
 
 	if (!data || data.total === 0) {
 		return (
-			<div className="py-12 text-center">
-				<div className="bg-muted mx-auto mb-4 flex size-14 items-center justify-center rounded-full">
-					<ShieldCheck className="text-muted-foreground size-7" />
-				</div>
-				<h3 className="text-foreground mb-1 font-semibold">{t('incidents.empty.title')}</h3>
-				<p className="text-muted-foreground text-sm">{t('incidents.empty.description')}</p>
-			</div>
+			<EmptyState
+				icon={ShieldCheck}
+				title={t('incidents.empty.title')}
+				description={t('incidents.empty.description')}
+			/>
 		);
 	}
 
@@ -61,6 +55,9 @@ export default function IncidentHistory({
 						<TableHead>{t('incidents.table.ended')}</TableHead>
 						<TableHead>{t('incidents.table.duration')}</TableHead>
 						<TableHead>{t('incidents.table.cause')}</TableHead>
+						<Can permission="incidents.annotate">
+							<TableHead className="w-px text-right">{t('incidents.table.actions')}</TableHead>
+						</Can>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -97,26 +94,26 @@ export default function IncidentHistory({
 									</span>
 								)}
 							</TableCell>
-							<TableCell className="text-muted-foreground max-w-md text-xs">
-								<div className="flex items-start gap-2">
-									<div className="min-w-0 flex-1">
-										<p className="truncate" title={incident.opening_message}>
-											{incident.opening_message || '—'}
-										</p>
-										{incident.note && (
-											<p
-												className="text-foreground/80 mt-1 line-clamp-2 break-words whitespace-pre-line"
-												title={incident.note}
-											>
-												{incident.note}
-											</p>
-										)}
-									</div>
-									<Can permission="incidents.annotate">
-										<IncidentNoteDialog incident={incident} />
-									</Can>
-								</div>
+							<TableCell className="text-muted-foreground w-full max-w-0 min-w-48 text-xs">
+								<p className="truncate" title={incident.opening_message}>
+									{incident.opening_message || '—'}
+								</p>
+								{incident.note && (
+									<p
+										className="text-foreground/80 mt-1 line-clamp-2 break-words whitespace-pre-line"
+										title={incident.note}
+									>
+										{incident.note}
+									</p>
+								)}
 							</TableCell>
+							<Can permission="incidents.annotate">
+								<TableCell>
+									<RowActions>
+										<IncidentNoteDialog incident={incident} />
+									</RowActions>
+								</TableCell>
+							</Can>
 						</TableRow>
 					))}
 				</TableBody>

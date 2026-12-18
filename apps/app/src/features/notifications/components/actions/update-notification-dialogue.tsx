@@ -1,19 +1,19 @@
 import { Dialog, DialogContent, DialogTrigger } from '@/components/atoms/dialog.tsx';
-import { Button } from '@/components/atoms/button.tsx';
-import { SquarePen } from 'lucide-react';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
+import { Pencil } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import useUpdateNotification from '@/features/notifications/hooks/useUpdateNotification.ts';
 import FormNotification from '@/features/notifications/components/forms/form-notification.tsx';
 import type { NotificationDetail } from '@/features/notifications/schemas/notifications-reponse.schema.ts';
 
 export default function UpdateNotificationDialogue({ notification }: { notification: NotificationDetail }) {
+	const { t } = useTranslation();
 	const { openDialogue, setOpenDialogue, onSubmit, isLoading } = useUpdateNotification(notification.id);
 
 	return (
 		<Dialog open={openDialogue} onOpenChange={setOpenDialogue}>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="icon">
-					<SquarePen />
-				</Button>
+				<RowActionButton icon={Pencil} label={t('button.actions.edit')} />
 			</DialogTrigger>
 
 			<DialogContent

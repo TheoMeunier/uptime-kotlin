@@ -31,12 +31,12 @@ function AcknowledgeButton({ incidentId }: { incidentId: string }) {
 		<Button
 			variant="outline"
 			size="sm"
-			className="h-7 shrink-0 text-xs"
+			className="shrink-0"
 			title={t('incidents.acknowledge.hint')}
 			disabled={mutation.isPending}
 			onClick={() => mutation.mutate(incidentId)}
 		>
-			<BellOff className="size-3.5" />
+			<BellOff />
 			{t('incidents.acknowledge.action')}
 		</Button>
 	);

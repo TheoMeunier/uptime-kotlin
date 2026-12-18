@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Pencil, Trash2 } from 'lucide-react';
-import { Button } from '@/components/atoms/button.tsx';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
 import ConfirmDialogue from '@/components/molecules/confirm-dialogue.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
+import RowActions from '@/components/molecules/row-actions.tsx';
 import TagBadge from '@/features/tags/components/tag-badge.tsx';
 import TagDialogue from '@/features/tags/components/actions/tag-dialogue.tsx';
 import { useDeleteTag } from '@/features/tags/hooks/useTagActions.ts';
@@ -19,7 +20,7 @@ export default function ListingTags({ tags }: { tags: Tag[] }) {
 					<TableHead>{t('tags.table.probes')}</TableHead>
 					<TableHead>{t('tags.table.maintenances')}</TableHead>
 					<TableHead>{t('tags.table.notifications')}</TableHead>
-					<TableHead className="text-right">{t('tags.table.actions')}</TableHead>
+					<TableHead className="w-px text-right">{t('tags.table.actions')}</TableHead>
 				</TableRow>
 			</TableHeader>
 
@@ -37,17 +38,10 @@ export default function ListingTags({ tags }: { tags: Tag[] }) {
 							<Names names={tag.notifications} />
 						</TableCell>
 						<TableCell>
-							<div className="flex justify-end gap-2">
-								<TagDialogue
-									tag={tag}
-									trigger={
-										<Button variant="outline" size="icon" aria-label={t('button.actions.edit')}>
-											<Pencil />
-										</Button>
-									}
-								/>
+							<RowActions>
+								<TagDialogue tag={tag} trigger={<RowActionButton icon={Pencil} label={t('button.actions.edit')} />} />
 								<DeleteTag tag={tag} />
-							</div>
+							</RowActions>
 						</TableCell>
 					</TableRow>
 				))}
@@ -77,16 +71,7 @@ function DeleteTag({ tag }: { tag: Tag }) {
 			confirmLabel={t('tags.actions.remove')}
 			isPending={remove.isPending || isTargeted}
 			onConfirm={() => remove.mutate(tag.id)}
-			trigger={
-				<Button
-					variant="outline"
-					size="icon"
-					aria-label={t('tags.actions.remove')}
-					className="text-status-down-fg hover:bg-status-down-bg hover:text-status-down-fg"
-				>
-					<Trash2 />
-				</Button>
-			}
+			trigger={<RowActionButton icon={Trash2} label={t('tags.actions.remove')} destructive />}
 		/>
 	);
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyRound } from 'lucide-react';
 import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import {
 	Dialog,
 	DialogClose,
@@ -29,15 +30,7 @@ export default function ResetPasswordDialogue({ user, disabled }: { user: User; 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogTrigger asChild>
-				<Button
-					variant="outline"
-					size="sm"
-					disabled={disabled}
-					aria-label={t('users.actions.reset_password')}
-					title={t('users.actions.reset_password')}
-				>
-					<KeyRound className="size-4" />
-				</Button>
+				<RowActionButton icon={KeyRound} label={t('users.actions.reset_password')} disabled={disabled} />
 			</DialogTrigger>
 
 			<DialogContent

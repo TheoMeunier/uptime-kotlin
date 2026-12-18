@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { Pencil } from 'lucide-react';
-import { Button } from '@/components/atoms/button.tsx';
+import RowActionButton from '@/components/molecules/row-action-button.tsx';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/atoms/dialog.tsx';
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import MaintenanceForm from '@/features/maintenances/components/forms/maintenance-form.tsx';
@@ -22,9 +22,7 @@ export default function UpdateMaintenanceDialogue({ maintenanceId }: { maintenan
 	return (
 		<Dialog open={openDialogue} onOpenChange={setOpenDialogue}>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="sm" aria-label={t('button.actions.edit')}>
-					<Pencil className="size-4" />
-				</Button>
+				<RowActionButton icon={Pencil} label={t('button.actions.edit')} />
 			</DialogTrigger>
 
 			<DialogContent className="flex max-h-[calc(100dvh-3rem)] flex-col sm:max-w-2xl">

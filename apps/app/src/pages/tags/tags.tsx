@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { Plus, Tags as TagsIcon } from 'lucide-react';
 import { Button } from '@/components/atoms/button.tsx';
 import { Card, CardContent } from '@/components/atoms/card.tsx';
-import { Skeleton } from '@/components/atoms/skeleton.tsx';
+import EmptyState from '@/components/molecules/empty-state.tsx';
 import ErrorState from '@/components/molecules/error-state.tsx';
+import TableSkeleton from '@/components/molecules/table-skeleton.tsx';
 import TagDialogue from '@/features/tags/components/actions/tag-dialogue.tsx';
 import ListingTags from '@/features/tags/components/listing-tags.tsx';
 import useTags from '@/features/tags/hooks/useTags.ts';
@@ -36,21 +37,11 @@ export default function Tags() {
 			<Card>
 				<CardContent>
 					{isLoading ? (
-						<div className="space-y-3">
-							{Array.from({ length: 3 }).map((_, index) => (
-								<Skeleton key={index} className="h-8 w-full" />
-							))}
-						</div>
+						<TableSkeleton rows={3} />
 					) : data && data.length > 0 ? (
 						<ListingTags tags={data} />
 					) : (
-						<div className="flex flex-col items-center py-10 text-center">
-							<span className="bg-muted text-muted-foreground mb-3 flex size-11 items-center justify-center rounded-full">
-								<TagsIcon className="size-5" />
-							</span>
-							<p className="text-sm font-medium">{t('tags.empty.title')}</p>
-							<p className="text-muted-foreground mt-1 text-sm">{t('tags.empty.description')}</p>
-						</div>
+						<EmptyState icon={TagsIcon} title={t('tags.empty.title')} description={t('tags.empty.description')} />
 					)}
 				</CardContent>
 			</Card>

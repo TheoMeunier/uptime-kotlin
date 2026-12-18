@@ -701,6 +701,7 @@ const es: typeof en = {
 			ended: 'Resuelto',
 			duration: 'Duración',
 			cause: 'Causa',
+			actions: 'Acciones',
 		},
 		acknowledge: {
 			action: 'Reconocer',
@@ -758,7 +759,7 @@ const es: typeof en = {
 		actions: {
 			schedule: 'Programar una ventana',
 			start: 'Mantenimiento',
-			end: 'Terminar ahora',
+			end: 'Finalizar',
 		},
 		badge: {
 			in_progress: 'Mantenimiento, quedan {{duration}}',
@@ -1175,7 +1176,7 @@ const es: typeof en = {
 			create: 'Nuevo anuncio',
 			publish: 'Publicar',
 			save: 'Guardar',
-			end: 'Finalizar ahora',
+			end: 'Finalizar',
 		},
 		form: {
 			title: 'Título',
@@ -1408,6 +1409,11 @@ const es: typeof en = {
 		},
 	},
 	users: {
+		table: {
+			user: 'Usuario',
+			role: 'Rol',
+			actions: 'Acciones',
+		},
 		tab: 'Usuarios',
 		title: {
 			reset_password: '¿Restablecer esta contraseña?',

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/atoms/card.tsx';
-import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import ErrorState from '@/components/molecules/error-state.tsx';
+import TableSkeleton from '@/components/molecules/table-skeleton.tsx';
 import useAnnouncements from '@/features/announcements/hooks/useAnnouncements.ts';
 import CreateAnnouncementDialogue from '@/features/announcements/components/actions/create-announcement-dialogue.tsx';
 import Can from '@/features/auth/components/can.tsx';
@@ -32,16 +32,7 @@ export default function Announcements() {
 			<Card>
 				<CardContent>
 					{isLoading ? (
-						<div className="space-y-3">
-							{Array.from({ length: 3 }).map((_, index) => (
-								<div key={index} className="flex items-center gap-4">
-									<Skeleton className="h-4 flex-1" />
-									<Skeleton className="h-4 w-32" />
-									<Skeleton className="h-4 w-24" />
-									<Skeleton className="h-8 w-24" />
-								</div>
-							))}
-						</div>
+						<TableSkeleton rows={3} />
 					) : data && data.length > 0 ? (
 						<ListingAnnouncements announcements={data} />
 					) : (
