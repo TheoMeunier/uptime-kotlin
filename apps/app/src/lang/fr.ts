@@ -396,6 +396,9 @@ const fr: typeof en = {
 
 		section: {
 			target: 'Quoi surveiller',
+			advanced: 'Options avancées',
+			advanced_description:
+				'Les valeurs par défaut conviennent à la plupart des sondes. Ouvrez pour affiner la vérification.',
 			schedule: 'Planification',
 			schedule_description:
 				'À quelle fréquence la sonde s’exécute, et comment elle réessaie avant de lever une alerte.',
@@ -643,6 +646,7 @@ const fr: typeof en = {
 			bearer_token: 'Jeton Bearer',
 		},
 		placeholder: {
+			search_protocol: 'Rechercher un protocole…',
 			name_monitor: 'API de production',
 			alert_repeat_seconds: '0 — désactivé',
 			username: 'Nom d’utilisateur',

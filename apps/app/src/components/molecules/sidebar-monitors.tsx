@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Search, X } from 'lucide-react';
 
@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/atoms/skeleton.tsx';
 import type { ProbeListItem } from '@/features/probes/schemas/probe-response.schema.ts';
 import ProbeStatusEnum from '@/features/probes/enums/probe-status.enum.ts';
 import { getStatusTokens } from '@/lib/status.ts';
+import { cn } from '@/lib/utils.ts';
 import { createSearchMatcher } from '@/lib/search.ts';
 import TagFilter, { ActiveTags } from '@/features/tags/components/tag-filter.tsx';
 import useTags from '@/features/tags/hooks/useTags.ts';
@@ -22,6 +23,11 @@ import { hasEveryTag } from '@/features/tags/lib/targets.ts';
 
 const FILTER_THRESHOLD = 8;
 const LIST_ID = 'sidebar-monitor-list';
+
+function attentionRank(status: ProbeStatusEnum): number {
+	if (status === ProbeStatusEnum.FAILURE) return 0;
+	return status === ProbeStatusEnum.WARNING || status === ProbeStatusEnum.DEGRADED ? 1 : 2;
+}
 
 function isTypingTarget(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false;
@@ -40,6 +46,8 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 	const [selectedTags, setSelectedTags] = useState<string[]>([]);
 	const { data: tags } = useTags();
 	const inputRef = useRef<HTMLInputElement>(null);
+	const currentRef = useRef<HTMLAnchorElement>(null);
+	const currentId = useLocation().pathname.match(/^\/monitors\/([^/]+)/)?.[1];
 
 	const total = probes?.length ?? 0;
 	const showFilter = total >= FILTER_THRESHOLD;
@@ -56,7 +64,10 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 
 	const matches = useMemo(() => createSearchMatcher(query), [query]);
 	const visible = useMemo(
-		() => (probes ?? []).filter((probe) => matches(probe.name, probe.description) && hasEveryTag(probe, activeTags)),
+		() =>
+			(probes ?? [])
+				.filter((probe) => matches(probe.name, probe.description) && hasEveryTag(probe, activeTags))
+				.sort((a, b) => attentionRank(a.status) - attentionRank(b.status)),
 		[probes, matches, activeTags]
 	);
 
@@ -81,11 +92,15 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 		return () => window.removeEventListener('keydown', onKeyDown);
 	}, [showFilter]);
 
+	useEffect(() => {
+		currentRef.current?.scrollIntoView({ block: 'nearest' });
+	}, [currentId, isLoading]);
+
 	const isSearching = query.trim().length > 0;
 	const isFiltering = isSearching || activeTags.length > 0;
 
 	return (
-		<SidebarGroup className="flex min-h-0 flex-1 flex-col" data-tour="monitors">
+		<SidebarGroup className="flex min-h-56 flex-1 flex-col p-0" data-tour="monitors">
 			<SidebarGroupLabel className="text-muted-foreground flex items-center justify-between px-2 py-1 text-xs font-semibold">
 				<span>{t('layout.sidebar.monitors')}</span>
 				{!isLoading && total > 0 && (
@@ -136,8 +151,8 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 
 			<ActiveTags tags={usedTags} selected={activeTags} onChange={setSelectedTags} />
 
-			<ScrollArea className="min-h-0 flex-1 px-1 py-1">
-				<SidebarMenu id={LIST_ID} className="gap-1">
+			<ScrollArea type="auto" className="min-h-0 flex-1">
+				<SidebarMenu id={LIST_ID} className="gap-0.5">
 					{isLoading
 						? Array.from({ length: 3 }).map((_, index) => (
 								<SidebarMenuItem key={index} className="flex items-center gap-3 p-3">
@@ -148,12 +163,19 @@ export default function SidebarMonitors({ probes, isLoading }: SidebarMonitorsPr
 						: visible.map((monitor) => {
 								const tokens = getStatusTokens(monitor.status);
 								const isDown = monitor.status !== ProbeStatusEnum.SUCCESS;
+								const isCurrent = monitor.id === currentId;
 
 								return (
 									<SidebarMenuItem key={monitor.id}>
 										<Link
 											to={`/monitors/${monitor.id}`}
-											className="hover:bg-sidebar-accent group flex w-full items-center gap-3 rounded-lg p-3 text-left transition"
+											ref={isCurrent ? currentRef : undefined}
+											aria-current={isCurrent ? 'page' : undefined}
+											title={monitor.name}
+											className={cn(
+												'hover:bg-sidebar-accent group flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition',
+												isCurrent && 'bg-sidebar-accent'
+											)}
 										>
 											<span className="relative flex size-2.5 shrink-0">
 												{isDown && (

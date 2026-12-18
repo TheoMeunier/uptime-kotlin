@@ -400,6 +400,9 @@ const de: typeof en = {
 
 		section: {
 			target: 'Was überwacht wird',
+			advanced: 'Erweiterte Optionen',
+			advanced_description:
+				'Die Standardwerte passen für die meisten Monitore. Öffnen Sie den Bereich, um die Prüfung anzupassen.',
 			schedule: 'Zeitplan',
 			schedule_description:
 				'Wie oft die Prüfung läuft und wie oft sie wiederholt wird, bevor ein Alarm ausgelöst wird.',
@@ -647,6 +650,7 @@ const de: typeof en = {
 			bearer_token: 'Bearer-Token',
 		},
 		placeholder: {
+			search_protocol: 'Protokoll suchen…',
 			name_monitor: 'Produktions-API',
 			alert_repeat_seconds: '0 — deaktiviert',
 			username: 'Benutzername',

@@ -4,16 +4,23 @@ import {
 	type StoreProbeSchema,
 	useProbeForm,
 } from '@/features/probes/hooks/useProbeForm.ts';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/atoms/field.tsx';
+import {
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+	FieldSeparator,
+} from '@/components/atoms/field.tsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/atoms/card.tsx';
 import { useTranslation } from 'react-i18next';
-import FormSelect from '@/components/molecules/forms/form-select.tsx';
-import ProbeProtocol, { PROTOCOL_GROUPS, PROTOCOL_LABELS } from '@/features/probes/enums/probe-enum.ts';
+import ProtocolSelect from '@/features/probes/components/forms/protocol-select.tsx';
+import ProbeProtocol from '@/features/probes/enums/probe-enum.ts';
 import { Input } from '@/components/atoms/input.tsx';
 import FormFieldNotification from '@/features/notifications/components/forms/form-field-notification.tsx';
 import FormSwitch from '@/components/molecules/forms/form-switch.tsx';
 import { Textarea } from '@/components/atoms/textarea.tsx';
-import { Activity, Bell, Clock, Settings2 } from 'lucide-react';
+import { Activity, Bell, Clock, Settings2, SlidersHorizontal } from 'lucide-react';
 import TargetSelect from '@/features/tags/components/target-select.tsx';
 import FormSelectNotification from '@/features/notifications/components/forms/form-select-notification.tsx';
 import CreateNotificationDialogue from '@/features/notifications/components/actions/create-notification-dialogue.tsx';
@@ -21,6 +28,8 @@ import { Button } from '@/components/atoms/button.tsx';
 import { buildProbeFieldsConfig } from '@/features/probes/components/config/probe-type.ts';
 import { Link } from 'react-router';
 import HttpAdvancedFieldsForm from '@/features/probes/components/forms/http-advanced-fields-form.tsx';
+import CollapsibleSection from '@/components/molecules/forms/collapsible-section.tsx';
+import { advancedFieldNames, hasCustomAdvancedOptions } from '@/features/probes/lib/advanced-options.ts';
 import UnsavedChangesGuard from '@/components/molecules/forms/unsaved-changes-guard.tsx';
 import { type ComponentProps, type ComponentType, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -199,7 +208,11 @@ export default function ProbeForm({
 
 	const PROBE_FIELDS_CONFIG = useMemo(() => buildProbeFieldsConfig(t), [t]);
 	const dynamicFields = protocol ? PROBE_FIELDS_CONFIG[protocol] : PROBE_FIELDS_CONFIG[ProbeProtocol.HTTP];
-	const hasAdvancedFields = Boolean(dynamicFields?.advanced_fields?.length);
+	const isHttp = protocol === ProbeProtocol.HTTP;
+	const advancedFields = dynamicFields?.advanced_fields ?? [];
+	const hasAdvancedFields = advancedFields.length > 0;
+	const [startsWithAdvancedOptions] = useState(() => hasCustomAdvancedOptions(defaultValues, advancedFields, isHttp));
+	const hasAdvancedError = advancedFieldNames(advancedFields, isHttp).some((name) => name in errors);
 
 	const isFieldVisible = (field: object) => {
 		if (!('visible_when' in field)) return true;
@@ -208,8 +221,7 @@ export default function ProbeForm({
 		return rule.values.includes(String(current ?? ''));
 	};
 
-	const handleProtocolChange = (value: string) => {
-		const nextProtocol = value as ProbeProtocol;
+	const handleProtocolChange = (nextProtocol: ProbeProtocol) => {
 		const config = PROBE_FIELDS_CONFIG[nextProtocol];
 		const fields = [...config.fields, ...config.advanced_fields];
 
@@ -242,17 +254,19 @@ export default function ProbeForm({
 					<FormSection title={t('monitors.section.target')} icon={Activity}>
 						<Field>
 							<FieldLabel htmlFor="protocol">{t('monitors.label.protocol')}</FieldLabel>
-							<FormSelect
-								form={form}
+							<Controller
+								control={form.control}
 								name="protocol"
-								options={PROTOCOL_GROUPS.map((group) => ({
-									label: t(group.labelKey),
-									options: group.protocols.map((protocol) => ({
-										value: protocol,
-										label: PROTOCOL_LABELS[protocol],
-									})),
-								}))}
-								onValueChange={handleProtocolChange}
+								render={({ field }) => (
+									<ProtocolSelect
+										id="protocol"
+										value={field.value as ProbeProtocol | undefined}
+										onChange={(next) => {
+											field.onChange(next);
+											handleProtocolChange(next);
+										}}
+									/>
+								)}
 							/>
 							<FieldError>{errors.protocol?.message}</FieldError>
 						</Field>
@@ -348,13 +362,47 @@ export default function ProbeForm({
 						)}
 					</FormSection>
 
-					{protocol === ProbeProtocol.HTTP && (
-						<Card>
-							<CardContent>
-								<HttpAdvancedFieldsForm form={form} />
-							</CardContent>
-						</Card>
-					)}
+					<CollapsibleSection
+						title={t('monitors.section.advanced')}
+						description={t('monitors.section.advanced_description')}
+						icon={SlidersHorizontal}
+						defaultOpen={startsWithAdvancedOptions}
+						hasError={hasAdvancedError}
+					>
+						<FieldGroup>
+							{protocol &&
+								hasAdvancedFields &&
+								dynamicFields.advanced_fields
+									.filter(isFieldVisible)
+									.map((field) => <FormFieldNotification key={field.name} field={field} form={form} />)}
+
+							<Field>
+								<FieldLabel htmlFor="log_retention_days">{t('retention.label.probe')}</FieldLabel>
+								<Controller
+									control={form.control}
+									name="log_retention_days"
+									render={({ field }) => (
+										<LogRetentionSelect
+											id="log_retention_days"
+											value={field.value}
+											onChange={field.onChange}
+											allowInherit
+											inheritedDays={retentionSettings?.log_retention_days ?? null}
+										/>
+									)}
+								/>
+								<FieldDescription>{t('retention.description_probe')}</FieldDescription>
+								<FieldError>{errors.log_retention_days?.message}</FieldError>
+							</Field>
+
+							{isHttp && (
+								<>
+									<FieldSeparator />
+									<HttpAdvancedFieldsForm form={form} />
+								</>
+							)}
+						</FieldGroup>
+					</CollapsibleSection>
 				</div>
 
 				<div className="flex min-w-0 flex-col gap-6">
@@ -413,31 +461,6 @@ export default function ProbeForm({
 							tagIds={form.watch('tag_ids') ?? []}
 							onChange={(tagIds) => form.setValue('tag_ids', tagIds, { shouldDirty: true })}
 						/>
-
-						{protocol &&
-							hasAdvancedFields &&
-							dynamicFields.advanced_fields
-								.filter(isFieldVisible)
-								.map((field) => <FormFieldNotification key={field.name} field={field} form={form} />)}
-
-						<Field>
-							<FieldLabel htmlFor="log_retention_days">{t('retention.label.probe')}</FieldLabel>
-							<Controller
-								control={form.control}
-								name="log_retention_days"
-								render={({ field }) => (
-									<LogRetentionSelect
-										id="log_retention_days"
-										value={field.value}
-										onChange={field.onChange}
-										allowInherit
-										inheritedDays={retentionSettings?.log_retention_days ?? null}
-									/>
-								)}
-							/>
-							<FieldDescription>{t('retention.description_probe')}</FieldDescription>
-							<FieldError>{errors.log_retention_days?.message}</FieldError>
-						</Field>
 
 						<Field>
 							<FieldLabel htmlFor="description">{t('form.label.description')}</FieldLabel>
