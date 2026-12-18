@@ -4,6 +4,7 @@ import { Badge } from '@/components/atoms/badge.tsx';
 import { Button } from '@/components/atoms/button.tsx';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/atoms/table.tsx';
 import RowActions from '@/components/molecules/row-actions.tsx';
+import RowTitleCell from '@/components/molecules/row-title-cell.tsx';
 import type { MaintenanceListItem } from '@/features/maintenances/schemas/maintenance.schema.ts';
 import DeleteMaintenanceDialogue from '@/features/maintenances/components/actions/delete-maintenance-dialogue.tsx';
 import UpdateMaintenanceDialogue from '@/features/maintenances/components/actions/update-maintenance-dialogue.tsx';
@@ -12,12 +13,19 @@ import Can from '@/features/auth/components/can.tsx';
 import { useEndMaintenance } from '@/features/maintenances/hooks/useMaintenanceActions.ts';
 import { formatDateTime, formatDuration, formatRelativeDuration } from '@/lib/datetime.ts';
 
+const BROWSER_TIMEZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** `America/New_York` → `New York`: the full name stays in the tooltip. */
+function cityOf(timezone: string): string {
+	return (timezone.split('/').pop() ?? timezone).replaceAll('_', ' ');
+}
+
 export default function ListingMaintenance({ maintenances }: { maintenances: MaintenanceListItem[] }) {
 	const { t, i18n } = useTranslation();
 	const { end, isLoading } = useEndMaintenance();
 
 	return (
-		<Table>
+		<Table centered>
 			<TableHeader>
 				<TableRow>
 					<TableHead>{t('maintenances.table.title')}</TableHead>
@@ -25,6 +33,7 @@ export default function ListingMaintenance({ maintenances }: { maintenances: Mai
 					<TableHead>{t('maintenances.table.recurrence')}</TableHead>
 					<TableHead>{t('maintenances.table.duration')}</TableHead>
 					<TableHead>{t('maintenances.table.monitors')}</TableHead>
+					<TableHead>{t('tags.title.index')}</TableHead>
 					<Can permission="maintenances.manage">
 						<TableHead className="w-px text-right">{t('maintenances.table.actions')}</TableHead>
 					</Can>
@@ -34,50 +43,59 @@ export default function ListingMaintenance({ maintenances }: { maintenances: Mai
 			<TableBody>
 				{maintenances.map((maintenance) => (
 					<TableRow key={maintenance.id}>
-						<TableCell>
-							<div className="font-medium">{maintenance.title}</div>
-							<div className="text-muted-foreground text-xs">{maintenance.timezone}</div>
-						</TableCell>
+						<RowTitleCell
+							icon={maintenance.current_occurrence ? Wrench : CalendarClock}
+							title={maintenance.title}
+							iconClassName={
+								maintenance.current_occurrence ? 'bg-status-maintenance-bg text-status-maintenance-fg' : undefined
+							}
+						/>
 
 						<TableCell>
 							{maintenance.current_occurrence ? (
-								<span className="bg-status-maintenance-bg text-status-maintenance-fg inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium">
-									<Wrench className="size-3 shrink-0" />
-									{t('maintenances.badge.in_progress', {
+								<span className="bg-status-maintenance-bg text-status-maintenance-fg rounded-full px-2.5 py-1 text-xs font-medium">
+									{t('maintenances.table.in_progress', {
 										duration: formatRelativeDuration(maintenance.current_occurrence.ends_at),
 									})}
 								</span>
+							) : !maintenance.active ? (
+								<Badge variant="outline">{t('maintenances.table.inactive')}</Badge>
 							) : maintenance.next_occurrence ? (
-								<span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
-									<CalendarClock className="size-3.5 shrink-0" />
+								<span className="text-muted-foreground tabular" title={maintenance.timezone}>
 									{formatDateTime(maintenance.next_occurrence.starts_at, i18n.language, maintenance.timezone)}
+									{maintenance.timezone !== BROWSER_TIMEZONE && ` (${cityOf(maintenance.timezone)})`}
 								</span>
 							) : (
-								<span className="text-muted-foreground text-xs">{t('maintenances.table.no_occurrence')}</span>
+								<span className="text-muted-foreground">{t('maintenances.table.no_occurrence')}</span>
 							)}
 						</TableCell>
 
 						<TableCell>
 							<Badge variant="outline">{t(`maintenances.recurrence.${maintenance.recurrence}`)}</Badge>
-							{!maintenance.active && (
-								<Badge variant="outline" className="ml-2">
-									{t('maintenances.table.inactive')}
-								</Badge>
-							)}
 						</TableCell>
 
 						<TableCell className="tabular">{formatDuration(maintenance.duration_seconds)}</TableCell>
 
+						<TableCell className="tabular">{maintenance.probe_count}</TableCell>
 						<TableCell>
-							<div className="tabular">{maintenance.probe_count}</div>
-							<TagList tagIds={maintenance.tag_ids} />
+							{maintenance.tag_ids.length > 0 ? (
+								<TagList tagIds={maintenance.tag_ids} />
+							) : (
+								<span className="text-muted-foreground">—</span>
+							)}
 						</TableCell>
 
 						<Can permission="maintenances.manage">
 							<TableCell>
 								<RowActions>
 									{maintenance.current_occurrence && (
-										<Button variant="outline" size="sm" disabled={isLoading} onClick={() => end(maintenance.id)}>
+										<Button
+											variant="secondary"
+											size="sm"
+											className="mr-1 h-7 cursor-pointer text-xs"
+											disabled={isLoading}
+											onClick={() => end(maintenance.id)}
+										>
 											{t('maintenances.actions.end')}
 										</Button>
 									)}

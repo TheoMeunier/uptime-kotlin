@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import { TableCell, TableRow } from '@/components/atoms/table.tsx';
 import RowActions from '@/components/molecules/row-actions.tsx';
+import RowTitleCell from '@/components/molecules/row-title-cell.tsx';
 import AnnouncementSeverityLabel from '@/features/announcements/components/listing/announcement-severity-label.tsx';
 import AnnouncementStateBadge from '@/features/announcements/components/listing/announcement-state-badge.tsx';
 import AnnouncementTargets from '@/features/announcements/components/listing/announcement-targets.tsx';
@@ -7,20 +9,37 @@ import DeleteAnnouncementDialogue from '@/features/announcements/components/acti
 import EndAnnouncementButton from '@/features/announcements/components/actions/end-announcement-button.tsx';
 import UpdateAnnouncementDialogue from '@/features/announcements/components/actions/update-announcement-dialogue.tsx';
 import Can from '@/features/auth/components/can.tsx';
+import { SEVERITY_STYLE } from '@/features/announcements/lib/severity.ts';
+import { formatDateTime, formatShortDateTime } from '@/lib/datetime.ts';
 import type { Announcement } from '@/features/announcements/schemas/announcement.schema.ts';
 
 export default function AnnouncementRow({ announcement }: { announcement: Announcement }) {
+	const { t, i18n } = useTranslation();
+	const style = SEVERITY_STYLE[announcement.severity];
+
 	return (
 		<TableRow>
-			<TableCell className="max-w-md">
-				<div className="truncate font-medium" title={announcement.title}>
-					{announcement.title}
-				</div>
+			<RowTitleCell icon={style.icon} title={announcement.title} iconClassName={style.panel} />
+			<TableCell>
 				<AnnouncementSeverityLabel severity={announcement.severity} />
 			</TableCell>
 
 			<TableCell>
-				<AnnouncementStateBadge announcement={announcement} />
+				<AnnouncementStateBadge state={announcement.state} />
+			</TableCell>
+			<TableCell
+				className="text-muted-foreground tabular"
+				title={formatDateTime(announcement.starts_at, i18n.language)}
+			>
+				{formatShortDateTime(announcement.starts_at, i18n.language)}
+			</TableCell>
+			<TableCell
+				className="text-muted-foreground tabular"
+				title={
+					announcement.ends_at ? formatDateTime(announcement.ends_at, i18n.language) : t('announcements.table.no_end')
+				}
+			>
+				{announcement.ends_at ? formatShortDateTime(announcement.ends_at, i18n.language) : '—'}
 			</TableCell>
 
 			<TableCell>

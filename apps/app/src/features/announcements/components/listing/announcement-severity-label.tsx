@@ -5,12 +5,8 @@ import type { AnnouncementSeverity } from '@/features/announcements/schemas/anno
 
 export default function AnnouncementSeverityLabel({ severity }: { severity: AnnouncementSeverity }) {
 	const { t } = useTranslation();
-	const style = SEVERITY_STYLE[severity];
-	const Icon = style.icon;
-
 	return (
-		<span className={cn('inline-flex items-center gap-1.5 text-xs font-medium', style.tone)}>
-			<Icon className="size-3.5 shrink-0" aria-hidden />
+		<span className={cn('text-xs font-medium', SEVERITY_STYLE[severity].tone)}>
 			{t(`announcements.severity.${severity}`)}
 		</span>
 	);

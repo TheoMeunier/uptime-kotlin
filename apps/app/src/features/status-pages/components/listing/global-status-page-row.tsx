@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { Globe, Lock } from 'lucide-react';
-import { Badge } from '@/components/atoms/badge.tsx';
-import { Label } from '@/components/atoms/label.tsx';
+import { Globe } from 'lucide-react';
 import { Switch } from '@/components/atoms/switch.tsx';
 import { usePermissions } from '@/features/auth/lib/role.ts';
 import {
 	useDefaultStatusPageSettings,
 	useUpdateDefaultStatusPage,
 } from '@/features/settings/hooks/useDefaultStatusPage.ts';
+import StatusPageAccessLabel from '@/features/status-pages/components/listing/status-page-access-label.tsx';
 import StatusPageLinkRow from '@/features/status-pages/components/listing/status-page-link-row.tsx';
 
 export default function GlobalStatusPageRow() {
@@ -19,32 +18,23 @@ export default function GlobalStatusPageRow() {
 
 	return (
 		<StatusPageLinkRow
-			icon={<Globe className="size-4" />}
+			icon={Globe}
 			title={t('status_pages.global.title')}
-			badge={
-				isPrivate && (
-					<Badge variant="secondary" className="shrink-0 gap-1">
-						<Lock className="size-3" />
-						{t('status_pages.private')}
-					</Badge>
-				)
-			}
+			hint={t('status_pages.global.description')}
 			href="/status"
-			meta={t('status_pages.global.description')}
+			groups="—"
+			probes={t('status_pages.table.all_probes')}
+			access={data && <StatusPageAccessLabel isPrivate={isPrivate} />}
 			actions={
 				can('status_pages.manage') &&
 				data && (
-					<div className="flex items-center gap-2" title={t('status_pages.global.private_description')}>
-						<Switch
-							id="global-status-private"
-							checked={isPrivate}
-							disabled={isLoading}
-							onCheckedChange={(checked) => update(checked)}
-						/>
-						<Label htmlFor="global-status-private" className="text-muted-foreground text-sm font-normal">
-							{t('status_pages.private')}
-						</Label>
-					</div>
+					<Switch
+						checked={isPrivate}
+						disabled={isLoading}
+						onCheckedChange={(checked) => update(checked)}
+						aria-label={t('status_pages.private')}
+						title={`${t('status_pages.private')} — ${t('status_pages.global.private_description')}`}
+					/>
 				)
 			}
 		/>

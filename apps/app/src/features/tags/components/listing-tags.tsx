@@ -13,7 +13,7 @@ export default function ListingTags({ tags }: { tags: Tag[] }) {
 	const { t } = useTranslation();
 
 	return (
-		<Table>
+		<Table centered>
 			<TableHeader>
 				<TableRow>
 					<TableHead>{t('tags.table.name')}</TableHead>
@@ -27,7 +27,7 @@ export default function ListingTags({ tags }: { tags: Tag[] }) {
 			<TableBody>
 				{tags.map((tag) => (
 					<TableRow key={tag.id}>
-						<TableCell>
+						<TableCell className="w-1/4">
 							<TagBadge tag={tag} />
 						</TableCell>
 						<TableCell className="tabular">{tag.probe_ids.length}</TableCell>

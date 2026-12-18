@@ -768,6 +768,7 @@ const en = {
 			duration: 'Duration',
 			monitors: 'Monitors',
 			actions: 'Actions',
+			in_progress: 'In progress, {{duration}} left',
 			no_occurrence: 'Nothing scheduled',
 			inactive: 'Disabled',
 		},
@@ -1035,6 +1036,16 @@ const en = {
 	},
 
 	status_pages: {
+		table: {
+			page: 'Page',
+			address: 'Address',
+			groups: 'Groups',
+			probes: 'Monitors',
+			access: 'Access',
+			actions: 'Actions',
+			all_probes: 'All',
+			public: 'Public',
+		},
 		private: 'Private',
 		uptime_period: {
 			H1: 'Last hour, check by check',
@@ -1069,12 +1080,6 @@ const en = {
 				private: 'The “All monitors” page is now private.',
 				public: 'The “All monitors” page is now public.',
 			},
-		},
-		count: {
-			groups_one: '{{count}} group',
-			groups_other: '{{count}} groups',
-			probes_one: '{{count}} monitor',
-			probes_other: '{{count}} monitors',
 		},
 		empty: {
 			title: 'No custom status page yet',
@@ -1151,12 +1156,6 @@ const en = {
 			ACTIVE: 'Shown',
 			ENDED: 'Ended',
 		},
-		state_detail: {
-			starts: 'From {{date}}',
-			until: 'Until {{date}}',
-			ended: 'Ended {{date}}',
-			no_end: 'Until you end it',
-		},
 		actions: {
 			create: 'New announcement',
 			publish: 'Publish',
@@ -1194,6 +1193,10 @@ const en = {
 			state: 'State',
 			pages: 'Pages',
 			actions: 'Actions',
+			severity: 'Severity',
+			starts: 'Start',
+			ends: 'End',
+			no_end: 'Until you end it',
 			no_target: 'No page any more',
 		},
 		empty: {
@@ -1393,7 +1396,8 @@ const en = {
 	},
 	users: {
 		table: {
-			user: 'User',
+			user: 'Name',
+			email: 'Email',
 			role: 'Role',
 			actions: 'Actions',
 		},

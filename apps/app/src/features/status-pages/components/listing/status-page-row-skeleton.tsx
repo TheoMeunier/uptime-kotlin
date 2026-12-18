@@ -1,14 +1,16 @@
 import { Skeleton } from '@/components/atoms/skeleton.tsx';
+import { TableCell, TableRow } from '@/components/atoms/table.tsx';
+
+const COLUMN_COUNT = 5;
 
 export default function StatusPageRowSkeleton() {
 	return (
-		<div className="flex items-center gap-4 px-4 py-4 sm:px-6">
-			<Skeleton className="size-9 rounded-lg" />
-			<div className="flex flex-1 flex-col gap-1.5">
-				<Skeleton className="h-4 w-40" />
-				<Skeleton className="h-3 w-56" />
-			</div>
-			<Skeleton className="h-8 w-18" />
-		</div>
+		<TableRow className="h-13">
+			{Array.from({ length: COLUMN_COUNT }).map((_, index) => (
+				<TableCell key={index}>
+					<Skeleton className="h-4 w-full max-w-32" />
+				</TableCell>
+			))}
+		</TableRow>
 	);
 }
