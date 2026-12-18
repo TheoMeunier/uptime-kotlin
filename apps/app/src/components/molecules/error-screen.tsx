@@ -103,7 +103,7 @@ export default function ErrorScreen({ kind, reloading = false, error, fullscreen
 
 					{!reloading && (
 						<Button variant="outline" className="mt-5" onClick={() => window.location.reload()}>
-							<RotateCw className="mr-2 size-4" />
+							<RotateCw />
 							{t('errors.actions.reload')}
 						</Button>
 					)}

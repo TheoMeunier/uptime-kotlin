@@ -18,7 +18,7 @@ import type { IncidentSpan } from '@/features/incidents/schemas/incident.schema.
 import type { ProbeResponseTimes } from '@/features/probes/schemas/probe-response.schema.ts';
 import { formatDayShort, formatTime } from '@/lib/datetime.ts';
 
-const seriesColor = 'var(--primary)';
+const seriesColor = 'var(--status-up)';
 const incidentColor = 'var(--status-down)';
 const MIN_BAND_RATIO = 0.004;
 
@@ -262,6 +262,7 @@ export default function ProbeChart({
 						fill={seriesPaint}
 						fillOpacity={0.12}
 						stroke={seriesPaint}
+						strokeWidth={1.5}
 						connectNulls={false}
 						isAnimationActive={false}
 					/>
@@ -277,6 +278,10 @@ export default function ProbeChart({
 								position: 'insideTopRight',
 								fill: 'var(--muted-foreground)',
 								fontSize: 11,
+								// Halo in the card colour: the label stays readable where the curve crosses it.
+								stroke: 'var(--card)',
+								strokeWidth: 4,
+								paintOrder: 'stroke',
 							}}
 						/>
 					)}

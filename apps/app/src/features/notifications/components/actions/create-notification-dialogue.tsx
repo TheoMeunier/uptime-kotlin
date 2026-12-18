@@ -22,7 +22,7 @@ export default function CreateNotificationDialogue({ onCreated }: CreateNotifica
 		<Dialog open={openDialogue} onOpenChange={setOpenDialogue}>
 			<DialogTrigger asChild>
 				<Button>
-					<BellPlus className="mr-2 h-4 w-4" />
+					<BellPlus />
 					{t('notifications.title.create')}
 				</Button>
 			</DialogTrigger>

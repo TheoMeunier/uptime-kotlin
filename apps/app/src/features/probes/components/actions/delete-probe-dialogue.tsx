@@ -79,7 +79,7 @@ export default function DeleteProbeDialogue({
 			{!isControlled && (
 				<DialogTrigger asChild>
 					<Button variant="outline" className="text-status-down-fg hover:bg-status-down-bg hover:text-status-down-fg">
-						<Trash2 className="mr-2 h-4 w-4" />
+						<Trash2 />
 						{t('button.actions.remove')}
 					</Button>
 				</DialogTrigger>

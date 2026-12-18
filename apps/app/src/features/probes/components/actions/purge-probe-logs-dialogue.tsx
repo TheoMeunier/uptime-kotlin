@@ -40,8 +40,13 @@ export default function PurgeProbeLogsDialogue({ probeId, disabled = false }: { 
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="sm" className="h-7 rounded-md text-xs" disabled={disabled}>
-					<Trash2 className="h-3.5 w-3.5" />
+				<Button
+					variant="outline"
+					size="sm"
+					className="bg-card hover:border-status-down/40 hover:bg-status-down-bg hover:text-status-down-fg dark:hover:bg-status-down-bg cursor-pointer shadow-none"
+					disabled={disabled}
+				>
+					<Trash2 />
 					{t('button.actions.purge_logs')}
 				</Button>
 			</DialogTrigger>

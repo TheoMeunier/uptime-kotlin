@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardDescription, CardTitle } from '@/components/atoms/card.tsx';
 import type { Monitor } from '@/features/probes/schemas/probe-monitor.schema.ts';
 import ProbeStatusEnum from '@/features/probes/enums/probe-status.enum.ts';
-import { Button } from '@/components/atoms/button.tsx';
-import { Badge } from '@/components/atoms/badge.tsx';
+import LogFilterButton from '@/features/probes/components/modules/log-filter-button.tsx';
 import PurgeProbeLogsDialogue from '@/features/probes/components/actions/purge-probe-logs-dialogue.tsx';
 import ExportProbeLogsButton from '@/features/probes/components/actions/export-probe-logs-button.tsx';
 import Can from '@/features/auth/components/can.tsx';
+import { cn } from '@/lib/utils.ts';
 import { getStatusTokens } from '@/lib/status.ts';
 import { formatShortDateTime } from '@/lib/datetime.ts';
 
@@ -58,13 +58,13 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 
 	return (
 		<Card className="space-y-0">
-			<div className="px-4">
+			<div className="px-6">
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<div>
-						<CardTitle className="text-base font-medium">{t('monitors.logs.title')}</CardTitle>
-						<CardDescription>{t('monitors.logs.description')}</CardDescription>
+						<CardTitle>{t('monitors.logs.title')}</CardTitle>
+						<CardDescription className="mt-1">{t('monitors.logs.description')}</CardDescription>
 					</div>
-					<div className="flex flex-wrap items-center gap-3">
+					<div className="flex flex-wrap items-center gap-2">
 						<ExportProbeLogsButton probeId={probeId} />
 						<Can permission="probes.purge_logs">
 							<PurgeProbeLogsDialogue probeId={probeId} disabled={sorted.length === 0} />
@@ -73,54 +73,69 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 				</div>
 			</div>
 
-			<div className="border-border flex flex-wrap items-center gap-2 border-b px-4 pb-2.5">
+			<div className="flex flex-wrap items-center gap-1 px-6">
 				{filters.map(({ key, labelKey }) => {
 					const count = key === 'all' ? sorted.length : countByStatus(key);
 					return (
-						<Button
+						<LogFilterButton
 							key={key}
-							variant={activeFilter === key ? 'secondary' : 'outline'}
-							size="sm"
+							label={t(labelKey)}
+							count={count}
+							isActive={activeFilter === key}
+							dotClassName={key === 'all' ? undefined : getStatusTokens(key).solid}
 							onClick={() => setActiveFilter(key)}
-							className="h-7 cursor-pointer gap-1.5 rounded-md text-xs"
-						>
-							{t(labelKey)}
-							<Badge variant="secondary" className="tabular h-4 px-1.5 text-[10px]">
-								{count}
-							</Badge>
-						</Button>
+						/>
 					);
 				})}
 			</div>
 
-			<div className="overflow-x-auto font-mono">
+			<div className="-mt-2 -mb-6 max-h-[32rem] overflow-y-auto rounded-b-lg border-t font-mono text-xs [scrollbar-width:thin]">
+				<div className="bg-card text-muted-foreground sticky top-0 z-10 hidden gap-x-4 sm:gap-x-6 border-b py-2 px-6 font-sans font-medium sm:grid sm:grid-cols-[6rem_8rem_7.5rem_minmax(0,1fr)]">
+					<span>{t('monitors.logs.column.date')}</span>
+					<span>{t('monitors.logs.column.status')}</span>
+					<span>{t('monitors.logs.column.response_time')}</span>
+					<span>{t('monitors.logs.column.message')}</span>
+				</div>
+
 				{visible.map((monitor) => {
 					const tokens = getStatusTokens(monitor.status);
 					const isSlow = monitor.response_time >= SLOW_RESPONSE_MS;
+					const isHealthy = monitor.status === ProbeStatusEnum.SUCCESS;
+					const isFailure = monitor.status === ProbeStatusEnum.FAILURE;
 
 					return (
 						<div
 							key={monitor.id}
-							className="border-border hover:bg-muted/60 grid min-w-[38rem] grid-cols-[7rem_8rem_5rem_1fr] items-center gap-3 border-b px-4 py-2.5 transition-colors"
+							className={cn(
+								'grid grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6 border-b border-l-2 border-b-border/60 border-l-transparent py-1.5 pr-6 pl-[1.375rem] last:border-b-0 sm:grid-cols-[6rem_8rem_7.5rem_minmax(0,1fr)]',
+								isFailure && 'border-l-status-down bg-status-down-bg'
+							)}
 						>
-							<span
-								className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${tokens.bg} ${tokens.fg}`}
-							>
-								<span className={`h-1.5 w-1.5 rounded-full ${tokens.solid}`} />
-								{t(tokens.labelKey)}
-							</span>
-
-							<span className="text-muted-foreground tabular text-xs">
+							<span className="text-muted-foreground tabular">
 								{formatShortDateTime(monitor.run_at, i18n.language)}
 							</span>
 
 							<span
-								className={`tabular text-right text-xs font-medium ${isSlow ? 'text-status-degraded-fg' : 'text-foreground'}`}
+								className={cn(
+									'flex items-center gap-2',
+									isHealthy ? 'text-muted-foreground' : cn('font-medium', tokens.fg)
+								)}
 							>
+								<span className={cn('size-1.5 shrink-0 rounded-full', tokens.solid)} aria-hidden />
+								{t(tokens.labelKey)}
+							</span>
+
+							<span className={cn('tabular text-right sm:text-left', isSlow && 'text-status-degraded-fg')}>
 								{monitor.response_time} ms
 							</span>
 
-							<p className="text-muted-foreground truncate text-xs">
+							<p
+								className={cn(
+									'col-span-full min-w-0 break-words sm:col-span-1 sm:truncate',
+									isFailure ? 'text-status-down-fg' : 'text-muted-foreground'
+								)}
+								title={monitor.message}
+							>
 								{monitor.message || t('monitors.logs.no_message')}
 							</p>
 						</div>
@@ -128,11 +143,11 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 				})}
 
 				{filtered.length === 0 && (
-					<div className="text-muted-foreground py-12 text-center text-sm">{t('monitors.logs.empty_filter')}</div>
+					<div className="text-muted-foreground px-4 py-10 text-center">{t('monitors.logs.empty_filter')}</div>
 				)}
 
 				{hasMore && (
-					<div ref={sentinelRef} className="text-muted-foreground py-4 text-center text-xs">
+					<div ref={sentinelRef} className="text-muted-foreground px-4 py-3 text-center">
 						{t('monitors.logs.showing', { count: visible.length, total: filtered.length })}
 					</div>
 				)}

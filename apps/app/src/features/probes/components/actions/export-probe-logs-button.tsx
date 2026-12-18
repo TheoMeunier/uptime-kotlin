@@ -20,8 +20,14 @@ export default function ExportProbeLogsButton({ probeId }: { probeId: string }) 
 	};
 
 	return (
-		<Button variant="outline" size="sm" className="h-7 rounded-md text-xs" disabled={isExporting} onClick={exportLogs}>
-			<Download className="h-3.5 w-3.5" />
+		<Button
+			variant="outline"
+			size="sm"
+			className="bg-card cursor-pointer shadow-none"
+			disabled={isExporting}
+			onClick={exportLogs}
+		>
+			<Download />
 			{isExporting ? t('button.exporting') : t('button.actions.export_csv')}
 		</Button>
 	);

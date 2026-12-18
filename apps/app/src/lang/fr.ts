@@ -555,7 +555,6 @@ const fr: typeof en = {
 
 		chart: {
 			title: 'Temps de réponse',
-			description: 'Temps de réponse des sondes sur {{range}}',
 			response_time: 'Temps de réponse (ms)',
 			average_reference: 'moy. {{value}} ms',
 			select_range: 'Choisir la période',
@@ -563,6 +562,12 @@ const fr: typeof en = {
 			empty: 'Aucune donnée sur la période sélectionnée',
 		},
 		logs: {
+			column: {
+				date: 'Date',
+				status: 'Statut',
+				response_time: 'Temps de réponse',
+				message: 'Message',
+			},
 			title: 'Journaux de supervision',
 			description: 'Activité récente de la sonde',
 			filter_all: 'Tous',
