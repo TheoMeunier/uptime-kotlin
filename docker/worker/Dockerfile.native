@@ -11,7 +11,8 @@ RUN --mount=type=cache,target=/root/.gradle \
     ./gradlew :backend:worker:assemble -x test --no-daemon \
       -Dquarkus.native.enabled=true \
       -Dquarkus.package.jar.enabled=false \
-      -Dquarkus.native.container-build=false
+      -Dquarkus.native.container-build=false \
+      -Dquarkus.native.additional-build-args-append=-H:-AOTSingleCallsiteInline
 
 FROM registry.access.redhat.com/ubi9/ubi-minimal:9.7 AS ping
 RUN microdnf install -y iputils glibc-common libcap \
