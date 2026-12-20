@@ -49,8 +49,8 @@
 
 <a href="https://demo.uptime-kotlin.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.gif">
-    <img src="docs/images/demo.gif" alt="Uptime Kotlin demo: dashboard, creating a monitor with its notifications, monitor details, incidents, announcements and a public status page" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.webp">
+    <img src="docs/images/demo.webp" alt="Uptime Kotlin demo: dashboard, filtering monitors by tag, creating an MQTT monitor with its notifications, monitor details, incidents, announcements and a public status page" width="900">
   </picture>
 </a>
 </div>
@@ -70,10 +70,9 @@ Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin
 
 - **HTTP and HTTPS**, with multi-step checks, assertions on the body, a JSON value or a header, and **TLS certificate
   expiry** tracking
-- **Network**: WebSocket, TCP, DNS, ping (ICMP), SMTP
+- **Network**: WebSocket, TCP, UDP, DNS, ping (ICMP), SMTP, SNMP (v1, v2c, v3), SFTP
 - **Databases**: PostgreSQL, MySQL/MariaDB, Microsoft SQL Server, Oracle Database, Redis, MongoDB
-- **Messaging and containers**: Kafka, RabbitMQ, Docker containers
-- **Coming in the next release**: MQTT, SNMP (v1, v2c, v3), SFTP and Docker Swarm services
+- **Messaging and containers**: Kafka, RabbitMQ, MQTT, Docker containers, Docker Swarm services
 - **Cron jobs** through heartbeat (push) URLs
 - **Real-time dashboard** with response times, uptime history and log export
 
@@ -103,17 +102,6 @@ Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin
 - **Cluster mode**: add workers to spread the checks, with no extra service (the job queue lives in PostgreSQL)
 - **Prometheus metrics** and a ready-made Grafana dashboard to watch the monitor itself
 - Interface in **English, French, German and Spanish**
-
-<table>
-  <tr>
-    <td><img src="docs/images/status-page.webp" alt="Public status page of Uptime Kotlin" width="440"></td>
-    <td><img src="docs/images/monitor-page.webp" alt="Monitor details with response times and uptime history" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center">Public status page</td>
-    <td align="center">Monitor details</td>
-  </tr>
-</table>
 
 ## Uptime Kotlin vs Uptime Kuma
 
@@ -179,15 +167,6 @@ services:
 > Behind a reverse proxy, forward every path to port `8080` and allow a 300 s read timeout for exports. Keep the
 > `Host` header, or list the proxy in `QUARKUS_HTTP_PROXY_TRUSTED_PROXIES` (see the
 > [configuration guide](https://uptime-kotlin.com/docs/configuration#behind-a-reverse-proxy)).
-
-Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
-Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
-
-### Rather not run a server?
-
-[Uptime Kotlin Cloud](https://uptime-kotlin.com/cloud) hosts the same open-source code for you in Switzerland.
-Self-hosting
-stays free, with every feature.
 
 Already using [Coolify](https://uptime-kotlin.com/docs/coolify) or [Dokploy](https://uptime-kotlin.com/docs/dokploy)?
 Follow their guides. The full [installation guide](https://uptime-kotlin.com/docs/installation) covers every option.
