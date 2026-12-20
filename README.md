@@ -42,7 +42,7 @@
   ·
   <a href="#quick-start">Quick start</a>
   ·
-  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+  <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=bug&template=bug_report.yml">Report Bug</a>
   ·
   <a href="https://github.com/TheoMeunier/uptime-kotlin/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
 </p>
