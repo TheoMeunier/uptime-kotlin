@@ -6,6 +6,55 @@ All notable changes to Uptime Kotlin are documented in this file. The same notes
 The project follows [Semantic Versioning](https://semver.org/). Security fixes are listed under a **Security** heading
 (see [SECURITY.md](SECURITY.md)).
 
+## [v1.7.0](https://github.com/TheoMeunier/uptime-kotlin/releases/tag/v1.7.0) - 2026-12-19
+
+### Upgrade Notes
+
+* **Back up the database first** (`pg_dump`). On the first start, four migrations run and the HTTP monitor credentials already stored are encrypted. Going back to an earlier version means restoring that backup
+* **Cluster mode**: start the application before the workers, as only the application runs the migrations, and update every worker to v1.7.0 too
+* A worker now runs **16 checks in parallel by default**, instead of 4. Set `SCHEDULER_WORKER_CONCURRENCY` to keep the previous value
+
+### New Features
+
+* Added **tags** on monitors: filter the monitor list by tag, and target a maintenance window or a notification channel at every monitor that has the tag, including the ones tagged later by [@TheoMeunier](https://github.com/TheoMeunier) in [#315](https://github.com/TheoMeunier/uptime-kotlin/pull/315)
+* Added an **MQTT** monitor (`mqtt`, `mqtts`, `ws` and `wss`), with an optional test topic: the monitor publishes a message and waits to receive it back by [@TheoMeunier](https://github.com/TheoMeunier) in [#287](https://github.com/TheoMeunier/uptime-kotlin/pull/287)
+* Added an **SNMP** monitor (v1, v2c and v3) that reads an OID and can compare its value with the one you expect by [@TheoMeunier](https://github.com/TheoMeunier) in [#288](https://github.com/TheoMeunier/uptime-kotlin/pull/288)
+* Added an **SFTP** monitor, with a password or a private key, an optional host key fingerprint and an optional file or directory to check by [@TheoMeunier](https://github.com/TheoMeunier) in [#289](https://github.com/TheoMeunier/uptime-kotlin/pull/289)
+* Added a **UDP** monitor, with the data to send and the response to expect, as text or hexadecimal by [@TheoMeunier](https://github.com/TheoMeunier) in [#317](https://github.com/TheoMeunier/uptime-kotlin/pull/317)
+* Added a **Docker Swarm service** monitor with a minimum share of available replicas. Below 100%, a partially running service is shown with the new **Degraded** status: notified, but still counted as available in the uptime by [@TheoMeunier](https://github.com/TheoMeunier) in [#285](https://github.com/TheoMeunier/uptime-kotlin/pull/285)
+
+### Improvements
+
+* Reorganised the **interface**: sidebar groups with the number of ongoing incidents, separate pages for the notifications and the administration, and a notification list shown as a table by [@TheoMeunier](https://github.com/TheoMeunier) in [#314](https://github.com/TheoMeunier/uptime-kotlin/pull/314)
+* Simplified the **monitor form**: the protocols are grouped and searchable, and the advanced options are folded by [@TheoMeunier](https://github.com/TheoMeunier) in [#320](https://github.com/TheoMeunier/uptime-kotlin/pull/320)
+* The **response time chart** now gets its points and its figures (average, minimum, maximum) already grouped by the server, which makes long periods lighter to load by [@TheoMeunier](https://github.com/TheoMeunier) in [#307](https://github.com/TheoMeunier/uptime-kotlin/pull/307)
+* The dashboard reads the last 24 hours from the hourly statistics, in a single query by [@TheoMeunier](https://github.com/TheoMeunier) in [#293](https://github.com/TheoMeunier/uptime-kotlin/pull/293)
+* A monitor can now be **created without any notification channel** by [@TheoMeunier](https://github.com/TheoMeunier) in [#301](https://github.com/TheoMeunier/uptime-kotlin/pull/301)
+* **Clearer error messages** when a check fails without a message: the type of the error and its cause are shown by [@TheoMeunier](https://github.com/TheoMeunier) in [#284](https://github.com/TheoMeunier/uptime-kotlin/pull/284) and [#293](https://github.com/TheoMeunier/uptime-kotlin/pull/293)
+
+### Bug Fixes
+
+* Fixed **email notifications with several recipients**: an address refused by the mail server no longer stops the others from receiving the alert, and is written in the logs by [@TheoMeunier](https://github.com/TheoMeunier) in [#305](https://github.com/TheoMeunier/uptime-kotlin/pull/305)
+* Fixed the **certificate expiry notification** of an HTTP monitor, which was not kept when the monitor was edited by [@TheoMeunier](https://github.com/TheoMeunier) in [#318](https://github.com/TheoMeunier/uptime-kotlin/pull/318)
+* Fixed the labels of the dialog that turns off two-factor authentication by [@TheoMeunier](https://github.com/TheoMeunier) in [#306](https://github.com/TheoMeunier/uptime-kotlin/pull/306)
+
+### Security
+
+* The **header values, passwords and tokens of HTTP monitors** are now encrypted in the database, including the existing ones. Request bodies and webhook URLs stay in plain text by [@TheoMeunier](https://github.com/TheoMeunier) in [#312](https://github.com/TheoMeunier/uptime-kotlin/pull/312)
+* Downloading a **backup in plain text** now asks for your password again by [@TheoMeunier](https://github.com/TheoMeunier) in [#313](https://github.com/TheoMeunier/uptime-kotlin/pull/313)
+* Turning on **two-factor authentication** now asks for your password, and a code that was just used is refused with a clear message by [@TheoMeunier](https://github.com/TheoMeunier) in [#291](https://github.com/TheoMeunier/uptime-kotlin/pull/291)
+* **Refresh tokens** are now stored hashed. Open sessions are kept by [@TheoMeunier](https://github.com/TheoMeunier) in [#308](https://github.com/TheoMeunier/uptime-kotlin/pull/308)
+* Added a **Content Security Policy** to the web interface by [@TheoMeunier](https://github.com/TheoMeunier) in [#309](https://github.com/TheoMeunier/uptime-kotlin/pull/309)
+
+### Maintenance
+
+* Upgraded to **Java 25** and Quarkus 3.40 by [@TheoMeunier](https://github.com/TheoMeunier) in [#302](https://github.com/TheoMeunier/uptime-kotlin/pull/302) and [#303](https://github.com/TheoMeunier/uptime-kotlin/pull/303)
+* Reorganised the backend by feature, under the `fr.tmenier` package by [@TheoMeunier](https://github.com/TheoMeunier) in [#292](https://github.com/TheoMeunier/uptime-kotlin/pull/292)
+* Applied a Quarkus best-practice review by [@TheoMeunier](https://github.com/TheoMeunier) in [#293](https://github.com/TheoMeunier/uptime-kotlin/pull/293)
+* Rewrote the README and added a comparison with Uptime Kuma by [@TheoMeunier](https://github.com/TheoMeunier) in [#295](https://github.com/TheoMeunier/uptime-kotlin/pull/295)
+
+**Full Changelog**: [v1.6.5...v1.7.0](https://github.com/TheoMeunier/uptime-kotlin/compare/v1.6.5...v1.7.0)
+
 ## [v1.6.5](https://github.com/TheoMeunier/uptime-kotlin/releases/tag/v1.6.5) - 2026-11-29
 
 ### New Features
