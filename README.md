@@ -49,8 +49,8 @@
 
 <a href="https://demo.uptime-kotlin.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.webp">
-    <img src="docs/images/demo.webp" alt="Uptime Kotlin demo: dashboard, filtering monitors by tag, creating an MQTT monitor with its notifications, monitor details, incidents and a public status page with an announcement" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark-v1.7.0.webp">
+    <img src="docs/images/demo-v1.7.0.webp" alt="Uptime Kotlin demo: dashboard, filtering monitors by tag, creating an MQTT monitor with its notifications, monitor details, incidents and a public status page with an announcement" width="900">
   </picture>
 </a>
 </div>
