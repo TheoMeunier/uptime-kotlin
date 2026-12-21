@@ -13,9 +13,9 @@ import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
 import fr.tmenier.databases.probes.repositories.ProbePushStateRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.platform.logging.logger
+import fr.tmenier.platform.web.BadRequestException
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
-import jakarta.ws.rs.BadRequestException
-import jakarta.ws.rs.NotFoundException
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant

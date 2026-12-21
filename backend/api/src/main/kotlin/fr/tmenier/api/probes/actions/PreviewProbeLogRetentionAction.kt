@@ -4,9 +4,9 @@ import fr.tmenier.api.settings.actions.PreviewLogRetentionAction
 import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.settings.dtos.LogRetentionPreviewDto
 import fr.tmenier.databases.settings.model.LogRetention
+import fr.tmenier.platform.web.BadRequestException
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
-import jakarta.ws.rs.BadRequestException
-import jakarta.ws.rs.NotFoundException
 import java.util.UUID
 
 @ApplicationScoped

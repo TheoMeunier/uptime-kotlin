@@ -32,8 +32,8 @@ import fr.tmenier.databases.probes.model.SnmpCondition
 import fr.tmenier.databases.probes.model.SnmpPrivProtocol
 import fr.tmenier.databases.probes.model.SnmpVersion
 import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
-import jakarta.ws.rs.BadRequestException
 import java.net.URI
 
 @ApplicationScoped

@@ -6,11 +6,11 @@ import fr.tmenier.api.users.UserFixtures
 import fr.tmenier.core.probes.service.ProbeResultService
 import fr.tmenier.databases.probes.model.ProbeMonitorLogStatus
 import fr.tmenier.databases.probes.model.ProbeResult
+import fr.tmenier.platform.web.BadRequestException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import io.restassured.RestAssured.given
 import jakarta.inject.Inject
-import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull

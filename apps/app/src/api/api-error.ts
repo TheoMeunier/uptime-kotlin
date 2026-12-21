@@ -68,7 +68,7 @@ export async function createApiError(response: Response, fallbackMessage = 'An A
 
 	const violationMessage = violations.map((violation) => violation.message).join(' · ');
 	const message =
-		payload?.message || payload?.error || violationMessage || payload?.title || response.statusText || fallbackMessage;
+		violationMessage || payload?.message || payload?.error || payload?.title || response.statusText || fallbackMessage;
 
 	return new ApiError(message, response.status, payload?.errors ?? payload, violations);
 }

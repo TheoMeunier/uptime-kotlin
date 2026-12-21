@@ -33,8 +33,8 @@ import fr.tmenier.databases.probes.model.SnmpPrivProtocol
 import fr.tmenier.databases.probes.model.SnmpVersion
 import fr.tmenier.databases.probes.model.UdpDataFormat
 import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.validation.Validation
-import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals

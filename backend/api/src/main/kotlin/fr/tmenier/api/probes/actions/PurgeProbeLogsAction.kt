@@ -2,9 +2,9 @@ package fr.tmenier.api.probes.actions
 
 import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import jakarta.ws.rs.NotFoundException
 import java.util.UUID
 
 @ApplicationScoped

@@ -4,10 +4,10 @@ import fr.tmenier.databases.users.dtos.UserDto
 import fr.tmenier.databases.users.entities.UserEntity
 import fr.tmenier.databases.users.mappers.UserMapper
 import fr.tmenier.databases.users.model.UserRole
+import fr.tmenier.platform.web.NotFoundException
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheRepository
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.LockModeType
-import jakarta.ws.rs.NotFoundException
 import java.time.Instant
 import java.util.UUID
 
