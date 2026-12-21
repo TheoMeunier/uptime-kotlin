@@ -9,6 +9,7 @@ import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 import com.tngtech.archunit.library.freeze.FreezingArchRule.freeze
 import jakarta.persistence.Entity
+import jakarta.ws.rs.WebApplicationException
 import org.junit.jupiter.api.Test
 import java.net.http.HttpClient
 import java.time.Instant
@@ -38,6 +39,15 @@ class ArchitectureTest {
             .should()
             .callConstructor(ObjectMapper::class.java)
             .because("Json.mapper and the Quarkus ObjectMapper keep one Jackson configuration")
+            .checkProject()
+
+    @Test
+    fun `http errors go through the platform exceptions`() =
+        outsidePlatform()
+            .should()
+            .dependOnClassesThat()
+            .areAssignableTo(WebApplicationException::class.java)
+            .because("ApiException and its mappers keep one error format for the API")
             .checkProject()
 
     @Test

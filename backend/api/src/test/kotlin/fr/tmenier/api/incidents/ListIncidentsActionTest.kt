@@ -2,10 +2,10 @@ package fr.tmenier.api.incidents
 
 import fr.tmenier.api.deployments.ApiOnlyProfile
 import fr.tmenier.api.incidents.actions.ListIncidentsAction
+import fr.tmenier.platform.web.BadRequestException
 import io.quarkus.test.junit.QuarkusTest
 import io.quarkus.test.junit.TestProfile
 import jakarta.inject.Inject
-import jakarta.ws.rs.BadRequestException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test

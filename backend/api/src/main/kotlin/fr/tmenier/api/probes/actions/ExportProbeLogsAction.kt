@@ -4,8 +4,8 @@ import fr.tmenier.databases.probes.entities.ProbeMonitorLogEntity
 import fr.tmenier.databases.probes.repositories.ProbeMonitorRepository
 import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.platform.csv.CsvCell
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
-import jakarta.ws.rs.NotFoundException
 import java.util.UUID
 
 @ApplicationScoped

@@ -7,8 +7,8 @@ import fr.tmenier.databases.probes.repositories.ProbeRepository
 import fr.tmenier.databases.tags.repositories.TagRepository
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.logging.logger
+import fr.tmenier.platform.web.NotFoundException
 import jakarta.enterprise.context.ApplicationScoped
-import jakarta.ws.rs.NotFoundException
 import java.util.UUID
 
 @ApplicationScoped

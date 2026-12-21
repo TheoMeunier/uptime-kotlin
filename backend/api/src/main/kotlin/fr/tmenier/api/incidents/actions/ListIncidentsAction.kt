@@ -8,9 +8,9 @@ import fr.tmenier.databases.incidents.dtos.IncidentSummaryDto
 import fr.tmenier.databases.incidents.model.IncidentState
 import fr.tmenier.databases.incidents.repositories.IncidentRepository
 import fr.tmenier.platform.web.ApiException
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.transaction.Transactional
-import jakarta.ws.rs.BadRequestException
 import jakarta.ws.rs.core.Response
 import java.time.Duration
 import java.time.Instant

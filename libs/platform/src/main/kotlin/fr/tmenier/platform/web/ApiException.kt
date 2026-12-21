@@ -9,8 +9,8 @@ import jakarta.ws.rs.ext.Provider
 
 open class ApiException(
     val errorCode: String,
-    message: String,
-    val httpStatus: Response.Status = Response.Status.UNAUTHORIZED,
+    override val message: String,
+    val httpStatus: Response.Status,
 ) : RuntimeException(message)
 
 @Provider
@@ -18,20 +18,15 @@ class ApiExceptionMapper : ExceptionMapper<ApiException> {
     @Context
     private lateinit var uriInfo: UriInfo
 
-    override fun toResponse(exception: ApiException): Response {
-        val error =
-            exception.message?.let {
+    override fun toResponse(exception: ApiException): Response =
+        Response
+            .status(exception.httpStatus)
+            .entity(
                 ApiErrorResponse(
                     error = exception.errorCode,
-                    message = it,
+                    message = exception.message,
                     path = uriInfo.path,
-                )
-            }
-
-        return Response
-            .status(exception.httpStatus)
-            .entity(error)
-            .type(MediaType.APPLICATION_JSON)
+                ),
+            ).type(MediaType.APPLICATION_JSON)
             .build()
-    }
 }
