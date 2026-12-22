@@ -90,7 +90,7 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 			</div>
 
 			<div className="-mt-2 -mb-6 max-h-[32rem] overflow-y-auto rounded-b-lg border-t font-mono text-xs [scrollbar-width:thin]">
-				<div className="bg-card text-muted-foreground sticky top-0 z-10 hidden gap-x-4 sm:gap-x-6 border-b py-2 px-6 font-sans font-medium sm:grid sm:grid-cols-[6rem_8rem_7.5rem_minmax(0,1fr)]">
+				<div className="bg-card text-muted-foreground sticky top-0 z-10 hidden gap-x-4 sm:gap-x-6 border-b py-2 px-6 font-sans font-medium sm:grid sm:grid-cols-[7.5rem_8rem_7.5rem_minmax(0,1fr)]">
 					<span>{t('monitors.logs.column.date')}</span>
 					<span>{t('monitors.logs.column.status')}</span>
 					<span>{t('monitors.logs.column.response_time')}</span>
@@ -107,11 +107,11 @@ export default function ProbeMonitorLog({ probeId, monitors }: { probeId: string
 						<div
 							key={monitor.id}
 							className={cn(
-								'grid grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6 border-b border-l-2 border-b-border/60 border-l-transparent py-1.5 pr-6 pl-[1.375rem] last:border-b-0 sm:grid-cols-[6rem_8rem_7.5rem_minmax(0,1fr)]',
+								'grid grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6 border-b border-l-2 border-b-border/60 border-l-transparent py-1.5 pr-6 pl-[1.375rem] last:border-b-0 sm:grid-cols-[7.5rem_8rem_7.5rem_minmax(0,1fr)]',
 								isFailure && 'border-l-status-down bg-status-down-bg'
 							)}
 						>
-							<span className="text-muted-foreground tabular">
+							<span className="text-muted-foreground tabular whitespace-nowrap">
 								{formatShortDateTime(monitor.run_at, i18n.language)}
 							</span>
 
