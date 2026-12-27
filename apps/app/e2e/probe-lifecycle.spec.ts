@@ -136,6 +136,38 @@ test('editing or duplicating an HTTP monitor keeps its certificate expiry notifi
 	await page.waitForURL(monitorUrl);
 });
 
+test('an HTTP monitor with assertions can be edited again after being saved', async ({ page }) => {
+	const probeName = `E2E assertions ${Date.now()}`;
+	const assertion = { type: 'JSON_EQUALS', path: 'status', expected: 'ok' };
+	const assertionsField = page.getByPlaceholder('"type":"JSON_EQUALS"');
+
+	await completeSetupIfNeeded(page);
+	await login(page);
+
+	await page.getByRole('link', { name: 'New monitor' }).click();
+	await page.getByLabel('Monitor name').fill(probeName);
+	await page.getByPlaceholder('https://').first().fill('https://example.com');
+	await page.getByRole('button', { name: 'Advanced options' }).click();
+	await assertionsField.fill(JSON.stringify([assertion]));
+	await page.getByRole('button', { name: 'Create monitor' }).click();
+	await page.waitForURL(/\/dashboard/);
+
+	await page.getByRole('link', { name: probeName }).click();
+	await page.waitForURL(/\/monitors\/[0-9a-f-]+$/);
+	const monitorUrl = page.url();
+
+	await page.goto(`${monitorUrl}/edit`);
+	await expect(assertionsField).toHaveValue(/JSON_EQUALS/);
+	expect(JSON.parse(await assertionsField.inputValue())).toEqual([assertion]);
+
+	const updated = { ...assertion, expected: 'up' };
+	await assertionsField.fill(JSON.stringify([updated]));
+	const updateRequest = page.waitForRequest(/\/probes\/[0-9a-f-]+\/update$/);
+	await page.getByRole('button', { name: 'Update monitor' }).click();
+	expect((await updateRequest).postDataJSON().assertions).toEqual([updated]);
+	await page.waitForURL(monitorUrl);
+});
+
 test('leaving a monitor form with unsaved changes asks for confirmation', async ({ page }) => {
 	await completeSetupIfNeeded(page);
 	await login(page);
