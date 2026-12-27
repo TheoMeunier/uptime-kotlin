@@ -121,11 +121,28 @@ export const ProbeStatusShowSchema = z.array(
 
 export type ProbeStatusShowResponse = z.infer<typeof ProbeStatusShowSchema>;
 
+function withoutNulls(value: unknown): unknown {
+	if (Array.isArray(value)) return value.map(withoutNulls);
+	if (value === null || typeof value !== 'object') return value;
+
+	return Object.fromEntries(
+		Object.entries(value)
+			.filter(([, child]) => child !== null)
+			.map(([key, child]) => [key, withoutNulls(child)])
+	);
+}
+
 function toFormContent(content: ProbeResponse['content']) {
 	if (content?.notification_certified === undefined) return content;
 
 	const { notification_certified, ...rest } = content;
-	return { ...rest, notification_certificate: notification_certified };
+	return {
+		...rest,
+		notification_certificate: notification_certified,
+		authentication: withoutNulls(rest.authentication),
+		assertions: withoutNulls(rest.assertions),
+		steps: withoutNulls(rest.steps),
+	};
 }
 
 export const GetProbeUpdateResponseSchema = z.object({
