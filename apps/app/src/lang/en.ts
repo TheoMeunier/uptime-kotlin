@@ -442,7 +442,7 @@ const en = {
 			dns_server: 'DNS server',
 			dns_port: 'DNS port',
 			notification_certificate: 'Certificate expiry notification',
-			ignore_certificate_errors: 'Ignore TLS / SSL errors for HTTS websites',
+			ignore_certificate_errors: 'Ignore TLS / SSL errors for HTTPS websites',
 			websocket_url: 'WebSocket URL',
 			websocket_subprotocol: 'Subprotocol (optional)',
 			websocket_ignore_certificate_errors: 'Ignore TLS / SSL errors for wss:// URLs',
