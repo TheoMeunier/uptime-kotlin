@@ -101,9 +101,18 @@ const fr: typeof en = {
 			matrix_access_token: 'Jeton d’accès',
 			room_id: 'Identifiant du salon',
 			severity: 'Gravité',
+			pushover_user_key: 'Clé utilisateur ou de groupe',
+			pushover_priority: 'Priorité de l’alerte',
+			pushover_retry_seconds: 'Répéter toutes les (secondes)',
+			pushover_expire_seconds: 'Répéter pendant (secondes)',
 			web_push: 'Notifications du navigateur',
 			webhook_headers: 'En-têtes (facultatif)',
 			webhook_body: 'Corps (facultatif)',
+		},
+		option: {
+			pushover_normal: 'Normale',
+			pushover_high: 'Haute (ignore les heures calmes)',
+			pushover_emergency: 'Urgence (répétée jusqu’à l’acquittement)',
 		},
 		placeholder: {
 			email: 'jean.dupont@exemple.com',
@@ -137,6 +146,14 @@ const fr: typeof en = {
 				'Clé d’intégration Events API v2 d’un service PagerDuty (onglet Integrations). En modification, laissez vide pour garder la clé actuelle.',
 			severity:
 				'Gravité de l’alerte ouverte quand une sonde tombe (critical par défaut). Le test ouvre une alerte info et la résout aussitôt.',
+			pushover_app_token:
+				'Créé dans « Your Applications » sur pushover.net. En modification, laissez vide pour garder le jeton actuel.',
+			pushover_user_key:
+				'Affichée sur votre tableau de bord pushover.net. En modification, laissez vide pour garder la clé actuelle.',
+			pushover_priority:
+				'Utilisée quand une sonde tombe. Une urgence s’arrête dès que la sonde est rétablie. Les autres messages et le test partent en priorité normale.',
+			pushover_expire_seconds:
+				'10800 (3 heures) au maximum. Pushover s’arrête aussi après 50 rappels, soit environ 50 minutes à raison d’un toutes les 60 secondes.',
 			web_push:
 				'Des notifications natives dans les navigateurs ci-dessous, même onglet fermé. Ajoutez chaque navigateur ou appareil à prévenir.',
 			webhook_url: 'Les variables listées sous le corps marchent aussi ici ; leurs valeurs sont encodées pour une URL.',
@@ -226,6 +243,7 @@ const fr: typeof en = {
 		pagerduty_routing_key: 'Clé d’intégration requise',
 		matrix_room_id: 'Identifiant de salon invalide (attendu : !abcdef:example.org)',
 		matrix_access_token: 'Jeton d’accès requis',
+		pushover_key: '30 lettres et chiffres attendus',
 		web_push_subscription: 'Ajoutez au moins un navigateur',
 		webhook_headers:
 			'En-tête invalide : vérifiez les noms (Host et Content-Length sont interdits) et n’utilisez pas d’accents',
@@ -1064,7 +1082,7 @@ const fr: typeof en = {
 			notifications: {
 				title: 'Notifications',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navigateur, e-mail ou webhook : créez ici les canaux qui vous préviennent dès qu’un service tombe.',
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, navigateur, e-mail ou webhook : créez ici les canaux qui vous préviennent dès qu’un service tombe.',
 			},
 			header: {
 				title: 'Fraîcheur et thème',

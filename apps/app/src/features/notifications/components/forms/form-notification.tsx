@@ -92,7 +92,11 @@ export default function FormNotification({
 		notificationType
 			? NOTIFICATION_FIELDS_CONFIG[notificationType]
 			: NOTIFICATION_FIELDS_CONFIG[NotificationTypeEnum.DISCORD]
-	).filter((field: FieldConfig) => mode === 'update' || !field.update_only);
+	).filter((field: FieldConfig) => {
+		if (mode !== 'update' && field.update_only) return false;
+		if (!field.visible_when) return true;
+		return field.visible_when.values.includes(String(form.watch(field.visible_when.field as never)));
+	});
 
 	const fieldSections = (dynamicFields ?? []).reduce<{ title?: string; fields: FieldConfig[] }[]>((acc, field) => {
 		const last = acc[acc.length - 1];

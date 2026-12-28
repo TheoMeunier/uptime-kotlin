@@ -10,6 +10,7 @@ export const NOTIFICATION_TYPE_ICONS: Record<NotificationTypeEnum, LucideIcon> =
 	[NotificationTypeEnum.WEB_PUSH]: BellRing,
 	[NotificationTypeEnum.NTFY]: BellRing,
 	[NotificationTypeEnum.GOTIFY]: BellRing,
+	[NotificationTypeEnum.PUSHOVER]: BellRing,
 	[NotificationTypeEnum.MAIL]: Mail,
 	[NotificationTypeEnum.PAGERDUTY]: Siren,
 	[NotificationTypeEnum.WEBHOOK]: Webhook,

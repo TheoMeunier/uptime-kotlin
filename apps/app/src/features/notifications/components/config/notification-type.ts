@@ -148,6 +148,51 @@ export function buildNotificationFieldsConfig(t: TFunction) {
 				description: t('form.description.app_token'),
 			},
 		],
+		[NotificationTypeEnum.PUSHOVER]: [
+			{
+				name: 'app_token',
+				label: t('form.label.app_token'),
+				input_type: 'password',
+				description: t('form.description.pushover_app_token'),
+			},
+			{
+				name: 'user_key',
+				label: t('form.label.pushover_user_key'),
+				input_type: 'password',
+				description: t('form.description.pushover_user_key'),
+			},
+			{
+				name: 'priority',
+				label: t('form.label.pushover_priority'),
+				input_type: 'select',
+				default_value: 'emergency',
+				options: [
+					{ value: 'normal', label: t('form.option.pushover_normal') },
+					{ value: 'high', label: t('form.option.pushover_high') },
+					{ value: 'emergency', label: t('form.option.pushover_emergency') },
+				],
+				description: t('form.description.pushover_priority'),
+			},
+			{
+				name: 'retry_seconds',
+				label: t('form.label.pushover_retry_seconds'),
+				input_type: 'number',
+				default_value: 60,
+				min: 30,
+				max: 10_800,
+				visible_when: { field: 'priority', values: ['emergency'] },
+			},
+			{
+				name: 'expire_seconds',
+				label: t('form.label.pushover_expire_seconds'),
+				input_type: 'number',
+				default_value: 3600,
+				min: 30,
+				max: 10_800,
+				description: t('form.description.pushover_expire_seconds'),
+				visible_when: { field: 'priority', values: ['emergency'] },
+			},
+		],
 		[NotificationTypeEnum.PAGERDUTY]: [
 			{
 				name: 'routing_key',

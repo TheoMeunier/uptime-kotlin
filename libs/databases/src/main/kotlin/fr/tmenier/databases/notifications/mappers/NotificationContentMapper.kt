@@ -32,6 +32,7 @@ object NotificationContentMapper {
             is NotificationContent.Gotify -> content.copy(appToken = "")
             is NotificationContent.PagerDuty -> content.copy(routingKey = "")
             is NotificationContent.Matrix -> content.copy(accessToken = "")
+            is NotificationContent.Pushover -> content.copy(appToken = "", userKey = "")
             is NotificationContent.WebPush -> content.copy(subscriptions = content.subscriptions.map { it.copy(auth = "") })
             is NotificationContent.Mail -> content.copy(security = content.resolvedSecurity())
             else -> content
@@ -72,6 +73,7 @@ object NotificationContentMapper {
             NotificationChannel.WEB_PUSH -> NotificationContent.WebPush::class.java
             NotificationChannel.PAGERDUTY -> NotificationContent.PagerDuty::class.java
             NotificationChannel.MATRIX -> NotificationContent.Matrix::class.java
+            NotificationChannel.PUSHOVER -> NotificationContent.Pushover::class.java
         }
 
     fun toEntity(content: NotificationContent): Pair<JsonNode, NotificationChannel> {
@@ -88,6 +90,7 @@ object NotificationContentMapper {
                 is NotificationContent.WebPush -> NotificationChannel.WEB_PUSH
                 is NotificationContent.PagerDuty -> NotificationChannel.PAGERDUTY
                 is NotificationContent.Matrix -> NotificationChannel.MATRIX
+                is NotificationContent.Pushover -> NotificationChannel.PUSHOVER
             }
         val jsonNode = objectMapper.valueToTree<JsonNode>(content)
         if (content is NotificationContent.Mail && content.password != null) {

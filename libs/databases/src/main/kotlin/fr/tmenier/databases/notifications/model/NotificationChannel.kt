@@ -12,4 +12,5 @@ enum class NotificationChannel {
     WEB_PUSH,
     PAGERDUTY,
     MATRIX,
+    PUSHOVER,
 }

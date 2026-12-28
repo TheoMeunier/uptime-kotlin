@@ -5,6 +5,7 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelMailRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMatrixRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelNtfyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRequest
+import fr.tmenier.api.notifications.requests.ValidNotificationChannelPushoverRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTelegramRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebPushRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebhookRequest
@@ -55,6 +56,16 @@ class ResolveNotificationContentServiceTest {
     ) = ValidNotificationChannelPagerDutyRequest(routingKey = routingKey, severity = severity).apply {
         name = "PagerDuty"
         notificationType = NotificationChannel.PAGERDUTY
+    }
+
+    private fun pushover(
+        appToken: String?,
+        userKey: String?,
+        retrySeconds: Int? = 60,
+        expireSeconds: Int? = 3600,
+    ) = ValidNotificationChannelPushoverRequest(appToken, userKey, "emergency", retrySeconds, expireSeconds).apply {
+        name = "Pushover"
+        notificationType = NotificationChannel.PUSHOVER
     }
 
     private fun gotify(appToken: String?) =
@@ -298,6 +309,46 @@ class ResolveNotificationContentServiceTest {
         assertEquals("error", content.severity)
     }
 
+    @Test
+    fun `encrypts the Pushover keys on creation and keeps them when left empty on update`() {
+        val created = service.resolve(pushover(" $APP_TOKEN ", USER_KEY), isUpdate = false, existingNotification = null) as NotificationContent.Pushover
+
+        assertEquals(APP_TOKEN, encryption.decrypt(created.appToken))
+        assertEquals(USER_KEY, encryption.decrypt(created.userKey))
+        assertEquals("emergency", created.priority)
+
+        val kept = service.resolve(pushover("", null), isUpdate = true, existingNotification = stored(created)) as NotificationContent.Pushover
+        assertEquals(created, kept)
+    }
+
+    @Test
+    fun `refuses to create a Pushover channel without its two keys`() {
+        assertThrows<IllegalArgumentException> { service.resolve(pushover(null, USER_KEY), isUpdate = false, existingNotification = null) }
+        assertThrows<IllegalArgumentException> { service.resolve(pushover(APP_TOKEN, null), isUpdate = false, existingNotification = null) }
+    }
+
+    @Test
+    fun `never sends the Pushover keys back`() {
+        val content = NotificationContentMapper.withoutTokens(NotificationContent.Pushover("secret", "user", "high")) as NotificationContent.Pushover
+
+        assertEquals("", content.appToken)
+        assertEquals("", content.userKey)
+        assertEquals("high", content.priority)
+    }
+
+    @Test
+    fun `validates the Pushover keys and the limits of the emergency repeats`() {
+        Validation.buildDefaultValidatorFactory().use { factory ->
+            fun isValid(request: ValidNotificationChannelPushoverRequest) = factory.validator.validate(request).isEmpty()
+
+            assertTrue(isValid(pushover(APP_TOKEN, USER_KEY)))
+            assertTrue(isValid(pushover(APP_TOKEN, USER_KEY, retrySeconds = 30, expireSeconds = 10_800)))
+            assertFalse(isValid(pushover("too-short", USER_KEY)))
+            assertFalse(isValid(pushover(APP_TOKEN, USER_KEY, retrySeconds = 29)))
+            assertFalse(isValid(pushover(APP_TOKEN, USER_KEY, expireSeconds = 10_801)))
+        }
+    }
+
     private fun mail(
         password: String?,
         username: String? = "user",
@@ -451,5 +502,10 @@ class ResolveNotificationContentServiceTest {
 
         assertTrue(validator.validate(webhook(mapOf("X-Api-Key" to "secret"))).isEmpty())
         assertFalse(validator.validate(webhook(mapOf("Host" to "example.com"))).isEmpty())
+    }
+
+    private companion object {
+        const val APP_TOKEN = "TestAppToken000000000000000000"
+        const val USER_KEY = "TestUserKey0000000000000000000"
     }
 }
