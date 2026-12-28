@@ -37,9 +37,13 @@ object NotificationContentMapper {
             else -> content
         }
 
-    fun withoutWebhookUrls(content: NotificationContent): NotificationContent = mapWebhookUrls(content) { "" }
+    fun withoutWebhookSecrets(content: NotificationContent): NotificationContent =
+        when (val hidden = mapWebhookSecrets(content) { "" }) {
+            is NotificationContent.Webhook -> hidden.copy(body = null)
+            else -> hidden
+        }
 
-    fun mapWebhookUrls(
+    fun mapWebhookSecrets(
         content: NotificationContent,
         transform: (String) -> String,
     ): NotificationContent =
@@ -47,7 +51,11 @@ object NotificationContentMapper {
             is NotificationContent.Discord -> content.copy(webhookUrl = transform(content.webhookUrl))
             is NotificationContent.Slack -> content.copy(webhookUrl = transform(content.webhookUrl))
             is NotificationContent.Teams -> content.copy(webhookUrl = transform(content.webhookUrl))
-            is NotificationContent.Webhook -> content.copy(url = transform(content.url))
+            is NotificationContent.Webhook ->
+                content.copy(
+                    url = transform(content.url),
+                    headers = content.headers.mapValues { (_, value) -> transform(value) },
+                )
             else -> content
         }
 

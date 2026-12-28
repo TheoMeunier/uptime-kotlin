@@ -103,6 +103,8 @@ const de: typeof en = {
 			room_id: 'Raum-ID',
 			severity: 'Schweregrad',
 			web_push: 'Browser-Benachrichtigungen',
+			webhook_headers: 'Header (optional)',
+			webhook_body: 'Body (optional)',
 		},
 		placeholder: {
 			email: 'max.mustermann@beispiel.de',
@@ -138,7 +140,20 @@ const de: typeof en = {
 				'Schweregrad des Alarms, der beim Ausfall eines Monitors geöffnet wird (standardmäßig critical). Der Test öffnet einen info-Alarm und löst ihn sofort auf.',
 			web_push:
 				'Native Benachrichtigungen in den unten aufgeführten Browsern, auch bei geschlossenem Tab. Fügen Sie jeden Browser oder jedes Gerät hinzu, das benachrichtigt werden soll.',
+			webhook_url: 'Die unter dem Body aufgeführten Variablen funktionieren auch hier; ihre Werte werden URL-kodiert.',
+			webhook_headers:
+				'Die Werte werden in der Datenbank verschlüsselt: Tragen Sie Tokens hier statt im Body ein. Content-Type ist application/json, sofern nicht anders angegeben.',
+			webhook_body:
+				'Leer lassen, um das Standard-JSON zu senden (bei GET nichts). Die Werte werden passend zum Content-Type maskiert. Variablen:',
+			webhook_sections:
+				'Text, der nur bei einem Problem oder nur bei einer Wiederherstellung (und beim Test) gesendet wird:',
 			password: 'Mindestens 8 Zeichen',
+		},
+		webhook_headers: {
+			name: 'Header-Name',
+			value: 'Header-Wert',
+			add: 'Header hinzufügen',
+			remove: 'Header entfernen',
 		},
 		web_push: {
 			subscribe: 'Diesen Browser hinzufügen',
@@ -213,6 +228,8 @@ const de: typeof en = {
 		matrix_room_id: 'Ungültige Raum-ID (erwartet: !abcdef:example.org)',
 		matrix_access_token: 'Zugriffstoken erforderlich',
 		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
+		webhook_headers:
+			'Ungültiger Header: Prüfen Sie die Namen (Host und Content-Length sind nicht erlaubt) und verwenden Sie keine Umlaute',
 		hostname: 'Ungültiger Hostname oder ungültige IP-Adresse (z. B. smtp.gmail.com)',
 		mqtt_topic: 'Platzhalter (+, #) und Topics, die mit $ beginnen, sind nicht erlaubt',
 		mqtt_url: 'Verwenden Sie das Format [mqtt,mqtts,ws,wss]://hostname',
@@ -1325,7 +1342,7 @@ const de: typeof en = {
 			plain_label: 'Geheimnisse im Klartext',
 			secrets: {
 				encrypted:
-					'Passwörter, Tokens und Verbindungszeichenfolgen bleiben mit dem Hauptschlüssel verschlüsselt: Die Datei lässt sich nur auf einer Instanz mit demselben ENCRYPTION_MASTER_KEY wiederherstellen. Das gilt auch für Header und Zugangsdaten (Passwort, Token) von HTTP-Monitoren. Webhook-URLs, HTTP-Anfragekörper und der Basic-Benutzername bleiben im Klartext.',
+					'Passwörter, Tokens und Verbindungszeichenfolgen bleiben mit dem Hauptschlüssel verschlüsselt: Die Datei lässt sich nur auf einer Instanz mit demselben ENCRYPTION_MASTER_KEY wiederherstellen. Das gilt auch für Header und Zugangsdaten (Passwort, Token) von HTTP-Monitoren sowie für die Header von Webhooks. Webhook-URLs und -Bodys, HTTP-Anfragekörper und der Basic-Benutzername bleiben im Klartext.',
 				plain:
 					'Geheimnisse werden im Klartext geschrieben: Die Datei funktioniert auf jeder Instanz, aber wer sie liest, erhält alle Passwörter und Tokens. Bewahren Sie sie wie ein Passwort auf.',
 			},

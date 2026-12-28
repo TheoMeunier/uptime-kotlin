@@ -57,6 +57,8 @@ class ResolveNotificationContentService(
                 NotificationContent.Webhook(
                     url = request.url,
                     method = request.method,
+                    headers = request.headers.orEmpty().mapValues { (_, value) -> encryptHeader(value) },
+                    body = request.body?.ifBlank { null },
                 )
 
             is ValidNotificationChannelTelegramRequest ->
@@ -137,6 +139,11 @@ class ResolveNotificationContentService(
             }
 
             else -> throw IllegalArgumentException("Invalid notification channel type: ${request.notificationType}")
+        }
+
+    private fun encryptHeader(value: String): String =
+        requireNotNull(runCatching { encryptionService.ensureEncrypted(value) }.getOrNull()) {
+            "A header was encrypted with an unknown key, type it again"
         }
 
     private fun resolveToken(

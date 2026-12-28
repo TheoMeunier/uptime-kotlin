@@ -139,7 +139,7 @@ class NotificationHttpTimeoutTest {
     @Test
     fun `generic webhook gives up on a receiver that never answers`() =
         assertTimesOut {
-            WebhookNotificationService(http, encryption).sendTest(NotificationContent.Webhook(HttpMethod.POST, url))
+            WebhookNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Webhook(HttpMethod.POST, url))
         }
 
     @Test

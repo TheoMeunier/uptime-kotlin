@@ -1,4 +1,9 @@
 import NotificationTypeEnum from '@/features/notifications/enums/notification-type-enum.ts';
+import {
+	WEBHOOK_METHODS,
+	WEBHOOK_SECTIONS_TEXT,
+	WEBHOOK_VARIABLES_TEXT,
+} from '@/features/notifications/lib/webhook-template.ts';
 import { EMAIL_NOTIFICATION_DOCS_URL } from '@/lib/links.ts';
 import type { TFunction } from 'i18next';
 
@@ -28,13 +33,27 @@ export function buildNotificationFieldsConfig(t: TFunction) {
 				label: t('form.label.url'),
 				input_type: 'text',
 				placeholder: 'https://example.com/webhook',
+				description: t('form.description.webhook_url'),
 			},
 			{
 				name: 'method',
 				label: t('form.label.method'),
 				input_type: 'select',
-				options: ['POST', 'GET'],
+				options: WEBHOOK_METHODS,
 				default_value: 'POST',
+			},
+			{
+				name: 'headers',
+				label: t('form.label.webhook_headers'),
+				input_type: 'webhook_headers',
+				description: t('form.description.webhook_headers'),
+			},
+			{
+				name: 'body',
+				label: t('form.label.webhook_body'),
+				input_type: 'textarea',
+				placeholder: '{"text": "{{name}}: {{message}}"}',
+				description: `${t('form.description.webhook_body')} ${WEBHOOK_VARIABLES_TEXT}. ${t('form.description.webhook_sections')} ${WEBHOOK_SECTIONS_TEXT}.`,
 			},
 		],
 		[NotificationTypeEnum.TELEGRAM]: [

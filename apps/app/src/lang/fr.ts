@@ -102,6 +102,8 @@ const fr: typeof en = {
 			room_id: 'Identifiant du salon',
 			severity: 'Gravité',
 			web_push: 'Notifications du navigateur',
+			webhook_headers: 'En-têtes (facultatif)',
+			webhook_body: 'Corps (facultatif)',
 		},
 		placeholder: {
 			email: 'jean.dupont@exemple.com',
@@ -136,7 +138,20 @@ const fr: typeof en = {
 				'Gravité de l’alerte ouverte quand une sonde tombe (critical par défaut). Le test ouvre une alerte info et la résout aussitôt.',
 			web_push:
 				'Des notifications natives dans les navigateurs ci-dessous, même onglet fermé. Ajoutez chaque navigateur ou appareil à prévenir.',
+			webhook_url: 'Les variables listées sous le corps marchent aussi ici ; leurs valeurs sont encodées pour une URL.',
+			webhook_headers:
+				'Les valeurs sont chiffrées en base : mettez les jetons ici plutôt que dans le corps. Content-Type vaut application/json si vous ne le précisez pas.',
+			webhook_body:
+				'Laissez vide pour envoyer le JSON par défaut (rien avec GET). Les valeurs sont échappées selon le Content-Type. Variables :',
+			webhook_sections:
+				'Texte envoyé seulement pour un problème, ou seulement pour un rétablissement (et pour le test) :',
 			password: 'Au moins 8 caractères',
+		},
+		webhook_headers: {
+			name: 'Nom de l’en-tête',
+			value: 'Valeur de l’en-tête',
+			add: 'Ajouter un en-tête',
+			remove: 'Retirer l’en-tête',
 		},
 		web_push: {
 			subscribe: 'Ajouter ce navigateur',
@@ -210,6 +225,8 @@ const fr: typeof en = {
 		matrix_room_id: 'Identifiant de salon invalide (attendu : !abcdef:example.org)',
 		matrix_access_token: 'Jeton d’accès requis',
 		web_push_subscription: 'Ajoutez au moins un navigateur',
+		webhook_headers:
+			'En-tête invalide : vérifiez les noms (Host et Content-Length sont interdits) et n’utilisez pas d’accents',
 		hostname: 'Nom d’hôte ou adresse IP invalide (ex. smtp.gmail.com)',
 		mqtt_topic: 'Les jokers (+, #) et les topics commençant par $ ne sont pas autorisés',
 		mqtt_url: 'Utilisez le format [mqtt,mqtts,ws,wss]://hôte',
@@ -1322,7 +1339,7 @@ const fr: typeof en = {
 			plain_label: 'Secrets en clair',
 			secrets: {
 				encrypted:
-					'Mots de passe, jetons et chaînes de connexion restent chiffrés avec la clé maître : le fichier ne se restaure que sur une instance qui a la même ENCRYPTION_MASTER_KEY. Cela vaut aussi pour les en-têtes et les identifiants (mot de passe, jeton) des sondes HTTP. Les URLs de webhook, le corps des requêtes HTTP et le nom d’utilisateur Basic restent en clair.',
+					'Mots de passe, jetons et chaînes de connexion restent chiffrés avec la clé maître : le fichier ne se restaure que sur une instance qui a la même ENCRYPTION_MASTER_KEY. Cela vaut aussi pour les en-têtes et les identifiants (mot de passe, jeton) des sondes HTTP, et pour les en-têtes des webhooks. Les URLs et le corps des webhooks, le corps des requêtes HTTP et le nom d’utilisateur Basic restent en clair.',
 				plain:
 					'Les secrets sont écrits en clair : le fichier fonctionne sur n’importe quelle instance, mais quiconque le lit obtient tous les mots de passe et jetons. Conservez-le comme un mot de passe.',
 			},

@@ -1,5 +1,6 @@
 package fr.tmenier.databases.notifications.dtos
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.databases.probes.model.SmtpSecurity
@@ -17,6 +18,10 @@ sealed interface NotificationContent {
     data class Webhook(
         val method: HttpMethod,
         val url: String,
+        @field:JsonInclude(JsonInclude.Include.NON_EMPTY)
+        val headers: Map<String, String> = emptyMap(),
+        @field:JsonInclude(JsonInclude.Include.NON_EMPTY)
+        val body: String? = null,
     ) : NotificationContent
 
     @RegisterForReflection

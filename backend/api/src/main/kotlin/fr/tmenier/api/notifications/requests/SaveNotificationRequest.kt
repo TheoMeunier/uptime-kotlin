@@ -1,7 +1,9 @@
 package fr.tmenier.api.notifications.requests
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import fr.tmenier.core.notifications.channels.webhook.WebhookHeaders
 import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.databases.probes.model.SmtpSecurity
@@ -9,6 +11,7 @@ import fr.tmenier.platform.validation.EmailList
 import fr.tmenier.platform.validation.HostnameOrIp
 import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.validation.Valid
+import jakarta.validation.constraints.AssertTrue
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
@@ -71,7 +74,14 @@ data class ValidNotificationChannelWebhookRequest(
     @field:URL(message = "Invalid URL format")
     val url: String,
     val method: HttpMethod,
-) : BaseSaveNotificationRequest()
+    val headers: Map<String, String>? = null,
+    @field:Size(max = 20_000, message = "Body must be at most 20000 characters")
+    val body: String? = null,
+) : BaseSaveNotificationRequest() {
+    @AssertTrue(message = "Invalid header: check the names (Host and Content-Length are not allowed) and use plain ASCII values")
+    @JsonIgnore
+    fun isHeadersValid(): Boolean = WebhookHeaders.isValid(headers.orEmpty())
+}
 
 @RegisterForReflection
 data class ValidNotificationChannelSlackRequest(

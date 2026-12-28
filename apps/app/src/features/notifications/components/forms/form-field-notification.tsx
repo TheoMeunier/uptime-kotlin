@@ -7,6 +7,7 @@ import FormMultiSelect from '@/components/molecules/forms/form-select-multiple.t
 import FormSelect from '@/components/molecules/forms/form-select.tsx';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
+import FormWebhookHeaders from '@/features/notifications/components/forms/form-webhook-headers.tsx';
 import FormWebPushSubscription from '@/features/notifications/components/forms/form-web-push-subscription.tsx';
 
 interface FormFieldNotificationProps {
@@ -82,6 +83,10 @@ export default function FormFieldNotification({ field, form }: FormFieldNotifica
 				closeOnSelect={field.closeOnSelect}
 			/>
 		);
+	}
+
+	if (field.input_type === 'webhook_headers') {
+		return <FormWebhookHeaders field={field} form={form} />;
 	}
 
 	if (field.input_type === 'web_push') {

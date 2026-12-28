@@ -101,6 +101,8 @@ const es: typeof en = {
 			room_id: 'ID de la sala',
 			severity: 'Gravedad',
 			web_push: 'Notificaciones del navegador',
+			webhook_headers: 'Cabeceras (opcional)',
+			webhook_body: 'Cuerpo (opcional)',
 		},
 		placeholder: {
 			email: 'juan.perez@ejemplo.com',
@@ -133,7 +135,20 @@ const es: typeof en = {
 				'Gravedad de la alerta abierta cuando un monitor cae (critical por defecto). La prueba abre una alerta info y la resuelve al instante.',
 			web_push:
 				'Notificaciones nativas en los navegadores de abajo, incluso con la pestaña cerrada. Añada cada navegador o dispositivo que deba recibir alertas.',
+			webhook_url:
+				'Las variables indicadas bajo el cuerpo también funcionan aquí; sus valores se codifican para una URL.',
+			webhook_headers:
+				'Los valores se cifran en la base de datos: ponga los tokens aquí y no en el cuerpo. Content-Type es application/json si no lo indica.',
+			webhook_body:
+				'Déjelo vacío para enviar el JSON por defecto (nada con GET). Los valores se escapan según el Content-Type. Variables:',
+			webhook_sections: 'Texto enviado solo para un problema, o solo para una recuperación (y para la prueba):',
 			password: 'Al menos 8 caracteres',
+		},
+		webhook_headers: {
+			name: 'Nombre de la cabecera',
+			value: 'Valor de la cabecera',
+			add: 'Añadir una cabecera',
+			remove: 'Quitar la cabecera',
 		},
 		web_push: {
 			subscribe: 'Añadir este navegador',
@@ -207,6 +222,8 @@ const es: typeof en = {
 		matrix_room_id: 'ID de sala no válido (se espera !abcdef:example.org)',
 		matrix_access_token: 'Token de acceso obligatorio',
 		web_push_subscription: 'Añada al menos un navegador',
+		webhook_headers:
+			'Cabecera no válida: revise los nombres (Host y Content-Length no están permitidos) y no use acentos',
 		hostname: 'Nombre de host o dirección IP no válidos (p. ej. smtp.gmail.com)',
 		mqtt_topic: 'No se permiten comodines (+, #) ni topics que empiecen por $',
 		mqtt_url: 'Use el formato [mqtt,mqtts,ws,wss]://host',
@@ -1314,7 +1331,7 @@ const es: typeof en = {
 			plain_label: 'Secretos en texto plano',
 			secrets: {
 				encrypted:
-					'Las contraseñas, tokens y cadenas de conexión siguen cifrados con la clave maestra: el archivo solo se puede restaurar en una instancia con la misma ENCRYPTION_MASTER_KEY. Lo mismo ocurre con las cabeceras y credenciales (contraseña, token) de los monitores HTTP. Las URLs de webhook, los cuerpos de petición HTTP y el usuario Basic quedan en texto plano.',
+					'Las contraseñas, tokens y cadenas de conexión siguen cifrados con la clave maestra: el archivo solo se puede restaurar en una instancia con la misma ENCRYPTION_MASTER_KEY. Lo mismo ocurre con las cabeceras y credenciales (contraseña, token) de los monitores HTTP, y con las cabeceras de los webhooks. Las URLs y los cuerpos de los webhooks, los cuerpos de petición HTTP y el usuario Basic quedan en texto plano.',
 				plain:
 					'Los secretos se escriben en claro: el archivo funciona en cualquier instancia, pero quien lo lea obtiene todas las contraseñas y tokens. Guárdelo como una contraseña.',
 			},

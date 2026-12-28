@@ -7,12 +7,14 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelNtfyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTelegramRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebPushRequest
+import fr.tmenier.api.notifications.requests.ValidNotificationChannelWebhookRequest
 import fr.tmenier.api.notifications.requests.WebPushSubscriptionRequest
 import fr.tmenier.databases.notifications.dtos.NotificationContent
 import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
 import fr.tmenier.databases.notifications.mappers.NotificationContentMapper
 import fr.tmenier.databases.notifications.model.NotificationChannel
+import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.platform.crypto.EncryptionService
 import jakarta.validation.Validation
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -377,5 +379,48 @@ class ResolveNotificationContentServiceTest {
         val invalidFields = validator.validate(mail("secret", "  ")).map { it.propertyPath.toString() }
 
         assertTrue("username" in invalidFields)
+    }
+
+    private fun webhook(
+        headers: Map<String, String>? = null,
+        body: String? = null,
+    ) = ValidNotificationChannelWebhookRequest("https://example.com/hook", HttpMethod.POST, headers, body).apply {
+        name = "Webhook"
+        notificationType = NotificationChannel.WEBHOOK
+    }
+
+    @Test
+    fun `encrypts the webhook header values and drops a blank body`() {
+        val content =
+            service.resolve(webhook(mapOf("X-Api-Key" to "secret"), " "), isUpdate = false, existingNotification = null)
+                as NotificationContent.Webhook
+
+        val stored = content.headers.getValue("X-Api-Key")
+        assertTrue(encryption.isEncryptedWithCurrentKey(stored), stored)
+        assertEquals("secret", encryption.decrypt(stored))
+        assertNull(content.body)
+    }
+
+    @Test
+    fun `keeps a webhook header that is already encrypted, as in a restored backup`() {
+        val encrypted = encryption.encrypt("secret")
+        val content =
+            service.resolve(webhook(mapOf("X-Api-Key" to encrypted)), isUpdate = false, existingNotification = null)
+                as NotificationContent.Webhook
+
+        assertEquals(encrypted, content.headers["X-Api-Key"])
+
+        val unknownKey = EncryptionService("fedcba9876543210fedcba9876543210").encrypt("secret")
+        assertThrows<IllegalArgumentException> {
+            service.resolve(webhook(mapOf("X-Api-Key" to unknownKey)), isUpdate = false, existingNotification = null)
+        }
+    }
+
+    @Test
+    fun `rejects a webhook header the HTTP client would refuse`() {
+        val validator = Validation.buildDefaultValidatorFactory().validator
+
+        assertTrue(validator.validate(webhook(mapOf("X-Api-Key" to "secret"))).isEmpty())
+        assertFalse(validator.validate(webhook(mapOf("Host" to "example.com"))).isEmpty())
     }
 }

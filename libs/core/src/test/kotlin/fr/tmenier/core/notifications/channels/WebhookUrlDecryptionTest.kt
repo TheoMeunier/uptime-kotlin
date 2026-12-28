@@ -66,5 +66,5 @@ class WebhookUrlDecryptionTest {
 
     @Test
     fun `generic webhook calls the decrypted URL and still accepts a plain one`() =
-        assertDeliveredToRealUrl { WebhookNotificationService(http, encryption).sendTest(NotificationContent.Webhook(HttpMethod.POST, it)) }
+        assertDeliveredToRealUrl { WebhookNotificationService(http, dates, encryption).sendTest(NotificationContent.Webhook(HttpMethod.POST, it)) }
 }
