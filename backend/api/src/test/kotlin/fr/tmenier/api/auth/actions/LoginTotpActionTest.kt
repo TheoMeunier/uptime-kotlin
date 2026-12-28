@@ -3,6 +3,7 @@ package fr.tmenier.api.auth.actions
 import fr.tmenier.api.auth.exceptions.InvalidTwoFactorCodeException
 import fr.tmenier.api.auth.exceptions.MfaChallengeInvalidException
 import fr.tmenier.api.auth.exceptions.TooManyTwoFactorAttemptsException
+import fr.tmenier.api.auth.fakeServerRequest
 import fr.tmenier.api.auth.requests.LoginTotpRequest
 import fr.tmenier.api.auth.responses.LoginResponse
 import fr.tmenier.api.auth.services.JwtService
@@ -199,7 +200,13 @@ private class FakeVerifier :
     ): Boolean = code == "123456"
 }
 
-private class RecordingSessionIssuer : SessionIssuer(RefreshTokenRepository(), JwtService(), SessionContextService(noHeaders()), Clock.systemUTC()) {
+private class RecordingSessionIssuer :
+    SessionIssuer(
+        RefreshTokenRepository(),
+        JwtService(),
+        SessionContextService(noHeaders(), fakeServerRequest("127.0.0.1")),
+        Clock.systemUTC(),
+    ) {
     val openedFor = mutableListOf<UUID>()
 
     override fun open(user: UserDto): LoginResponse {

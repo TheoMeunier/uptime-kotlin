@@ -1,6 +1,7 @@
 package fr.tmenier.api.auth.actions
 
 import fr.tmenier.api.auth.exceptions.InvalidCredentialsException
+import fr.tmenier.api.auth.fakeServerRequest
 import fr.tmenier.api.auth.requests.LoginRequest
 import fr.tmenier.api.auth.services.JwtService
 import fr.tmenier.api.auth.services.MfaChallengeService
@@ -138,13 +139,28 @@ class LoginActionTest {
     }
 
     @Test
-    fun `a session with no proxy header records no ip address`() {
+    fun `a forwarded address sent from a public address is not recorded`() {
+        val refreshTokens = RecordingRefreshTokenRepository()
+        val action =
+            buildAction(
+                refreshTokens = refreshTokens,
+                headers = mapOf("X-Forwarded-For" to "198.51.100.1"),
+                remoteIp = "203.0.113.7",
+            )
+
+        action.execute(LoginRequest(email = KNOWN_EMAIL, password = KNOWN_PASSWORD))
+
+        assertEquals("203.0.113.7", refreshTokens.lastIpAddress)
+    }
+
+    @Test
+    fun `a session with no proxy header records the address of the connection`() {
         val refreshTokens = RecordingRefreshTokenRepository()
         val action = buildAction(refreshTokens = refreshTokens, headers = emptyMap())
 
         action.execute(LoginRequest(email = KNOWN_EMAIL, password = KNOWN_PASSWORD))
 
-        assertNull(refreshTokens.lastIpAddress)
+        assertEquals("172.18.0.3", refreshTokens.lastIpAddress)
         assertNull(refreshTokens.lastUserAgent)
     }
 
@@ -192,11 +208,18 @@ class LoginActionTest {
         bcrypt: BcryptService = BcryptService(),
         refreshTokens: RecordingRefreshTokenRepository = RecordingRefreshTokenRepository(),
         headers: Map<String, String> = emptyMap(),
+        remoteIp: String = "172.18.0.3",
         challenges: RecordingMfaChallengeService = RecordingMfaChallengeService(),
     ) = LoginAction(
         userRepository = FakeUserRepository(mapOf(KNOWN_EMAIL to knownUser, TWO_FACTOR_EMAIL to twoFactorUser)),
         passwordService = bcrypt,
-        sessionIssuer = SessionIssuer(refreshTokens, FakeJwtService(), SessionContextService(FakeHttpHeaders(headers)), Clock.systemUTC()),
+        sessionIssuer =
+            SessionIssuer(
+                refreshTokens,
+                FakeJwtService(),
+                SessionContextService(FakeHttpHeaders(headers), fakeServerRequest(remoteIp)),
+                Clock.systemUTC(),
+            ),
         mfaChallengeService = challenges,
     )
 
