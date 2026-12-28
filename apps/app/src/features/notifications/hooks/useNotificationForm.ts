@@ -97,7 +97,7 @@ const MailNotificationSchema = baseStoreNotificationSchema.extend({
 	notification_type: z.literal('MAIL'),
 	hostname: z.string().trim().refine(isValidHostnameOrIp, i18n.t('validation.hostname')),
 	port: z.number().min(1).max(65535),
-	username: z.string().trim().min(1).max(255),
+	username: z.string().trim().max(255).nullish(),
 	password: z.string().max(255).nullish(),
 	starttls: z.boolean().optional(),
 	security: z.enum(['SMTPS', 'STARTTLS', 'IGNORE_TLS']).optional(),
@@ -191,11 +191,19 @@ function createNotificationSchema(mode: NotificationFormMode) {
 			});
 		}
 
-		if (mode === 'create' && data.notification_type === 'MAIL' && !data.password) {
+		if (mode === 'create' && data.notification_type === 'MAIL' && data.username && !data.password) {
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
 				message: i18n.t('validation.password_required'),
 				path: ['password'],
+			});
+		}
+
+		if (data.notification_type === 'MAIL' && data.password && !data.username) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: i18n.t('validation.smtp_username_required'),
+				path: ['username'],
 			});
 		}
 	});

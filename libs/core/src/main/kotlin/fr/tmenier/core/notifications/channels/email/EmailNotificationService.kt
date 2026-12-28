@@ -242,7 +242,7 @@ class EmailNotificationService(
     private fun cleanHostname(hostname: String) = hostname.removePrefix("https://").removePrefix("http://")
 
     private fun createMailClient(credential: NotificationContent.Mail): MailClient {
-        val password = encryptionService.decryptIfEncrypted(credential.password!!)
+        val password = if (credential.username.isNullOrBlank()) null else encryptionService.decryptIfEncrypted(credential.password!!)
         return MailClient.create(vertx, mailConfig(credential, password))
     }
 
@@ -256,7 +256,7 @@ class EmailNotificationService(
 
     internal fun mailConfig(
         credential: NotificationContent.Mail,
-        password: String,
+        password: String?,
     ): MailConfig {
         val security = credential.resolvedSecurity()
         return MailConfig().apply {
@@ -264,10 +264,14 @@ class EmailNotificationService(
             port = credential.port
             isSsl = security == SmtpSecurity.SMTPS
             starttls = if (security == SmtpSecurity.STARTTLS) StartTLSOptions.REQUIRED else StartTLSOptions.DISABLED
-            login = LoginOption.REQUIRED
-            username = credential.username
-            this.password = password
-            authMethods = "LOGIN PLAIN"
+            if (credential.username.isNullOrBlank()) {
+                login = LoginOption.DISABLED
+            } else {
+                login = LoginOption.REQUIRED
+                username = credential.username
+                this.password = password
+                authMethods = "LOGIN PLAIN"
+            }
             isAllowRcptErrors = true
         }
     }

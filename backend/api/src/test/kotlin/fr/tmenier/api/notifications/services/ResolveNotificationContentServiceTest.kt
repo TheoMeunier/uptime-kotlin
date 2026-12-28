@@ -16,6 +16,7 @@ import fr.tmenier.databases.notifications.mappers.NotificationContentMapper
 import fr.tmenier.databases.notifications.model.NotificationChannel
 import fr.tmenier.databases.probes.model.HttpMethod
 import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.validation.Validation
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -299,7 +300,7 @@ class ResolveNotificationContentServiceTest {
 
     private fun mail(
         password: String?,
-        username: String = "user",
+        username: String? = "user",
     ) = ValidNotificationChannelMailRequest(
         hostname = "smtp.example.com",
         port = 587,
@@ -374,11 +375,39 @@ class ResolveNotificationContentServiceTest {
     }
 
     @Test
-    fun `rejects a blank mail username`() {
+    fun `accepts a mail server without authentication, but not a password without a username`() {
         val validator = Validation.buildDefaultValidatorFactory().validator
-        val invalidFields = validator.validate(mail("secret", "  ")).map { it.propertyPath.toString() }
 
-        assertTrue("username" in invalidFields)
+        assertTrue(validator.validate(mail(password = null, username = null)).isEmpty())
+        assertTrue(validator.validate(mail(password = "", username = " ")).isEmpty())
+        assertFalse(validator.validate(mail("secret", "  ")).isEmpty())
+    }
+
+    @Test
+    fun `a mail channel without a username has no password`() {
+        val created = service.resolve(mail(null, ""), isUpdate = false, existingNotification = null) as NotificationContent.Mail
+        val tested = service.resolveForTesting(mail(null, null)) as NotificationContent.Mail
+
+        assertNull(created.username)
+        assertNull(created.password)
+        assertNull(tested.password)
+    }
+
+    @Test
+    fun `clearing the mail username forgets the stored password`() {
+        val existing = stored(service.resolve(mail("secret"), isUpdate = false, existingNotification = null))
+
+        val content = service.resolve(mail(null, ""), isUpdate = true, existingNotification = existing) as NotificationContent.Mail
+
+        assertNull(content.username)
+        assertNull(content.password)
+    }
+
+    @Test
+    fun `adding a username to a mail channel that had none asks for the password`() {
+        val existing = stored(service.resolve(mail(null, null), isUpdate = false, existingNotification = null))
+
+        assertThrows<BadRequestException> { service.resolve(mail(null, "user"), isUpdate = true, existingNotification = existing) }
     }
 
     private fun webhook(

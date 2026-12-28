@@ -116,6 +116,7 @@ const de: typeof en = {
 		},
 		description: {
 			smtp_security: 'Welches Protokoll wählen?',
+			smtp_username: 'Leer lassen für einen Server ohne Authentifizierung, z. B. ein internes Relay.',
 			bot_token:
 				'Wird von @BotFather beim Erstellen des Bots ausgegeben. Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
 			chat_id: 'Numerische ID (negativ für Gruppen und Kanäle) oder @kanalname. Der Bot muss Mitglied des Chats sein.',
@@ -217,6 +218,7 @@ const de: typeof en = {
 		passwords_mismatch: 'Die Passwörter stimmen nicht überein',
 		password_must_differ: 'Das neue Passwort muss sich vom aktuellen unterscheiden',
 		password_required: 'Passwort ist erforderlich',
+		smtp_username_required: 'Ein Passwort erfordert einen Benutzernamen',
 		alert_repeat_seconds: '0 zum Deaktivieren, sonst mindestens 60 Sekunden',
 		timeout_interval: 'Das Timeout muss kürzer als das Intervall sein',
 		recurrence_until_after_start: 'Die Wiederholung muss nach ihrem ersten Auftreten enden',
