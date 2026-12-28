@@ -7,6 +7,7 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelMailRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMatrixRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelNtfyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRequest
+import fr.tmenier.api.notifications.requests.ValidNotificationChannelPushoverRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelSlackRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTeamsRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelTelegramRequest
@@ -115,6 +116,17 @@ class ResolveNotificationContentService(
                         },
                     roomId = request.roomId.trim(),
                 )
+
+            is ValidNotificationChannelPushoverRequest -> {
+                val stored = existingContent<NotificationContent.Pushover>(existingNotification)
+                NotificationContent.Pushover(
+                    appToken = requireNotNull(resolveToken(request.appToken, stored?.appToken)) { "Application token is required" },
+                    userKey = requireNotNull(resolveToken(request.userKey, stored?.userKey)) { "User key is required" },
+                    priority = request.priority?.ifBlank { null },
+                    retrySeconds = request.retrySeconds,
+                    expireSeconds = request.expireSeconds,
+                )
+            }
 
             is ValidNotificationChannelWebPushRequest -> resolveWebPush(request, existingContent(existingNotification), isTesting)
 

@@ -78,8 +78,8 @@ Prefer the public side? Open the **[demo status page](https://demo.uptime-kotlin
 
 ### Alerts and incidents
 
-- **Notifications**: Email, Slack, Discord, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Webhook and native browser
-  notifications (Web Push), with optional reminders while a monitor stays down
+- **Notifications**: Email, Slack, Discord, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, Webhook and native
+  browser notifications (Web Push), with optional reminders while a monitor stays down
 - **Incidents** opened and closed automatically, with acknowledgement, notes, the downtime duration and a CSV export for
   monthly reports
 - **Maintenance windows**, one-off or recurring, that mute alerts

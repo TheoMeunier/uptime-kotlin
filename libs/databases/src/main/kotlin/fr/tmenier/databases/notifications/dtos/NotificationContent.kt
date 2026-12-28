@@ -70,6 +70,15 @@ sealed interface NotificationContent {
     ) : NotificationContent
 
     @RegisterForReflection
+    data class Pushover(
+        val appToken: String,
+        val userKey: String,
+        val priority: String? = null,
+        val retrySeconds: Int? = null,
+        val expireSeconds: Int? = null,
+    ) : NotificationContent
+
+    @RegisterForReflection
     data class WebPush(
         val subscriptions: List<WebPushSubscription> = emptyList(),
     ) : NotificationContent

@@ -6,6 +6,7 @@ import fr.tmenier.core.notifications.channels.gotify.GotifyNotificationService
 import fr.tmenier.core.notifications.channels.matrix.MatrixNotificationService
 import fr.tmenier.core.notifications.channels.ntfy.NtfyNotificationService
 import fr.tmenier.core.notifications.channels.pagerduty.PagerDutyNotificationService
+import fr.tmenier.core.notifications.channels.pushover.PushoverNotificationService
 import fr.tmenier.core.notifications.channels.slack.SlackNotificationService
 import fr.tmenier.core.notifications.channels.teams.TeamsNotificationService
 import fr.tmenier.core.notifications.channels.telegram.TelegramNotificationService
@@ -110,6 +111,12 @@ class NotificationHttpTimeoutTest {
     fun `pagerduty gives up on a receiver that never answers`() =
         assertTimesOut {
             PagerDutyNotificationService(http, encryption, url).sendTest(NotificationContent.PagerDuty("key"))
+        }
+
+    @Test
+    fun `pushover gives up on a receiver that never answers`() =
+        assertTimesOut {
+            PushoverNotificationService(http, encryption, url).sendTest(NotificationContent.Pushover("token", "user"))
         }
 
     @Test

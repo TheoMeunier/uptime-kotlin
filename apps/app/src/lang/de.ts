@@ -102,9 +102,18 @@ const de: typeof en = {
 			matrix_access_token: 'Zugriffstoken',
 			room_id: 'Raum-ID',
 			severity: 'Schweregrad',
+			pushover_user_key: 'Benutzer- oder Gruppenschlüssel',
+			pushover_priority: 'Priorität des Alarms',
+			pushover_retry_seconds: 'Wiederholen alle (Sekunden)',
+			pushover_expire_seconds: 'Wiederholen für (Sekunden)',
 			web_push: 'Browser-Benachrichtigungen',
 			webhook_headers: 'Header (optional)',
 			webhook_body: 'Body (optional)',
+		},
+		option: {
+			pushover_normal: 'Normal',
+			pushover_high: 'Hoch (ignoriert Ruhezeiten)',
+			pushover_emergency: 'Notfall (wiederholt bis zur Bestätigung)',
 		},
 		placeholder: {
 			email: 'max.mustermann@beispiel.de',
@@ -139,6 +148,14 @@ const de: typeof en = {
 				'Events-API-v2-Integrationsschlüssel eines PagerDuty-Dienstes (Reiter Integrations). Beim Bearbeiten leer lassen, um den aktuellen Schlüssel zu behalten.',
 			severity:
 				'Schweregrad des Alarms, der beim Ausfall eines Monitors geöffnet wird (standardmäßig critical). Der Test öffnet einen info-Alarm und löst ihn sofort auf.',
+			pushover_app_token:
+				'Wird unter „Your Applications“ auf pushover.net erstellt. Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
+			pushover_user_key:
+				'Steht auf Ihrem Dashboard auf pushover.net. Beim Bearbeiten leer lassen, um den aktuellen Schlüssel zu behalten.',
+			pushover_priority:
+				'Gilt, wenn ein Monitor ausfällt. Ein Notfall endet, sobald der Monitor wieder erreichbar ist. Andere Nachrichten und der Test haben normale Priorität.',
+			pushover_expire_seconds:
+				'Höchstens 10800 (3 Stunden). Pushover stoppt außerdem nach 50 Wiederholungen: etwa 50 Minuten bei einer alle 60 Sekunden.',
 			web_push:
 				'Native Benachrichtigungen in den unten aufgeführten Browsern, auch bei geschlossenem Tab. Fügen Sie jeden Browser oder jedes Gerät hinzu, das benachrichtigt werden soll.',
 			webhook_url: 'Die unter dem Body aufgeführten Variablen funktionieren auch hier; ihre Werte werden URL-kodiert.',
@@ -229,6 +246,7 @@ const de: typeof en = {
 		pagerduty_routing_key: 'Integrationsschlüssel erforderlich',
 		matrix_room_id: 'Ungültige Raum-ID (erwartet: !abcdef:example.org)',
 		matrix_access_token: 'Zugriffstoken erforderlich',
+		pushover_key: '30 Buchstaben und Ziffern erwartet',
 		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
 		webhook_headers:
 			'Ungültiger Header: Prüfen Sie die Namen (Host und Content-Length sind nicht erlaubt) und verwenden Sie keine Umlaute',
@@ -1067,7 +1085,7 @@ const de: typeof en = {
 			notifications: {
 				title: 'Benachrichtigungen',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, Browser, E-Mail oder Webhook: Legen Sie hier die Kanäle an, die Sie sofort über einen Ausfall informieren.',
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, Browser, E-Mail oder Webhook: Legen Sie hier die Kanäle an, die Sie sofort über einen Ausfall informieren.',
 			},
 			header: {
 				title: 'Aktualität und Design',

@@ -79,6 +79,21 @@ const matrixNotificationSchema = baseStoreNotificationSchema.extend({
 		.regex(/^![^\s:]+(:\S+)?$/, i18n.t('validation.matrix_room_id')),
 });
 
+const pushoverKey = z
+	.string()
+	.trim()
+	.regex(/^([A-Za-z0-9]{30})?$/, { error: () => i18n.t('validation.pushover_key') })
+	.nullish();
+
+const pushoverNotificationSchema = baseStoreNotificationSchema.extend({
+	notification_type: z.literal('PUSHOVER'),
+	app_token: pushoverKey,
+	user_key: pushoverKey,
+	priority: z.enum(['normal', 'high', 'emergency']).nullish(),
+	retry_seconds: z.number().int().min(30).max(10_800).nullish(),
+	expire_seconds: z.number().int().min(30).max(10_800).nullish(),
+});
+
 const webPushSubscriptionSchema = z.object({
 	endpoint: z.string(),
 	p256dh: z.string().optional().nullable(),
@@ -117,6 +132,7 @@ export const storeNotificationSchema = z.discriminatedUnion('notification_type',
 	webPushNotificationSchema,
 	pagerDutyNotificationSchema,
 	matrixNotificationSchema,
+	pushoverNotificationSchema,
 ]);
 
 export type NotificationFormMode = 'create' | 'update';
@@ -181,6 +197,17 @@ function createNotificationSchema(mode: NotificationFormMode) {
 				message: i18n.t('validation.matrix_access_token'),
 				path: ['access_token'],
 			});
+		}
+
+		if (mode === 'create' && data.notification_type === 'PUSHOVER') {
+			for (const field of ['app_token', 'user_key'] as const) {
+				if (data[field]) continue;
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					message: i18n.t('validation.pushover_key'),
+					path: [field],
+				});
+			}
 		}
 
 		if (data.notification_type === 'WEB_PUSH' && !data.subscriptions?.length) {

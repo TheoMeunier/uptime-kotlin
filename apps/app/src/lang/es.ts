@@ -100,9 +100,18 @@ const es: typeof en = {
 			matrix_access_token: 'Token de acceso',
 			room_id: 'ID de la sala',
 			severity: 'Gravedad',
+			pushover_user_key: 'Clave de usuario o de grupo',
+			pushover_priority: 'Prioridad de la alerta',
+			pushover_retry_seconds: 'Repetir cada (segundos)',
+			pushover_expire_seconds: 'Repetir durante (segundos)',
 			web_push: 'Notificaciones del navegador',
 			webhook_headers: 'Cabeceras (opcional)',
 			webhook_body: 'Cuerpo (opcional)',
+		},
+		option: {
+			pushover_normal: 'Normal',
+			pushover_high: 'Alta (ignora las horas de silencio)',
+			pushover_emergency: 'Emergencia (se repite hasta confirmarla)',
 		},
 		placeholder: {
 			email: 'juan.perez@ejemplo.com',
@@ -134,6 +143,13 @@ const es: typeof en = {
 				'Clave de integración Events API v2 de un servicio de PagerDuty (pestaña Integrations). Al editar, déjela vacía para conservar la clave actual.',
 			severity:
 				'Gravedad de la alerta abierta cuando un monitor cae (critical por defecto). La prueba abre una alerta info y la resuelve al instante.',
+			pushover_app_token:
+				'Se crea en «Your Applications» en pushover.net. Al editar, déjelo vacío para conservar el token actual.',
+			pushover_user_key: 'Aparece en su panel de pushover.net. Al editar, déjela vacía para conservar la clave actual.',
+			pushover_priority:
+				'Se usa cuando un monitor cae. Una emergencia se detiene en cuanto el monitor se recupera. Los demás mensajes y la prueba usan la prioridad normal.',
+			pushover_expire_seconds:
+				'10800 (3 horas) como máximo. Pushover también se detiene tras 50 repeticiones: unos 50 minutos con una cada 60 segundos.',
 			web_push:
 				'Notificaciones nativas en los navegadores de abajo, incluso con la pestaña cerrada. Añada cada navegador o dispositivo que deba recibir alertas.',
 			webhook_url:
@@ -223,6 +239,7 @@ const es: typeof en = {
 		pagerduty_routing_key: 'Clave de integración obligatoria',
 		matrix_room_id: 'ID de sala no válido (se espera !abcdef:example.org)',
 		matrix_access_token: 'Token de acceso obligatorio',
+		pushover_key: 'Se esperan 30 letras y dígitos',
 		web_push_subscription: 'Añada al menos un navegador',
 		webhook_headers:
 			'Cabecera no válida: revise los nombres (Host y Content-Length no están permitidos) y no use acentos',
@@ -1057,7 +1074,7 @@ const es: typeof en = {
 			notifications: {
 				title: 'Notificaciones',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, PagerDuty, navegador, correo o webhook: cree aquí los canales que le avisan de una caída al momento.',
+					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, navegador, correo o webhook: cree aquí los canales que le avisan de una caída al momento.',
 			},
 			header: {
 				title: 'Actualización y tema',

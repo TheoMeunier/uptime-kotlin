@@ -10,6 +10,7 @@ enum NotificationTypeEnum {
 	WEB_PUSH = 'WEB_PUSH',
 	PAGERDUTY = 'PAGERDUTY',
 	MATRIX = 'MATRIX',
+	PUSHOVER = 'PUSHOVER',
 }
 
 export const NOTIFICATION_TYPE_LABELS: Record<NotificationTypeEnum, string> = {
@@ -24,6 +25,7 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationTypeEnum, string> = {
 	[NotificationTypeEnum.WEB_PUSH]: 'Web Push',
 	[NotificationTypeEnum.PAGERDUTY]: 'PagerDuty',
 	[NotificationTypeEnum.MATRIX]: 'Matrix',
+	[NotificationTypeEnum.PUSHOVER]: 'Pushover',
 };
 
 export const NOTIFICATION_TYPE_GROUPS: { labelKey: string; types: NotificationTypeEnum[] }[] = [
@@ -39,7 +41,12 @@ export const NOTIFICATION_TYPE_GROUPS: { labelKey: string; types: NotificationTy
 	},
 	{
 		labelKey: 'notifications.type_group.push',
-		types: [NotificationTypeEnum.WEB_PUSH, NotificationTypeEnum.NTFY, NotificationTypeEnum.GOTIFY],
+		types: [
+			NotificationTypeEnum.WEB_PUSH,
+			NotificationTypeEnum.NTFY,
+			NotificationTypeEnum.GOTIFY,
+			NotificationTypeEnum.PUSHOVER,
+		],
 	},
 	{
 		labelKey: 'notifications.type_group.other',

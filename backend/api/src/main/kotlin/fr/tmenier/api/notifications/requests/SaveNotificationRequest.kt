@@ -13,6 +13,7 @@ import io.quarkus.runtime.annotations.RegisterForReflection
 import jakarta.validation.Valid
 import jakarta.validation.constraints.AssertTrue
 import jakarta.validation.constraints.Email
+import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotEmpty
@@ -40,6 +41,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidNotificationChannelWebPushRequest::class, name = "WEB_PUSH"),
     JsonSubTypes.Type(value = ValidNotificationChannelPagerDutyRequest::class, name = "PAGERDUTY"),
     JsonSubTypes.Type(value = ValidNotificationChannelMatrixRequest::class, name = "MATRIX"),
+    JsonSubTypes.Type(value = ValidNotificationChannelPushoverRequest::class, name = "PUSHOVER"),
 )
 @RegisterForReflection
 abstract class BaseSaveNotificationRequest {
@@ -143,6 +145,24 @@ data class ValidNotificationChannelMatrixRequest(
     @field:NotBlank(message = "Room id is required")
     @field:Pattern(regexp = "^\\s*![^\\s:]+(:\\S+)?\\s*$", message = "Invalid room id (expected !abcdef:example.org)")
     val roomId: String,
+) : BaseSaveNotificationRequest()
+
+@RegisterForReflection
+data class ValidNotificationChannelPushoverRequest(
+    @field:NotBlank(message = "Application token is required", groups = [OnCreate::class])
+    @field:Pattern(regexp = "^\\s*([A-Za-z0-9]{30})?\\s*$", message = "Invalid application token (30 letters and digits)")
+    val appToken: String? = null,
+    @field:NotBlank(message = "User key is required", groups = [OnCreate::class])
+    @field:Pattern(regexp = "^\\s*([A-Za-z0-9]{30})?\\s*$", message = "Invalid user or group key (30 letters and digits)")
+    val userKey: String? = null,
+    @field:Pattern(regexp = "^(normal|high|emergency)?$", message = "Priority must be normal, high or emergency")
+    val priority: String? = null,
+    @field:Min(value = 30, message = "Pushover repeats an alert every 30 seconds at most")
+    @field:Max(value = 10_800, message = "The repeat interval must be at most 10800 seconds")
+    val retrySeconds: Int? = null,
+    @field:Min(value = 30, message = "The repeat duration must be at least 30 seconds")
+    @field:Max(value = 10_800, message = "Pushover repeats an alert for 10800 seconds (3 hours) at most")
+    val expireSeconds: Int? = null,
 ) : BaseSaveNotificationRequest()
 
 @RegisterForReflection
