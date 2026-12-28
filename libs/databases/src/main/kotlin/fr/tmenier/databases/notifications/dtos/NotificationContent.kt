@@ -79,6 +79,13 @@ sealed interface NotificationContent {
     ) : NotificationContent
 
     @RegisterForReflection
+    data class Mattermost(
+        val webhookUrl: String,
+        val username: String? = null,
+        val channel: String? = null,
+    ) : NotificationContent
+
+    @RegisterForReflection
     data class WebPush(
         val subscriptions: List<WebPushSubscription> = emptyList(),
     ) : NotificationContent

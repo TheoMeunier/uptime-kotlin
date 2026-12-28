@@ -27,6 +27,29 @@ export function buildNotificationFieldsConfig(t: TFunction) {
 		[NotificationTypeEnum.DISCORD]: chatWebhookFields('https://discord.com/api/webhooks/...'),
 		[NotificationTypeEnum.TEAMS]: chatWebhookFields('https://microsoft-teams.com/api/webhooks/...'),
 		[NotificationTypeEnum.SLACK]: chatWebhookFields('https://hooks.slack.com/services/...'),
+		[NotificationTypeEnum.MATTERMOST]: [
+			{
+				name: 'webhook_url',
+				label: t('form.label.webhook_url'),
+				input_type: 'text',
+				placeholder: 'https://mattermost.example.com/hooks/...',
+				description: t('form.description.mattermost_webhook_url'),
+			},
+			{
+				name: 'channel',
+				label: t('form.label.mattermost_channel'),
+				input_type: 'text',
+				placeholder: 'town-square',
+				description: t('form.description.mattermost_channel'),
+			},
+			{
+				name: 'username',
+				label: t('form.label.bot_name'),
+				input_type: 'text',
+				placeholder: t('form.placeholder.bot_name'),
+				description: t('form.description.mattermost_username'),
+			},
+		],
 		[NotificationTypeEnum.WEBHOOK]: [
 			{
 				name: 'url',

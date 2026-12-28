@@ -3,6 +3,7 @@ package fr.tmenier.api.notifications.services
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelGotifyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMailRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMatrixRequest
+import fr.tmenier.api.notifications.requests.ValidNotificationChannelMattermostRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelNtfyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPushoverRequest
@@ -307,6 +308,29 @@ class ResolveNotificationContentServiceTest {
 
         assertEquals("", (content as NotificationContent.PagerDuty).routingKey)
         assertEquals("error", content.severity)
+    }
+
+    private fun mattermost(channel: String?) =
+        ValidNotificationChannelMattermostRequest(" https://chat.example.com/hooks/key ", " ", channel).apply {
+            name = "Mattermost"
+            notificationType = NotificationChannel.MATTERMOST
+        }
+
+    @Test
+    fun `trims the Mattermost settings and drops the blank ones`() {
+        val content = service.resolve(mattermost(" ops-alerts "), isUpdate = false, existingNotification = null)
+
+        assertEquals(NotificationContent.Mattermost("https://chat.example.com/hooks/key", null, "ops-alerts"), content)
+    }
+
+    @Test
+    fun `validates the Mattermost channel name`() {
+        Validation.buildDefaultValidatorFactory().use { factory ->
+            fun invalidFields(channel: String?) = factory.validator.validate(mattermost(channel)).map { it.propertyPath.toString() }
+
+            listOf(null, "", "town-square", "@alice").forEach { assertFalse("channel" in invalidFields(it), "$it is valid") }
+            assertTrue("channel" in invalidFields("Town Square"))
+        }
     }
 
     @Test

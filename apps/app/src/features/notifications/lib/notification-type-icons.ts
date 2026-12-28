@@ -6,6 +6,7 @@ export const NOTIFICATION_TYPE_ICONS: Record<NotificationTypeEnum, LucideIcon> =
 	[NotificationTypeEnum.SLACK]: MessageSquare,
 	[NotificationTypeEnum.TEAMS]: MessageSquare,
 	[NotificationTypeEnum.TELEGRAM]: MessageSquare,
+	[NotificationTypeEnum.MATTERMOST]: MessageSquare,
 	[NotificationTypeEnum.MATRIX]: MessageSquare,
 	[NotificationTypeEnum.WEB_PUSH]: BellRing,
 	[NotificationTypeEnum.NTFY]: BellRing,

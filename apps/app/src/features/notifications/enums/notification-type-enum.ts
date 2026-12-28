@@ -11,6 +11,7 @@ enum NotificationTypeEnum {
 	PAGERDUTY = 'PAGERDUTY',
 	MATRIX = 'MATRIX',
 	PUSHOVER = 'PUSHOVER',
+	MATTERMOST = 'MATTERMOST',
 }
 
 export const NOTIFICATION_TYPE_LABELS: Record<NotificationTypeEnum, string> = {
@@ -26,6 +27,7 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationTypeEnum, string> = {
 	[NotificationTypeEnum.PAGERDUTY]: 'PagerDuty',
 	[NotificationTypeEnum.MATRIX]: 'Matrix',
 	[NotificationTypeEnum.PUSHOVER]: 'Pushover',
+	[NotificationTypeEnum.MATTERMOST]: 'Mattermost',
 };
 
 export const NOTIFICATION_TYPE_GROUPS: { labelKey: string; types: NotificationTypeEnum[] }[] = [
@@ -36,6 +38,7 @@ export const NOTIFICATION_TYPE_GROUPS: { labelKey: string; types: NotificationTy
 			NotificationTypeEnum.SLACK,
 			NotificationTypeEnum.TEAMS,
 			NotificationTypeEnum.TELEGRAM,
+			NotificationTypeEnum.MATTERMOST,
 			NotificationTypeEnum.MATRIX,
 		],
 	},

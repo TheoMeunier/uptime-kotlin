@@ -85,6 +85,7 @@ class NotificationMapperTest {
             channel(NotificationChannel.SLACK, """{"webhookUrl":"https://hooks.slack.com/services/T/B/secret","username":null}"""),
             channel(NotificationChannel.TEAMS, """{"webhookUrl":"https://example.webhook.office.com/secret","username":null}"""),
             channel(NotificationChannel.WEBHOOK, """{"method":"POST","url":"https://example.com/hook?token=secret"}"""),
+            channel(NotificationChannel.MATTERMOST, """{"webhookUrl":"https://chat.example.com/hooks/secret"}"""),
         )
 
     @Test
@@ -97,6 +98,7 @@ class NotificationMapperTest {
                     is NotificationContent.Discord -> content.webhookUrl
                     is NotificationContent.Slack -> content.webhookUrl
                     is NotificationContent.Teams -> content.webhookUrl
+                    is NotificationContent.Mattermost -> content.webhookUrl
                     is NotificationContent.Webhook -> content.url
                     else -> error("Unexpected content $content")
                 }

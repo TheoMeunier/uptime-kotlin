@@ -101,6 +101,7 @@ const fr: typeof en = {
 			matrix_access_token: 'Jeton d’accès',
 			room_id: 'Identifiant du salon',
 			severity: 'Gravité',
+			mattermost_channel: 'Canal (facultatif)',
 			pushover_user_key: 'Clé utilisateur ou de groupe',
 			pushover_priority: 'Priorité de l’alerte',
 			pushover_retry_seconds: 'Répéter toutes les (secondes)',
@@ -146,6 +147,11 @@ const fr: typeof en = {
 				'Clé d’intégration Events API v2 d’un service PagerDuty (onglet Integrations). En modification, laissez vide pour garder la clé actuelle.',
 			severity:
 				'Gravité de l’alerte ouverte quand une sonde tombe (critical par défaut). Le test ouvre une alerte info et la résout aussitôt.',
+			mattermost_webhook_url: 'Créé dans Mattermost, sous Intégrations → Webhooks entrants.',
+			mattermost_channel:
+				'Nom du canal tel qu’il apparaît dans son URL, ou @utilisateur. Laissez vide pour utiliser le canal du webhook.',
+			mattermost_username:
+				'Affiché seulement si Mattermost autorise les intégrations à remplacer les noms d’utilisateur. Pour le logo, autorisez aussi les photos de profil (Console système → Gestion des intégrations).',
 			pushover_app_token:
 				'Créé dans « Your Applications » sur pushover.net. En modification, laissez vide pour garder le jeton actuel.',
 			pushover_user_key:
@@ -243,6 +249,7 @@ const fr: typeof en = {
 		pagerduty_routing_key: 'Clé d’intégration requise',
 		matrix_room_id: 'Identifiant de salon invalide (attendu : !abcdef:example.org)',
 		matrix_access_token: 'Jeton d’accès requis',
+		mattermost_channel: 'Canal invalide (son nom dans l’URL, comme town-square, ou @utilisateur)',
 		pushover_key: '30 lettres et chiffres attendus',
 		web_push_subscription: 'Ajoutez au moins un navigateur',
 		webhook_headers:
@@ -1082,7 +1089,7 @@ const fr: typeof en = {
 			notifications: {
 				title: 'Notifications',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, navigateur, e-mail ou webhook : créez ici les canaux qui vous préviennent dès qu’un service tombe.',
+					'Discord, Slack, Teams, Telegram, Mattermost, Matrix, ntfy, Gotify, Pushover, PagerDuty, navigateur, e-mail ou webhook : créez ici les canaux qui vous préviennent dès qu’un service tombe.',
 			},
 			header: {
 				title: 'Fraîcheur et thème',

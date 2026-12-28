@@ -13,4 +13,5 @@ enum class NotificationChannel {
     PAGERDUTY,
     MATRIX,
     PUSHOVER,
+    MATTERMOST,
 }

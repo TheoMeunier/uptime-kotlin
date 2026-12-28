@@ -2,6 +2,7 @@ package fr.tmenier.core.notifications.channels
 
 import com.sun.net.httpserver.HttpServer
 import fr.tmenier.core.notifications.channels.discord.DiscordNotificationService
+import fr.tmenier.core.notifications.channels.mattermost.MattermostNotificationService
 import fr.tmenier.core.notifications.channels.slack.SlackNotificationService
 import fr.tmenier.core.notifications.channels.teams.TeamsNotificationService
 import fr.tmenier.core.notifications.channels.webhook.WebhookNotificationService
@@ -16,7 +17,9 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.net.InetSocketAddress
+import java.time.Clock
 import java.time.Duration
+import java.util.Optional
 import java.util.concurrent.CopyOnWriteArrayList
 
 class WebhookUrlDecryptionTest {
@@ -63,6 +66,12 @@ class WebhookUrlDecryptionTest {
     @Test
     fun `teams posts to the decrypted webhook URL and still accepts a plain one`() =
         assertDeliveredToRealUrl { TeamsNotificationService(http, dates, encryption).sendTest(NotificationContent.Teams(it, null)) }
+
+    @Test
+    fun `mattermost posts to the decrypted webhook URL and still accepts a plain one`() =
+        assertDeliveredToRealUrl {
+            MattermostNotificationService(http, dates, encryption, Clock.systemUTC(), Optional.empty()).sendTest(NotificationContent.Mattermost(it))
+        }
 
     @Test
     fun `generic webhook calls the decrypted URL and still accepts a plain one`() =

@@ -102,6 +102,7 @@ const de: typeof en = {
 			matrix_access_token: 'Zugriffstoken',
 			room_id: 'Raum-ID',
 			severity: 'Schweregrad',
+			mattermost_channel: 'Kanal (optional)',
 			pushover_user_key: 'Benutzer- oder Gruppenschlüssel',
 			pushover_priority: 'Priorität des Alarms',
 			pushover_retry_seconds: 'Wiederholen alle (Sekunden)',
@@ -148,6 +149,11 @@ const de: typeof en = {
 				'Events-API-v2-Integrationsschlüssel eines PagerDuty-Dienstes (Reiter Integrations). Beim Bearbeiten leer lassen, um den aktuellen Schlüssel zu behalten.',
 			severity:
 				'Schweregrad des Alarms, der beim Ausfall eines Monitors geöffnet wird (standardmäßig critical). Der Test öffnet einen info-Alarm und löst ihn sofort auf.',
+			mattermost_webhook_url: 'Wird in Mattermost unter Integrationen → Eingehende Webhooks erstellt.',
+			mattermost_channel:
+				'Kanalname wie in seiner URL oder @benutzername. Leer lassen, um den Kanal des Webhooks zu verwenden.',
+			mattermost_username:
+				'Wird nur angezeigt, wenn Mattermost Integrationen erlaubt, Benutzernamen zu überschreiben. Für das Logo gilt dasselbe bei Profilbildern (Systemkonsole → Integrationsverwaltung).',
 			pushover_app_token:
 				'Wird unter „Your Applications“ auf pushover.net erstellt. Beim Bearbeiten leer lassen, um das aktuelle Token zu behalten.',
 			pushover_user_key:
@@ -246,6 +252,7 @@ const de: typeof en = {
 		pagerduty_routing_key: 'Integrationsschlüssel erforderlich',
 		matrix_room_id: 'Ungültige Raum-ID (erwartet: !abcdef:example.org)',
 		matrix_access_token: 'Zugriffstoken erforderlich',
+		mattermost_channel: 'Ungültiger Kanal (Name aus der URL, z. B. town-square, oder @benutzername)',
 		pushover_key: '30 Buchstaben und Ziffern erwartet',
 		web_push_subscription: 'Fügen Sie mindestens einen Browser hinzu',
 		webhook_headers:
@@ -1085,7 +1092,7 @@ const de: typeof en = {
 			notifications: {
 				title: 'Benachrichtigungen',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, Browser, E-Mail oder Webhook: Legen Sie hier die Kanäle an, die Sie sofort über einen Ausfall informieren.',
+					'Discord, Slack, Teams, Telegram, Mattermost, Matrix, ntfy, Gotify, Pushover, PagerDuty, Browser, E-Mail oder Webhook: Legen Sie hier die Kanäle an, die Sie sofort über einen Ausfall informieren.',
 			},
 			header: {
 				title: 'Aktualität und Design',

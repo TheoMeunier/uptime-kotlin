@@ -5,6 +5,7 @@ import fr.tmenier.api.notifications.requests.ValidNotificationChannelDiscordRequ
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelGotifyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMailRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelMatrixRequest
+import fr.tmenier.api.notifications.requests.ValidNotificationChannelMattermostRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelNtfyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPagerDutyRequest
 import fr.tmenier.api.notifications.requests.ValidNotificationChannelPushoverRequest
@@ -53,6 +54,13 @@ class ResolveNotificationContentService(
                 NotificationContent.Teams(
                     webhookUrl = request.webhookUrl,
                     username = request.username,
+                )
+
+            is ValidNotificationChannelMattermostRequest ->
+                NotificationContent.Mattermost(
+                    webhookUrl = request.webhookUrl.trim(),
+                    username = request.username?.trim()?.ifBlank { null },
+                    channel = request.channel?.trim()?.ifBlank { null },
                 )
 
             is ValidNotificationChannelWebhookRequest ->

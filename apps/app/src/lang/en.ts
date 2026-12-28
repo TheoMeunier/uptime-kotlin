@@ -97,6 +97,7 @@ const en = {
 			matrix_access_token: 'Access token',
 			room_id: 'Room ID',
 			severity: 'Severity',
+			mattermost_channel: 'Channel (optional)',
 			pushover_user_key: 'User or group key',
 			pushover_priority: 'Alert priority',
 			pushover_retry_seconds: 'Repeat every (seconds)',
@@ -140,6 +141,11 @@ const en = {
 				'Events API v2 integration key of a PagerDuty service (Integrations tab). When editing, leave empty to keep the current key.',
 			severity:
 				'Severity of the alert opened when a monitor goes down (critical by default). The test opens an info alert and resolves it at once.',
+			mattermost_webhook_url: 'Created in Mattermost under Integrations → Incoming Webhooks.',
+			mattermost_channel:
+				'Channel name as it appears in its URL, or @username. Leave empty to use the channel of the webhook.',
+			mattermost_username:
+				'Shown only if Mattermost allows integrations to override usernames. The logo needs the same for profile pictures (System Console → Integration Management).',
 			pushover_app_token:
 				'Created under “Your Applications” on pushover.net. When editing, leave empty to keep the current token.',
 			pushover_user_key: 'Shown on your pushover.net dashboard. When editing, leave empty to keep the current key.',
@@ -234,6 +240,7 @@ const en = {
 		pagerduty_routing_key: 'Integration key required',
 		matrix_room_id: 'Invalid room ID (expected !abcdef:example.org)',
 		matrix_access_token: 'Access token required',
+		mattermost_channel: 'Invalid channel (its name in the URL, such as town-square, or @username)',
 		pushover_key: '30 letters and digits expected',
 		web_push_subscription: 'Add at least one browser',
 		webhook_headers:
@@ -1058,7 +1065,7 @@ const en = {
 			notifications: {
 				title: 'Notifications',
 				description:
-					'Discord, Slack, Teams, Telegram, Matrix, ntfy, Gotify, Pushover, PagerDuty, browser, email or webhook: create the channels that tell you about an outage right away.',
+					'Discord, Slack, Teams, Telegram, Mattermost, Matrix, ntfy, Gotify, Pushover, PagerDuty, browser, email or webhook: create the channels that tell you about an outage right away.',
 			},
 			header: {
 				title: 'Freshness and theme',
