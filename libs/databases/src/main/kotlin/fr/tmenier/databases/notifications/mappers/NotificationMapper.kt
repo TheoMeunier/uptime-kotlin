@@ -54,9 +54,9 @@ object NotificationMapper {
                     .withoutTokens(NotificationContentMapper.toDTO(entity, false))
                     .let {
                         if (revealWebhookUrls) {
-                            NotificationContentMapper.mapWebhookUrls(it, decrypt)
+                            NotificationContentMapper.mapWebhookSecrets(it, decrypt)
                         } else {
-                            NotificationContentMapper.withoutWebhookUrls(it)
+                            NotificationContentMapper.withoutWebhookSecrets(it)
                         }
                     },
             isDefault = entity.isDefault,

@@ -134,11 +134,40 @@ class NotificationMapperTest {
     }
 
     @Test
-    fun `mapWebhookUrls only touches the webhook url of webhook channels`() {
-        val webhook = NotificationContent.Webhook(HttpMethod.POST, "https://example.com/hook")
+    fun `mapWebhookSecrets only touches the url and the header values of webhook channels`() {
+        val webhook = NotificationContent.Webhook(HttpMethod.POST, "https://example.com/hook", mapOf("X-Api-Key" to "secret"), "{}")
         val telegram = NotificationContent.Telegram("enc:v2:token", "42")
 
-        assertEquals(webhook.copy(url = "X"), NotificationContentMapper.mapWebhookUrls(webhook) { "X" })
-        assertEquals(telegram, NotificationContentMapper.mapWebhookUrls(telegram) { "X" })
+        assertEquals(webhook.copy(url = "X", headers = mapOf("X-Api-Key" to "X")), NotificationContentMapper.mapWebhookSecrets(webhook) { "X" })
+        assertEquals(telegram, NotificationContentMapper.mapWebhookSecrets(telegram) { "X" })
+    }
+
+    private val customWebhook =
+        channel(
+            NotificationChannel.WEBHOOK,
+            """{"method":"POST","url":"https://example.com/hook","headers":{"X-Api-Key":"secret"},"body":"token=secret"}""",
+        )
+
+    @Test
+    fun `show dto hides the header values and the body of a webhook by default`() {
+        val content = NotificationMapper.toShowDto(customWebhook).content as NotificationContent.Webhook
+
+        assertEquals(mapOf("X-Api-Key" to ""), content.headers)
+        assertNull(content.body)
+    }
+
+    @Test
+    fun `show dto reveals the headers and the body of a webhook to the admin`() {
+        val content = NotificationMapper.toShowDto(customWebhook, revealWebhookUrls = true).content as NotificationContent.Webhook
+
+        assertEquals(mapOf("X-Api-Key" to "secret"), content.headers)
+        assertEquals("token=secret", content.body)
+    }
+
+    @Test
+    fun `a webhook without headers nor body is stored as before`() {
+        val (node, _) = NotificationContentMapper.toEntity(NotificationContent.Webhook(HttpMethod.POST, "https://example.com/hook"))
+
+        assertEquals(setOf("method", "url"), node.fieldNames().asSequence().toSet())
     }
 }

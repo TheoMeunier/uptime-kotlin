@@ -4,6 +4,7 @@ import { z } from 'zod';
 import i18n from '@/lang/i18n.ts';
 import { isValidHostnameOrIp } from '@/lib/hostname.ts';
 import { isValidEmailList } from '@/lib/email-list.ts';
+import { areValidWebhookHeaders, WEBHOOK_METHODS } from '@/features/notifications/lib/webhook-template.ts';
 
 const baseStoreNotificationSchema = z.object({
 	name: z.string().min(3).max(255),
@@ -22,7 +23,12 @@ function chatWebhookSchema<T extends 'DISCORD' | 'TEAMS' | 'SLACK'>(type: T) {
 const webhookNotificationSchema = baseStoreNotificationSchema.extend({
 	notification_type: z.literal('WEBHOOK'),
 	url: z.url(),
-	method: z.enum(['POST', 'GET']),
+	method: z.enum(WEBHOOK_METHODS),
+	headers: z
+		.record(z.string(), z.string())
+		.refine(areValidWebhookHeaders, { error: () => i18n.t('validation.webhook_headers') })
+		.optional(),
+	body: z.string().max(20_000).nullish(),
 });
 
 const telegramNotificationSchema = baseStoreNotificationSchema.extend({

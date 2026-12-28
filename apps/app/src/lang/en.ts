@@ -98,6 +98,8 @@ const en = {
 			room_id: 'Room ID',
 			severity: 'Severity',
 			web_push: 'Browser notifications',
+			webhook_headers: 'Headers (optional)',
+			webhook_body: 'Body (optional)',
 		},
 		placeholder: {
 			email: 'john.doe@exemple.com',
@@ -130,7 +132,19 @@ const en = {
 				'Severity of the alert opened when a monitor goes down (critical by default). The test opens an info alert and resolves it at once.',
 			web_push:
 				'Native notifications in the browsers below, even when the tab is closed. Add each browser or device that should be alerted.',
+			webhook_url: 'The variables listed under the body also work here; their values are URL-encoded.',
+			webhook_headers:
+				'Values are encrypted in the database: put tokens here rather than in the body. Content-Type is application/json unless you set it.',
+			webhook_body:
+				'Leave empty to send the default JSON (nothing with GET). Values are escaped according to Content-Type. Variables:',
+			webhook_sections: 'Text sent only for a problem, or only for a recovery (and for the test):',
 			password: 'Must be at least 8 characters long',
+		},
+		webhook_headers: {
+			name: 'Header name',
+			value: 'Header value',
+			add: 'Add a header',
+			remove: 'Remove the header',
 		},
 		web_push: {
 			subscribe: 'Add this browser',
@@ -203,6 +217,8 @@ const en = {
 		matrix_room_id: 'Invalid room ID (expected !abcdef:example.org)',
 		matrix_access_token: 'Access token required',
 		web_push_subscription: 'Add at least one browser',
+		webhook_headers:
+			'Invalid header: check the names (Host and Content-Length are not allowed) and use unaccented characters',
 		hostname: 'Invalid hostname or IP address (e.g. smtp.gmail.com)',
 		mqtt_topic: 'Wildcards (+, #) and topics starting with $ are not allowed',
 		mqtt_url: 'Use the format [mqtt,mqtts,ws,wss]://hostname',
@@ -1297,7 +1313,7 @@ const en = {
 			plain_label: 'Plain-text secrets',
 			secrets: {
 				encrypted:
-					'Passwords, tokens and connection strings stay encrypted with the master key: the file can only be restored on an instance with the same ENCRYPTION_MASTER_KEY. So do the headers and credentials (password, token) of HTTP monitors. Webhook URLs, HTTP request bodies and the Basic username stay in plain text.',
+					'Passwords, tokens and connection strings stay encrypted with the master key: the file can only be restored on an instance with the same ENCRYPTION_MASTER_KEY. So do the headers and credentials (password, token) of HTTP monitors, and the headers of webhooks. Webhook URLs and bodies, HTTP request bodies and the Basic username stay in plain text.',
 				plain:
 					'Secrets are written in clear: the file works on any instance, but anyone who reads it gets every password and token. Keep it like a password.',
 			},

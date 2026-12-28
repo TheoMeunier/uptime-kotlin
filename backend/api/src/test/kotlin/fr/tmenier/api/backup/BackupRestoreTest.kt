@@ -121,6 +121,30 @@ class BackupRestoreTest {
     }
 
     @Test
+    fun `a custom webhook keeps its header names and its body, with encrypted header values`() {
+        val channel =
+            mapOf(
+                "ref" to "channel-1",
+                "name" to "$prefix webhook",
+                "notification_type" to "WEBHOOK",
+                "is_default" to false,
+                "url" to "https://example.com/hook",
+                "method" to "POST",
+                "headers" to mapOf("X-Api-Key" to "webhook-secret"),
+                "body" to """{"text":"{{message}}"}""",
+            )
+        val created = restore(mapOf("format" to 1, "notifications" to listOf(channel)), dryRun = false)
+        assertEquals(listOf("CREATE"), created.getList<String>("items.outcome"), created.prettify())
+
+        val encrypted = download("encrypted").getMap<String, Any?>("notifications.find { it.name == '$prefix webhook' }")
+        val plain = downloadPlain().getMap<String, Any?>("notifications.find { it.name == '$prefix webhook' }")
+
+        assertTrue((encrypted["headers"] as Map<*, *>)["X-Api-Key"].toString().startsWith("enc:v2:"), "$encrypted")
+        assertEquals(mapOf("X-Api-Key" to "webhook-secret"), plain["headers"])
+        assertEquals("""{"text":"{{message}}"}""", plain["body"])
+    }
+
+    @Test
     fun `a backed-up monitor restores as is`() {
         restore(file(), dryRun = false)
         val backup = download("encrypted")

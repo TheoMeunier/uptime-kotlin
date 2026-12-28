@@ -57,7 +57,14 @@ class NotificationBackupSection(
         item.put("is_default", channel.isDefault)
         item.set<JsonNode>("tags", JsonTrees.array(tagIds.map(UUID::toString).sorted()))
 
-        (channel.content?.let(JsonTrees::toSnakeCase) as? ObjectNode)?.let { JsonTrees.mergeMissing(item, it) }
+        (channel.content?.let(JsonTrees::toSnakeCase) as? ObjectNode)?.let { content ->
+            channel.content?.get(HEADERS)?.let { content.set<JsonNode>(HEADERS, it.deepCopy<JsonNode>()) }
+            JsonTrees.mergeMissing(item, content)
+        }
         return item
+    }
+
+    private companion object {
+        const val HEADERS = "headers"
     }
 }
