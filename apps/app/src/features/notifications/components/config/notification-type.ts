@@ -211,6 +211,7 @@ export function buildNotificationFieldsConfig(t: TFunction) {
 				label: t('form.label.username'),
 				input_type: 'text',
 				placeholder: 'apikey',
+				description: t('form.description.smtp_username'),
 			},
 			{
 				name: 'password',

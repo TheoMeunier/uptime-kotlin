@@ -79,7 +79,7 @@ sealed interface NotificationContent {
         val hostname: String,
         val port: Int,
         val starttls: Boolean = false,
-        val username: String,
+        val username: String? = null,
         @field:JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
         val password: String? = null,
         val from: String,

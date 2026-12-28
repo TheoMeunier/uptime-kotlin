@@ -111,6 +111,7 @@ const en = {
 		},
 		description: {
 			smtp_security: 'Which one should I pick?',
+			smtp_username: 'Leave empty for a server without authentication, such as an internal relay.',
 			bot_token: 'Given by @BotFather when you create the bot. When editing, leave empty to keep the current token.',
 			chat_id: 'Numeric ID (negative for groups and channels) or @channelname. The bot must be a member of the chat.',
 			message_thread_id: 'To post in a specific topic of a forum group.',
@@ -206,6 +207,7 @@ const en = {
 		passwords_mismatch: 'Passwords do not match',
 		password_must_differ: 'New password must be different from the current password',
 		password_required: 'Password is required',
+		smtp_username_required: 'A password needs a username',
 		alert_repeat_seconds: 'Use 0 to disable, or at least 60 seconds',
 		timeout_interval: 'The timeout must be shorter than the interval',
 		recurrence_until_after_start: 'The recurrence must end after its first occurrence',

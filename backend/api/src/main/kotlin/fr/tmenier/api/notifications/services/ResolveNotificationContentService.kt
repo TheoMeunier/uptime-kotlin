@@ -17,6 +17,7 @@ import fr.tmenier.databases.notifications.dtos.NotificationDto
 import fr.tmenier.databases.notifications.dtos.WebPushSubscription
 import fr.tmenier.databases.probes.model.SmtpSecurity
 import fr.tmenier.platform.crypto.EncryptionService
+import fr.tmenier.platform.web.BadRequestException
 import jakarta.enterprise.context.ApplicationScoped
 
 @ApplicationScoped
@@ -119,14 +120,17 @@ class ResolveNotificationContentService(
 
             is ValidNotificationChannelMailRequest -> {
                 val security = request.security ?: if (request.starttls == true) SmtpSecurity.STARTTLS else SmtpSecurity.IGNORE_TLS
+                val username = request.username?.ifBlank { null }
                 NotificationContent.Mail(
                     hostname = request.hostname,
                     port = request.port,
                     starttls = security == SmtpSecurity.STARTTLS,
                     security = security,
-                    username = request.username,
+                    username = username,
                     password =
-                        if (isTesting) {
+                        if (username == null) {
+                            null
+                        } else if (isTesting) {
                             request.password?.ifBlank { null }
                                 ?: existingContent<NotificationContent.Mail>(existingNotification)?.password
                                 ?: throw IllegalArgumentException("Password is required for testing")
@@ -225,7 +229,7 @@ class ResolveNotificationContentService(
                 }.content
 
             (content as? NotificationContent.Mail)?.password
-                ?: error("Existing notification has no password to preserve")
+                ?: throw BadRequestException("Password is required")
         }
     }
 }

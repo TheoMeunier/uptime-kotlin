@@ -10,6 +10,7 @@ import fr.tmenier.databases.probes.model.SmtpSecurity
 import fr.tmenier.platform.crypto.EncryptionService
 import fr.tmenier.platform.time.DisplayDateFormatter
 import io.vertx.core.Vertx
+import io.vertx.ext.mail.LoginOption
 import io.vertx.ext.mail.StartTLSOptions
 import org.jboss.logging.Logger
 import org.junit.jupiter.api.AfterAll
@@ -167,6 +168,22 @@ class EmailNotificationServiceTest {
 
         assertFalse(config.isSsl)
         assertEquals(StartTLSOptions.REQUIRED, config.starttls)
+    }
+
+    @Test
+    fun `logs in when there is a username`() {
+        val config = service.mailConfig(mail(), "secret")
+
+        assertEquals(LoginOption.REQUIRED, config.login)
+        assertEquals("bot", config.username)
+        assertEquals("secret", config.password)
+    }
+
+    @Test
+    fun `does not log in without a username`() {
+        val config = service.mailConfig(mail().copy(username = null), null)
+
+        assertEquals(LoginOption.DISABLED, config.login)
     }
 
     @Test

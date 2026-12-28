@@ -115,6 +115,7 @@ const fr: typeof en = {
 		},
 		description: {
 			smtp_security: 'Quel protocole choisir ?',
+			smtp_username: 'Laissez vide pour un serveur sans authentification, comme un relais interne.',
 			bot_token:
 				'Fourni par @BotFather lors de la création du bot. En modification, laissez vide pour garder le jeton actuel.',
 			chat_id: 'ID numérique (négatif pour un groupe ou un canal) ou @nomducanal. Le bot doit être membre du chat.',
@@ -214,6 +215,7 @@ const fr: typeof en = {
 		passwords_mismatch: 'Les mots de passe ne correspondent pas',
 		password_must_differ: 'Le nouveau mot de passe doit être différent de l’actuel',
 		password_required: 'Le mot de passe est obligatoire',
+		smtp_username_required: 'Un mot de passe demande un identifiant',
 		alert_repeat_seconds: 'Utilisez 0 pour désactiver, ou au moins 60 secondes',
 		timeout_interval: 'Le délai d’expiration doit être inférieur à l’intervalle',
 		recurrence_until_after_start: 'La récurrence doit se terminer après sa première occurrence',

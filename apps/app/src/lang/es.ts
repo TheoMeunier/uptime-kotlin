@@ -114,6 +114,7 @@ const es: typeof en = {
 		},
 		description: {
 			smtp_security: '¿Qué protocolo elegir?',
+			smtp_username: 'Déjelo vacío para un servidor sin autenticación, como un relay interno.',
 			bot_token: 'Lo proporciona @BotFather al crear el bot. Al editar, déjelo vacío para conservar el token actual.',
 			chat_id: 'ID numérico (negativo para grupos y canales) o @nombredelcanal. El bot debe ser miembro del chat.',
 			message_thread_id: 'Para publicar en un tema concreto de un grupo con temas.',
@@ -211,6 +212,7 @@ const es: typeof en = {
 		passwords_mismatch: 'Las contraseñas no coinciden',
 		password_must_differ: 'La nueva contraseña debe ser distinta de la actual',
 		password_required: 'La contraseña es obligatoria',
+		smtp_username_required: 'Una contraseña necesita un usuario',
 		alert_repeat_seconds: 'Use 0 para desactivar, o al menos 60 segundos',
 		timeout_interval: 'El tiempo de espera debe ser menor que el intervalo',
 		recurrence_until_after_start: 'La recurrencia debe terminar después de su primera repetición',

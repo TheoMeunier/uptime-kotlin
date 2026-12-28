@@ -176,8 +176,8 @@ data class ValidNotificationChannelMailRequest(
     var port: Int,
     var starttls: Boolean? = false,
     var security: SmtpSecurity? = null,
-    @field:NotBlank(message = "Username is required")
-    var username: String,
+    // Empty for a server without authentication, such as an internal relay.
+    var username: String? = null,
     var password: String? = null,
     @field:NotBlank(message = "From address is required")
     @field:Email(message = "Invalid email format")
@@ -185,4 +185,8 @@ data class ValidNotificationChannelMailRequest(
     @field:NotBlank(message = "To address is required")
     @field:EmailList(message = "Invalid email list format")
     var to: String,
-) : BaseSaveNotificationRequest()
+) : BaseSaveNotificationRequest() {
+    @AssertTrue(message = "A password needs a username: fill in both, or neither for a server without authentication")
+    @JsonIgnore
+    fun isPasswordWithUsername(): Boolean = password.isNullOrBlank() || !username.isNullOrBlank()
+}
