@@ -52,6 +52,7 @@ object NotificationContentMapper {
             is NotificationContent.Discord -> content.copy(webhookUrl = transform(content.webhookUrl))
             is NotificationContent.Slack -> content.copy(webhookUrl = transform(content.webhookUrl))
             is NotificationContent.Teams -> content.copy(webhookUrl = transform(content.webhookUrl))
+            is NotificationContent.Mattermost -> content.copy(webhookUrl = transform(content.webhookUrl))
             is NotificationContent.Webhook ->
                 content.copy(
                     url = transform(content.url),
@@ -74,6 +75,7 @@ object NotificationContentMapper {
             NotificationChannel.PAGERDUTY -> NotificationContent.PagerDuty::class.java
             NotificationChannel.MATRIX -> NotificationContent.Matrix::class.java
             NotificationChannel.PUSHOVER -> NotificationContent.Pushover::class.java
+            NotificationChannel.MATTERMOST -> NotificationContent.Mattermost::class.java
         }
 
     fun toEntity(content: NotificationContent): Pair<JsonNode, NotificationChannel> {
@@ -91,6 +93,7 @@ object NotificationContentMapper {
                 is NotificationContent.PagerDuty -> NotificationChannel.PAGERDUTY
                 is NotificationContent.Matrix -> NotificationChannel.MATRIX
                 is NotificationContent.Pushover -> NotificationChannel.PUSHOVER
+                is NotificationContent.Mattermost -> NotificationChannel.MATTERMOST
             }
         val jsonNode = objectMapper.valueToTree<JsonNode>(content)
         if (content is NotificationContent.Mail && content.password != null) {

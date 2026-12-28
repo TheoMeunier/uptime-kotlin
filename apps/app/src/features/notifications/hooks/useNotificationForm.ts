@@ -20,6 +20,17 @@ function chatWebhookSchema<T extends 'DISCORD' | 'TEAMS' | 'SLACK'>(type: T) {
 	});
 }
 
+const mattermostNotificationSchema = baseStoreNotificationSchema.extend({
+	notification_type: z.literal('MATTERMOST'),
+	webhook_url: z.url(),
+	username: z.string().trim().max(255).nullish(),
+	channel: z
+		.string()
+		.trim()
+		.regex(/^([@#]?[A-Za-z0-9._-]{1,64})?$/, { error: () => i18n.t('validation.mattermost_channel') })
+		.nullish(),
+});
+
 const webhookNotificationSchema = baseStoreNotificationSchema.extend({
 	notification_type: z.literal('WEBHOOK'),
 	url: z.url(),
@@ -133,6 +144,7 @@ export const storeNotificationSchema = z.discriminatedUnion('notification_type',
 	pagerDutyNotificationSchema,
 	matrixNotificationSchema,
 	pushoverNotificationSchema,
+	mattermostNotificationSchema,
 ]);
 
 export type NotificationFormMode = 'create' | 'update';

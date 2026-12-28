@@ -42,6 +42,7 @@ interface OnUpdate : Default
     JsonSubTypes.Type(value = ValidNotificationChannelPagerDutyRequest::class, name = "PAGERDUTY"),
     JsonSubTypes.Type(value = ValidNotificationChannelMatrixRequest::class, name = "MATRIX"),
     JsonSubTypes.Type(value = ValidNotificationChannelPushoverRequest::class, name = "PUSHOVER"),
+    JsonSubTypes.Type(value = ValidNotificationChannelMattermostRequest::class, name = "MATTERMOST"),
 )
 @RegisterForReflection
 abstract class BaseSaveNotificationRequest {
@@ -90,6 +91,17 @@ data class ValidNotificationChannelSlackRequest(
     @field:URL(message = "Invalid URL format")
     val webhookUrl: String,
     var username: String? = null,
+) : BaseSaveNotificationRequest()
+
+@RegisterForReflection
+data class ValidNotificationChannelMattermostRequest(
+    @field:NotBlank(message = "Webhook URL is required")
+    @field:URL(message = "Invalid URL format")
+    val webhookUrl: String,
+    @field:Size(max = 255, message = "Bot name is too long")
+    val username: String? = null,
+    @field:Pattern(regexp = "^\\s*([@#]?[A-Za-z0-9._-]{1,64})?\\s*$", message = "Invalid channel: use its name in the URL, or @username")
+    val channel: String? = null,
 ) : BaseSaveNotificationRequest()
 
 @RegisterForReflection

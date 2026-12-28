@@ -4,6 +4,7 @@ import com.sun.net.httpserver.HttpServer
 import fr.tmenier.core.notifications.channels.discord.DiscordNotificationService
 import fr.tmenier.core.notifications.channels.gotify.GotifyNotificationService
 import fr.tmenier.core.notifications.channels.matrix.MatrixNotificationService
+import fr.tmenier.core.notifications.channels.mattermost.MattermostNotificationService
 import fr.tmenier.core.notifications.channels.ntfy.NtfyNotificationService
 import fr.tmenier.core.notifications.channels.pagerduty.PagerDutyNotificationService
 import fr.tmenier.core.notifications.channels.pushover.PushoverNotificationService
@@ -28,7 +29,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.net.InetSocketAddress
 import java.net.http.HttpTimeoutException
+import java.time.Clock
 import java.time.Duration
+import java.util.Optional
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 
@@ -79,6 +82,13 @@ class NotificationHttpTimeoutTest {
     fun `teams gives up on a receiver that never answers`() =
         assertTimesOut {
             TeamsNotificationService(http, DisplayDateFormatter("UTC"), encryption).sendTest(NotificationContent.Teams(url, null))
+        }
+
+    @Test
+    fun `mattermost gives up on a receiver that never answers`() =
+        assertTimesOut {
+            MattermostNotificationService(http, DisplayDateFormatter("UTC"), encryption, Clock.systemUTC(), Optional.empty())
+                .sendTest(NotificationContent.Mattermost(url))
         }
 
     @Test
